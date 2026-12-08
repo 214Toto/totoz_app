@@ -38,7 +38,7 @@
         }
         .player-card {
             background: var(--light);
-            border-radius: var(--r    adius);
+            border-radius: var(--radius);
             padding: 28px 32px 32px;
             box-shadow: var(--card-shadow);
             width: 100%;
@@ -59,6 +59,13 @@
             width: 100%;
             height: 100%;
             display: block;
+            background: #0a0c10;
+        }
+        .video-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border: none;
             background: #0a0c10;
         }
         .controls {
@@ -460,9 +467,43 @@
 
     <script>
         /* ============================================================
+           HELPER: Convert Google Drive share link to direct playback
+           Supports:
+             https://drive.google.com/file/d/FILE_ID/view?usp=sharing
+             https://drive.google.com/open?id=FILE_ID
+             https://drive.google.com/uc?id=FILE_ID
+           Returns: https://drive.google.com/uc?export=download&id=FILE_ID
+           ============================================================ */
+        function toGoogleDriveDirect(url) {
+            if (!url) return url;
+            // If it's already a direct link or not a Google Drive link, return as-is
+            if (url.includes('drive.google.com/uc?export=')) return url;
+
+            // Extract FILE_ID from various Google Drive URL formats
+            let fileId = null;
+            const patterns = [
+                /\/file\/d\/([a-zA-Z0-9_-]+)/,          // /file/d/FILE_ID/view
+                /[?&]id=([a-zA-Z0-9_-]+)/,              // ?id=FILE_ID
+                /\/d\/([a-zA-Z0-9_-]+)/                 // /d/FILE_ID
+            ];
+            for (const p of patterns) {
+                const m = url.match(p);
+                if (m) { fileId = m[1]; break; }
+            }
+            if (fileId) {
+                return `https://drive.google.com/uc?export=download&id=${fileId}`;
+            }
+            return url;
+        }
+
+        /* ============================================================
            PLAYLISTS
            Each key is a "topic" string that index.html passes via
            ?topic=<key>. Add new playlists below as you create them.
+
+           NOTE: For Google Drive videos, just paste the share link
+           (e.g. https://drive.google.com/file/d/FILE_ID/view?usp=sharing)
+           as the `src`. The player will automatically convert it.
            ============================================================ */
         const PLAYLISTS = {
 
@@ -514,8 +555,6 @@
                       src: 'neck/split_2.mp4', thumb: 'toto.jpg' },
                     { title: 'Video 3', year: '2026', badge: 'HD',
                       src: 'neck/split_3.mp4', thumb: 'toto.jpg' },
-                    // { title: 'Video 4', year: '2026', badge: 'HD',
-                    //   src: 'pelvic-blood/split_4.mp4', thumb: 'toto.jpg' }
                 ]
             },
 
@@ -749,12 +788,12 @@
                       src: 'anatomy3/head/brain/views-of-the-brain/lateral-view/split_4.mp4', thumb: 'toto.jpg' }, 
                     { title: 'Lateral View 5', year: '2026', badge: 'HD',
                       src: 'anatomy3/head/brain/views-of-the-brain/lateral-view/split_5.mp4', thumb: 'toto.jpg' }, 
-                                    ]
+                ]
             },
             'horizontal-view-brain': {
                 title: 'Horizontal View of the Brain',
                 videos: [
-                                        { title: 'Horizontal View 1', year: '2026', badge: 'HD',
+                    { title: 'Horizontal View 1', year: '2026', badge: 'HD',
                       src: 'anatomy3/head/brain/views-of-the-brain/horizontal/split_1.mp4', thumb: 'toto.jpg' },
                     { title: 'Horizontal View 2', year: '2026', badge: 'HD',
                       src: 'anatomy3/head/brain/views-of-the-brain/horizontal/split_2.mp4', thumb: 'toto.jpg' }, 
@@ -800,10 +839,6 @@
                       src: 'anatomy3/head/bones/views-of-skull/sup/split_4.mp4', thumb: 'toto.jpg' },
                     { title: 'Superior View Part 5', year: '2026', badge: 'HD',
                       src: 'anatomy3/head/bones/views-of-skull/sup/split_5.mp4', thumb: 'toto.jpg' },
-                    // { title: 'Superior View Part 1', year: '2026', badge: 'HD',
-                    //   src: 'anatomy3/head/bones/views-of-skull/sup/split_1.mp4', thumb: 'toto.jpg' },
-                    // { title: 'Superior View Part 1', year: '2026', badge: 'HD',
-                    //   src: 'anatomy3/head/bones/views-of-skull/sup/split_1.mp4', thumb: 'toto.jpg' },
                 ]
             },
             'midsag-view-skull': {
@@ -915,8 +950,6 @@
                       src: 'anatomy3/head/bones/temporal/split_2.mp4', thumb: 'toto.jpg' },
                     { title: 'temporal Part 3', year: '2026', badge: 'HD',
                       src: 'anatomy3/head/bones/temporal/split_3.mp4', thumb: 'toto.jpg' },
-                    // { title: 'temporal Part 4', year: '2026', badge: 'HD',
-                    //   src: 'anatomy3/head/bones/temporal/split_4.mp4', thumb: 'toto.jpg' },
                 ]
             },
             'mandible': {
@@ -951,7 +984,6 @@
                       src: 'anatomy3/head/brain/arteries-of-the-brain/split_7.mp4', thumb: 'toto.jpg' },
                     { title: 'Arteries of the Brain Part 8', year: '2026', badge: 'HD',
                       src: 'anatomy3/head/brain/arteries-of-the-brain/split_8.mp4', thumb: 'toto.jpg' },
-                    
                 ]
             },
             'csf': {
@@ -989,8 +1021,6 @@
                 videos: [
                     { title: 'Cerebellum', year: '2026', badge: 'HD',
                       src: 'anatomy3/lower-limb/thigh/posterior/split_1.mp4', thumb: 'toto.jpg' },
-                    // { title: 'Posterior Thigh Muscles Part 2', year: '2026', badge: 'HD',
-                    //   src: 'anatomy3/lower-limb/thigh/posterior/split_2.mp4', thumb: 'toto.jpg' }  
                 ]
             },
             'thalamus': {
@@ -998,8 +1028,6 @@
                 videos: [
                     { title: 'Thalamus', year: '2026', badge: 'HD',
                       src: 'anatomy3/lower-limb/thigh/posterior/split_1.mp4', thumb: 'toto.jpg' },
-                    // { title: 'Posterior Thigh Muscles Part 2', year: '2026', badge: 'HD',
-                    //   src: 'anatomy3/lower-limb/thigh/posterior/split_2.mp4', thumb: 'toto.jpg' }  
                 ]
             },
             'cortex': {
@@ -1007,8 +1035,6 @@
                 videos: [
                     { title: 'Cerebral Cortex', year: '2026', badge: 'HD',
                       src: 'anatomy3/lower-limb/thigh/posterior/split_1.mp4', thumb: 'toto.jpg' },
-                    // { title: 'Posterior Thigh Muscles Part 2', year: '2026', badge: 'HD',
-                    //   src: 'anatomy3/lower-limb/thigh/posterior/split_2.mp4', thumb: 'toto.jpg' }  
                 ]
             },
             'overview_upper_bones': {
@@ -1166,7 +1192,6 @@
                 title: 'Anatomic Snuffbox',
                 videos: [
                     { title: 'Anatomic Snuffbox Part 1', year: '2026', badge: 'HD', src: 'anatomy3/upper-limb/hand/anatomic-snuffbox/Anatomical-snuffbox.mp4', thumb: 'toto.jpg' },
-                    // { title: 'Anatomic Snuffbox Part 2', year: '2026', badge: 'HD', src: 'anatomy3/upper-limb/hand/anatomic-snuffbox/split_2.mp4', thumb: 'toto.jpg' }
                 ]
             },
             'hand_muscles': {
@@ -1362,7 +1387,6 @@
                 title: 'Ilioinguinal Nerve',
                 videos: [
                     { title: 'Ilioinguinal Nerve', year: '2026', badge: 'HD', src: 'anatomy3/lower-limb/neurovasculature/ilioinguinal/Ilioinguinal.mp4', thumb: 'toto.jpg' },
-                    // { title: 'Ilioinguinal Nerve Part 2', year: '2026', badge: 'HD', src: 'anatomy3/lower-limb/neurovasculature/ilioinguinal/split_2.mp4', thumb: 'toto.jpg' }
                 ]
             },
             'lower_leg_supply': {
@@ -1424,7 +1448,6 @@
                 title: 'Osteology Overview',
                 videos: [
                     { title: 'Lower Limb Osteology Overview', year: '2026', badge: 'HD', src: 'anatomy3/lower-limb/osteology/overview/Bones_of_the_lower_extremity.mp4', thumb: 'toto.jpg' },
-                    // { title: 'Lower Limb Osteology Overview Part 2', year: '2026', badge: 'HD', src: 'anatomy3/lower-limb/osteology/overview/split_2.mp4', thumb: 'toto.jpg' }
                 ]
             },
 
@@ -1466,7 +1489,64 @@
                     { title: 'Posterior Thigh Muscles Part 1', year: '2026', badge: 'HD', src: 'anatomy3/lower-limb/thigh/posterior/split_1.mp4', thumb: 'toto.jpg' },
                     { title: 'Posterior Thigh Muscles Part 2', year: '2026', badge: 'HD', src: 'anatomy3/lower-limb/thigh/posterior/split_2.mp4', thumb: 'toto.jpg' }
                 ]
-            } 
+            },
+            
+            // 2nd year pathology 
+            
+            'inflammation': {
+                title: 'Inflammation',
+                videos: [
+                    { title: 'Acute Inflammation Part 1', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1hkKbnqDoq_kqr76ja5WlEzyeDTAtFVfA/view?usp=drive_link', thumb: 'toto.jpg' },
+                    { title: 'Acute Inflammation Part 2', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1JpiTY69-n_m6YhTJKqf5wBEnMbP-Qz6N/view?usp=drive_link', thumb: 'toto.jpg' },
+                    { title: 'Acute Inflammation Part 3', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1qEWBix49ZPIMB0qvm2HcgL7oFQVmIied/view?usp=drive_link', thumb: 'toto.jpg' },
+                    { title: 'Chronic Inflammation', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1h2KCp0O4AUM1FLso1kfLA9v-R5flbQqY/view?usp=drive_link', thumb: 'toto.jpg' },
+                    { title: 'Wound Healing', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1uVPfajChc_2y2twhRyXh8aIdi73vm8eO/view?usp=drive_link', thumb: 'toto.jpg' },
+                ]
+            },
+            'git-pathology': {
+                title: 'GIT Pathology',
+                videos: [
+                    { title: 'Oral Cavity', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1vBYQ8HkiQbizZJ20tlhXM4XZG7cuWrYw/view?usp=drive_link', thumb: 'toto.jpg' },
+                    { title: 'Salivary Glands', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1r60x4WFgALsEKNmGZjc3FJV3qeNuKQmz/view?usp=drive_link', thumb: 'toto.jpg' },
+                    { title: 'Esophagus', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/160DPqVQJIwA0hloesLhR-cEV963x4dcl/view?usp=drive_link', thumb: 'toto.jpg' },
+                    { title: 'Stomach', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1LV8ks01hDDTIxtLFZ9f6kpEoBIJByDvd/view?usp=drive_link', thumb: 'toto.jpg' },
+                    { title: 'Small Bowel', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1QLr9aVOuwQaHjeelQe8FED6eacRYCEj1/view?usp=drive_link', thumb: 'toto.jpg' },
+                    { title: 'Colorectal Carcinoma', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1DQ8xS_zkR4Q_5qvhRcFHZRI2ZAZp7IFF/view?usp=drive_link', thumb: 'toto.jpg' },
+                    { title: 'Appendix & IBD', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1-T5gT-cD4SZfSlVaPJEk6ROJimNpqioX/view?usp=drive_link', thumb: 'toto.jpg' },
+                ]
+            },
+            'accessory_organs_git': {
+                title: 'Accessory Organs of the GIT',
+                videos: [
+                    { title: 'Gall Bladder & Billiary Tract', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1lLAlW5BakGk6UxGjvoZxWBjMhmfifGzA/view?usp=drivesdk', thumb: 'toto.jpg' },
+                    { title: 'Pancreas', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1H-koN4VD6vebIMnPnCx-t2c5bzzOV2BZ/view?usp=drivesdk', thumb: 'toto.jpg' },
+                    { title: 'Liver Part 1', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1zcqMF1NclxF_MoTMrd8yvElPDh8HdqlF/view?usp=drivesdk', thumb: 'toto.jpg' },
+                    { title: 'Liver Part 2', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/11w_IV5_rYz0X6betS4528XWq_OAl0FeZ/view?usp=drivesdk', thumb: 'toto.jpg' },
+                    { title: 'Liver Part 3', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/19V0Z3kk8jvUpyrB9dCsEqQXBghTcOZ8Q/view?usp=drivesdk', thumb: 'toto.jpg' }
+                ]
+            },
+            'female-reprod': {
+                title: 'Female Reproductive System Pathology',
+                videos: [
+                    { title: 'Vulva', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/13DHYyJWGIRd_tbKJ_wssHRG2hzVuP_wv/view?usp=drive_link', thumb: 'toto.jpg' },
+                    { title: 'Vagina', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1E_Q7StMzm0VYKiA5N7xfAzKDeJ0rmOmT/view?usp=drive_link', thumb: 'toto.jpg' },
+                    { title: 'Cervix', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1yksVk-QL7ta1gpwqF1_SJP8BG4Bl0OP2/view?usp=drive_link', thumb: 'toto.jpg' },
+                    { title: 'Endometrium & Myometrium', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1-9Ntp1Stse91OS6YRiWkB-30CN5X5-4R/view?usp=drive_link', thumb: 'toto.jpg' },
+                    { title: 'Ovary', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1JkrSz01tb2tVsU3r_dZlGt0V1U4zcyfe/view?usp=drive_link', thumb: 'toto.jpg' },
+                    { title: 'Ovarian Tumors', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1b9BN04lLiR2XpGy7BVs19lfMS_lrlRx9/view?usp=drive_link', thumb: 'toto.jpg' },
+                    { title: 'Genstational Pathology', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1p5aTTGycnQqVtRzQutNsssB4bH31XZFy/view?usp=drive_link', thumb: 'toto.jpg' },
+                ]
+            },
+            'intro-patho': {
+                title: 'Introduction to Pathology',
+                videos: [
+                    { title: 'Part 1', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1q_CjCdou2d8EhATXEM_sGUDZbnchKgeC/view?usp=drive_link', thumb: 'toto.jpg' },
+                    { title: 'Part 2', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1FijzyQjF4iPHanMX4H5qnLNTXkRjHFOj/view?usp=drive_link', thumb: 'toto.jpg' },
+                    { title: 'Part 3', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1wvMzYsVYOrv6NUi2n3wNxC9C-BuGIKae/view?usp=drive_link', thumb: 'toto.jpg' },
+                    { title: 'Part 4', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1E1YVibOZ0OJRS6cgAaCQVGuapoxtwpyd/view?usp=drive_link', thumb: 'toto.jpg' },
+                    { title: 'Part 5', year: '2026', badge: 'HD', src: 'https://drive.google.com/file/d/1cR61ca-M3YMwvCDYR4yaG1L7qcNv660w/view?usp=drive_link', thumb: 'toto.jpg' },
+                ]
+            },
         };
 
         /* ============================================================
@@ -1497,6 +1577,7 @@
             document.title = playlist.title + ' · ToToZ';
 
             const VIDEOS = playlist.videos;
+            const videoWrapper = document.getElementById('videoWrapper');
             const video = document.getElementById('mainVideo');
             const playBtn = document.getElementById('playBtn');
             const progressBar = document.getElementById('progressBar');
@@ -1526,6 +1607,7 @@
             let shuffleOrder = [];
             let isShuffled = false;
             let toastTimer = null;
+            let usingIframe = false; // tracks whether the current video is a Google Drive iframe
 
             function formatTime(seconds) {
                 if (!seconds || isNaN(seconds)) return '0:00';
@@ -1575,7 +1657,6 @@
                         if (idx !== currentIndex) {
                             currentIndex = idx;
                             loadVideo(idx);
-                            playVideo();
                             renderPlaylist();
                         }
                     });
@@ -1586,18 +1667,77 @@
                 if (activeEl) activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
             }
 
+            /**
+             * Removes the current video element / iframe and replaces it
+             * with a fresh <video> element when loading a direct MP4.
+             */
+            function resetPlayerElement() {
+                // Remove any existing iframe
+                const existingIframe = videoWrapper.querySelector('iframe');
+                if (existingIframe) existingIframe.remove();
+
+                // Ensure the <video> element is in the DOM
+                if (!video.parentNode) {
+                    videoWrapper.insertBefore(video, controls);
+                }
+                video.style.display = 'block';
+                usingIframe = false;
+            }
+
             function loadVideo(index) {
                 const v = VIDEOS[index];
                 if (!v) return;
-                video.src = v.src;
-                video.load();
+
+                const resolvedSrc = toGoogleDriveDirect(v.src);
+                const isDrive = resolvedSrc.includes('drive.google.com');
+
+                if (isDrive) {
+                    // Extract the file ID
+                    let fileId = null;
+                    const m = resolvedSrc.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+                    if (m) fileId = m[1];
+
+                    if (fileId) {
+                        // Remove <video>, insert <iframe> (Google Drive preview)
+                        video.style.display = 'none';
+                        const oldIframe = videoWrapper.querySelector('iframe');
+                        if (oldIframe) oldIframe.remove();
+
+                        const iframe = document.createElement('iframe');
+                        iframe.src = `https://drive.google.com/file/d/${fileId}/preview`;
+                        iframe.allow = 'autoplay; encrypted-media';
+                        iframe.allowFullscreen = true;
+                        iframe.style.cssText = 'width:100%;height:100%;display:block;border:none;background:#0a0c10;';
+                        videoWrapper.insertBefore(iframe, controls);
+                        usingIframe = true;
+                    } else {
+                        // Fallback: try direct
+                        resetPlayerElement();
+                        video.src = resolvedSrc;
+                        video.load();
+                    }
+                } else {
+                    // Direct MP4 (local file)
+                    resetPlayerElement();
+                    video.src = resolvedSrc;
+                    video.load();
+                }
+
                 videoTitle.textContent = v.title;
                 videoBadge.textContent = v.badge;
                 videoYear.textContent = v.year;
                 video.removeEventListener('loadedmetadata', updateDurationDisplay);
                 video.addEventListener('loadedmetadata', updateDurationDisplay);
-                progressBar.style.width = '0%';
-                timeDisplay.textContent = `0:00 / ${videoDuration.textContent}`;
+
+                if (!usingIframe) {
+                    progressBar.style.width = '0%';
+                    timeDisplay.textContent = `0:00 / ${videoDuration.textContent}`;
+                } else {
+                    progressBar.style.width = '0%';
+                    timeDisplay.textContent = '— / —';
+                    videoDuration.textContent = '—';
+                }
+
                 const list = getPlaylist();
                 const idx = list.indexOf(index);
                 prevBtn.disabled = (idx === 0 || list.length === 0);
@@ -1612,9 +1752,25 @@
                 }
             }
 
-            function playVideo() { video.play().catch(() => {}); }
-            function pauseVideo() { video.pause(); }
-            function togglePlay() { video.paused ? playVideo() : pauseVideo(); }
+            function playVideo() {
+                if (usingIframe) {
+                    // Google Drive iframe cannot be controlled via JS; user must use its controls
+                    showToast('Use the player controls inside the frame to play.');
+                    return;
+                }
+                video.play().catch(() => {});
+            }
+            function pauseVideo() {
+                if (usingIframe) return;
+                video.pause();
+            }
+            function togglePlay() {
+                if (usingIframe) {
+                    showToast('Use the player controls inside the frame.');
+                    return;
+                }
+                video.paused ? playVideo() : pauseVideo();
+            }
 
             function goNext() {
                 const list = getPlaylist();
@@ -1622,7 +1778,7 @@
                 if (idx < list.length - 1) {
                     currentIndex = list[idx + 1];
                     loadVideo(currentIndex);
-                    playVideo();
+                    if (!usingIframe) playVideo();
                     renderPlaylist();
                 } else {
                     showToast('You’ve reached the end of the playlist.');
@@ -1635,7 +1791,7 @@
                 if (idx > 0) {
                     currentIndex = list[idx - 1];
                     loadVideo(currentIndex);
-                    playVideo();
+                    if (!usingIframe) playVideo();
                     renderPlaylist();
                 } else {
                     showToast('This is the first video.');
@@ -1669,6 +1825,7 @@
             }
 
             function setVolume(val) {
+                if (usingIframe) return;
                 const v = Math.max(0, Math.min(1, val));
                 video.volume = v;
                 volumeSlider.value = v;
@@ -1679,6 +1836,7 @@
             }
 
             function toggleMute() {
+                if (usingIframe) { showToast('Volume is controlled by the embedded player.'); return; }
                 if (video.muted) {
                     video.muted = false;
                     setVolume(volumeBeforeMute);
@@ -1690,15 +1848,15 @@
             }
 
             function toggleFullscreen() {
-                const wrapper = document.getElementById('videoWrapper');
                 if (!document.fullscreenElement) {
-                    wrapper.requestFullscreen?.() || wrapper.webkitRequestFullscreen?.();
+                    videoWrapper.requestFullscreen?.() || videoWrapper.webkitRequestFullscreen?.();
                 } else {
                     document.exitFullscreen?.() || document.webkitExitFullscreen?.();
                 }
             }
 
             function updateProgress() {
+                if (usingIframe) return;
                 if (video.duration) {
                     const pct = (video.currentTime / video.duration) * 100;
                     progressBar.style.width = pct + '%';
@@ -1707,6 +1865,7 @@
             }
 
             function seek(e) {
+                if (usingIframe) { showToast('Seek using the embedded player.'); return; }
                 const rect = progressContainer.getBoundingClientRect();
                 const x = (e.clientX - rect.left) / rect.width;
                 const time = Math.max(0, Math.min(1, x)) * video.duration;
@@ -1717,8 +1876,8 @@
                 if (e.target.tagName === 'INPUT') return;
                 switch (e.code) {
                     case 'Space': e.preventDefault(); togglePlay(); break;
-                    case 'ArrowRight': e.preventDefault(); video.currentTime = Math.min(video.duration, video.currentTime + 5); break;
-                    case 'ArrowLeft': e.preventDefault(); video.currentTime = Math.max(0, video.currentTime - 5); break;
+                    case 'ArrowRight': e.preventDefault(); if (!usingIframe && video.duration) video.currentTime = Math.min(video.duration, video.currentTime + 5); break;
+                    case 'ArrowLeft': e.preventDefault(); if (!usingIframe && video.duration) video.currentTime = Math.max(0, video.currentTime - 5); break;
                     case 'KeyF': e.preventDefault(); toggleFullscreen(); break;
                     case 'KeyN': e.preventDefault(); goNext(); break;
                     case 'KeyP': e.preventDefault(); goPrev(); break;
@@ -1764,16 +1923,15 @@
                 nextBtn.addEventListener('click', goNext);
                 shuffleBtn.addEventListener('click', toggleShuffle);
 
-                const wrapper = document.getElementById('videoWrapper');
                 let hideTimeout;
-                wrapper.addEventListener('mousemove', () => {
+                videoWrapper.addEventListener('mousemove', () => {
                     controls.classList.add('show');
                     clearTimeout(hideTimeout);
                     hideTimeout = setTimeout(() => {
                         if (!video.paused) controls.classList.remove('show');
                     }, 2000);
                 });
-                wrapper.addEventListener('mouseleave', () => {
+                videoWrapper.addEventListener('mouseleave', () => {
                     clearTimeout(hideTimeout);
                     if (!video.paused) controls.classList.remove('show');
                 });
