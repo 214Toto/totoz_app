@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToToZ · Bacteriology Question Bank</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --theme-primary: #2d7b9e;
+            --theme-primary-dark: #1f5f7a;
+            --theme-primary-deep: #0a2b4a;
+            --theme-primary-light: rgba(45, 123, 158, 0.12);
+            --theme-primary-glow: rgba(45, 123, 158, 0.3);
+            --theme-primary-soft: rgba(45, 123, 158, 0.08);
+            --theme-gradient-start: #0a2b4a;
+            --theme-gradient-end: #2d7b9e;
+            --theme-card-border: #b4d2e8;
+            --theme-chip-bg: #eef4fa;
+            --theme-chip-border: #dce6ef;
+            --theme-btn-bg: #2d7b9e;
+            --theme-btn-hover: #1f5f7a;
+            --theme-btn-shadow: rgba(45, 123, 158, 0.3);
+            --theme-bg-gradient-start: #e4edf5;
+            --theme-bg-gradient-end: #d2e1f0;
+        }
+
+        body {
+            background: linear-gradient(145deg, var(--theme-bg-gradient-start) 0%, var(--theme-bg-gradient-end) 100%);
+            font-family: 'Inter', sans-serif;
+            color: #1a3b4e;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 2rem 1.5rem;
+            background-attachment: fixed;
+        }
+
+        .app-container {
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+        }
+
+        .gold-accent {
+            color: var(--theme-primary);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            background: var(--theme-primary-soft);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid var(--theme-card-border);
+            display: inline-block;
+            margin-bottom: 1.2rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--theme-gradient-start) 0%, var(--theme-gradient-end) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(45, 123, 158, 0.15);
+            margin-bottom: 0.8rem;
+        }
+
+        .header p {
+            color: #3a5a70;
+            max-width: 600px;
+            font-weight: 400;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--theme-card-border);
+            padding-bottom: 1.5rem;
+        }
+
+        .topic-section {
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s 0.1s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: var(--theme-primary-dark);
+            margin-bottom: 1.2rem;
+        }
+
+        .section-label i {
+            font-size: 1rem;
+            color: var(--theme-primary);
+        }
+
+        .topic-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+
+        .topic-btn {
+            background: white;
+            border: 1px solid var(--theme-chip-border);
+            color: var(--theme-primary-deep);
+            padding: 0.75rem 1.8rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 2px 8px rgba(10, 43, 74, 0.04);
+        }
+
+        .topic-btn i {
+            color: var(--theme-primary);
+            font-size: 0.9rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .topic-btn:hover {
+            background: var(--theme-primary-light);
+            border-color: var(--theme-primary);
+            color: var(--theme-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -6px var(--theme-btn-shadow);
+        }
+
+        .topic-btn.active {
+            background: linear-gradient(145deg, var(--theme-primary), var(--theme-primary-dark));
+            border-color: var(--theme-primary-dark);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 20px var(--theme-primary-glow);
+        }
+
+        .topic-btn.active i {
+            color: white;
+            opacity: 1;
+        }
+
+        .questions-panel {
+            animation: fadeInUp 0.9s 0.2s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .year-group {
+            margin-bottom: 2.5rem;
+            border-left: 3px solid var(--theme-primary-light);
+            padding-left: 1.5rem;
+        }
+
+        .year-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .year-badge {
+            background: var(--theme-primary-soft);
+            border: 1px solid var(--theme-card-border);
+            color: var(--theme-primary-dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.3rem 1rem;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .year-badge i {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            color: var(--theme-primary);
+        }
+
+        .year-header .line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--theme-card-border), transparent);
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--theme-card-border);
+            border-radius: 18px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 1.2rem;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+            box-shadow: 0 10px 25px -12px rgba(10, 43, 74, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--theme-primary), var(--theme-primary-dark));
+            opacity: 0;
+            transition: opacity 0.35s;
+        }
+
+        .question-card:hover {
+            border-color: var(--theme-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -15px rgba(10, 43, 74, 0.15), 0 0 20px var(--theme-primary-soft);
+        }
+
+        .question-card:hover::before {
+            opacity: 1;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #1a3b4e;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 0.75rem;
+            line-height: 1.6;
+        }
+
+        .question-number {
+            color: var(--theme-primary);
+            font-weight: 600;
+            font-size: 1rem;
+            opacity: 0.9;
+            min-width: 2rem;
+            font-feature-settings: "tnum";
+        }
+
+        .explanation-btn {
+            background: transparent;
+            border: 1px solid var(--theme-primary);
+            color: var(--theme-primary-dark);
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.5px;
+            font-family: 'Inter', sans-serif;
+            margin-top: 0.25rem;
+        }
+
+        .explanation-btn i {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .explanation-btn:hover {
+            background: var(--theme-primary);
+            color: white;
+            border-color: var(--theme-primary);
+            box-shadow: 0 0 18px var(--theme-primary-glow);
+        }
+
+        .explanation-btn:hover i {
+            transform: rotate(90deg);
+        }
+
+        .explanation-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.55s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.4s ease, margin 0.3s ease;
+            margin-top: 0;
+            background: var(--theme-chip-bg);
+            border-radius: 12px;
+            border-left: 2px solid var(--theme-primary);
+            padding: 0 1.5rem;
+        }
+
+        .explanation-content.show {
+            max-height: 2000px;
+            opacity: 1;
+            margin-top: 1.2rem;
+            padding: 1.2rem 1.5rem;
+        }
+
+        .explanation-content p {
+            color: #2a4a60;
+            font-size: 0.98rem;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .explanation-content p strong {
+            color: var(--theme-primary-dark);
+            font-weight: 600;
+        }
+
+        .empty-state {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px dashed var(--theme-card-border);
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            text-align: center;
+            color: #3a5a70;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--theme-primary);
+            opacity: 0.4;
+        }
+
+        .empty-state h3 {
+            color: #3a5a70;
+            font-weight: 400;
+            font-size: 1.4rem;
+        }
+
+        .footer-note {
+            margin-top: 3rem;
+            text-align: center;
+            color: #5a7a90;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            border-top: 1px solid var(--theme-card-border);
+            padding-top: 1.5rem;
+            animation: fadeIn 1.5s 0.6s forwards;
+            opacity: 0;
+        }
+
+        .footer-note i {
+            color: var(--theme-primary);
+            opacity: 0.7;
+            margin: 0 4px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 1.5rem 1rem;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+            .header p {
+                font-size: 0.95rem;
+            }
+            .topic-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.85rem;
+            }
+            .question-card {
+                padding: 1.3rem 1.2rem;
+            }
+            .question-text {
+                font-size: 1.05rem;
+            }
+            .year-group {
+                padding-left: 1rem;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--theme-bg-gradient-start);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--theme-primary);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--theme-primary-dark);
+        }
+
+        .explanation-image {
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .explanation-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid var(--theme-card-border);
+            box-shadow: 0 6px 18px -8px rgba(10, 43, 74, 0.25);
+        }
+
+        .image-caption {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: #5a7a90;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <section class="topic-section">
+            <div class="section-label">
+                <i class="fas fa-layer-group"></i> ToToZ Bacteriology Past Paper Revision
+            </div>
+            <div class="topic-pills" id="topicPills">
+                <!-- Topics injected via JS -->
+            </div>
+        </section>
+
+        <section class="questions-panel" id="questionsPanel">
+            <!-- Content rendered here -->
+        </section>
+
+        <div class="footer-note">
+            <i class="fas fa-crown"></i> ToToZ Collection · Bacteriology · 2019–2025 <i class="fas fa-crown"></i>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ------------------------------------------------------------
+            // 1. DATA – Bacteriology topics (single topic for now)
+            // ------------------------------------------------------------
+            const topics = [
+                { id: 'bacteriology', name: 'Bacteriology', icon: 'fa-bacteria' }
+            ];
+
+            // All questions from the PDF, organised by year.
+            // Each question: text, options (array), explanation (HTML string)
+            const questionBank = {
+                'bacteriology': {
+                    2019: [
+                        {
+                            id: 'bact2019_5', 
+                            text: 'List five types of media used in bacteriology and briefly describe each. (10 marks)', 
+                            options: null,
+                            explanation: '<strong>Answer:</strong> Common media include:<br>1. <strong>Nutrient agar</strong> – a general-purpose solid medium that supports the growth of most non-fastidious organisms by providing basic nutrients (peptone and beef extract); e.g., <em>Escherichia coli</em>, <em>Bacillus subtilis</em>.<br>2. <strong>Blood agar</strong> – an enriched medium containing mammalian blood that detects organisms capable of breaking down red blood cells (hemolysis); e.g., <em>Streptococcus pyogenes</em> (beta-hemolysis), <em>Streptococcus pneumoniae</em> (alpha-hemolysis).<br>3. <strong>MacConkey agar</strong> – a selective and differential medium containing bile salts and crystal violet that inhibit Gram-positive bacteria while differentiating Gram-negative organisms based on their ability to ferment lactose (pink colonies) versus non-lactose fermenters (colorless colonies); e.g., <em>E. coli</em> (lactose fermenter), <em>Salmonella</em> (non-lactose fermenter).<br>4. <strong>Chocolate agar</strong> – an enriched medium made with heated blood (lysed RBCs) that releases growth factors (X and V factors) to support fastidious organisms; e.g., <em>Haemophilus influenzae</em>, <em>Neisseria gonorrhoeae</em>.<br>5. <strong>Mannitol salt agar</strong> – a selective and differential medium containing high salt (7.5% NaCl) that selects for halotolerant organisms and differentiates them based on mannitol fermentation (yellow colonies = fermenter, red/pink = non-fermenter); e.g., <em>Staphylococcus aureus</em> (fermenter, yellow), <em>Staphylococcus epidermidis</em> (non-fermenter, pink/red).' 
+                        },
+                        { 
+                            id: 'bact2019_17', 
+                            text: 'Which of the following is true about a facultative anaerobe?', 
+                            options: [
+                                'Strictly require O₂ for their growth', 
+                                'Require increased concentration of CO₂', 
+                                'Cannot use oxygen for growth but grows in its presence', 
+                                'Capable of growing either in presence or absence of O₂', 
+                                'Require increased concentration of CO₂'
+                            ],
+                            explanation: 'Correct answer: <strong>d. Capable of growing either in presence or absence of O₂</strong>. Facultative anaerobes can grow in both aerobic and anaerobic conditions, using oxygen when available but also capable of fermentation or anaerobic respiration when oxygen is absent.' 
+                        },
+                        {
+                            id: 'bact2019_18',
+                            text: 'During acid-fast staining, Carbol fuchsin acts as',
+                            options: [
+                                'Primary stain', 
+                                'Mordant', 
+                                'Counterstain', 
+                                'Secondary stain', 
+                                'Decolourizer'
+                            ],
+                            explanation: 'Correct answer: <strong>a. Primary stain</strong>. In the Ziehl-Neelsen acid-fast stain, carbol fuchsin is the primary stain.<br><br><strong>Summary of the full acid-fast staining steps:</strong><br>1. <strong>Primary stain (Carbol fuchsin)</strong> – applied to a heat-fixed smear and heated to drive the stain through the waxy lipid-rich cell wall of acid-fast organisms; all cells initially appear red.<br>2. <strong>Decolourizer (Acid-alcohol / 3% HCl in ethanol)</strong> – washes the stain out of non-acid-fast bacteria, leaving them colourless, while acid-fast bacteria retain the red carbol fuchsin due to their mycolic acid-rich walls.<br>3. <strong>Counterstain (Methylene blue or Malachite green)</strong> – stains the decolourized non-acid-fast organisms blue (or green), providing contrast.<br><br><strong>Result:</strong> Acid-fast bacteria (e.g., <em>Mycobacterium tuberculosis</em>) appear red/pink; non-acid-fast bacteria (e.g., <em>Staphylococcus aureus</em>, <em>E. coli</em>) appear blue/green.',
+                        },
+                    ],
+                    2022: [
+                        { 
+                            id: 'bact2022_4a', 
+                            text: 'Compare and contrast features of prokaryotic and eukaryotic cells.', 
+                            options: null,
+                            explanation: '<strong>Answer:</strong> Prokaryotic cells (e.g., bacteria) lack a membrane-bound nucleus and membrane-bound organelles, have a single circular chromosome, 70S ribosomes, and a peptidoglycan cell wall. Eukaryotic cells have a true nucleus with multiple linear chromosomes, membrane-bound organelles (mitochondria, ER, Golgi), 80S ribosomes, and often a cell wall of cellulose (plants) or chitin (fungi), but no peptidoglycan. Both have a plasma membrane, ribosomes, and DNA as genetic material.', 
+                            image: '../quiz-images/prokary-eukary.png' 
+                        },
+                        { 
+                            id: 'bact2022_5', 
+                            text: 'Bacteria can either be pathogenic or commensal. Describe the features that make some bacteria pathogenic.', 
+                            options: null,
+                            explanation: '<strong>Answer:</strong> Pathogenic bacteria possess virulence factors such as adhesins (pili, fimbriae) for attachment, capsules to evade phagocytosis, toxins (endotoxins and exotoxins), enzymes (e.g., hyaluronidase, coagulase), and the ability to survive within host cells. They may also have mechanisms for iron acquisition and immune evasion. Commensals generally lack these factors and coexist harmlessly with the host.' 
+                        }, 
+                
+                        { 
+                            id: 'bact2022_17', 
+                            text: 'Pili are thin short appendages extruding from the cytoplasmic membrane of certain bacteria. These pili are involved in', 
+                            options: [
+                                'Movement', 
+                                'Attachment', 
+                                'Attachment and DNA transfer', 
+                                'Movement and attachment'
+                            ],
+                            explanation: 'Correct answer: <strong>c. Attachment and DNA transfer</strong>. Pili (and fimbriae) are short, hair-like appendages used by bacteria to adhere to surfaces (including host tissues). A specialized type of pilus, the sex pilus, is also used to transfer genetic material (DNA) from a donor to a recipient bacterium during the process of conjugation.' 
+                        },
+                        { 
+                            id: 'bact2022_18', 
+                            text: 'Protective mechanisms used by bacteria to survive in the host may be', 
+                            options: [
+                                'Capsule', 
+                                'Various enzymes', 
+                                'Adhesion to cells', 
+                                'All the above'
+                            ],
+                            explanation: 'Correct answer: <strong>d. All the above</strong>. Bacteria use multiple strategies to survive in a host: the <strong>capsule</strong> protects against phagocytosis; <strong>various enzymes</strong> (like IgA protease, coagulase, or catalase) neutralize host defenses; and <strong>adhesion to cells</strong> allows them to colonize tissues and establish an infection. Therefore, all listed options are protective mechanisms.' 
+                        },
+                        { 
+                            id: 'bact2022_19', 
+                            text: 'The ability of an infectious agent to cause disease is called', 
+                            options: [
+                                'Virulence', 
+                                'Toxigenicity', 
+                                'Pathogenicity', 
+                                'Infection'
+                            ],
+                            explanation: 'Correct answer: <strong>c. Pathogenicity</strong>. Pathogenicity is the overall qualitative ability of a microorganism to cause disease. (Note: <em>Virulence</em> refers to the quantitative measure or degree of pathogenicity; <em>Toxigenicity</em> is the ability to produce toxins; <em>Infection</em> is the invasion and multiplication of pathogens in the body).' 
+                        },
+                        { 
+                            id: 'bact2022_20', 
+                            text: 'Which is the correct way to write the genus and species names of bacteria?', 
+                            options: [
+                                'Staphylococcus aureus', 
+                                'staphylococcus aureus', 
+                                'Staphylococcus Aureus', 
+                                'Staphylococcus. aureus'
+                            ],
+                            explanation: 'Correct answer: <strong>a. Staphylococcus aureus</strong>. According to binomial nomenclature rules, the genus name must be capitalized, the species name must be lowercase, and both should be italicized (or underlined when handwritten). The option "Staphylococcus. aureus" incorrectly includes a period between the names.' 
+                        }
+                    ],
+                    2023: [
+                        { 
+                            id: 'bact2023_9', 
+                            text: 'The following statements on prokaryotic cells is correct except?', 
+                            options: [
+                                'Cells have no true nucleus', 
+                                'Most are unicellular', 
+                                'They lack mitochondria', 
+                                'They are larger than eukaryotic cells'
+                            ],
+                            explanation: 'Correct answer: <strong>d. They are larger than eukaryotic cells</strong>. Prokaryotic cells (e.g., bacteria) are typically 0.5–5 µm in diameter, while eukaryotic cells are generally much larger (10–100 µm). The other statements are correct: prokaryotes lack a true nucleus and mitochondria, and most are unicellular.' 
+                        },
+                        { 
+                            id: 'bact2023_10', 
+                            text: 'Binary fission:', 
+                            options: [
+                                'Occurs in eukaryotic cells', 
+                                'Is a process of sexual reproduction', 
+                                'Results in identical copies of the mother cell', 
+                                'Occurs as a result of mutations'
+                            ],
+                            explanation: 'Correct answer: <strong>c. Results in identical copies of the mother cell</strong>. Binary fission is asexual reproduction in prokaryotes where one cell divides into two genetically identical daughter cells. It does not occur in eukaryotic cells (which use mitosis/meiosis) and is not sexual reproduction.' 
+                        },
+                        { 
+                            id: 'bact2023_12', 
+                            text: 'What is the correct order of staining reagents in a Gram staining procedure?', 
+                            options: [
+                                'Crystal violet - Alcohol - Iodine - Safranin', 
+                                'Crystal violet - Iodine - Alcohol - Safranin', 
+                                'Iodine - Safranin - Crystal violet - Alcohol', 
+                                'Alcohol - Crystal violet - Iodine - Safranin', 
+                                'Crystal violet - Safranin - Alcohol - Iodine'
+                            ],
+                            explanation: 'Correct answer: <strong>b. Crystal violet - Iodine - Alcohol - Safranin</strong>. The Gram stain steps are: (1) primary stain – crystal violet, (2) mordant – iodine, (3) decolorizer – alcohol/acetone, (4) counterstain – safranin. This order is essential for differentiating Gram-positive (purple) and Gram-negative (pink/red) bacteria.' 
+                        },
+                        { 
+                            id: 'bact2023_13', 
+                            text: 'The correct way to write the genus and species names of bacteria is', 
+                            options: [
+                                'Staphylococcus aureus', 
+                                'staphylococcus aureus', 
+                                'Staphylococcus Aureus', 
+                                'staphylococcus Aureus', 
+                                'Staphylococcus Aureus'
+                            ],
+                            explanation: 'Correct answer: <strong>a. Staphylococcus aureus</strong>. Binomial nomenclature requires the genus name to be capitalized and the species name to be lowercase, both italicized (or underlined when handwritten). Thus, <em>Staphylococcus aureus</em> is correct.' 
+                        },
+                        { 
+                            id: 'bact2023_14', 
+                            text: 'The ability of an infectious agent to cause disease is called', 
+                            options: [
+                                'Virulence', 
+                                'Toxigenicity', 
+                                'Pathogenicity', 
+                                'Infection', 
+                                'Invasion'
+                            ],
+                            explanation: 'Correct answer: <strong>c. Pathogenicity</strong>. Pathogenicity is the overall ability of a microorganism to cause disease. Virulence refers to the degree of pathogenicity, toxigenicity is the ability to produce toxins, and infection is the invasion and multiplication of pathogens in the body.' 
+                        },
+                        { 
+                            id: 'bact2023_4', 
+                            text: 'Bacteria can be either pathogenic or commensal. Describe the features that make some bacteria pathogenic.', 
+                            options: null,
+                            explanation: '<strong>Answer:</strong> Pathogenic bacteria have virulence factors including adhesins (pili, fimbriae), capsules (anti-phagocytic), toxins (endotoxins like LPS, exotoxins like tetanospasmin), invasins, and enzymes (coagulase, hyaluronidase, streptokinase). They may also possess mechanisms for iron acquisition and immune evasion. Commensals typically lack these virulence factors.' 
+                        }
+                    ],
+                    2024: [
+                        { 
+                            id: 'bact2024_12', 
+                            text: 'The following is TRUE about Bacteria, except', 
+                            options: [
+                                'They are single celled', 
+                                'They have mitochondria', 
+                                'They reproduce sexually', 
+                                'They reproduce asexually', 
+                                'They are unicellular'
+                            ],
+                            explanation: 'Correct answer: <strong>b. They have mitochondria</strong> and <strong>c. They reproduce sexually</strong> are both exceptions. Bacteria are prokaryotes and lack mitochondria. They reproduce asexually (binary fission), not sexually. However, they can exchange genetic material via horizontal gene transfer (conjugation, transformation, transduction), but that is not sexual reproduction. Since the question asks for "except", the false statement is that they have mitochondria or reproduce sexually. (In many exams, the intended exception is "they have mitochondria" or "they reproduce sexually" – both are incorrect for bacteria.) For clarity, bacteria do not have mitochondria; they also do not undergo sexual reproduction. The option "they reproduce sexually" is false; "they have mitochondria" is also false. Given the list, both b and c are exceptions, but typically the answer is "they have mitochondria" or "they reproduce sexually". We will note both.' 
+                        },
+                        { 
+                            id: 'bact2024_13', 
+                            text: 'The following bacteria do not produce endospores, except', 
+                            options: [
+                                'E. coli', 
+                                'Mycobacterium tuberculosis', 
+                                'Clostridium', 
+                                'Vibrio cholerae', 
+                                'Treponema pallidum'
+                            ],
+                            explanation: 'Correct answer: <strong>c. Clostridium</strong>. Endospores are produced by Gram-positive bacteria such as <em>Clostridium</em> and <em>Bacillus</em> species. <em>E. coli</em>, <em>M. tuberculosis</em>, <em>V. cholerae</em>, and <em>T. pallidum</em> do not form endospores. The question asks "do not produce endospores, except", meaning which one does produce endospores – that is <em>Clostridium</em>.' 
+                        },
+                        { 
+                            id: 'bact2024_4', 
+                            text: 'The following is True about bacteria oxygen requirements, except', 
+                            options: [
+                                'Obligate aerobes require O₂ for growth & metabolism', 
+                                'Capnophilic grow in high concentration of oxygen', 
+                                'Obligate anaerobes cannot grow in the presence of O₂', 
+                                'Facultative anaerobes grow in either the presence or absence of O₂', 
+                                'Microaerophilic grow in reduced Oxygen concentration'
+                            ],
+                            explanation: 'Correct answer: <strong>b. Capnophilic grow in high concentration of oxygen</strong>. Capnophilic organisms require increased CO₂ (typically 5–10%) for growth, not high oxygen. The other statements are correct: obligate aerobes need O₂, obligate anaerobes are killed by O₂, facultative anaerobes grow with or without O₂, and microaerophiles require reduced O₂ (2–10%).' 
+                        },
+                        { 
+                            id: 'bact2024_3', 
+                            text: 'Compare gram positive and gram negative bacteria', 
+                            options: null,
+                            explanation: '<strong>Answer:</strong> Gram-positive bacteria have a thick peptidoglycan layer (20–80 nm) with teichoic acids, retain crystal violet (appear purple), and have no outer membrane. Gram-negative bacteria have a thin peptidoglycan layer (1–3 nm), an outer membrane containing lipopolysaccharides (LPS), do not retain crystal violet (appear pink/red after counterstain), and have periplasmic space. These differences affect antibiotic susceptibility and immune response.',
+                            image: '../quiz-images/gram-that.JPEG' 
+                        },
+                        { 
+                            id: 'bact2024_5', 
+                            text: 'Compare and contrast features of prokaryotic and eukaryotic cells.', 
+                            options: null,
+                            explanation: '<strong>Answer:</strong> Prokaryotic cells: no nucleus, no membrane-bound organelles, circular DNA, 70S ribosomes, peptidoglycan cell wall (bacteria), binary fission, size 0.5–5 µm. Eukaryotic cells: true nucleus, membrane-bound organelles (mitochondria, ER, Golgi), linear DNA, 80S ribosomes, cell wall of cellulose (plants) or chitin (fungi), mitosis/meiosis, size 10–100 µm. Both have plasma membrane, ribosomes, DNA, and cytoplasm.',
+                            image: '../quiz-images/prokary-eukary.png' 
+                        }
+                    ],
+                    2025: [
+                        { 
+                            id: 'bact2025_9', 
+                            text: 'The following is TRUE about Bacteria, EXCEPT', 
+                            options: [
+                                'Gram positive bacteria have a thick peptidoglycan layer', 
+                                'They can be rod shaped', 
+                                'Gram negative bacteria have teichoic acid', 
+                                'They reproduce asexually by binary fission', 
+                                'Some are acid fast'
+                            ],
+                            explanation: 'Correct answer: <strong>c. Gram negative bacteria have teichoic acid</strong>. Teichoic acids are found in the cell walls of Gram-positive bacteria, not Gram-negative. Gram-negative bacteria have an outer membrane with lipopolysaccharides (LPS). The other statements are true: Gram-positive bacteria have a thick peptidoglycan layer, bacteria can be rod-shaped (bacilli), they reproduce asexually by binary fission, and some (e.g., <em>Mycobacterium</em>) are acid-fast.' 
+                        },
+                        { 
+                            id: 'bact2025_10', 
+                            text: 'Which of the following bacteria is an acid-fast bacterium?', 
+                            options: [
+                                'Clostridium', 
+                                'E. coli', 
+                                'Treponema pallidum', 
+                                'Mycobacterium tuberculosis', 
+                                'Vibrio cholerae'
+                            ],
+                            explanation: 'Correct answer: <strong>d. Mycobacterium tuberculosis</strong>. Acid-fast bacteria have waxy mycolic acid in their cell walls, which retains carbol fuchsin stain even after acid-alcohol decolorization. <em>M. tuberculosis</em> and <em>M. leprae</em> are classic examples. The other organisms are not acid-fast.' 
+                        },
+                        { 
+                            id: 'bact2025_11', 
+                            text: 'The following diseases are caused by bacteria, EXCEPT', 
+                            options: [
+                                'E. coli', 
+                                'Tuberculosis', 
+                                'Typhoid fever', 
+                                'Cholera', 
+                                'Plague'
+                            ],
+                            explanation: 'Correct answer: <strong>a. E. coli</strong>. The option "E. coli" is not a disease; it is a bacterium. The other options are diseases caused by bacteria: Tuberculosis (<em>Mycobacterium tuberculosis</em>), Typhoid fever (<em>Salmonella typhi</em>), Cholera (<em>Vibrio cholerae</em>), and Plague (<em>Yersinia pestis</em>). The question asks for the exception – the one that is not a disease.' 
+                        },
+                        { 
+                            id: 'bact2025_12', 
+                            text: 'The following is TRUE about bacterial sexual reproduction, EXCEPT', 
+                            options: [
+                                'In Transformation, DNA is acquired directly from the environment', 
+                                'In Transduction, a Bacteriophage transfers the genes between bacteria', 
+                                'In Conjugation, DNA crosses a sex pilus from donor to recipient', 
+                                'In Translation, RNA is acquired directly from the environment', 
+                                'In Conjugation, there is a cell to cell contact of bacteria'
+                            ],
+                            explanation: 'Correct answer: <strong>d. In Translation, RNA is acquired directly from the environment</strong>. Translation is the process of protein synthesis from mRNA, not a mechanism of genetic exchange. The correct term for acquisition of DNA from the environment is <em>transformation</em>. The other statements correctly describe transformation, transduction, and conjugation (which requires cell-to-cell contact via a sex pilus).' 
+                        },
+                        { 
+                            id: 'bact2025_13', 
+                            text: 'The following statements on prokaryotic cells are correct except', 
+                            options: [
+                                'Cells have a membrane around the nucleus.', 
+                                'Most cells are unicellular.', 
+                                'Bacteria are a common example of prokaryotic cells.', 
+                                'The plasma membrane typically has no carbohydrates.', 
+                                'The chromosome is singular and lacks histones.'
+                            ],
+                            explanation: 'Correct answer: <strong>a. Cells have a membrane around the nucleus</strong>. Prokaryotic cells lack a membrane-bound nucleus. The other statements are correct: prokaryotes are mostly unicellular, bacteria are prokaryotes, their plasma membrane typically lacks carbohydrates (unlike eukaryotic membranes), and they have a single circular chromosome without histones.' 
+                        },
+                        {
+                            id: 'bact2025_14',
+                            text: 'Eukaryotic cells',
+                            options: [
+                                'Have a simple flagella with two protein building blocks.', 
+                                'Reproduce sexually through mitosis.', 
+                                'Have a chemically simple cell wall if present.', 
+                                'Are typically 2 μm in diameter.', 
+                                'Do not have membrane bound organelles'
+                            ],
+                            explanation: 'Correct answer: <strong>c. Have a chemically simple cell wall if present</strong>. When a cell wall is present in eukaryotic cells, it is chemically simple — for example, cellulose in plant cells, chitin in fungi, and peptidoglycan-free glycans in algae. The other options are incorrect: eukaryotic flagella are complex (9+2 microtubule arrangement, not two protein building blocks); mitosis is a form of asexual reproduction (sexual reproduction involves meiosis and fertilization); eukaryotic cells are typically 10–100 µm (not 2 µm, which is bacterial size); and they do possess membrane-bound organelles (e.g., nucleus, mitochondria, ER).'
+                        },
+                        { 
+                            id: 'bact2025_3', 
+                            text: 'With the aid of a diagram, name the parts of a bacterial cell and the specific function of each part in the cell.', 
+                            options: null,
+                            explanation: '<strong>Answer:</strong> Key bacterial cell parts and functions:<br>– <strong>Capsule</strong>: protection, adherence, immune evasion.<br>– <strong>Cell wall (peptidoglycan)</strong>: shape, structural support, osmotic protection.<br>– <strong>Plasma membrane</strong>: selective permeability, respiration, transport.<br>– <strong>Cytoplasm</strong>: houses ribosomes, nutrients, and genetic material.<br>– <strong>Nucleoid (chromosome)</strong>: contains genetic information.<br>– <strong>Ribosomes (70S)</strong>: protein synthesis.<br>– <strong>Flagella</strong>: motility.<br>– <strong>Pili/Fimbriae</strong>: attachment, conjugation (sex pili).<br>– <strong>Plasmids</strong>: extrachromosomal DNA, often carrying antibiotic resistance genes.',
+                            image: '../quiz-images/bacteria.JPG' 
+                        },
+                    ], 
+                                        '2025 Sessional': [
+                        { 
+                            id: 'bact2025s_20', 
+                            text: 'The following can be TRUE about Bacteria, Except', 
+                            options: [
+                                'They can be round shaped', 
+                                'They can be spirococci', 
+                                'They can be aerobic', 
+                                'They can be gram positive', 
+                                'They can be rods'
+                            ],
+                            explanation: 'Correct answer: <strong>b. They can be spirococci</strong>. "Spirococci" is not a standard morphological term. Bacteria are typically classified as cocci (round), bacilli (rods), spirilla (spiral), spirochetes (corkscrew), and vibrios (comma-shaped). "Spirococci" is not a recognised shape. The other statements are true: bacteria can be round (cocci), aerobic, Gram-positive, and rod-shaped (bacilli).' 
+                        },
+                        { 
+                            id: 'bact2025s_17', 
+                            text: 'The following is TRUE about Bacteria causing the specific GIT infection, EXCEPT', 
+                            options: [
+                                'Vibrio cholerae causes cholera', 
+                                'Clostridium difficile causes cellulitis', 
+                                'Salmonella causes typhoid fever', 
+                                'Shigella species causes dysentery', 
+                                'E. coli causes diarrhea'
+                            ],
+                            explanation: 'Correct answer: <strong>b. Clostridium difficile causes cellulitis</strong>. <em>C. difficile</em> causes antibiotic-associated diarrhea and pseudomembranous colitis, not cellulitis. Cellulitis is typically caused by <em>Streptococcus pyogenes</em> or <em>Staphylococcus aureus</em>. The other associations are correct: <em>V. cholerae</em> → cholera, <em>Salmonella</em> → typhoid fever, <em>Shigella</em> → dysentery, <em>E. coli</em> → diarrhea.' 
+                        },
+                        { 
+                            id: 'bact2025s_24', 
+                            text: 'A blood culture bottle from a severely septic patient flags positive after only 4 hours. The lab\'s first action is a Gram stain. The technician calls you with the preliminary report: "Gram-positive cocci in clusters." This information strongly suggests an infection with which pathogen, guiding your initial choice of antibiotics?', 
+                            options: [
+                                'Escherichia coli', 
+                                'Pseudomonas aeruginosa', 
+                                'Staphylococcus species', 
+                                'Streptococcus pneumoniae', 
+                                'Candida albicans'
+                            ],
+                            explanation: 'Correct answer: <strong>c. Staphylococcus species</strong>. Gram-positive cocci in clusters are characteristic of <em>Staphylococcus</em> species (e.g., <em>S. aureus</em>). <em>E. coli</em> and <em>P. aeruginosa</em> are Gram-negative rods; <em>S. pneumoniae</em> are Gram-positive cocci in pairs (diplococci); <em>C. albicans</em> is a yeast.' 
+                        },
+                        { 
+                            id: 'bact2025s_31', 
+                            text: 'The following statements on prokaryotic cells are correct except', 
+                            options: [
+                                'Cells have a membrane around the nucleus.', 
+                                'Most cells are unicellular.', 
+                                'The plasma membrane typically has no carbohydrates.', 
+                                'The chromosome is singular and lacks histones.', 
+                                'Bacteria are an example of prokaryotic cells.'
+                            ],
+                            explanation: 'Correct answer: <strong>a. Cells have a membrane around the nucleus</strong>. Prokaryotic cells do not have a membrane-bound nucleus; their genetic material is in the nucleoid region. The other statements are correct: prokaryotes are mostly unicellular, their plasma membrane typically lacks carbohydrates, they have a single circular chromosome without histones, and bacteria are prokaryotes.' 
+                        },
+                        {
+                            id: 'bact2025s_5',
+                            text: 'With the aid of a diagram, outline the 3 ways in which bacteria reproduce sexually',
+                            options: null,
+                            explanation: '<strong>Answer:</strong> Bacteria do not reproduce sexually in the true sense (they divide asexually by binary fission), but they achieve genetic recombination — often loosely referred to as "sexual reproduction" — through three mechanisms of horizontal gene transfer:<br><br>1. <strong>Transformation</strong> – A competent bacterium takes up naked, free DNA from its surroundings (released by dead/lysed cells) and incorporates it into its genome. Example: <em>Streptococcus pneumoniae</em> acquiring capsule genes, and <em>Bacillus subtilis</em> natural competence.<br><br>2. <strong>Transduction</strong> – DNA is transferred from one bacterium to another by a bacteriophage (bacterial virus) that accidentally packages host DNA and injects it into a new cell. Example: <em>Salmonella</em> phage P22; diphtheria toxin genes transferred to <em>Corynebacterium diphtheriae</em>.<br><br>3. <strong>Conjugation</strong> – Direct cell-to-cell contact through a sex pilus (F pilus) allows transfer of a plasmid or a conjugative transposon from a donor (F+) to a recipient (F−) cell. Example: transfer of the F plasmid in <em>E. coli</em>, and spread of antibiotic-resistance plasmids between Gram-negative bacteria.<br><br><em>Note:</em> Binary fission (asexual) remains the primary mode of bacterial reproduction; the three processes above recombine genetic material and increase diversity.',
+                            image: '../quiz-images/reproduction.JPEG' 
+                        },
+                        { 
+                            id: 'bact2025s_6', 
+                            text: 'List 5 bacterial structures and briefly explain their respective functions to the bacterial cell', 
+                            options: null,
+                            explanation: '<strong>Answer:</strong> 1. <strong>Capsule</strong> – protects against phagocytosis and desiccation; aids adherence.<br>2. <strong>Cell wall</strong> – maintains shape, provides osmotic protection, and is a target for antibiotics.<br>3. <strong>Flagella</strong> – motility and chemotaxis.<br>4. <strong>Pili/Fimbriae</strong> – attachment to surfaces and conjugation (sex pili).<br>5. <strong>Plasma membrane</strong> – selective permeability, respiratory electron transport, and secretion.',
+                            image: '../quiz-images/bacteria.JPG' 
+                        }
+                    ]
+                }
+            };
+
+            // ------------------------------------------------------------
+            // 2. STATE
+            // ------------------------------------------------------------
+            let activeTopic = 'bacteriology';
+
+            // ------------------------------------------------------------
+            // 3. DOM ELEMENTS
+            // ------------------------------------------------------------
+            const topicPills = document.getElementById('topicPills');
+            const questionsPanel = document.getElementById('questionsPanel');
+
+            // ------------------------------------------------------------
+            // 4. RENDER TOPICS
+            // ------------------------------------------------------------
+            function renderTopics() {
+                topicPills.innerHTML = topics.map(topic => `
+                    <button class="topic-btn ${topic.id === activeTopic ? 'active' : ''}" data-topic="${topic.id}">
+                        <i class="fas ${topic.icon}"></i> ${topic.name}
+                    </button>
+                `).join('');
+
+                document.querySelectorAll('.topic-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const topicId = btn.dataset.topic;
+                        if (topicId === activeTopic) return;
+                        activeTopic = topicId;
+                        document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        renderQuestions();
+                    });
+                });
+            }
+
+            // ------------------------------------------------------------
+            // 5. RENDER QUESTIONS
+            // ------------------------------------------------------------
+            function renderQuestions() {
+                const topicData = questionBank[activeTopic];
+                if (!topicData) {
+                    questionsPanel.innerHTML = `<div class="empty-state"><i class="fas fa-question-circle"></i><h3>No questions found for this topic.</h3></div>`;
+                    return;
+                }
+
+                const years = Object.keys(topicData).sort(); // 2019, 2022, 2023, 2024, 2025
+                if (years.length === 0) {
+                    questionsPanel.innerHTML = `<div class="empty-state"><i class="fas fa-question-circle"></i><h3>No questions available.</h3></div>`;
+                    return;
+                }
+
+                let html = '';
+                years.forEach(year => {
+                    const questions = topicData[year];
+                    if (!questions || questions.length === 0) return;
+
+                    html += `
+                        <div class="year-group">
+                            <div class="year-header">
+                                <span class="year-badge"><i class="fas fa-calendar-alt"></i> ${year}</span>
+                                <span class="line"></span>
+                            </div>
+                            ${questions.map((q, idx) => `
+                                <div class="question-card" data-question-id="${q.id}">
+                                    <div class="question-text">
+                                        <span class="question-number">${idx + 1}.</span>
+                                        <span>${q.text}</span>
+                                    </div>
+                                    ${q.options ? `<div class="options-list" style="margin: 0.5rem 0 0.75rem 2rem; color: #2a4a60; font-size: 0.95rem;">
+                                        ${q.options.map((opt, oi) => `<div style="margin-bottom: 0.25rem;"><span style="color: var(--theme-primary); font-weight: 600; margin-right: 6px;">${String.fromCharCode(97 + oi)}.</span> ${opt}</div>`).join('')}
+                                    </div>` : ''}
+                                    <button class="explanation-btn" data-target="exp-${q.id}">
+                                        <i class="fas fa-chevron-right"></i> See explanation
+                                    </button>
+                                    <div class="explanation-content" id="exp-${q.id}">
+                                        <p>${q.explanation}</p>
+                                        ${q.image ? `
+                                            <div class="explanation-image">
+                                                <img src="${q.image}" alt="${q.imageCaption || 'Explanation diagram'}" loading="lazy">
+                                                ${q.imageCaption ? `<p class="image-caption">${q.imageCaption}</p>` : ''}
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                });
+
+                questionsPanel.style.opacity = '0';
+                questionsPanel.style.transform = 'translateY(10px)';
+                setTimeout(() => {
+                    questionsPanel.innerHTML = html;
+                    questionsPanel.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                    questionsPanel.style.opacity = '1';
+                    questionsPanel.style.transform = 'translateY(0)';
+                    attachExplanationListeners();
+                }, 80);
+            }
+
+            // ------------------------------------------------------------
+            // 6. EXPLANATION TOGGLE
+            // ------------------------------------------------------------
+            function attachExplanationListeners() {
+                document.querySelectorAll('.explanation-btn').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        const targetId = this.dataset.target;
+                        const content = document.getElementById(targetId);
+                        if (!content) return;
+
+                        const isOpen = content.classList.contains('show');
+                        document.querySelectorAll('.explanation-content.show').forEach(openContent => {
+                            if (openContent.id !== targetId) {
+                                openContent.classList.remove('show');
+                                const otherBtn = document.querySelector(`.explanation-btn[data-target="${openContent.id}"]`);
+                                if (otherBtn) {
+                                    otherBtn.innerHTML = '<i class="fas fa-chevron-right"></i> See explanation';
+                                }
+                            }
+                        });
+
+                        if (isOpen) {
+                            content.classList.remove('show');
+                            this.innerHTML = '<i class="fas fa-chevron-right"></i> See explanation';
+                        } else {
+                            content.classList.add('show');
+                            this.innerHTML = '<i class="fas fa-chevron-down"></i> Hide explanation';
+                        }
+                    });
+                });
+            }
+
+            // ------------------------------------------------------------
+            // 7. INITIALISE
+            // ------------------------------------------------------------
+            function init() {
+                renderTopics();
+                renderQuestions();
+            }
+
+            init();
+
+        })();
+    </script>
+</body>
+</html>

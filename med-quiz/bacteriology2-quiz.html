@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bacteriology Intro – ToToZ Quiz</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.2rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-microscope"></i>
+                <h1>Introduction to Bacteriology – ToToZ Quiz</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Random selection:</strong> Each refresh picks <strong>15 MCQs</strong> and <strong>5 SAQs</strong> from the full reservoir. Reload the page to get a new set.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Section B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Circle the most appropriate answer. Select an option for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Section B – Short Answer Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       FULL RESERVOIR — SECTION A (50 MCQs on Introduction to Bacteriology)
+       ===================================================================== */
+    const sectionAPool = [
+        {
+            q: `What is the primary focus of microbiology?`,
+            options: [
+                `Study of large animals`,
+                `Study of living things that cannot be seen with the naked eye`,
+                `Study of chemical reactions in the body`,
+                `Study of plant anatomy`,
+                `Study of fossilized organisms`
+            ],
+            correct: `B`,
+            explanation: `Microbiology is defined as the study of living things that are too small to be seen with the naked eye and can only be seen microscopically. This includes bacteria, fungi, viruses, and parasites. The other options describe different biological disciplines such as zoology, physiology, botany, and paleontology.`
+        },
+        {
+            q: `Who is known as the father of microbiology and demonstrated that fermentation is caused by the growth of bacteria and yeast?`,
+            options: [
+                `Robert Koch`,
+                `Alexander Fleming`,
+                `Louis Pasteur`,
+                `Anton van Leeuwenhoek`,
+                `Joseph Lister`
+            ],
+            correct: `C`,
+            explanation: `Louis Pasteur, a French chemist, introduced the term microbiology and demonstrated that fermentation is caused by the growth of bacteria and yeast. He is widely regarded as the father of microbiology. Robert Koch identified specific pathogens; Fleming discovered penicillin; Leeuwenhoek first observed microorganisms; Lister promoted antiseptic surgery.`
+        },
+        {
+            q: `Which of the following is a key difference between prokaryotes and eukaryotes?`,
+            options: [
+                `Prokaryotes have a nucleus; eukaryotes do not.`,
+                `Eukaryotes have membrane-bound organelles; prokaryotes do not.`,
+                `Prokaryotes are always multicellular; eukaryotes are always unicellular.`,
+                `Eukaryotes have circular DNA; prokaryotes have linear DNA.`,
+                `Prokaryotes lack ribosomes; eukaryotes have ribosomes.`
+            ],
+            correct: `B`,
+            explanation: `Eukaryotes have a distinct, membrane-bound nucleus and other membrane-bound organelles (mitochondria, ER, etc.), while prokaryotes lack a true nucleus and membrane-bound organelles. Prokaryotic DNA is typically circular and free-floating. Both have ribosomes. Eukaryotes can be unicellular or multicellular; prokaryotes are unicellular.`
+        },
+        {
+            q: `Which of the following is an example of a prokaryote?`,
+            options: [
+                `Candida albicans`,
+                `Plasmodium`,
+                `Human Immunodeficiency Virus`,
+                `Bacteria`,
+                `Yeast`
+            ],
+            correct: `D`,
+            explanation: `Bacteria are prokaryotes—they lack a true nucleus and membrane-bound organelles. Candida albicans and yeast are fungi (eukaryotes), Plasmodium is a protozoan parasite (eukaryote), and HIV is a virus (not cellular).`
+        },
+        {
+            q: `Bacteria are described as "ubiquitous." What does this mean?`,
+            options: [
+                `They are found only in extreme environments`,
+                `They are found everywhere`,
+                `They are found only in the human body`,
+                `They are found only in soil`,
+                `They are found only in water`
+            ],
+            correct: `B`,
+            explanation: `Ubiquitous means found everywhere. Bacteria are enormously successful and diverse organisms that can survive in extreme environments, deep in soil, and inside the human body—naturally residing on the skin, hair, teeth, and intestines.`
+        },
+        {
+            q: `Which bacterial role involves capturing nitrogen from the air and converting it into a form plants can use?`,
+            options: [
+                `Decomposers (bioremediation)`,
+                `Food spoilage`,
+                `Nitrogen fixation`,
+                `Disease causation`,
+                `Fermentation`
+            ],
+            correct: `C`,
+            explanation: `Nitrogen fixation is the process by which bacteria such as Rhizobium (living in root nodules of legumes) convert atmospheric nitrogen into ammonia, a form plants can use for growth. Decomposers break down waste; food spoilage makes food unsafe; disease causation causes illness; fermentation is used in food production.`
+        },
+        {
+            q: `Which bacterium is used in the fermentation of milk to produce yogurt and cheese?`,
+            options: [
+                `Salmonella`,
+                `Pseudomonas`,
+                `Lactobacillus`,
+                `Rhizobium`,
+                `Mycobacterium`
+            ],
+            correct: `C`,
+            explanation: `Lactobacillus is used to ferment milk into yogurt and cheese. Salmonella is associated with food spoilage and disease; Pseudomonas is a decomposer and bioremediation agent; Rhizobium fixes nitrogen; Mycobacterium includes pathogens like M. tuberculosis.`
+        },
+        {
+            q: `Which of the following is an example of a bacterium that causes food spoilage?`,
+            options: [
+                `Lactobacillus`,
+                `Salmonella`,
+                `Rhizobium`,
+                `Pseudomonas (in bioremediation)`,
+                `Bacillus (endospores)`
+            ],
+            correct: `B`,
+            explanation: `Salmonella growing on improperly stored food causes food to rot and become unsafe to eat. Lactobacillus is beneficial in food production; Rhizobium fixes nitrogen; Pseudomonas is used in bioremediation; Bacillus forms endospores but is not primarily a food spoilage example in this context.`
+        },
+        {
+            q: `Which structure is a long, hair-like appendage used for bacterial locomotion?`,
+            options: [
+                `Pili`,
+                `Fimbriae`,
+                `Flagella`,
+                `Capsule`,
+                `Cell wall`
+            ],
+            correct: `C`,
+            explanation: `Flagella are long, hair-like structures that protrude from the bacterial surface and are primarily used for locomotion. They act like tiny propellers. Pili and fimbriae are involved in adhesion and conjugation; the capsule is a protective layer; the cell wall provides shape and protection.`
+        },
+        {
+            q: `What protein makes up bacterial flagella?`,
+            options: [
+                `Peptidoglycan`,
+                `Flagellin`,
+                `Teichoic acid`,
+                `Lipopolysaccharide`,
+                `Coagulase`
+            ],
+            correct: `B`,
+            explanation: `Flagella are made of a protein called flagellin. Peptidoglycan makes up the cell wall; teichoic acids are found in Gram-positive cell walls; lipopolysaccharides are in Gram-negative outer membranes; coagulase is an enzyme produced by some bacteria.`
+        },
+        {
+            q: `What is the primary function of common pili?`,
+            options: [
+                `Locomotion`,
+                `DNA exchange (conjugation)`,
+                `Adhesion to host tissue surfaces`,
+                `Protection against osmotic lysis`,
+                `Protein synthesis`
+            ],
+            correct: `C`,
+            explanation: `Common pili act like microscopic Velcro, enabling bacteria to adhere firmly to host tissue surfaces—often the first step in infection. A specialized type called the sex pilus is used for conjugation (DNA exchange). Flagella are for locomotion; the cell wall prevents osmotic lysis; ribosomes synthesize proteins.`
+        },
+        {
+            q: `Which structure is used by bacteria for conjugation—the exchange of genetic material?`,
+            options: [
+                `Flagellum`,
+                `Common pilus`,
+                `Sex pilus`,
+                `Fimbriae`,
+                `Capsule`
+            ],
+            correct: `C`,
+            explanation: `The sex pilus is a specialized pilus used to physically connect two bacteria together to exchange DNA (conjugation). Common pili help with attachment; flagella are for locomotion; fimbriae are for adhesion; the capsule is protective.`
+        },
+        {
+            q: `What is the primary function of fimbriae?`,
+            options: [
+                `Locomotion`,
+                `DNA exchange`,
+                `Adhesion to surfaces`,
+                `Protection from phagocytosis`,
+                `Protein synthesis`
+            ],
+            correct: `C`,
+            explanation: `Fimbriae are numerous, short, hair-like structures whose primary function is adhesion—allowing the bacterium to attach firmly to surfaces such as host tissues, medical implants, or rocks. This attachment is often the crucial first step in forming a colony or causing an infection.`
+        },
+        {
+            q: `Which bacterial structure is described as a "shield" or "cloak" that aids in immune evasion?`,
+            options: [
+                `Cell wall`,
+                `Capsule`,
+                `Flagellum`,
+                `Pilus`,
+                `Ribosome`
+            ],
+            correct: `B`,
+            explanation: `The capsule (or glycocalyx) is an outermost layer composed of polysaccharides and proteins. It functions as a buffer, provides protection against harsh conditions, aids in immune evasion (helping bacteria hide from white blood cells), and assists in attachment.`
+        },
+        {
+            q: `What is the primary function of the bacterial cell wall?`,
+            options: [
+                `Locomotion`,
+                `DNA replication`,
+                `Determining cell shape and preventing osmotic lysis`,
+                `Protein synthesis`,
+                `Energy production`
+            ],
+            correct: `C`,
+            explanation: `The cell wall determines bacterial shape (spherical, rod, spiral) and provides rigid protection. Most importantly, it prevents cell lysis—stopping the bacterium from bursting when water flows in due to osmotic pressure. It is also the target of Gram staining.`
+        },
+        {
+            q: `Which of the following is a characteristic of Gram-positive bacteria?`,
+            options: [
+                `Thin peptidoglycan layer`,
+                `Presence of an outer membrane`,
+                `Thick peptidoglycan layer`,
+                `Presence of lipopolysaccharides`,
+                `Stains pink/red`
+            ],
+            correct: `C`,
+            explanation: `Gram-positive bacteria have a thick peptidoglycan layer (60–90% of the cell wall), no outer membrane, no lipopolysaccharides, and stain purple with crystal violet. Gram-negative bacteria have a thin peptidoglycan layer, an outer membrane with lipopolysaccharides, and stain pink/red.`
+        },
+        {
+            q: `In the Gram stain procedure, what is the role of Gram's iodine?`,
+            options: [
+                `Primary stain`,
+                `Mordant that forms a complex with crystal violet`,
+                `Decolorizer`,
+                `Counterstain`,
+                `Fixative`
+            ],
+            correct: `B`,
+            explanation: `Gram's iodine is the mordant. It enhances the crystal violet staining by forming a crystal violet–iodine complex within the thick peptidoglycan layer of Gram-positive cells. Crystal violet is the primary stain; alcohol/acetone is the decolorizer; safranin is the counterstain.`
+        },
+        {
+            q: `Which bacterial structure contains the main genetic blueprint, typically a single, long, circular molecule?`,
+            options: [
+                `Plasmid`,
+                `Ribosome`,
+                `DNA chromosome`,
+                `Endospore`,
+                `Capsule`
+            ],
+            correct: `C`,
+            explanation: `The bacterial DNA chromosome is the main genetic blueprint, typically a single, long, circular molecule located in the nucleoid region. Plasmids are small, extrachromosomal pieces of DNA carrying non-essential genes; ribosomes synthesize proteins; endospores are survival structures; the capsule is a protective layer.`
+        },
+        {
+            q: `What are plasmids?`,
+            options: [
+                `Large circular chromosomes`,
+                `Small, extrachromosomal pieces of genetic material`,
+                `Protein factories of the cell`,
+                `Dormant survival structures`,
+                `Protective outer layers`
+            ],
+            correct: `B`,
+            explanation: `Plasmids are small, extrachromosomal pieces of genetic material—like "bonus USB drives" carrying extra, non-essential genes (often including antibiotic resistance genes) that bacteria can share. They are not the main chromosome, ribosomes, endospores, or capsules.`
+        },
+        {
+            q: `Which structure is a tough, dormant, highly resistant survival form produced by some bacteria?`,
+            options: [
+                `Capsule`,
+                `Endospore`,
+                `Pilus`,
+                `Flagellum`,
+                `Plasmid`
+            ],
+            correct: `B`,
+            explanation: `Endospores are tough, dormant, highly resistant structures formed by certain bacteria (e.g., Bacillus and Clostridium species) when nutrients run out or the environment becomes harsh. They act as survival bunkers. The capsule is protective but not a dormant form; pili, flagella, and plasmids have other functions.`
+        },
+        {
+            q: `Which of the following bacteria is known to form endospores?`,
+            options: [
+                `Escherichia coli`,
+                `Staphylococcus aureus`,
+                `Bacillus species`,
+                `Neisseria gonorrhoeae`,
+                `Mycobacterium tuberculosis`
+            ],
+            correct: `C`,
+            explanation: `Bacillus and Clostridium species are common examples of bacteria that form endospores. E. coli, S. aureus, N. gonorrhoeae, and M. tuberculosis do not form endospores.`
+        },
+        {
+            q: `Which bacterial shape is described as spherical?`,
+            options: [
+                `Bacillus`,
+                `Coccus`,
+                `Vibrio`,
+                `Spirillum`,
+                `Spirochete`
+            ],
+            correct: `B`,
+            explanation: `Coccus refers to spherical bacteria. Bacillus is rod-shaped; Vibrio is comma-shaped; Spirillum is spiral-shaped with rigid flagella; Spirochete is spiral-shaped with axial filaments.`
+        },
+        {
+            q: `A bacterium with a single flagellum at one pole is described as:`,
+            options: [
+                `Lophotrichous`,
+                `Amphitrichous`,
+                `Peritrichous`,
+                `Monotrichous`,
+                `Atrichous`
+            ],
+            correct: `D`,
+            explanation: `Monotrichous bacteria have a single flagellum at one pole. Lophotrichous have a tuft of flagella at one or both poles; amphitrichous have flagella at both poles; peritrichous have flagella distributed all over the surface; atrichous means no flagella.`
+        },
+        {
+            q: `Which of the following is a Gram-negative coccus?`,
+            options: [
+                `Staphylococcus aureus`,
+                `Neisseria gonorrhoeae`,
+                `Clostridium spp.`,
+                `Escherichia coli`,
+                `Mycobacterium tuberculosis`
+            ],
+            correct: `B`,
+            explanation: `Neisseria gonorrhoeae is a Gram-negative coccus. Staphylococcus aureus is a Gram-positive coccus; Clostridium spp. are Gram-positive rods; E. coli is a Gram-negative rod; M. tuberculosis is an acid-fast bacillus.`
+        },
+        {
+            q: `The acid-fast stain (Ziehl-Neelsen stain) is used to identify which type of bacteria?`,
+            options: [
+                `Gram-positive bacteria`,
+                `Gram-negative bacteria`,
+                `Mycobacteria`,
+                `Spirochetes`,
+                `Endospore formers`
+            ],
+            correct: `C`,
+            explanation: `The acid-fast stain is used to identify Mycobacteria, which have a thick, waxy outer layer rich in mycolic acids that resists traditional Gram staining. Acid-fast bacilli appear pink after Ziehl-Neelsen staining. Gram-positive and Gram-negative bacteria are identified by Gram stain; spirochetes by darkfield or silver stain; endospore formers by special spore stains.`
+        },
+        {
+            q: `What causes Mycobacteria to be resistant to many common antibiotics and harsh conditions?`,
+            options: [
+                `A thick peptidoglycan layer`,
+                `A waxy outer layer rich in mycolic acids`,
+                `The presence of an outer membrane with lipopolysaccharides`,
+                `A protective capsule made of polysaccharides`,
+                `The ability to form endospores`
+            ],
+            correct: `B`,
+            explanation: `Mycobacteria possess a thick, waxy outer layer rich in mycolic acids. This waxy coating acts like tough, waterproof armor, making them highly resistant to drying out, harsh chemicals, and many common antibiotics. They do not form endospores; their resistance is due to the mycolic acid layer.`
+        },
+        {
+            q: `Which of the following is an obligate anaerobe?`,
+            options: [
+                `Mycobacterium tuberculosis`,
+                `Clostridium perfringens`,
+                `Escherichia coli`,
+                `Staphylococcus aureus`,
+                `Neisseria gonorrhoeae`
+            ],
+            correct: `B`,
+            explanation: `Clostridium perfringens (which causes gas gangrene) is an obligate anaerobe—it cannot grow in the presence of oxygen, which is toxic to it. M. tuberculosis is an obligate aerobe; E. coli and S. aureus are facultative anaerobes; N. gonorrhoeae is a microaerophile.`
+        },
+        {
+            q: `Bacteria that absolutely require oxygen for growth and metabolism are called:`,
+            options: [
+                `Obligate anaerobes`,
+                `Facultative anaerobes`,
+                `Obligate aerobes`,
+                `Microaerophilic`,
+                `Capnophilic`
+            ],
+            correct: `C`,
+            explanation: `Obligate aerobes absolutely require oxygen for growth and metabolism. An example is Mycobacterium tuberculosis. Obligate anaerobes cannot grow in oxygen; facultative anaerobes can grow with or without oxygen; microaerophiles require reduced oxygen; capnophiles require high carbon dioxide.`
+        },
+        {
+            q: `The catalase test is used to distinguish between which two bacterial groups?`,
+            options: [
+                `Gram-positive and Gram-negative bacteria`,
+                `Staphylococcus and Streptococcus species`,
+                `E. coli and Salmonella`,
+                `Mycobacteria and other bacteria`,
+                `Aerobic and anaerobic bacteria`
+            ],
+            correct: `B`,
+            explanation: `The catalase test detects the enzyme catalase, which breaks down hydrogen peroxide into water and oxygen (visible as bubbles). It is used to distinguish Staphylococcus species (catalase-positive) from Streptococcus species (catalase-negative).`
+        },
+        {
+            q: `What is the function of the enzyme coagulase?`,
+            options: [
+                `Breaks down hydrogen peroxide`,
+                `Clots blood plasma, forming a protective barrier against the immune system`,
+                `Breaks down the amino acid tryptophan`,
+                `Synthesizes the cell wall`,
+                `Facilitates DNA replication`
+            ],
+            correct: `B`,
+            explanation: `Coagulase is an enzyme that allows bacteria to clot blood plasma, essentially forming a protective barrier against the host's immune system. It is a major indicator of pathogenicity. A positive coagulase test is seen when liquid plasma turns into a solid gel.`
+        },
+        {
+            q: `Staphylococcus aureus is coagulase-positive, while Staphylococcus epidermidis is:`,
+            options: [
+                `Also coagulase-positive`,
+                `Coagulase-negative`,
+                `Catalase-negative`,
+                `Gram-negative`,
+                `An obligate anaerobe`
+            ],
+            correct: `B`,
+            explanation: `Staphylococcus aureus is coagulase-positive and highly pathogenic, while Staphylococcus epidermidis is coagulase-negative and less harmful. Both are catalase-positive and Gram-positive.`
+        },
+        {
+            q: `What is the primary method of bacterial reproduction?`,
+            options: [
+                `Mitosis`,
+                `Binary fission`,
+                `Budding`,
+                `Conjugation`,
+                `Meiosis`
+            ],
+            correct: `B`,
+            explanation: `Binary fission is the primary method of bacterial reproduction—a highly efficient form of asexual reproduction where the bacterium replicates its DNA, elongates, and divides into two identical daughter cells. Budding occurs in some bacteria like Mycobacteria, but binary fission is most common. Conjugation is DNA exchange, not reproduction.`
+        },
+        {
+            q: `Under ideal conditions, how often can E. coli divide?`,
+            options: [
+                `Every 2 minutes`,
+                `Every 20 minutes`,
+                `Every 2 hours`,
+                `Every 20 hours`,
+                `Once per day`
+            ],
+            correct: `B`,
+            explanation: `Under ideal conditions, common bacteria like E. coli can divide every 20 minutes, allowing a single cell to multiply into millions in just a few hours. This rapid growth is due to binary fission.`
+        },
+        {
+            q: `Which process involves a bacterium taking up "naked" DNA from its environment?`,
+            options: [
+                `Conjugation`,
+                `Transformation`,
+                `Transduction`,
+                `Binary fission`,
+                `Budding`
+            ],
+            correct: `B`,
+            explanation: `Transformation is the process where a bacterium scavenges "naked" DNA from its environment—usually when another bacterium dies and bursts open, spilling its DNA. The living bacterium takes up these loose DNA fragments and incorporates them into its genome. Conjugation requires direct contact via a sex pilus; transduction involves bacteriophages; binary fission and budding are reproductive methods.`
+        },
+        {
+            q: `Which of the following is NOT a mechanism of horizontal gene transfer in bacteria?`,
+            options: [
+                `Conjugation`,
+                `Transformation`,
+                `Transduction`,
+                `Binary fission`,
+                `All of the above are mechanisms`
+            ],
+            correct: `D`,
+            explanation: `Binary fission is a method of asexual reproduction, not horizontal gene transfer. The three main mechanisms of horizontal gene transfer are conjugation (direct transfer via sex pilus), transformation (uptake of naked DNA), and transduction (DNA transfer via bacteriophages).`
+        },
+        {
+            q: `Which of the following is an example of a Gram-positive rod?`,
+            options: [
+                `Escherichia coli`,
+                `Neisseria gonorrhoeae`,
+                `Clostridium spp.`,
+                `Staphylococcus aureus`,
+                `Mycobacterium tuberculosis`
+            ],
+            correct: `C`,
+            explanation: `Clostridium spp. are Gram-positive rods. E. coli is a Gram-negative rod; N. gonorrhoeae is a Gram-negative coccus; S. aureus is a Gram-positive coccus; M. tuberculosis is an acid-fast bacillus (not classified by Gram stain).`
+        },
+        {
+            q: `What is the primary stain used in the Gram stain?`,
+            options: [
+                `Safranin`,
+                `Crystal violet`,
+                `Gram's iodine`,
+                `Alcohol/acetone`,
+                `Carbol fuchsin`
+            ],
+            correct: `B`,
+            explanation: `Crystal violet is the primary stain in the Gram stain procedure. Gram's iodine is the mordant; alcohol/acetone is the decolorizer; safranin (or carbol fuchsin) is the counterstain.`
+        },
+        {
+            q: `Bacteria that require a reduced oxygen concentration (less than normal atmospheric levels) are called:`,
+            options: [
+                `Obligate aerobes`,
+                `Microaerophilic`,
+                `Capnophilic`,
+                `Facultative anaerobes`,
+                `Obligate anaerobes`
+            ],
+            correct: `B`,
+            explanation: `Microaerophilic bacteria require a reduced oxygen concentration (less than normal atmospheric levels). Capnophilic bacteria require high carbon dioxide; facultative anaerobes can grow with or without oxygen; obligate aerobes require normal oxygen; obligate anaerobes cannot tolerate oxygen.`
+        },
+        {
+            q: `Which of the following is an example of a Gram-negative rod?`,
+            options: [
+                `Staphylococcus aureus`,
+                `Neisseria gonorrhoeae`,
+                `Clostridium spp.`,
+                `Escherichia coli`,
+                `Streptococcus pneumoniae`
+            ],
+            correct: `D`,
+            explanation: `Escherichia coli is a Gram-negative rod. S. aureus is a Gram-positive coccus; N. gonorrhoeae is a Gram-negative coccus; Clostridium spp. are Gram-positive rods; S. pneumoniae is a Gram-positive coccus.`
+        },
+        {
+            q: `What is the main function of the bacterial capsule?`,
+            options: [
+                `Locomotion`,
+                `DNA exchange`,
+                `Protection and immune evasion`,
+                `Protein synthesis`,
+                `Cell division`
+            ],
+            correct: `C`,
+            explanation: `The capsule (glycocalyx) functions as a buffer, provides protection against harsh conditions, aids in immune evasion (hiding from white blood cells), and assists in attachment. It is not involved in locomotion, DNA exchange, protein synthesis, or cell division.`
+        },
+        {
+            q: `The bacterium that causes tuberculosis is:`,
+            options: [
+                `Mycobacterium leprae`,
+                `Mycobacterium tuberculosis`,
+                `Clostridium perfringens`,
+                `Staphylococcus aureus`,
+                `Escherichia coli`
+            ],
+            correct: `B`,
+            explanation: `Mycobacterium tuberculosis is the pathogen that causes tuberculosis (TB). M. leprae causes leprosy; C. perfringens causes gas gangrene; S. aureus causes various infections; E. coli is a common gut bacterium that can cause opportunistic infections.`
+        },
+        {
+            q: `Which of the following is a characteristic of Mycobacteria?`,
+            options: [
+                `They are Gram-negative`,
+                `They have a waxy outer layer rich in mycolic acids`,
+                `They form endospores`,
+                `They are obligate anaerobes`,
+                `They reproduce by binary fission only`
+            ],
+            correct: `B`,
+            explanation: `Mycobacteria possess a thick, waxy outer layer rich in mycolic acids, which makes them resistant to drying, harsh chemicals, and many antibiotics. They are not classified as Gram-positive or Gram-negative; they do not form endospores; M. tuberculosis is an obligate aerobe; some Mycobacteria reproduce by budding, though binary fission is also common.`
+        },
+        {
+            q: `Which type of bacteria can grow in either the presence or absence of oxygen?`,
+            options: [
+                `Obligate aerobes`,
+                `Obligate anaerobes`,
+                `Facultative anaerobes`,
+                `Microaerophilic`,
+                `Capnophilic`
+            ],
+            correct: `C`,
+            explanation: `Facultative anaerobes are highly adaptable and can grow in either the presence or absence of oxygen. Most bacterial species fall into this category. Obligate aerobes require oxygen; obligate anaerobes cannot tolerate oxygen; microaerophiles need reduced oxygen; capnophiles need high CO₂.`
+        },
+        {
+            q: `The coagulase test is used to identify which pathogenic bacterium?`,
+            options: [
+                `Staphylococcus epidermidis`,
+                `Staphylococcus aureus`,
+                `Streptococcus pneumoniae`,
+                `Escherichia coli`,
+                `Mycobacterium tuberculosis`
+            ],
+            correct: `B`,
+            explanation: `The coagulase test identifies Staphylococcus aureus, which is coagulase-positive and highly pathogenic. S. epidermidis is coagulase-negative and less harmful. The test checks for the enzyme coagulase, which clots blood plasma.`
+        },
+        {
+            q: `Which of the following describes the "mordant" in the Gram stain?`,
+            options: [
+                `Crystal violet`,
+                `Gram's iodine`,
+                `Alcohol/acetone`,
+                `Safranin`,
+                `Water`
+            ],
+            correct: `B`,
+            explanation: `Gram's iodine is the mordant. It enhances the crystal violet staining by forming a crystal violet–iodine complex within the peptidoglycan layer. Crystal violet is the primary stain; alcohol/acetone is the decolorizer; safranin is the counterstain.`
+        },
+        {
+            q: `What is the shape of Vibrio bacteria?`,
+            options: [
+                `Spherical`,
+                `Rod-shaped`,
+                `Comma-shaped`,
+                `Spiral-shaped with rigid flagella`,
+                `Spiral-shaped with axial filaments`
+            ],
+            correct: `C`,
+            explanation: `Vibrio bacteria are comma-shaped. Coccus is spherical; Bacillus is rod-shaped; Spirillum is spiral-shaped with rigid flagella; Spirochete is spiral-shaped with axial filaments.`
+        },
+        {
+            q: `Which structure helps bacteria adhere to surfaces such as host tissues or medical implants?`,
+            options: [
+                `Flagella`,
+                `Fimbriae`,
+                `Endospore`,
+                `Plasmid`,
+                `Ribosome`
+            ],
+            correct: `B`,
+            explanation: `Fimbriae are numerous, short, hair-like structures specialized for adhesion, allowing bacteria to attach firmly to surfaces like host tissues or medical implants. This attachment is often the first step in colonization or infection.`
+        }
+    ];
+
+    /* =====================================================================
+       FULL RESERVOIR — SECTION B (25 SAQs on Introduction to Bacteriology)
+       ===================================================================== */
+    const sectionBPool = [
+        {
+            question: `Define microbiology and list the main types of organisms it studies.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Microbiology is the study of living things that cannot be seen with the naked eye and can only be seen microscopically. It includes the study of:</p>
+            <ul>
+                <li>Bacteria (e.g., <em>Mycobacterium tuberculosis</em>)</li>
+                <li>Fungi (e.g., <em>Candida albicans</em>)</li>
+                <li>Viruses (e.g., Human Immunodeficiency Virus)</li>
+                <li>Parasites (e.g., <em>Plasmodium</em>)</li>
+            </ul>`
+        },
+        {
+            question: `Who introduced the term "microbiology" and what was his key demonstration?`,
+            answer: `<h4>Model Answer</h4>
+            <p>The term microbiology was introduced by the French chemist <strong>Louis Pasteur</strong>. He demonstrated that fermentation is caused by the growth of bacteria and yeast. He is known as the father of microbiology.</p>`
+        },
+        {
+            question: `Differentiate between prokaryotes and eukaryotes, giving examples of each.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Eukaryotes</strong> are organisms whose cells contain a distinct, membrane-bound nucleus and other membrane-bound organelles (e.g., mitochondria, endoplasmic reticulum). Examples include animals, plants, fungi, and protozoa.</li>
+                <li><strong>Prokaryotes</strong> are organisms whose cells lack a true nucleus and membrane-bound organelles. Their genetic material (DNA) is circular and floats freely in the cell. Examples include Bacteria and Archaea.</li>
+            </ul>`
+        },
+        {
+            question: `List five roles of bacteria in the environment, food industry, and disease.`,
+            answer: `<h4>Model Answer</h4>
+            <ol>
+                <li><strong>Nitrogen fixation:</strong> Bacteria like <em>Rhizobium</em> convert atmospheric nitrogen into a usable form for plants.</li>
+                <li><strong>Decomposers/bioremediation:</strong> Bacteria like <em>Pseudomonas</em> break down dead plants, oil spills, and sewage.</li>
+                <li><strong>Food industry (beneficial):</strong> <em>Lactobacillus</em> ferments milk into yogurt and cheese.</li>
+                <li><strong>Food spoilage (harmful):</strong> <em>Salmonella</em> can grow on improperly stored food, causing rot.</li>
+                <li><strong>Disease causation (pathogenic):</strong> <em>Salmonella typhi</em> causes typhoid fever.</li>
+            </ol>`
+        },
+        {
+            question: `Describe the structure and function of bacterial flagella.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Flagella are long, hair-like structures protruding from the bacterial surface that are primarily used for <strong>locomotion</strong>. They act like tiny propellers, allowing the bacterium to move toward favorable environments (like nutrients) and away from toxic substances. Structurally, flagella are made of a protein called <strong>flagellin</strong>, which is strongly antigenic (triggers a strong immune response if recognized by a host's immune system).</p>`
+        },
+        {
+            question: `What are pili and fimbriae? Describe their functions.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Pili</strong> (singular: pilus) are protein-composed projections extending from the bacterial surface. <em>Common pili</em> act like microscopic Velcro, enabling bacteria to adhere firmly to host tissue surfaces. A specialized type called the <em>sex pilus</em> is used for conjugation—the exchange of genetic material between bacteria.</li>
+                <li><strong>Fimbriae</strong> are numerous, short, hair-like structures (hundreds per cell) whose primary function is <strong>adhesion</strong>—allowing the bacterium to attach firmly to surfaces such as host tissues, medical implants, or rocks. This attachment is often the crucial first step in forming a colony or causing an infection. For example, <em>E. coli</em> uses fimbriae to attach to the lining of the human intestine.</li>
+            </ul>`
+        },
+        {
+            question: `What is the bacterial capsule? Describe its functions.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The bacterial capsule (or glycocalyx) is an outermost layer composed of polysaccharides and proteins. Think of it as a bacterial "shield" or "cloak." It functions as a buffer to the environment, providing protection against harsh conditions. Crucially, it aids in <strong>immune evasion</strong>, helping the bacteria hide from a host's white blood cells. It also assists in cell protection and helps the bacterium attach to surfaces.</p>`
+        },
+        {
+            question: `Describe the structure and functions of the bacterial cell wall.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The bacterial cell wall is located just beneath the capsule. Its primary functions are to:</p>
+            <ul>
+                <li>Determine the bacterial shape (spherical, rod, or spiral)</li>
+                <li>Provide rigid cell protection</li>
+                <li>Prevent cell lysis (bursting due to osmotic pressure when water flows in)</li>
+            </ul>
+            <p>The wall is typically either Gram-positive (thick peptidoglycan layer) or Gram-negative (thinner peptidoglycan layer with an outer membrane).</p>`
+        },
+        {
+            question: `Compare Gram-positive and Gram-negative cell walls.`,
+            answer: `<h4>Model Answer</h4>
+            <table style="width:100%;border-collapse:collapse;margin-top:0.5rem;font-size:0.9rem;">
+                <tr style="background:#e0f0ee;"><th style="padding:4px;border:1px solid #b0c8c4;">Characteristic</th><th style="padding:4px;border:1px solid #b0c8c4;">Gram-positive</th><th style="padding:4px;border:1px solid #b0c8c4;">Gram-negative</th></tr>
+                <tr><td style="padding:4px;border:1px solid #b0c8c4;">Gram stain</td><td style="padding:4px;border:1px solid #b0c8c4;">Purple (retains crystal violet)</td><td style="padding:4px;border:1px solid #b0c8c4;">Pink/Red (retains safranin)</td></tr>
+                <tr><td style="padding:4px;border:1px solid #b0c8c4;">Periplasmic region</td><td style="padding:4px;border:1px solid #b0c8c4;">No</td><td style="padding:4px;border:1px solid #b0c8c4;">Yes</td></tr>
+                <tr><td style="padding:4px;border:1px solid #b0c8c4;">Outer membrane</td><td style="padding:4px;border:1px solid #b0c8c4;">No</td><td style="padding:4px;border:1px solid #b0c8c4;">Yes</td></tr>
+                <tr><td style="padding:4px;border:1px solid #b0c8c4;">Teichoic acid</td><td style="padding:4px;border:1px solid #b0c8c4;">Yes</td><td style="padding:4px;border:1px solid #b0c8c4;">No</td></tr>
+                <tr><td style="padding:4px;border:1px solid #b0c8c4;">Peptidoglycan</td><td style="padding:4px;border:1px solid #b0c8c4;">Thick layer (60–90%)</td><td style="padding:4px;border:1px solid #b0c8c4;">Thin layer (10%)</td></tr>
+                <tr><td style="padding:4px;border:1px solid #b0c8c4;">Lipopolysaccharides</td><td style="padding:4px;border:1px solid #b0c8c4;">No</td><td style="padding:4px;border:1px solid #b0c8c4;">Yes</td></tr>
+                <tr><td style="padding:4px;border:1px solid #b0c8c4;">Porin proteins</td><td style="padding:4px;border:1px solid #b0c8c4;">No</td><td style="padding:4px;border:1px solid #b0c8c4;">Yes</td></tr>
+            </table>`
+        },
+        {
+            question: `Describe the Gram stain procedure and explain the results.`,
+            answer: `<h4>Model Answer</h4>
+            <ol>
+                <li><strong>Primary stain:</strong> Crystal violet (1 min), then wash with water. All bacteria stain bluish-purple.</li>
+                <li><strong>Mordant:</strong> Gram's iodine (1 min), then wash. Forms crystal violet–iodine complex.</li>
+                <li><strong>Decolorizer:</strong> Alcohol/acetone. Washes away primary stain from Gram-negative bacteria.</li>
+                <li><strong>Counterstain:</strong> Safranin (30–60 sec), then wash. Stains colorless Gram-negative bacteria.</li>
+            </ol>
+            <p><strong>Results:</strong> Gram-positive bacteria appear purple (retain crystal violet); Gram-negative bacteria appear pink/red (retain safranin).</p>`
+        },
+        {
+            question: `What are Mycobacteria? How are they identified?`,
+            answer: `<h4>Model Answer</h4>
+            <p>Mycobacteria are a unique group of bacteria with a thick, waxy outer layer rich in mycolic acids. This waxy coating makes them highly resistant to drying, harsh chemicals, and many common antibiotics. Traditional Gram staining doesn't work well on them. Instead, they are identified using the <strong>Acid-Fast Stain (Ziehl-Neelsen stain)</strong>, which makes acid-fast bacilli appear pink. The most famous example is <em>Mycobacterium tuberculosis</em> (causes TB); another is <em>Mycobacterium leprae</em> (causes leprosy).</p>`
+        },
+        {
+            question: `List and describe the internal structures of a bacterial cell.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Cytoplasm:</strong> Jelly-like substance filling the cell.</li>
+                <li><strong>DNA chromosome:</strong> Main genetic blueprint, typically a single, long, circular molecule.</li>
+                <li><strong>Plasmids:</strong> Small, extrachromosomal pieces of genetic material carrying non-essential genes (often antibiotic resistance).</li>
+                <li><strong>Ribosomes:</strong> Protein factories that translate mRNA into proteins.</li>
+                <li><strong>Proteins:</strong> Workers and structural building blocks.</li>
+                <li><strong>Endospores:</strong> Tough, dormant, highly resistant survival structures (e.g., in <em>Bacillus</em> and <em>Clostridium</em>).</li>
+            </ul>`
+        },
+        {
+            question: `What are endospores? Which bacteria form them and under what conditions?`,
+            answer: `<h4>Model Answer</h4>
+            <p>Endospores are tough, dormant, highly resistant structures formed by certain types of bacteria when nutrients run out or the environment becomes harsh (extreme heat, lack of water). The bacterium creates a "survival bunker" or "hibernation pod" and remains safe inside until conditions improve. Common examples of bacteria that form endospores include <em>Bacillus</em> and <em>Clostridium</em> species.</p>`
+        },
+        {
+            question: `Classify bacteria based on their oxygen requirements, giving examples.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Obligate anaerobes:</strong> Cannot grow in oxygen; oxygen is toxic. Example: <em>Clostridium perfringens</em> (gas gangrene).</li>
+                <li><strong>Obligate aerobes:</strong> Absolutely require oxygen. Example: <em>Mycobacterium tuberculosis</em>.</li>
+                <li><strong>Facultative anaerobes:</strong> Can grow with or without oxygen. Most bacterial species fall here.</li>
+                <li><strong>Microaerophilic:</strong> Require reduced oxygen concentration (less than atmospheric).</li>
+                <li><strong>Capnophilic:</strong> Require high carbon dioxide concentration.</li>
+            </ul>`
+        },
+        {
+            question: `Describe the catalase test and its significance.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The catalase test detects the presence of the enzyme catalase, which protects bacteria by breaking down toxic hydrogen peroxide into water and oxygen. A positive result is identified by the immediate formation of oxygen gas bubbles. It is used to distinguish between <em>Staphylococcus</em> species (catalase-positive) and <em>Streptococcus</em> species (catalase-negative).</p>`
+        },
+        {
+            question: `Describe the coagulase test and its significance.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The coagulase test checks for the enzyme coagulase, which is a major indicator of pathogenicity because it allows bacteria to clot blood plasma, forming a protective barrier against the host's immune system. A positive result is seen when liquid plasma turns into a solid gel. A classic example is distinguishing <em>Staphylococcus aureus</em> (coagulase-positive, highly pathogenic) from less harmful species like <em>Staphylococcus epidermidis</em> (coagulase-negative).</p>`
+        },
+        {
+            question: `Describe binary fission as a method of bacterial reproduction.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Binary fission is the primary method of bacterial reproduction—a highly efficient form of asexual reproduction. The process begins when the bacterium replicates its single, circular DNA chromosome. The cell then elongates, and the cytoplasm pinches inward, dividing the cell into two identical daughter cells. Because it is asexual, the offspring are exact clones of the parent. Under ideal conditions, <em>E. coli</em> can divide every 20 minutes.</p>`
+        },
+        {
+            question: `What is horizontal gene transfer? List three mechanisms.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Horizontal gene transfer is the process by which bacteria exchange genetic material without reproducing, allowing them to gain genetic diversity and evolve defenses (e.g., antibiotic resistance). The three mechanisms are:</p>
+            <ol>
+                <li><strong>Conjugation:</strong> Direct transfer of a plasmid through a sex pilus from a donor to a recipient.</li>
+                <li><strong>Transformation:</strong> Uptake of "naked" DNA from the environment (e.g., from a dead bacterium).</li>
+                <li><strong>Transduction:</strong> DNA transfer via bacteriophages (not described in the document but a known mechanism).</li>
+            </ol>`
+        },
+        {
+            question: `Describe conjugation in bacteria.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Conjugation is the closest thing bacteria have to sexual reproduction. Two bacteria physically connect using a bridge-like structure called a <strong>sex pilus</strong>. The donor bacterium passes a small, circular piece of DNA called a <strong>plasmid</strong> to the recipient. Plasmids often carry beneficial genes, such as those for antibiotic resistance.</p>`
+        },
+        {
+            question: `Describe transformation in bacteria.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Transformation is the process by which a bacterium scavenges "naked" DNA from its environment. This usually happens when another bacterium dies and bursts open, spilling its DNA. The living bacterium can take up these loose DNA fragments and incorporate them into its own genome, potentially acquiring new traits.</p>`
+        },
+        {
+            question: `List and describe the different shapes of bacteria.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Coccus:</strong> Spherical</li>
+                <li><strong>Bacillus:</strong> Rod-shaped</li>
+                <li><strong>Vibrio:</strong> Comma-shaped</li>
+                <li><strong>Spirillum:</strong> Spiral-shaped with rigid flagella</li>
+                <li><strong>Spirochete:</strong> Spiral-shaped with axial filaments</li>
+                <li><strong>Coccobacillus:</strong> Intermediate between coccus and bacillus</li>
+            </ul>`
+        },
+        {
+            question: `Classify bacteria based on flagellar arrangement.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Monotrichous:</strong> Single flagellum at one pole</li>
+                <li><strong>Lophotrichous:</strong> Tuft of flagella at one or both poles</li>
+                <li><strong>Amphitrichous:</strong> Flagella at both poles</li>
+                <li><strong>Peritrichous:</strong> Flagella distributed all over the surface</li>
+                <li><strong>Atrichous:</strong> No flagella</li>
+            </ul>`
+        },
+        {
+            question: `What is the significance of the acid-fast stain?`,
+            answer: `<h4>Model Answer</h4>
+            <p>The acid-fast stain (Ziehl-Neelsen stain) is used to identify <strong>Mycobacteria</strong>, which have a thick, waxy outer layer rich in mycolic acids that resists traditional Gram staining. After the acid-fast stain, acid-fast bacilli appear <strong>pink</strong> (e.g., <em>Mycobacterium tuberculosis</em>), while non-acid-fast bacteria appear <strong>blue</strong> (e.g., <em>Staphylococcus aureus</em>).</p>`
+        }
+    ];
+
+    /* =====================================================================
+       RANDOM SELECTION UTILITIES
+       ===================================================================== */
+    function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function pickRandom(arr, n) {
+        return shuffleArray(arr).slice(0, Math.min(n, arr.length));
+    }
+
+    /* =====================================================================
+       RANDOMIZED SECTIONS
+       ===================================================================== */
+    const MCQS_TO_SHOW = 15;
+    const SAQS_TO_SHOW = 5;
+
+    const sectionA = pickRandom(sectionAPool, MCQS_TO_SHOW);
+    const sectionB = pickRandom(sectionBPool, SAQS_TO_SHOW);
+
+    /* =====================================================================
+       RENDERING FUNCTIONS
+       ===================================================================== */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        let html = '';
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            html += '<div class="question" id="q-' + qid + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span> ' + q.q + '</p>';
+            html += '<div class="options">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                html += '<label><input type="radio" name="' + qid + '" value="' + L + '"> <strong>' + L + ')</strong> ' + opt + '</label>';
+            });
+            html += '</div>';
+            html += '<div class="question-feedback" id="fb-' + qid + '"></div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-A').textContent = sectionA.length;
+    }
+
+    function submitSectionA() {
+        let score = 0;
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            const radios = document.getElementsByName(qid);
+            let selected = null;
+            for (let r = 0; r < radios.length; r++) {
+                if (radios[r].checked) { selected = radios[r]; break; }
+            }
+            const correct = q.correct.toUpperCase();
+            if (selected && selected.value === correct) score++;
+
+            let html = '<div class="answer-block"><div class="answer-list">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                let cls = 'answer-item';
+                if (L === correct) cls += ' answer-correct';
+                if (selected && selected.value === L) {
+                    cls += ' user-choice';
+                    if (L !== correct) cls += ' answer-wrong';
+                }
+                const mark = (selected && selected.value === L) ? ' ◀ your answer' : '';
+                html += '<div class="' + cls + '">' + L + ') ' + opt + mark + '</div>';
+            });
+            html += '</div>';
+
+            const correctIdx = correct.charCodeAt(0) - 65;
+            const correctText = (correctIdx >= 0 && correctIdx < q.options.length) ? q.options[correctIdx] : '';
+
+            if (!selected) {
+                html += '<div class="explanation wrong">No answer selected. Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            } else if (selected.value === correct) {
+                html += '<div class="explanation">✅ <strong>Correct.</strong><br><br>' + q.explanation + '</div>';
+            } else {
+                html += '<div class="explanation wrong">❌ <strong>Incorrect.</strong> Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            }
+
+            const fb = document.getElementById('fb-' + qid);
+            if (fb) fb.innerHTML = html;
+        });
+
+        const total = sectionA.length;
+        const pct = Math.round((score / total) * 100);
+        const box = document.getElementById('result-A');
+        box.style.display = 'block';
+        document.getElementById('score-A').innerText = score + ' / ' + total + '  (' + pct + '%)';
+
+        document.querySelectorAll('#panel-A input[type="radio"]').forEach(r => r.disabled = true);
+    }
+
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        let html = '';
+        sectionB.forEach((item, i) => {
+            const sqid = 'B-saq' + (i + 1);
+            html += '<div class="saq-block">';
+            html += '<div class="saq-title">Question ' + (i + 1) + '</div>';
+            html += '<div class="saq-text">' + item.question + '</div>';
+            html += '<button type="button" class="btn btn-sm" onclick="toggleAnswer(\'' + sqid + '\')"><i class="fas fa-eye"></i> Show Answer</button>';
+            html += '<div class="essay-answer" id="ans-' + sqid + '">' + item.answer + '</div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-B').textContent = sectionB.length;
+    }
+
+    function toggleAnswer(qid) {
+        const el = document.getElementById('ans-' + qid);
+        if (el) el.classList.toggle('show');
+    }
+
+    /* ─── INIT ─── */
+    renderSectionA();
+    renderSectionB();
+
+    /* ─── TAB SWITCHING ─── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.dataset.target;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + target).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+    </script>
+
+</body>
+</html>
