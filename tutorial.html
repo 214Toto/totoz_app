@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Micronutrients & Heavy Metal Toxicology – Interactive Tutorial</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.2rem; }
+        .case-block {
+            background: #f8fdfc; border-left: 4px solid var(--accent);
+            padding: 0.8rem 1rem; margin: 0.8rem 0; border-radius: 0 8px 8px 0;
+            font-size: 0.93rem; line-height: 1.6;
+        }
+        .subq {
+            background: #ffffff; border-radius: 10px;
+            padding: 0.9rem 1rem 0.2rem 1rem; margin-top: 0.8rem;
+            border: 1px solid #dde8e8;
+        }
+        .subq .subq-text { font-weight: 500; font-size: 0.93rem; margin-bottom: 0.3rem; }
+        .subq .subq-marks { font-size: 0.75rem; color: #6b8a8a; font-weight: 600; }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+        .explanation strong,
+        .essay-answer strong,
+        .case-block strong,
+        .subq strong,
+        .answer-item strong,
+        .question p strong {
+            display: inline !important;
+            margin: 0 !important;
+            font-size: inherit !important;
+            text-transform: none !important;
+            color: inherit !important;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-flask"></i>
+                <h1>Micronutrients &amp; Heavy Metal Toxicology – Interactive Tutorial</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;2nd Year MBChB, BDS &amp; BCM</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs (17)</button>
+                <button class="tab-btn" data-target="B">📝 Section B – Clinical Scenarios (5)</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section I – Unique Clinical MCQs
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Select the best answer for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-book-open"></i> Section II – Extended Clinical Scenarios
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Each scenario has multiple tasks. Type your answer and click <strong>Show Model Answer</strong> for each task to compare.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       SECTION A — 17 UNIQUE CLINICAL MCQs
+       ===================================================================== */
+    const sectionA = [
+        {
+            q: `A chronic alcoholic presents with confusion, horizontal nystagmus, and truncal ataxia. IV dextrose given before parenteral vitamins causes rapid deterioration. Which enzyme complex failure directly leads to lactic acidosis?`,
+            options: [
+                `Pyruvate dehydrogenase complex requiring thiamine pyrophosphate (TPP)`,
+                `Aspartate aminotransferase requiring pyridoxal phosphate (PLP)`,
+                `Acetyl-CoA carboxylase requiring biotin`,
+                `Malate dehydrogenase requiring NAD+`,
+                `Methionine synthase requiring methylcobalamin`
+            ],
+            correct: `A`,
+            explanation: `Thiamine (vitamin B1) is a precursor of <strong>thiamine pyrophosphate (TPP)</strong>, the coenzyme for <strong>pyruvate dehydrogenase (PDH)</strong>. PDH catalyzes the oxidative decarboxylation of pyruvate to acetyl-CoA. In thiamine deficiency (common in chronic alcoholics due to impaired absorption and poor intake), PDH activity falls, so pyruvate cannot enter the TCA cycle and accumulates. Pyruvate is instead reduced to <strong>lactate</strong> by lactate dehydrogenase, producing lactic acidosis. Giving IV dextrose before thiamine loads the pathway with pyruvate (via glycolysis), worsening lactate accumulation and precipitating acute Wernicke encephalopathy — hence the rule "thiamine before glucose." Aspartate aminotransferase, acetyl-CoA carboxylase, malate dehydrogenase, and methionine synthase do not require TPP and are not the direct cause of the lactic acidosis.`
+        },
+        {
+            q: `A patient on long-term isoniazid develops peripheral neuropathy and microcytic sideroblastic anemia with ringed sideroblasts. Synthesis of which intermediate is directly impaired?`,
+            options: [
+                `Succinyl-CoA`,
+                `Delta-aminolevulinic acid (ALA)`,
+                `Porphobilinogen`,
+                `Heme from protoporphyrin IX`,
+                `Homocysteine from methionine`
+            ],
+            correct: `B`,
+            explanation: `Isoniazid (INH) is a hydrazide that forms hydrazones with <strong>pyridoxal phosphate (PLP, vitamin B6)</strong>, causing functional B6 deficiency. PLP is the essential cofactor for <strong>ALA synthase</strong>, the rate-limiting enzyme of heme synthesis, which condenses glycine and succinyl-CoA to form <strong>delta-aminolevulinic acid (ALA)</strong> in mitochondria. Impaired ALA synthesis reduces heme production, leading to microcytic sideroblastic anemia (iron accumulates in mitochondria, forming ringed sideroblasts because it cannot be incorporated into heme). The same B6 deficiency impairs PLP-dependent neurotransmitter synthesis and myelin maintenance, causing peripheral neuropathy. Succinyl-CoA, porphobilinogen, and heme from protoporphyrin IX are downstream of the block; homocysteine–methionine conversion requires B12/folate, not B6 as the primary defect.`
+        },
+        {
+            q: `A strict vegan presents with fatigue, sensory ataxia, and loss of vibration sense, with macrocytic anemia and elevated methylmalonic acid (MMA) and homocysteine. Which step is blocked?`,
+            options: [
+                `Homocysteine → methionine by methionine synthase`,
+                `L-methylmalonyl-CoA → succinyl-CoA by methylmalonyl-CoA mutase`,
+                `dUMP → dTMP by thymidylate synthase`,
+                `Folate → dihydrofolate by DHFR`,
+                `Propionyl-CoA → methylmalonyl-CoA by propionyl-CoA carboxylase`
+            ],
+            correct: `B`,
+            explanation: `A strict vegan is at risk of <strong>vitamin B12 (cobalamin) deficiency</strong>, since B12 is found almost exclusively in animal products. B12 is the cofactor for two key reactions: (1) <strong>methylmalonyl-CoA mutase</strong>, which converts L-methylmalonyl-CoA to succinyl-CoA (adenosylcobalamin form), and (2) <strong>methionine synthase</strong>, which converts homocysteine to methionine (methylcobalamin form). B12 deficiency therefore causes accumulation of both <strong>methylmalonic acid (MMA)</strong> and <strong>homocysteine</strong>. The neurological findings (sensory ataxia, loss of vibration sense, subacute combined degeneration of the spinal cord) are linked to impaired methylmalonyl-CoA mutase and myelin synthesis. The macrocytic anemia results from the "folate trap" — methionine synthase failure prevents regeneration of tetrahydrofolate, impairing thymidylate synthesis and DNA replication. Among the options, the step that is directly blocked and explains the elevated MMA (the most specific marker of B12 deficiency) is <strong>L-methylmalonyl-CoA → succinyl-CoA by methylmalonyl-CoA mutase</strong>. Note: option A (methionine synthase) is also blocked in B12 deficiency, but the question emphasizes MMA elevation, which uniquely points to the mutase step. Option B is the best single answer for the MMA-specific block.`
+        },
+        {
+            q: `An elderly patient with poor oral intake has perifollicular hemorrhages, corkscrew hairs, and poor wound healing. EM shows defective collagen triple-helix stability. Which post-translational step is impaired?`,
+            options: [
+                `Glycosylation of hydroxylysine residues`,
+                `Hydroxylation of proline and lysine requiring ascorbate and Fe2+`,
+                `Oxidative deamination of lysine by lysyl oxidase`,
+                `Cleavage of N- and C-terminal propeptides`,
+                `Copper-dependent cross-linking by lysyl oxidase`
+            ],
+            correct: `B`,
+            explanation: `The presentation is classic <strong>scurvy (vitamin C deficiency)</strong>: perifollicular hemorrhages, corkscrew hairs, poor wound healing, and bleeding gums. Vitamin C (ascorbate) is required by <strong>prolyl hydroxylase</strong> and <strong>lysyl hydroxylase</strong>, which hydroxylate proline and lysine residues in procollagen. Hydroxyproline is essential for the hydrogen bonding that stabilizes the collagen triple helix; hydroxylysine provides sites for glycosylation and cross-linking. Without ascorbate (which keeps the enzyme-bound Fe²⁺ reduced), hydroxylation fails, the triple helix is unstable, and collagen is degraded — causing defective connective tissue and capillary fragility. Glycosylation of hydroxylysine depends on the prior hydroxylation step, so it is secondary. Lysyl oxidase (copper-dependent) acts later in cross-linking and is affected in copper deficiency (Menkes disease), not scurvy. Propeptide cleavage and cross-linking are downstream steps, not the primary defect.`
+        },
+        {
+            q: `A patient with pellagra (dermatitis, diarrhea, dementia) has impaired NAD+/NADP+ synthesis. Which amino acid is the endogenous precursor, requiring vitamin B6 as cofactor?`,
+            options: [
+                `Phenylalanine`,
+                `Tryptophan`,
+                `Tyrosine`,
+                `Histidine`,
+                `Methionine`
+            ],
+            correct: `B`,
+            explanation: `Pellagra is caused by <strong>niacin (vitamin B3) deficiency</strong>, presenting with the classic "4 Ds": dermatitis (photosensitive, Casal's necklace), diarrhea, dementia, and death. Niacin is a precursor of NAD⁺ and NADP⁺. The endogenous pathway for niacin synthesis uses <strong>tryptophan</strong> as the precursor: tryptophan → kynurenine → 3-hydroxykynurenine → ... → quinolinate → nicotinate mononucleotide → NAD⁺. Several steps in this pathway require <strong>pyridoxal phosphate (vitamin B6)</strong> (e.g., kynureninase). This is why B6 deficiency can also contribute to pellagra-like symptoms, and why 60 mg of dietary tryptophan can substitute for 1 mg of niacin (niacin equivalents). Phenylalanine and tyrosine are precursors of catecholamines and melanin, not NAD⁺. Histidine is a precursor of histamine. Methionine is a methyl donor.`
+        },
+        {
+            q: `A patient with abetalipoproteinemia has progressive spinocerebellar ataxia and acanthocytosis, with oxidation-induced RBC membrane breakdown. Deficiency of which lipid-soluble antioxidant is the primary driver?`,
+            options: [
+                `Alpha-tocopherol`,
+                `Phylloquinone`,
+                `Ergocalciferol`,
+                `Retinoic acid`,
+                `Menadione`
+            ],
+            correct: `A`,
+            explanation: `Abetalipoproteinemia is an autosomal recessive disorder caused by mutations in <strong>microsomal triglyceride transfer protein (MTP)</strong>, leading to failure to assemble and secrete apolipoprotein B-containing lipoproteins (chylomicrons, VLDL, LDL). This causes fat malabsorption and deficiency of fat-soluble vitamins (A, D, E, K). <strong>Vitamin E (alpha-tocopherol)</strong> is the principal lipid-soluble antioxidant in cell membranes. Its deficiency leads to oxidative damage of polyunsaturated fatty acids in RBC membranes (causing <strong>acanthocytosis</strong> and hemolysis) and of neuronal membranes (causing progressive <strong>spinocerebellar ataxia</strong> and neuropathy). Phylloquinone (vitamin K1) is involved in coagulation. Ergocalciferol (vitamin D2) is involved in calcium homeostasis. Retinoic acid is involved in vision and gene regulation. Menadione is a synthetic vitamin K analogue. Only alpha-tocopherol is the primary lipid-soluble antioxidant whose deficiency drives the membrane oxidation described.`
+        },
+        {
+            q: `A neonate delivered at home without prophylaxis develops GI hemorrhage and intracranial bleeding on day 4, with markedly prolonged PT and moderately elevated aPTT. Which post-translational modification failure underlies this coagulopathy?`,
+            options: [
+                `Gamma-carboxylation of glutamate residues on factors II, VII, IX, and X`,
+                `Beta-hydroxylation of aspartic acid on factor IX`,
+                `Phosphorylation of serine on fibrinogen`,
+                `Glycosylation of antithrombin III`,
+                `Cross-linking of fibrin by factor XIIIa`
+            ],
+            correct: `A`,
+            explanation: `This is <strong>hemorrhagic disease of the newborn (vitamin K deficiency bleeding, VKDB)</strong>. Vitamin K is required by <strong>gamma-glutamyl carboxylase</strong>, which carboxylates specific glutamate residues on the vitamin K-dependent clotting factors: <strong>II (prothrombin), VII, IX, and X</strong>, as well as proteins C and S. Gamma-carboxylation creates calcium-binding sites that allow these factors to anchor to negatively charged phospholipid membranes, a prerequisite for coagulation. Without vitamin K (low placental transfer, sterile neonatal gut, low breast milk content), these factors are non-functional, causing prolonged PT (especially factor VII, the shortest half-life) and elevated aPTT. Beta-hydroxylation of aspartate on factor IX is a different modification (relevant to factor IX activity, but not the classic vitamin K-dependent step). Phosphorylation, glycosylation, and factor XIIIa cross-linking are not vitamin K-dependent.`
+        },
+        {
+            q: `A child with cystic fibrosis and pancreatic insufficiency presents with night blindness, Bitot spots, and follicular hyperkeratosis. Which receptor signaling pathway is directly blunted?`,
+            options: [
+                `Nuclear RAR heterodimerization with RXR`,
+                `Membrane-bound G-protein coupled rhodopsin activation`,
+                `PPAR-alpha`,
+                `SREBP`,
+                `Vitamin D receptor nuclear translocation`
+            ],
+            correct: `B`,
+            explanation: `The child has <strong>vitamin A deficiency</strong> secondary to fat malabsorption from cystic fibrosis pancreatic insufficiency. Vitamin A is needed for (1) the visual cycle in the retina and (2) epithelial differentiation. <strong>Night blindness</strong> is the earliest symptom: 11-cis-retinal, derived from vitamin A, is the chromophore of <strong>rhodopsin</strong>, a <strong>G-protein-coupled receptor</strong> in rod photoreceptors. Light isomerizes retinal, activating rhodopsin and the transducin (G-protein) cascade. Vitamin A deficiency directly blunts this GPCR signaling pathway. <strong>Bitot spots</strong> (keratinized conjunctival plaques) and <strong>follicular hyperkeratosis</strong> reflect impaired epithelial differentiation, which is mediated by retinoic acid acting on nuclear RAR/RXR heterodimers. However, the question asks which pathway is <em>directly</em> blunted in the context of night blindness — the most direct and earliest defect is the membrane-bound GPCR rhodopsin pathway. Nuclear RAR/RXR signaling is also affected (explaining Bitot spots and hyperkeratosis), but the visual symptom is specifically due to the rhodopsin GPCR defect. In single-best-answer format, the GPCR rhodopsin pathway is the direct target for night blindness.`
+        },
+        {
+            q: `A patient with Stage 5 CKD has secondary hyperparathyroidism and osteitis fibrosa cystica, with low calcium and elevated PTH. Which renal enzymatic step is non-functional?`,
+            options: [
+                `25-hydroxylation of cholecalciferol in hepatocytes`,
+                `1-alpha-hydroxylation of 25-OH-vitamin D in renal proximal tubules`,
+                `24-hydroxylation of 25-OH-vitamin D`,
+                `Photochemical conversion of 7-dehydrocholesterol in skin`,
+                `Intestinal calbindin-D28k-mediated calcium uptake`
+            ],
+            correct: `B`,
+            explanation: `In chronic kidney disease (CKD), loss of functional renal parenchyma reduces the activity of <strong>1-alpha-hydroxylase (CYP27B1)</strong> in the <strong>proximal tubules</strong>, which converts 25-hydroxyvitamin D to the active hormone <strong>1,25-dihydroxyvitamin D (calcitriol)</strong>. Low calcitriol reduces intestinal calcium absorption (via calbindin-D28k) and bone calcium mobilization, causing <strong>hypocalcemia</strong>. Hypocalcemia, along with hyperphosphatemia (from reduced renal phosphate excretion), stimulates PTH secretion, producing <strong>secondary hyperparathyroidism</strong>. Chronically elevated PTH causes increased bone resorption, leading to <strong>osteitis fibrosa cystica</strong>. The 25-hydroxylation step occurs in the liver (not the kidney) and is usually intact. 24-hydroxylation is a catabolic inactivation step, not the primary defect. Photochemical conversion in skin is independent of kidney function. Intestinal calbindin-D28k-mediated uptake is downstream and reduced as a consequence of low calcitriol, not the primary enzymatic defect.`
+        },
+        {
+            q: `A TPN patient without trace element supplementation develops cardiomyopathy and myopathy, with glutathione peroxidase activity <10% of normal. Which trace element is lacking?`,
+            options: [
+                `Selenium`,
+                `Chromium`,
+                `Molybdenum`,
+                `Cobalt`,
+                `Fluoride`
+            ],
+            correct: `A`,
+            explanation: `<strong>Selenium</strong> is a cofactor for <strong>glutathione peroxidase</strong>, the enzyme that reduces hydrogen peroxide and lipid peroxides to water and alcohols, protecting cell membranes from oxidative damage. Selenium is incorporated as <strong>selenocysteine</strong> at the active site. In selenium deficiency (seen in long-term TPN without supplementation, or in Keshan disease), glutathione peroxidase activity falls dramatically, leading to oxidative damage in cardiac and skeletal muscle — causing <strong>cardiomyopathy</strong> (Keshan disease) and <strong>myopathy</strong>. Chromium is involved in insulin signaling (as chromodulin). Molybdenum is a cofactor for xanthine oxidase, sulfite oxidase, and aldehyde oxidase. Cobalt is a component of vitamin B12. Fluoride is involved in dental enamel and bone. Only selenium deficiency directly reduces glutathione peroxidase activity.`
+        },
+        {
+            q: `A TPN patient develops severe hyperglycemia and metabolic encephalopathy requiring massive insulin doses. Supplementation with which element restores insulin sensitivity by enhancing insulin receptor tyrosine kinase activity?`,
+            options: [
+                `Chromium (as chromodulin cofactor)`,
+                `Magnesium`,
+                `Vanadium`,
+                `Zinc`,
+                `Manganese`
+            ],
+            correct: `A`,
+            explanation: `<strong>Chromium</strong> is an essential trace element that potentiates insulin action. It is believed to bind to <strong>chromodulin</strong> (a low-molecular-weight chromium-binding substance), which enhances <strong>insulin receptor tyrosine kinase activity</strong>, leading to increased autophosphorylation of the insulin receptor and downstream signaling. Chromium deficiency in long-term TPN patients causes <strong>insulin resistance</strong>, hyperglycemia, and metabolic encephalopathy that respond to chromium supplementation. Magnesium is a cofactor for many kinases but does not directly enhance insulin receptor tyrosine kinase activity in the same specific way. Vanadium has insulin-mimetic properties but is not an essential trace element and is not used in TPN. Zinc is important for insulin storage and secretion but not the classic chromodulin-mediated insulin sensitivity effect. Manganese is a cofactor for antioxidant enzymes (MnSOD) and other enzymes.`
+        },
+        {
+            q: `An infant with alopecia, severe periorificial dermatitis, chronic diarrhea, and impaired cell-mediated immunity has a mutation in SLC39A4 (ZIP4). Which trace element absorption system is defective?`,
+            options: [
+                `Copper transport via CTR1`,
+                `Zinc transport across the apical enterocyte membrane`,
+                `Iron transport via DMT1`,
+                `Manganese transport via ZIP8`,
+                `Selenium uptake via sodium-selenate transporters`
+            ],
+            correct: `B`,
+            explanation: `The presentation is classic <strong>acrodermatitis enteropathica</strong>, an autosomal recessive disorder caused by mutations in <strong>SLC39A4</strong>, which encodes <strong>ZIP4</strong>. ZIP4 is a <strong>zinc transporter</strong> located on the <strong>apical membrane of enterocytes</strong>, responsible for zinc uptake from the intestinal lumen. Defective ZIP4 causes severe <strong>zinc deficiency</strong>, manifesting as periorificial and acral dermatitis, alopecia, diarrhea, impaired wound healing, and impaired cell-mediated immunity (zinc is required for thymulin and T-cell function). Copper transport via CTR1 is affected in copper deficiency (Menkes disease involves ATP7A, not CTR1). Iron transport via DMT1 is affected in iron deficiency. Manganese transport via ZIP8 is a related transporter but not the cause of acrodermatitis enteropathica. Selenium uptake is via different transporters.`
+        },
+        {
+            q: `A 19-year-old has tremor, Kayser-Fleischer rings, hypoceruloplasminemia, and elevated 24-hour urinary copper, with a mutation in ATP7B. What is the primary function of this defective P-type ATPase?`,
+            options: [
+                `Intestinal mucosal efflux of copper into portal circulation`,
+                `Canalicular copper excretion into bile and incorporation into apoceruloplasmin`,
+                `Basolateral enterocyte iron export via ferroportin`,
+                `Lysosomal degradation of excess cellular copper`,
+                `Mitochondrial copper import for cytochrome c oxidase assembly`
+            ],
+            correct: `B`,
+            explanation: `The patient has <strong>Wilson disease</strong>, caused by mutations in <strong>ATP7B</strong>, a copper-transporting P-type ATPase expressed in hepatocytes. Its primary functions are: (1) transferring copper in the <strong>trans-Golgi network</strong> to <strong>apoceruloplasmin</strong> to form holo-ceruloplasmin for secretion into blood, and (2) mediating <strong>canalicular excretion of copper into bile</strong>, the main route of copper elimination. When ATP7B is defective, copper cannot be incorporated into ceruloplasmin (causing hypoceruloplasminemia) and cannot be excreted into bile, so copper accumulates in the liver and then in other tissues (brain — causing tremor, basal ganglia degeneration, Kayser-Fleischer rings; RBCs — causing Coombs-negative hemolytic anemia). Intestinal mucosal efflux of copper is mediated by <strong>ATP7A</strong> (defective in Menkes disease). Ferroportin is an iron exporter. Lysosomal copper degradation and mitochondrial copper import are not the primary ATP7B functions.`
+        },
+        {
+            q: `A fish market vendor has erethism, intention tremor, gingivitis, and constricted visual fields from organic methylmercury toxicity. What is the molecular mechanism of central neurotoxicity?`,
+            options: [
+                `Inhibition of selenoproteins (e.g., thioredoxin reductase) and disruption of microtubule polymerization`,
+                `Antagonism of voltage-gated sodium channels`,
+                `Competitive inhibition of calcium-dependent neurotransmitter release`,
+                `Irreversible binding to acetylcholinesterase`,
+                `Direct degradation of myelin basic protein`
+            ],
+            correct: `A`,
+            explanation: `Organic <strong>methylmercury</strong> is highly lipophilic and crosses the blood-brain barrier via the neutral amino acid transporter (mimicking methionine). Its neurotoxicity involves: (1) strong binding to <strong>selenocysteine</strong> residues, inhibiting <strong>selenoproteins</strong> such as <strong>thioredoxin reductase</strong> and glutathione peroxidase, leading to oxidative stress; (2) disruption of <strong>microtubule polymerization</strong> by binding to sulfhydryl groups on tubulin, impairing axonal transport and causing neuronal degeneration. This produces the classic triad of <strong>erethism</strong> (exaggerated emotional response), <strong>intention tremor</strong>, and <strong>constricted visual fields</strong> (tunnel vision), along with gingivitis. Voltage-gated sodium channel antagonism is characteristic of local anesthetics and some neurotoxins, not methylmercury. Competitive inhibition of calcium-dependent neurotransmitter release is characteristic of botulinum toxin (which prevents acetylcholine release). Irreversible acetylcholinesterase inhibition is characteristic of organophosphates. Direct myelin basic protein degradation is not the primary mechanism.`
+        },
+        {
+            q: `A 4-year-old in a pre-1970 house has microcytic anemia, colicky abdominal pain, basophilic stippling, and dense metaphyseal bands on X-ray. Which two enzymes are directly inhibited by the offending heavy metal?`,
+            options: [
+                `Delta-ALA dehydratase and ferrochelatase`,
+                `Uroporphyrinogen decarboxylase and ALA synthase`,
+                `PBG deaminase and ferrochelatase`,
+                `Coproporphyrinogen oxidase and heme oxygenase`,
+                `Biliverdin reductase and ALA dehydratase`
+            ],
+            correct: `A`,
+            explanation: `The child has <strong>lead poisoning</strong> (plumbism). Lead inhibits at least two key enzymes in heme synthesis: (1) <strong>delta-aminolevulinic acid dehydratase (ALA dehydratase, ALAD)</strong>, which converts two molecules of ALA to porphobilinogen (PBG). Inhibition causes accumulation of <strong>ALA</strong>, which is neurotoxic and contributes to abdominal colic and neuropathy. (2) <strong>Ferrochelatase</strong>, which inserts iron into protoporphyrin IX to form heme. Inhibition causes accumulation of protoporphyrin IX and iron, leading to <strong>microcytic sideroblastic anemia</strong> and <strong>basophilic stippling</strong> (aggregated ribosomes and residual RNA). The dense metaphyseal bands (lead lines) on X-ray are due to impaired osteoclast function and calcification. Uroporphyrinogen decarboxylase is inhibited in porphyria cutanea tarda (not lead). ALA synthase is the rate-limiting enzyme and is actually induced (not inhibited) in lead poisoning due to heme feedback. PBG deaminase is deficient in acute intermittent porphyria. Coproporphyrinogen oxidase is inhibited in hereditary coproporphyria. Heme oxygenase and biliverdin reductase are involved in heme degradation, not the primary lead targets.`
+        },
+        {
+            q: `An industrial worker has acute watery ('rice-water') diarrhea, garlic odor on breath, QT prolongation, and palmar/plantar hyperkeratosis. The toxin uncouples oxidative phosphorylation and inhibits pyruvate dehydrogenase by binding which cofactor?`,
+            options: [
+                `Lipoic acid (dihydrolipoamide sulfhydryl groups)`,
+                `Thiamine pyrophosphate`,
+                `FAD`,
+                `Coenzyme A`,
+                `NAD+`
+            ],
+            correct: `A`,
+            explanation: `The worker has <strong>arsenic toxicity</strong> (likely arsenic trioxide or arsine gas exposure). Inorganic <strong>arsenite (As³⁺)</strong> has a high affinity for <strong>vicinal sulfhydryl groups</strong>, particularly the <strong>dihydrolipoamide</strong> cofactor of the <strong>pyruvate dehydrogenase complex</strong> and alpha-ketoglutarate dehydrogenase. Lipoic acid (lipoamide) contains a disulfide bond that is reduced to dihydrolipoamide during catalysis; arsenite binds to these <strong>dihydrolipoamide sulfhydryl groups</strong>, forming a stable cyclic thioarsenite adduct and irreversibly inhibiting the enzyme complexes. This blocks pyruvate oxidation and TCA cycle flux, causing energy failure and lactic acidosis. Arsenite also <strong>uncouples oxidative phosphorylation</strong> by disrupting mitochondrial membrane potential. The classic clinical features include garlic odor on breath (from arsine or dimethylarsine), rice-water diarrhea, QT prolongation, and palmar/plantar hyperkeratosis (chronic). Thiamine pyrophosphate, FAD, CoA, and NAD⁺ are cofactors of these complexes, but arsenite's direct binding target is the <strong>lipoic acid/dihydrolipoamide sulfhydryl groups</strong>.`
+        },
+        {
+            q: `A chemical factory technician has acute renal tubular necrosis, severe proteinuria, Fanconi-like syndrome, and osteomalacia ('Itai-Itai' disease), with proximal tubular damage on biopsy. Which heavy metal bioaccumulates in the renal cortex bound to metallothionein?`,
+            options: [
+                `Cadmium`,
+                `Inorganic Mercury`,
+                `Lead`,
+                `Arsenic`,
+                `Beryllium`
+            ],
+            correct: `A`,
+            explanation: `The presentation is <strong>cadmium toxicity</strong>. Cadmium is absorbed and transported in blood bound to albumin and metallothionein, and is taken up by the <strong>proximal renal tubular cells</strong> via the megalin/cubilin receptor complex. In the renal cortex, cadmium <strong>bioaccumulates bound to metallothionein</strong>, a cysteine-rich metal-binding protein that normally protects against metal toxicity. However, when the cadmium-metallothionein complex is taken up by tubular cells and degraded in lysosomes, free cadmium is released and causes <strong>acute tubular necrosis</strong>, <strong>proteinuria</strong> (low-molecular-weight proteins such as beta-2-microglobulin), and <strong>Fanconi-like syndrome</strong> (impaired reabsorption of glucose, amino acids, phosphate, and uric acid). The loss of phosphate and calcium leads to <strong>osteomalacia</strong> — historically described as <strong>Itai-Itai disease</strong> in Japan among cadmium-contaminated rice consumers. Inorganic mercury also accumulates in the kidney (pars recta) but is not classically associated with Itai-Itai disease or metallothionein-bound cortical bioaccumulation. Lead affects heme synthesis and causes proximal tubular damage but not the classic metallothionein-bound bioaccumulation pattern. Arsenic and beryllium have different target organs and mechanisms.`
+        }
+    ];
+
+    /* =====================================================================
+       SECTION B — 5 EXTENDED CLINICAL SCENARIOS
+       ===================================================================== */
+    const sectionB = [
+        {
+            q: `Scenario 1: Complex Ethanol-Induced Micronutrient & Metabolic Crisis — A 54-year-old chronic alcoholic male is brought to the ICU with severe hypothermia, confusion, and tachypnea. Labs show blood lactate 8.2 mmol/L, severe hypophosphatemia (0.4 mmol/L), hypomagnesemia (0.3 mmol/L), and macrocytic anemia. High-caloric IV dextrose given before micronutrient repletion precipitates cardiac arrest.`,
+            subquestions: [
+                {
+                    q: `Task A: Evaluate the biochemical cascade by which IV dextrose in thiamine/phosphate deficiency triggers acute ATP collapse and lactic acidosis.`,
+                    marks: `5 marks`,
+                    answer: `<h4>Model Answer</h4>
+                    <p><strong>Thiamine (B1) deficiency:</strong> Thiamine pyrophosphate (TPP) is the coenzyme for <strong>pyruvate dehydrogenase (PDH)</strong>, alpha-ketoglutarate dehydrogenase, and transketolase. In severe thiamine deficiency, PDH is inactive, so pyruvate cannot be converted to acetyl-CoA. Glycolysis is stimulated by the IV dextrose load, producing large amounts of pyruvate. Pyruvate is shunted to <strong>lactate</strong> by lactate dehydrogenase (LDH) to regenerate NAD⁺, causing severe <strong>lactic acidosis</strong> and ATP depletion. TPP is also required for alpha-ketoglutarate dehydrogenase in the TCA cycle, further impairing oxidative ATP production.</p>
+                    <p><strong>Phosphate deficiency:</strong> Phosphate is essential for <strong>ATP synthesis</strong> (ADP + Pi → ATP) and for <strong>2,3-BPG</strong> formation. In severe hypophosphatemia, the cellular capacity to regenerate ATP is limited. When dextrose is given, glycolysis consumes ATP (hexokinase, PFK-1) and phosphate, rapidly depleting the already-low phosphate pool. This creates an acute energy crisis: cells cannot phosphorylate glucose or regenerate ATP, leading to <strong>ATP collapse</strong> and cell membrane dysfunction.</p>
+                    <p><strong>Cascade:</strong> IV glucose → increased glycolytic flux → increased pyruvate and lactate (because PDH is blocked) + acute phosphate consumption → ATP depletion → failure of Na⁺/K⁺ ATPase, myocardial contractility, and neuronal function → arrhythmia and <strong>cardiac arrest</strong>. The combination of thiamine deficiency (blocks pyruvate entry into TCA) and hypophosphatemia (limits ATP regeneration) is lethal when glucose is given before repletion.</p>`
+                },
+                {
+                    q: `Task B: Synthesize the role of magnesium in thiamine-dependent enzyme complexes and explain thiamine-refractory Wernicke-Korsakoff syndrome.`,
+                    marks: `5 marks`,
+                    answer: `<h4>Model Answer</h4>
+                    <p><strong>Role of magnesium:</strong> Magnesium is an essential cofactor for many kinases and for <strong>thiamine-dependent enzymes</strong>. Specifically, Mg²⁺ is required for the activity of <strong>pyruvate dehydrogenase</strong> (PDH) and <strong>alpha-ketoglutarate dehydrogenase</strong>, and for the conversion of thiamine to its active form, <strong>thiamine pyrophosphate (TPP)</strong>. Magnesium is also required for the binding of TPP to the enzyme complex. In hypomagnesemia, even if thiamine is given, TPP cannot be effectively utilized, and thiamine-dependent enzymes remain functionally impaired.</p>
+                    <p><strong>Thiamine-refractory Wernicke-Korsakoff syndrome:</strong> In chronic alcoholics, hypomagnesemia is common due to poor intake, diarrhea, and renal wasting. If magnesium is not corrected, administering thiamine alone may fail to restore enzyme activity because Mg²⁺ is needed for TPP-dependent catalysis and for the phosphorylation of thiamine to TPP. This leads to a clinical syndrome in which neurological symptoms (confusion, ataxia, ophthalmoplegia, memory impairment) do not improve with thiamine alone — <strong>thiamine-refractory Wernicke-Korsakoff syndrome</strong>. The treatment therefore requires correction of both magnesium and thiamine (and phosphate) before or alongside glucose administration to prevent irreversible neurological damage and cardiac arrest.</p>`
+                }
+            ]
+        },
+        {
+            q: `Scenario 2: Hereditary Copper Transport Defects (Wilson's vs. Menkes Disease) — Case 1: a 14-month-old infant with kinky/brittle hair, severe neurodevelopmental delay, subdural hematomas, and hypopigmented skin. Case 2: a 16-year-old female with dystonia, chronic hepatitis, Coombs-negative hemolytic anemia, and dark corneal rings.`,
+            subquestions: [
+                {
+                    q: `Task A: Differentiate the molecular genetics, cellular localization, and transport defects of ATP7A vs. ATP7B.`,
+                    marks: `5 marks`,
+                    answer: `<h4>Model Answer</h4>
+                    <ul>
+                        <li><strong>ATP7A (Menkes disease):</strong> Gene located on the X chromosome (Xq21.1). It encodes a copper-transporting P-type ATPase expressed in most tissues except the liver (especially in the intestine, kidney, and blood-brain barrier). It is localized to the <strong>trans-Golgi network</strong> and, in response to elevated copper, traffics to the <strong>basolateral membrane</strong> of enterocytes to mediate copper efflux into the portal circulation. It also transports copper across the blood-brain barrier and into the brain. Defect: impaired intestinal copper absorption and impaired copper delivery to the brain and other tissues → systemic copper deficiency.</li>
+                        <li><strong>ATP7B (Wilson disease):</strong> Gene located on chromosome 13 (13q14.3). It encodes a copper-transporting P-type ATPase expressed predominantly in the <strong>liver</strong> (and kidney, placenta). It is localized to the <strong>trans-Golgi network</strong>, where it transfers copper to apoceruloplasmin, and it traffics to the <strong>canalicular membrane</strong> of hepatocytes to mediate copper excretion into bile. Defect: impaired incorporation of copper into ceruloplasmin and impaired biliary copper excretion → hepatic copper accumulation and subsequent extrahepatic deposition.</li>
+                    </ul>`
+                },
+                {
+                    q: `Task B: Evaluate why ATP7A mutation causes peripheral copper deficiency while ATP7B mutation causes toxic accumulation, and the mechanism of Coombs-negative hemolytic anemia in Wilson's disease.`,
+                    marks: `5 marks`,
+                    answer: `<h4>Model Answer</h4>
+                    <p><strong>ATP7A mutation (Menkes disease):</strong> ATP7A is required for copper efflux from intestinal enterocytes into the blood and for copper transport across the blood-brain barrier. When ATP7A is defective, dietary copper is trapped in enterocytes and lost via desquamation, and copper cannot reach the brain. This causes <strong>systemic copper deficiency</strong>, impairing cuproenzymes such as lysyl oxidase (defective collagen cross-linking → kinky hair, arterial tortuosity), tyrosinase (hypopigmentation), cytochrome c oxidase (neurodegeneration, mitochondrial dysfunction), and dopamine-beta-hydroxylase (neurological symptoms). The result is a peripheral (and central) copper deficiency state.</p>
+                    <p><strong>ATP7B mutation (Wilson disease):</strong> ATP7B is required for biliary copper excretion and for loading copper onto apoceruloplasmin. When defective, copper cannot be excreted into bile and accumulates in hepatocytes, causing liver injury (chronic hepatitis, cirrhosis). As hepatocytes die, copper is released into the blood and deposits in other tissues: brain (basal ganglia → dystonia, tremor, Kayser-Fleischer rings), cornea, and RBCs. Thus, ATP7B mutation causes <strong>toxic copper accumulation</strong>, not deficiency.</p>
+                    <p><strong>Coombs-negative hemolytic anemia in Wilson disease:</strong> The mechanism is <strong>oxidative damage to red blood cell membranes</strong> by excess circulating copper. Free copper catalyzes Fenton-like reactions, generating reactive oxygen species that oxidize hemoglobin and membrane lipids/proteins. This causes membrane rigidity, decreased deformability, and intravascular and extravascular hemolysis. The hemolysis is Coombs-negative because it is not antibody-mediated; it is a direct toxic/oxidative effect of copper. It can present as an acute hemolytic crisis, sometimes the first manifestation of Wilson disease.</p>`
+                }
+            ]
+        },
+        {
+            q: `Scenario 3: Occupational Heavy Metal Toxicity & Heme Bioenergetics — A 38-year-old battery recycling worker presents with microcytic sideroblastic anemia, colicky abdominal pain ('lead colic'), wrist drop, and hyperuricemia ('saturnine gout'). Blood lead level is 78 µg/dL.`,
+            subquestions: [
+                {
+                    q: `Task A: Analyze the double-site enzymatic inhibition of lead on heme synthesis and resulting substrate accumulation.`,
+                    marks: `5 marks`,
+                    answer: `<h4>Model Answer</h4>
+                    <p>Lead inhibits two key enzymes in the heme biosynthetic pathway:</p>
+                    <ol>
+                        <li><strong>Delta-aminolevulinic acid dehydratase (ALAD):</strong> This enzyme converts two molecules of delta-aminolevulinic acid (ALA) to porphobilinogen (PBG). Lead binds to sulfhydryl groups on ALAD, inhibiting it. This causes accumulation of <strong>ALA</strong>, which is neurotoxic and contributes to abdominal colic and peripheral neuropathy (wrist drop). ALA also generates reactive oxygen species.</li>
+                        <li><strong>Ferrochelatase:</strong> This enzyme inserts iron (Fe²⁺) into protoporphyrin IX to form heme. Lead inhibits ferrochelatase, causing accumulation of <strong>protoporphyrin IX</strong> (which can chelate zinc instead, forming zinc protoporphyrin, a biomarker of lead exposure) and iron. The iron accumulates in mitochondria of erythroid precursors, forming <strong>ringed sideroblasts</strong> and causing <strong>microcytic sideroblastic anemia</strong>.</li>
+                    </ol>
+                    <p>Additional effects: lead inhibits pyrimidine-5'-nucleotidase, causing <strong>basophilic stippling</strong> (aggregated ribosomes). Lead also impairs renal uric acid excretion, causing <strong>hyperuricemia and saturnine gout</strong>. The dense metaphyseal bands (lead lines) on X-ray reflect impaired osteoclast activity and calcification.</p>`
+                },
+                {
+                    q: `Task B: Formulate a multi-agent chelation strategy using CaNa2EDTA and Succimer (DMSA).`,
+                    marks: `5 marks`,
+                    answer: `<h4>Model Answer</h4>
+                    <p><strong>Goals of chelation:</strong> Reduce blood lead levels, prevent or reverse clinical toxicity, and avoid redistribution of lead to the brain. Chelation is indicated for symptomatic patients or blood lead levels above certain thresholds (e.g., >45 µg/dL in adults, or >70 µg/dL in children, depending on guidelines).</p>
+                    <p><strong>CaNa2EDTA (calcium disodium edetate):</strong> A parenteral chelator that binds extracellular lead and is excreted in urine. It is used for severe symptomatic lead poisoning (e.g., encephalopathy, severe colic, neuropathy). It must be given as the calcium disodium salt (not Na2EDTA) to avoid hypocalcemia. It can cause nephrotoxicity, so renal function and hydration must be monitored.</p>
+                    <p><strong>Succimer (DMSA, dimercaptosuccinic acid):</strong> An oral chelator with two sulfhydryl groups that binds lead and increases urinary excretion. It is preferred for milder cases and for outpatient therapy because of its oral route and better safety profile. It can also chelate other heavy metals (arsenic, mercury).</p>
+                    <p><strong>Strategy:</strong> For severe poisoning with encephalopathy or very high lead levels, combination therapy with <strong>CaNa2EDTA (parenteral) plus DMSA (oral)</strong> may be used. In less severe cases, DMSA alone may suffice. Supportive care includes removal from exposure, hydration, and monitoring of renal function, electrolytes, and blood counts. Chelation should be guided by blood lead levels and clinical response, with avoidance of unnecessary repeated courses to prevent essential metal depletion.</p>`
+                }
+            ]
+        },
+        {
+            q: `Scenario 4: Vitamin D-Resistant Rickets & Calcium-Phosphate Homeostasis — A 4-year-old presents with frontal bossing, genu varum, and growth retardation. Serum 25-hydroxyvitamin D is normal but 1,25-dihydroxyvitamin D is undetectable. A second, similarly presenting patient has markedly elevated 1,25-dihydroxyvitamin D.`,
+            subquestions: [
+                {
+                    q: `Task A: Evaluate the genetic/enzymatic defects distinguishing VDDR type I from type II.`,
+                    marks: `5 marks`,
+                    answer: `<h4>Model Answer</h4>
+                    <ul>
+                        <li><strong>VDDR type I (pseudovitamin D deficiency rickets):</strong> Caused by mutations in the <strong>CYP27B1</strong> gene, which encodes <strong>25-hydroxyvitamin D-1-alpha-hydroxylase</strong> in the renal proximal tubules. This enzyme converts 25-hydroxyvitamin D to the active hormone 1,25-dihydroxyvitamin D (calcitriol). Defect: inability to synthesize calcitriol → <strong>undetectable 1,25-dihydroxyvitamin D</strong>. It is an enzymatic defect, and patients respond to physiologic doses of calcitriol (or high-dose vitamin D).</li>
+                        <li><strong>VDDR type II (hereditary vitamin D-resistant rickets):</strong> Caused by mutations in the <strong>vitamin D receptor (VDR)</strong> gene. The receptor is either absent or functionally defective, so target tissues (intestine, bone, kidney, parathyroid) cannot respond to calcitriol. Defect: end-organ resistance → <strong>markedly elevated 1,25-dihydroxyvitamin D</strong> due to lack of feedback inhibition and increased PTH-driven 1-alpha-hydroxylase activity. Patients do not respond to physiologic calcitriol; some respond to very high doses, but others are completely resistant.</li>
+                    </ul>`
+                },
+                {
+                    q: `Task B: Synthesize the downstream feedback changes in PTH, FGF23, intestinal calbindin-D28k, and renal calcium/phosphate handling for both types.`,
+                    marks: `5 marks`,
+                    answer: `<h4>Model Answer</h4>
+                    <ul>
+                        <li><strong>VDDR type I:</strong> Low/absent 1,25-dihydroxyvitamin D → decreased intestinal calcium absorption (↓ calbindin-D28k) → <strong>hypocalcemia</strong>. Hypocalcemia stimulates PTH secretion → <strong>secondary hyperparathyroidism</strong>. PTH increases renal calcium reabsorption (hypocalciuria) and increases renal phosphate excretion (phosphaturia → <strong>hypophosphatemia</strong>). PTH also stimulates 1-alpha-hydroxylase, but the enzyme is defective, so calcitriol remains low. FGF23 may be normal or low. The net effect is rickets/osteomalacia due to hypocalcemia and hypophosphatemia.</li>
+                        <li><strong>VDDR type II:</strong> 1,25-dihydroxyvitamin D is markedly elevated but cannot act on the VDR. Intestinal calcium absorption is impaired (↓ calbindin-D28k response) → <strong>hypocalcemia</strong>. Hypocalcemia stimulates PTH → <strong>secondary hyperparathyroidism</strong>. PTH increases renal calcium reabsorption and phosphate excretion (phosphaturia → <strong>hypophosphatemia</strong>). PTH also stimulates 1-alpha-hydroxylase, further elevating 1,25-dihydroxyvitamin D. FGF23 may be elevated as a compensatory response to high calcitriol and phosphate load, further increasing phosphaturia. The net effect is severe rickets/osteomalacia, alopecia (in many patients with VDR mutations), and resistance to vitamin D therapy.</li>
+                    </ul>
+                    <p><strong>Key difference:</strong> In type I, calcitriol is low/undetectable; in type II, calcitriol is markedly elevated. Both have secondary hyperparathyroidism, hypophosphatemia, and impaired intestinal calcium absorption, but the biochemical signature of calcitriol differs.</p>`
+                }
+            ]
+        },
+        {
+            q: `Scenario 5: Arsenic Trioxide: Toxicity vs. Therapeutic Mechanism — Environmental inorganic arsenic exposure causes peripheral neuropathy, hyperkeratosis, and angiosarcoma, whereas arsenic trioxide (ATO) is a targeted chemotherapy for Acute Promyelocytic Leukemia (APL).`,
+            subquestions: [
+                {
+                    q: `Task A: Compare the toxicodynamics of arsenite (As3+) vs. arsenate (As5+) regarding PDH inhibition and the glycolytic 1,3-BPG bypass.`,
+                    marks: `5 marks`,
+                    answer: `<h4>Model Answer</h4>
+                    <p><strong>Arsenite (As³⁺):</strong> Highly reactive with <strong>sulfhydryl groups</strong>, especially the <strong>dihydrolipoamide</strong> cofactor of pyruvate dehydrogenase (PDH) and alpha-ketoglutarate dehydrogenase. Binding to the vicinal thiols of dihydrolipoamide forms a stable cyclic thioarsenite adduct, <strong>irreversibly inhibiting PDH</strong>. This blocks the conversion of pyruvate to acetyl-CoA, causing pyruvate accumulation, shunting to lactate, and energy failure. Arsenite also uncouples oxidative phosphorylation. It does not directly affect the glycolytic bypass.</p>
+                    <p><strong>Arsenate (As⁵⁺):</strong> A structural analogue of <strong>inorganic phosphate (Pi)</strong>. It can substitute for Pi in the glyceraldehyde-3-phosphate dehydrogenase reaction, forming <strong>1-arseno-3-phosphoglycerate</strong> instead of 1,3-bisphosphoglycerate. This compound is unstable and undergoes rapid non-enzymatic hydrolysis to 3-phosphoglycerate, <strong>bypassing the phosphoglycerate kinase step</strong> that normally generates ATP. This is the <strong>glycolytic 1,3-BPG bypass</strong> (arsenolysis), which uncouples glycolysis from ATP production, producing <strong>zero net ATP</strong> from glycolysis. Arsenate does not directly inhibit PDH as arsenite does.</p>
+                    <p><strong>Comparison:</strong> Arsenite is a thiol-binding inhibitor of PDH (and other lipoic acid-dependent enzymes), while arsenate acts as a phosphate analogue that bypasses the ATP-generating step of glycolysis. Both cause ATP depletion, but by different mechanisms.</p>`
+                },
+                {
+                    q: `Task B: Evaluate the molecular mechanism by which ATO induces apoptosis in APL cells by targeting PML-RARA.`,
+                    marks: `5 marks`,
+                    answer: `<h4>Model Answer</h4>
+                    <p><strong>APL pathogenesis:</strong> Acute promyelocytic leukemia (APL) is characterized by the t(15;17) translocation, which fuses the <strong>PML</strong> (promyelocytic leukemia) gene on chromosome 15 with the <strong>RARA</strong> (retinoic acid receptor alpha) gene on chromosome 17. The resulting <strong>PML-RARA fusion protein</strong> acts as a transcriptional repressor that blocks myeloid differentiation at the promyelocytic stage. PML-RARA also disrupts nuclear bodies (PML nuclear bodies) and suppresses p53-mediated senescence/apoptosis.</p>
+                    <p><strong>ATO mechanism:</strong> Arsenic trioxide (As₂O₃) directly binds to cysteine residues in the <strong>PML</strong> moiety of the PML-RARA fusion protein. This binding:</p>
+                    <ol>
+                        <li>Induces <strong>conformational changes</strong> and <strong>sumoylation</strong> of PML, leading to its <strong>ubiquitination and proteasomal degradation</strong>. Degradation of PML-RARA removes the differentiation block and allows myeloid differentiation.</li>
+                        <li>Causes <strong>oxidative stress</strong> (generation of reactive oxygen species), which activates stress kinases (e.g., JNK, p38) and <strong>apoptotic pathways</strong> (intrinsic mitochondrial pathway with cytochrome c release, caspase-9 and caspase-3 activation).</li>
+                        <li>Induces <strong>PML nuclear body reformation</strong>, which can restore p53 acetylation and senescence/apoptosis in APL cells.</li>
+                        <li>Downregulates <strong>BCL-2</strong> and other anti-apoptotic proteins, lowering the apoptotic threshold.</li>
+                    </ol>
+                    <p><strong>Clinical significance:</strong> ATO is highly effective in APL, especially in combination with all-trans retinoic acid (ATRA), achieving high cure rates. The targeted degradation of PML-RARA is a paradigm of differentiation therapy and oncoprotein-targeted therapy.</p>`
+                }
+            ]
+        }
+    ];
+
+    /* =====================================================================
+       RENDERING FUNCTIONS
+       ===================================================================== */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        let html = '';
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            html += '<div class="question" id="q-' + qid + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span> ' + q.q + '</p>';
+            html += '<div class="options">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                html += '<label><input type="radio" name="' + qid + '" value="' + L + '"> <strong>' + L + ')</strong> ' + opt + '</label>';
+            });
+            html += '</div>';
+            html += '<div class="question-feedback" id="fb-' + qid + '"></div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-A').textContent = sectionA.length;
+    }
+
+    function submitSectionA() {
+        let score = 0;
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            const radios = document.getElementsByName(qid);
+            let selected = null;
+            for (let r = 0; r < radios.length; r++) {
+                if (radios[r].checked) { selected = radios[r]; break; }
+            }
+            const correct = q.correct.toUpperCase();
+            if (selected && selected.value === correct) score++;
+
+            let html = '<div class="answer-block"><div class="answer-list">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                let cls = 'answer-item';
+                if (L === correct) cls += ' answer-correct';
+                if (selected && selected.value === L) {
+                    cls += ' user-choice';
+                    if (L !== correct) cls += ' answer-wrong';
+                }
+                const mark = (selected && selected.value === L) ? ' ◀ your answer' : '';
+                html += '<div class="' + cls + '">' + L + ') ' + opt + mark + '</div>';
+            });
+            html += '</div>';
+
+            const correctIdx = correct.charCodeAt(0) - 65;
+            const correctText = (correctIdx >= 0 && correctIdx < q.options.length) ? q.options[correctIdx] : '';
+
+            if (!selected) {
+                html += '<div class="explanation wrong">No answer selected. Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br>' + q.explanation + '</div>';
+            } else if (selected.value === correct) {
+                html += '<div class="explanation">✅ <strong>Correct.</strong><br>' + q.explanation + '</div>';
+            } else {
+                html += '<div class="explanation wrong">❌ <strong>Incorrect.</strong> Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br>' + q.explanation + '</div>';
+            }
+
+            const fb = document.getElementById('fb-' + qid);
+            if (fb) fb.innerHTML = html;
+        });
+
+        const total = sectionA.length;
+        const pct = Math.round((score / total) * 100);
+        const box = document.getElementById('result-A');
+        box.style.display = 'block';
+        document.getElementById('score-A').innerText = score + ' / ' + total + '  (' + pct + '%)';
+
+        document.querySelectorAll('#panel-A input[type="radio"]').forEach(r => r.disabled = true);
+    }
+
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        let html = '';
+        sectionB.forEach((caseItem, i) => {
+            const caseId = 'B-case' + (i + 1);
+            html += '<div class="question" id="q-' + caseId + '">';
+            html += '<p><span class="q-badge">Scenario ' + (i + 1) + '</span></p>';
+            html += '<div class="case-block">' + caseItem.q + '</div>';
+            caseItem.subquestions.forEach((sub, j) => {
+                const subId = caseId + '-sub' + (j + 1);
+                html += '<div class="subq">';
+                html += '<div class="subq-text">' + sub.q + ' <span class="subq-marks">(' + sub.marks + ')</span></div>';
+                html += '<button type="button" class="btn btn-sm" onclick="toggleAnswer(\'' + subId + '\')"><i class="fas fa-eye"></i> Show Model Answer</button>';
+                html += '<div class="essay-answer" id="ans-' + subId + '">' + sub.answer + '</div>';
+                html += '</div>';
+            });
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-B').textContent = sectionB.length;
+    }
+
+    function toggleAnswer(qid) {
+        const el = document.getElementById('ans-' + qid);
+        if (el) el.classList.toggle('show');
+    }
+
+    /* ─── INIT ─── */
+    renderSectionA();
+    renderSectionB();
+
+    /* ─── TAB SWITCHING ─── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.dataset.target;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + target).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Biochemistry Test 1 – Interactive Exam (Dr Owen)</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.2rem; }
+        .case-block {
+            background: #f8fdfc; border-left: 4px solid var(--accent);
+            padding: 0.8rem 1rem; margin: 0.8rem 0; border-radius: 0 8px 8px 0;
+            font-size: 0.93rem; line-height: 1.6;
+        }
+        .subq {
+            background: #ffffff; border-radius: 10px;
+            padding: 0.9rem 1rem 0.2rem 1rem; margin-top: 0.8rem;
+            border: 1px solid #dde8e8;
+        }
+        .subq .subq-text { font-weight: 500; font-size: 0.93rem; margin-bottom: 0.3rem; }
+        .subq .subq-marks { font-size: 0.75rem; color: #6b8a8a; font-weight: 600; }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-flask"></i>
+                <h1>2026 Biochemistry Test 1 – Interactive Exam</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs (40)</button>
+                <button class="tab-btn" data-target="B">📝 Section B – Descriptive (5)</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Choose the best answer. Select an option for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-book-open"></i> Section B – Descriptive / Scenario Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Click <strong>Show Model Answer</strong> for each part to view the paraphrased, concise explanations.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       SECTION A — 40 MCQs (2026 Biochemistry Test 1 – Dr Owen Marking Key)
+       ===================================================================== */
+    const sectionA = [
+        {
+            q: `One theory of amyloid fibril formation is that sections of α-helical structure are converted to β-sheets. Such regions of the amyloid proteins would most likely lack which one of the following amino acids?`,
+            options: [`Cysteine`, `Methionine`, `Proline`, `Leucine`, `Isoleucine`],
+            correct: `C`,
+            explanation: `Proline is an α-helix breaker due to its cyclic side chain, which sterically hinders the formation of the regular hydrogen-bonding pattern of an α-helix.`
+        },
+        {
+            q: `__________ is an example of covalent modification used mainly for regulation of enzyme activity.`,
+            options: [`Amination`, `Acetylation`, `Phosphorylation`, `Methylation`, `Decarboxylation`],
+            correct: `C`,
+            explanation: `Phosphorylation is the most common covalent modification used for rapid, reversible regulation of enzyme activity.`
+        },
+        {
+            q: `Which of the following statements is correct about most enzymes?`,
+            options: [
+                `They increase the activation energy so that the reaction occurs.`,
+                `They can make a reaction happen faster.`,
+                `They are used once and need to be replaced after catalyzing a reaction.`,
+                `They are stable in both high acid and high alkaline solutions.`,
+                `They are not specific to the type of substrate they receive.`
+            ],
+            correct: `B`,
+            explanation: `Enzymes are biological catalysts that lower activation energy, thereby accelerating reaction rates.`
+        },
+        {
+            q: `Which one of the following statements concerning glutamine is correct?`,
+            options: [
+                `Contains an amide group.`,
+                `Has Glu as its three-letter abbreviation.`,
+                `Classified as an acidic amino acid.`,
+                `Has a charged polar side chain.`,
+                `Does not have a chiral carbon.`
+            ],
+            correct: `A`,
+            explanation: `Glutamine has an amide group in its side chain.`
+        },
+        {
+            q: `Succinate dehydrogenase catalyses the dehydrogenation of succinate to fumarate. Malonic acid is used to inhibit the action of this enzyme. What type of inhibition is this?`,
+            options: [`Competitive`, `Uncompetitive`, `Non-competitive`, `Feedback`, `Allosteric`],
+            correct: `A`,
+            explanation: `Malonate is a structural analogue of succinate and competes with it for the active site.`
+        },
+        {
+            q: `An amino acid that yields acetyl-CoA during catabolism of its carbon skeleton is:`,
+            options: [`Glucogenic`, `Ketogenic`, `Hydrophobic`, `Polar`, `Polar and hydrophobic`],
+            correct: `B`,
+            explanation: `Amino acids degraded to acetyl-CoA or acetoacetate are classified as ketogenic.`
+        },
+        {
+            q: `________ is an amino acid that contains an imidazole ring.`,
+            options: [`Tyrosine`, `Phenylalanine`, `Histidine`, `Proline`, `Tryptophan`],
+            correct: `C`,
+            explanation: `Histidine contains an imidazole ring in its side chain.`
+        },
+        {
+            q: `A 50-year-old patient is brought to the emergency department with the diagnosis of myocardial infarction. Which lactate dehydrogenase (LDH) isoenzyme activity would prevail in the patient's serum in the first two days after hospitalisation?`,
+            options: [`LDH₁`, `LDH₂`, `LDH₃`, `LDH₄`, `LDH₅`],
+            correct: `A`,
+            explanation: `LDH1 is the major isoenzyme in cardiac muscle. After myocardial infarction, LDH1 activity rises.`
+        },
+        {
+            q: `A chiral carbon of an amino acid arises from the fact that it:`,
+            options: [
+                `Is symmetric.`,
+                `Is bonded to both amino and carboxylic groups.`,
+                `Is bonded to four different chemical groups.`,
+                `Has a net charge of zero.`,
+                `Assumes an L configuration.`
+            ],
+            correct: `C`,
+            explanation: `A chiral carbon is bonded to four different groups.`
+        },
+        {
+            q: `The stability of protein structures is supported by a number of bonds. Which bond supports the primary structure?`,
+            options: [`Ionic`, `Peptide`, `Hydrogen`, `Hydrophilic`, `Hydrophobic`],
+            correct: `B`,
+            explanation: `The primary structure is the linear sequence of amino acids linked by peptide bonds.`
+        },
+        {
+            q: `The normal hemoglobin of an adult person consists of two identical α and two β polypeptide chains. What is this level of structure called?`,
+            options: [`Primary`, `Secondary`, `Quaternary`, `Tertiary`, `Binary`],
+            correct: `C`,
+            explanation: `The arrangement of multiple polypeptide subunits is the quaternary structure.`
+        },
+        {
+            q: `One of the common laboratory experiments in Biochemistry determines the electrophoretic spectrum of plasma proteins. What is the physicochemical property of proteins utilized in this method?`,
+            options: [`Inability to denaturaturation`, `Presence of charge`, `Optical activity`, `Solubility`, `Viscosity`],
+            correct: `B`,
+            explanation: `Electrophoresis separates proteins based on their net charge.`
+        },
+        {
+            q: `Some amino acids are important substrates for gluconeogenesis during fasting. Which one of the following is a major gluconeogenic amino acid received by the liver?`,
+            options: [`Alanine`, `Glycine`, `Cysteine`, `Pyruvate`, `Tryptophan`],
+            correct: `A`,
+            explanation: `Alanine is the major gluconeogenic amino acid transported from muscle to liver.`
+        },
+        {
+            q: `Which amino acid is involved in producing glutathione, an important antioxidant?`,
+            options: [`Glutamine`, `Glutamate`, `Proline`, `Ornithine`, `Arginine`],
+            correct: `B`,
+            explanation: `Glutathione is synthesized from glutamate, cysteine and glycine.`
+        },
+        {
+            q: `A protein's activity is altered when a particular serine side chain is phosphorylated. Which of the following amino acid substitutions at this position could lead to a permanent alteration in normal enzyme activity?`,
+            options: [`Serine to Glutamic acid`, `Serine to Threonine`, `Serine to Tyrosine`, `Serine to Lysine`, `Serine to Leucine`],
+            correct: `A`,
+            explanation: `Glutamic acid mimics the negative charge of a phosphate group, potentially causing constitutive activation.`
+        },
+        {
+            q: `One of the main sources of non-volatile acid in the body is sulfuric acid generated from the sulfur-containing compounds in ingested food or from the metabolism of sulfur-containing amino acids. Which of the following amino acids would lead to sulfuric acid formation?`,
+            options: [`Cysteine and isoleucine`, `Cysteine and alanine`, `Cysteine and methionine`, `Methionine and isoleucine`, `Isoleucine and alanine`],
+            correct: `C`,
+            explanation: `Cysteine and methionine are the sulfur-containing amino acids.`
+        },
+        {
+            q: `What would be the most likely composition of amino acids that form a portion of a transmembrane protein located within the plasma membrane?`,
+            options: [`Acidic`, `Basic`, `Hydrophobic`, `Glycosylated`, `Acetylated`],
+            correct: `C`,
+            explanation: `Transmembrane segments are composed predominantly of hydrophobic amino acids.`
+        },
+        {
+            q: `Five isoenzymic forms of lactate dehydrogenase from human blood serum were isolated and their properties studied. What property indicates that the isoenzymic forms were isolated from the same tissue?`,
+            options: [`Same physicochemical properties`, `Catalyzation of the same reaction`, `The same electrophoretic mobility`, `Tissue localisation`, `Same molecular weight`],
+            correct: `B`,
+            explanation: `Isoenzymes catalyze the same reaction.`
+        },
+        {
+            q: `Which one of the following can influence the charge of amino acid residues in the active site of an enzyme?`,
+            options: [`Competitive inhibitor`, `Excess substrate`, `pH of medium`, `Temperature`, `Atmospheric pressure`],
+            correct: `C`,
+            explanation: `The ionization state of amino acid side chains depends on the pH.`
+        },
+        {
+            q: `Regulation of enzyme activity is the basis for feedback inhibition in enzyme catalysis. Which one of the following represents the most common type of regulation?`,
+            options: [`Covalent modification`, `Allosteric regulation`, `Proteolysis`, `Carboxylation`, `Hydroxylation`],
+            correct: `B`,
+            explanation: `Allosteric regulation is the most common mechanism of feedback inhibition.`
+        },
+        {
+            q: `Which of these is an example of the secondary structure of a protein?`,
+            options: [`Peptide bonding between amino acids`, `Hydrophobic interactions`, `Hydrogen bonding between R groups`, `Disulphide bonds between cysteine residues`, `Hydrogen bonding between an amine and carbonyl group`],
+            correct: `E`,
+            explanation: `Secondary structure is stabilized by hydrogen bonds between the carbonyl oxygen and amide hydrogen of the peptide backbone.`
+        },
+        {
+            q: `Which level of protein structure is determined only by hydrogen bonds?`,
+            options: [`Primary`, `Tertiary`, `Secondary`, `Quaternary`, `Ovoidal`],
+            correct: `C`,
+            explanation: `Secondary structure is determined exclusively by hydrogen bonds between backbone atoms.`
+        },
+        {
+            q: `Which globin chains are affected in **glycosylated hemoglobin**?`,
+            options: [`γ-globin chains`, `α-globin chains`, `β-globin chains`, `δ-globin chains`, `Both γ- and α-globin chains`],
+            correct: `C`,
+            explanation: `Glycosylated hemoglobin (HbA1c) is formed by glycation of the β-globin chains.`
+        },
+        {
+            q: `Patients homozygous for **hemoglobin C** have a condition that arises from:`,
+            options: [`Substitution of lysine by glutamic acid in the β-chain`, `Substitution of glutamic acid by lysine in the β-chain`, `Substitution of valine by glutamic acid in the β-chain`, `Substitution of a polar amino acid by a non-polar one in the β-chain`, `Substitution of one of the α-chains by a β-chain`],
+            correct: `B`,
+            explanation: `Hemoglobin C results from substitution of glutamic acid by lysine at position 6 of the β-chain.`
+        },
+        {
+            q: `Which one of these statements is correct about **thalassemias**?`,
+            options: [`Hereditary hemolytic diseases in which there is an imbalance in the synthesis of globin chains`, `They are polygenic disorders`, `Only α-globin chains are affected`, `They are not in a class of hemoglobinopathies`, `Only γ-chains are affected`],
+            correct: `A`,
+            explanation: `Thalassemias are characterized by reduced or absent synthesis of one or more globin chains.`
+        },
+        {
+            q: `Which two amino acids in collagen usually undergo **post-translational modification**?`,
+            options: [`Lysine and histidine`, `Glycine and alanine`, `Valine and isoleucine`, `Lysine and proline`, `Leucine and glutamic acid`],
+            correct: `D`,
+            explanation: `Proline and lysine residues in collagen are hydroxylated post-translationally.`
+        },
+        {
+            q: `Lack of post-translational modifications of some amino acids in collagen leads to non-cross-linkage of the fibers. Which one of the following refers to the condition that arises?`,
+            options: [`Sickle cell anemia`, `Pernicious anemia`, `Scurvy`, `Phenylketonuria`, `Hemosiderosis`],
+            correct: `C`,
+            explanation: `Scurvy results from vitamin C deficiency, which is required for prolyl and lysyl hydroxylases.`
+        },
+        {
+            q: `Which of the following is responsible for specifying the **three-dimensional shape** of a protein?`,
+            options: [`The peptide bond`, `The amino acid sequence`, `Interaction with other polypeptides`, `Interaction with molecular chaperones`, `Interaction with water molecules`],
+            correct: `B`,
+            explanation: `The primary structure (amino acid sequence) specifies the three-dimensional shape.`
+        },
+        {
+            q: `What is the primary function of albumin in plasma?`,
+            options: [`Blood clotting`, `Transport of lipids`, `Maintaining osmotic pressure`, `Antibody production`, `Transport of carbohydrates`],
+            correct: `C`,
+            explanation: `Albumin is primarily responsible for maintaining oncotic pressure.`
+        },
+        {
+            q: `Which plasma protein is involved in blood clotting?`,
+            options: [`Albumin`, `Globulins`, `Fibrinogen`, `Complement`, `C-reactive protein`],
+            correct: `C`,
+            explanation: `Fibrinogen is the precursor of fibrin, which forms blood clots.`
+        },
+        {
+            q: `Which plasma protein is produced primarily by the liver?`,
+            options: [`Immunoglobulins`, `Fibrinogen`, `Albumin`, `Complement`, `Thrombin`],
+            correct: `C`,
+            explanation: `Albumin is synthesized almost exclusively by the liver.`
+        },
+        {
+            q: `What are globulins primarily responsible for?`,
+            options: [`Transporting nutrients`, `Blood clotting`, `Immune response`, `Maintaining blood volume`, `Maintaining oncotic pressure`],
+            correct: `C`,
+            explanation: `Globulins include immunoglobulins and are primarily responsible for immune defense.`
+        },
+        {
+            q: `Sickle cell anemia is caused by a mutation in the gene that codes for:`,
+            options: [`Myoglobin`, `Hemoglobin`, `Red blood cells`, `Albumin`, `Globulins`],
+            correct: `B`,
+            explanation: `Sickle cell anemia is caused by a point mutation in the β-globin gene.`
+        },
+        {
+            q: `Which of the following is a key difference between hemoglobin and myoglobin in terms of oxygen binding?`,
+            options: [`Hemoglobin has a higher affinity for oxygen than myoglobin.`, `Myoglobin has a higher affinity for oxygen than hemoglobin.`, `They have the same affinity for oxygen.`, `They both bind oxygen cooperatively.`, `They bind oxygen non-cooperatively.`],
+            correct: `B`,
+            explanation: `Myoglobin has a higher oxygen affinity than hemoglobin.`
+        },
+        {
+            q: `Which of the following best describes the primary function of hemoglobin?`,
+            options: [`To store oxygen in muscle tissues`, `To transport oxygen from the lungs to the body's tissues`, `To break down red blood cells`, `To filter waste products from the blood`, `To tightly bind carbon monoxide`],
+            correct: `B`,
+            explanation: `Hemoglobin transports oxygen from the lungs to tissues.`
+        },
+        {
+            q: `Which of the following is the general formula of carbohydrates?`,
+            options: [`(C₄H₂O)ₙ`, `(C₆H₂O)ₙ`, `(CH₂O)ₙ`, `(C₂H₂O)ₙ⁻¹`, `(CH₂O)ₙ`],
+            correct: `C`,
+            explanation: `The general formula for simple carbohydrates is (CH₂O)ₙ.`
+        },
+        {
+            q: `Which of the following is the simplest carbohydrate?`,
+            options: [`Ribose`, `Glucose`, `Glyceraldehyde`, `Galactose`, `Xylulose`],
+            correct: `C`,
+            explanation: `Glyceraldehyde is a triose and the simplest carbohydrate (aldose).`
+        },
+        {
+            q: `Which of the following statements best describes isoenzymes?`,
+            options: [`They are catalytically active proteolytic degradation products of certain enzymes.`, `They are catalytically distinct enzymes of identical function.`, `They are enzymes that catalyse the same reaction and are present in more than one molecular form within the same species.`, `They are enzymes of identical function that are isolated from different species.`, `They are conformational isomers of multi-subunit regulatory proteins.`],
+            correct: `C`,
+            explanation: `Isoenzymes are multiple molecular forms of an enzyme that catalyze the same reaction.`
+        },
+        {
+            q: `________ is due to the oxidation of the heme component to the **ferric state**.`,
+            options: [`Myoglobin`, `Metmyoglobin`, `Hemoglobin C`, `Hemoglobin F`, `Hemoglobin SC`],
+            correct: `B`,
+            explanation: `Metmyoglobin is myoglobin with iron oxidized to the ferric state.`
+        },
+        {
+            q: `NADH-cytochrome b5 reductase, an enzyme present in red blood cells, helps to correct the occasional oxidation of the hemoglobin iron. Why are newborns particularly susceptible to methemoglobin-producing compounds?`,
+            options: [`Newborns lack the enzyme.`, `The capacity of the enzyme is lower.`, `Their hemoglobin lacks the α-globin chain.`, `They have only γ-globin chains.`, `The enzyme at this stage has various mutations.`],
+            correct: `B`,
+            explanation: `Newborns have reduced activity of NADH-cytochrome b5 reductase.`
+        }
+    ];
+
+    /* =====================================================================
+       SECTION B — 5 Descriptive / Scenario Questions (Paraphrased Explanations)
+       ===================================================================== */
+    const sectionB = [
+        {
+            q: `1. In the process of developing drugs, a company by the name of **Lenis** discovered a new drug named **Rinox**, which selectively cleaves covalent bonds between **two sulfur atoms** of **non-adjacent amino** acids in a polypeptide chain of several kilodaltons.`,
+            subquestions: [
+                {
+                    q: `i) Which level of protein structure in affected molecules would be most directly affected by the drug?`,
+                    marks: `0.5 mark`,
+                    answer: `<h4>Answer</h4><p><strong>Tertiary structure.</strong></p>`
+                },
+                {
+                    q: `ii) Explain why this level is affected.`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p>The 3D shape of a tertiary structure is largely held together by disulfide bridges (S-S bonds) between distant cysteine residues. If the drug breaks these specific bonds, the protein loses its structural integrity and unfolds.</p>`
+                },
+                {
+                    q: `iii) Describe, with the help of diagrams, the other levels of protein structure.`,
+                    marks: `3 marks`,
+                    answer: `<h4>Explanation</h4>
+                    <ul>
+                        <li><strong>Primary:</strong> The specific order of amino acids connected by peptide bonds.</li>
+                        <li><strong>Secondary:</strong> Local 3D arrangements like alpha-helices and beta-sheets, stabilized by hydrogen bonds.</li>
+                        <li><strong>Tertiary:</strong> The complete 3D folding of a single polypeptide chain, maintained by various side-chain interactions.</li>
+                        <li><strong>Quaternary:</strong> The clustering of two or more separate polypeptide chains to form a final, functional protein complex.</li>
+                    </ul>
+                    <img src="quiz-image/protein-structure.JPG" alt="Induced Fit Model" style="max-width: 100%; height: auto; margin-top: 10px; border-radius: 8px;">
+                    `
+                },
+                {
+                    q: `iv) Which forces or interactions maintain the levels of protein structures? Note: For each level, indicate the force/interaction.`,
+                    marks: `2 marks`,
+                    answer: `<h4>Explanation</h4>
+                    <ul>
+                        <li><strong>Primary:</strong> Covalent peptide bonds.</li>
+                        <li><strong>Secondary:</strong> Hydrogen bonds along the polypeptide backbone.</li>
+                        <li><strong>Tertiary:</strong> A mix of disulfide bonds, hydrophobic effects, hydrogen bonds, and ionic interactions.</li>
+                        <li><strong>Quaternary:</strong> Weak, non-covalent forces (like hydrogen and ionic bonds) holding the distinct subunits together.</li>
+                    </ul>`
+                },
+                {
+                    q: `v) Which information is responsible for specifying the three-dimensional structure of a protein?`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p>The primary structure—specifically the exact sequence of amino acids—contains all the necessary information to direct the protein's final 3D folding.</p>`
+                },
+                {
+                    q: `vi) Name the amino acid that is capable of forming disulfide bonds between peptide chains.`,
+                    marks: `0.5 mark`,
+                    answer: `<h4>Explanation</h4><p><strong>Cysteine.</strong></p>`
+                }
+            ]
+        },
+        {
+            q: `2. Beta cells of the pancreas synthesize insulin as a prohormone. Proinsulin is a single polypeptide chain with 86 amino acids. Biologically active insulin (2 chains) is formed by removal of the central portion of proinsulin before release.
+            <img src="quiz-image/INSULIN.JPEG" alt="Hemoglobin Electrophoresis Results" style="max-width: 100%; height: auto; border: 1px solid #ccc; border-radius: 8px;">`,
+            subquestions: [
+                {
+                    q: `i. Why does the pancreas produce insulin as a prohormone?`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p>Making it as an inactive prohormone prevents the insulin from acting prematurely inside the pancreatic cells. It ensures the hormone is only activated and released when the body actually needs it.</p>`
+                },
+                {
+                    q: `ii. How is the prohormone converted to an active hormone?`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p>Specific enzymes act as molecular scissors to cut out the middle section of proinsulin. This leaves behind the active A and B chains, which remain connected by disulfide bonds.</p>`
+                },
+                {
+                    q: `iii. What happens to the connecting polypeptide indicated in the figure?`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p>This connecting piece, called the **C-peptide**, is snipped out and broken down. Doctors can measure C-peptide levels in the blood to see how much insulin the patient's body is naturally making.</p>`
+                },
+                {
+                    q: `iv. What is the general term for enzymes that cut at the sites indicated by arrows?`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p>They are known as **proteases** (or proteolytic enzymes).</p>`
+                },
+                {
+                    q: `v. Classify, using the main amino acid classification, the amino acid responsible for producing the S-S linkages in the figure.`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p>The amino acid is **cysteine**, which is classified as a sulfur-containing amino acid.</p>`
+                },
+                {
+                    q: `vi. Explain the fact that species variation in insulin is restricted to positions 8, 9, 10 in the A chain and position 30 in the B chain.`,
+                    marks: `2 marks`,
+                    answer: `<h4>Explanation</h4><p>These specific spots are on the outside of the insulin molecule and do not participate in binding to the insulin receptor. Therefore, nature can tolerate changes here without breaking the hormone's function, whereas the core and receptor-binding areas must remain identical.</p>`
+                },
+                {
+                    q: `vii. Sequence homology is the term used to show that human insulin is similar to porcine insulin. Can porcine insulin then be used in diabetic human beings? Justify your answer.`,
+                    marks: `2 marks`,
+                    answer: `<h4>Explanation</h4><p><strong>Yes.</strong> Pig (porcine) insulin is almost identical to human insulin, differing by just one amino acid. Because they are so structurally similar, pig insulin can successfully activate human insulin receptors and lower blood sugar levels.</p>`
+                },
+                {
+                    q: `viii. Write the full name of a peptide formed by the carboxyl group of glycine with the amino group of alanine, and then the carboxyl group of alanine with the amino group of valine.`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p><strong>Glycyl-alanyl-valine</strong> (Gly-Ala-Val).</p>`
+                }
+            ]
+        },
+        {
+            q: `3. Rates of enzymatic reactions are influenced by a variety of factors, such as concentration of substrates, products, inhibitors, temperature and pH levels. Study of these parameters is important because it provides a great deal of information on the nature of a particular enzyme and the biochemical pathways involved.
+            <img src="quiz-image/ENZYMES.JPEG" alt="Hemoglobin Electrophoresis Results" style="max-width: 100%; height: auto; border: 1px solid #ccc; border-radius: 8px;">`,
+            subquestions: [
+                {
+                    q: `i. Explain the First-order kinetics portion of the graph.`,
+                    marks: `0.5 mark`,
+                    answer: `<h4>Explanation</h4><p>In this early phase, substrate levels are low. Because there is plenty of empty enzyme available, the speed of the reaction increases in direct proportion to how much substrate you add.</p>`
+                },
+                {
+                    q: `ii. Explain the Mixed-order kinetics portion of the graph.`,
+                    marks: `0.5 mark`,
+                    answer: `<h4>Explanation</h4><p>Here, substrate levels are moderate. About half the enzymes are busy working, so adding more substrate still speeds up the reaction, but not as dramatically as before. The curve starts to bend.</p>`
+                },
+                {
+                    q: `iii. Explain the Zero-order kinetics portion of the graph.`,
+                    marks: `0.5 mark`,
+                    answer: `<h4>Explanation</h4><p>The enzyme is completely saturated—every single active site is occupied. Adding more substrate won't speed things up because the enzymes are already working as fast as they possibly can (reaching Vmax).</p>`
+                },
+                {
+                    q: `iv. Define Km. How does it relate to the affinity of the enzyme for the substrate? How is Km affected by the presence of an inhibitor?`,
+                    marks: `3 marks`,
+                    answer: `<h4>Explanation</h4><p><strong>Km</strong> is the amount of substrate needed to make the enzyme work at half its maximum speed (Vmax/2).<br><br><strong>Affinity:</strong> They are inversely related. A small Km means the enzyme grabs the substrate tightly (high affinity). A large Km means weak binding (low affinity).<br><br><strong>Inhibitors:</strong> A competitive inhibitor increases the Km (makes the enzyme look like it has lower affinity) because you need more substrate to outcompete the inhibitor.</p>`
+                },
+                {
+                    q: `v. What is Vmax? Does it get affected in the presence of an inhibitor? If so, explain how.`,
+                    marks: `1.5 marks`,
+                    answer: `<h4>Explanation</h4><p><strong>Vmax</strong> is the absolute top speed the enzyme can reach when flooded with substrate.<br><br><strong>Inhibitor effect:</strong> Competitive inhibitors do not change Vmax (if you add enough substrate, you can still reach top speed). However, non-competitive inhibitors physically damage or block some enzymes permanently, meaning the overall top speed (Vmax) drops.</p>`
+                },
+                {
+                    q: `vi. With the help of some diagrams, explain the induced-fit model in enzyme catalysis.`,
+                    marks: `2 marks`,
+                    answer: `<h4>Explanation</h4><p>Unlike the rigid "lock and key" idea, this model suggests the enzyme's active site is somewhat flexible. When the substrate approaches, it forces the enzyme to change its shape slightly to wrap perfectly around the substrate, ensuring a tight fit for the chemical reaction to occur.</p> 
+                    <img src="quiz-image/enzyme-model.JPEG" alt="Hemoglobin Electrophoresis Results" style="max-width: 100%; height: auto; border: 1px solid #ccc; border-radius: 8px;">`
+                }
+            ]
+        },
+        {
+            q: `4. A 15-year-old African-American female presents to the emergency room with complaints of bilateral thigh and hip pain. The pain has been present for 1 day and is steadily increasing in severity. Painkillers have not relieved her symptoms. She denies any recent trauma or excessive exercise. The doctor requested that the patient undergo a test that revealed results as shown below. (Figure: Picture of Hemoglobin Electrophoresis results showing bands for Sickle cell trait AS, Sickle cell anemia SS, Normal AA).
+            <img src="quiz-image/hb.JPEG" alt="Hemoglobin Electrophoresis Results" style="max-width: 100%; height: auto; border: 1px solid #ccc; border-radius: 8px;">`,
+            subquestions: [
+                {
+                    q: `i. Name the laboratory technique that gave the results in the figure above.`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p><strong>Hemoglobin Electrophoresis.</strong> It works by using an electrical field to separate different types of hemoglobin based on their differing electrical charges.</p>`
+                },
+                {
+                    q: `ii. What is the molecular basis of this condition?`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p>A tiny genetic typo (point mutation) in the beta-globin gene causes a switch: **glutamic acid is swapped for valine** at the 6th position. This creates the abnormal Hemoglobin S.</p>`
+                },
+                {
+                    q: `iii. Which structure of the protein is affected in this condition?`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p>The <strong>Primary structure</strong>, because the actual sequence of amino acids has been altered.</p>`
+                },
+                {
+                    q: `iv. Is this condition genetic? If so, explain.`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p><strong>Yes.</strong> It is inherited in an autosomal recessive pattern. A person must receive two copies of the mutated gene (one from each parent) to actually develop sickle cell disease.</p>`
+                },
+                {
+                    q: `v. How does this condition lead to anaemia?`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p>When oxygen levels are low, the abnormal HbS molecules clump together. This distorts the red blood cells into stiff, sickle shapes. The spleen quickly recognizes these misshapen cells as damaged and destroys them, leading to a shortage of red blood cells (anaemia).</p>`
+                },
+                {
+                    q: `vi. Name a protein that is released from damaged muscles in severe crush injuries.`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p><strong>Myoglobin.</strong></p>`
+                },
+                {
+                    q: `vii. Briefly explain the process of carbon monoxide poisoning.`,
+                    marks: `2 marks`,
+                    answer: `<h4>Explanation</h4><p>Carbon monoxide is a dangerous gas because it binds to hemoglobin roughly **200 to 250 times more strongly** than oxygen does. This hogs all the seats meant for oxygen (forming carboxyhemoglobin). Even worse, it changes the shape of the remaining hemoglobin so it refuses to release its oxygen to the body's tissues, causing severe oxygen starvation.</p>`
+                }
+            ]
+        },
+        {
+            q: `5. Some of the methods of protein estimation in a blood sample include Biuret, Lowry's method, radioimmunoassay (RIA), and enzyme-linked immunosorbent assay (ELISA). Although all these methods aim to estimate the concentration of total protein in a blood sample, they have different underlying principles.`,
+            subquestions: [
+                {
+                    q: `i. Which of these method(s) is/are classified as colorimetric?`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p>The <strong>Biuret method</strong> and <strong>Lowry's method</strong>.</p>`
+                },
+                {
+                    q: `ii. What is the principle behind colorimetric methods?`,
+                    marks: `3 marks`,
+                    answer: `<h4>Explanation</h4><p>These tests add special chemicals that react with the protein to create a colored solution. The darker or more intense the color, the more protein is present. This color intensity is measured precisely using a spectrophotometer, following the **Beer-Lambert law**.</p>`
+                },
+                {
+                    q: `iii. Name any two amino acids whose properties are used in the determination of proteins spectrophotometrically.`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p><strong>Tryptophan</strong> and <strong>Tyrosine</strong>.</p>`
+                },
+                {
+                    q: `iv. Explain the properties of these amino acids in (iii).`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p>Both of these amino acids have aromatic ring structures that naturally absorb ultraviolet light very well, specifically at a wavelength of 280 nm. By shining UV light through a sample, we can measure how much is absorbed to figure out the protein concentration.</p>`
+                },
+                {
+                    q: `v. Several factors affect the nature of a protein. One of them is temperature. State how temperature affects protein structure and state the level of structure that is affected.`,
+                    marks: `2 marks`,
+                    answer: `<h4>Explanation</h4><p>Excessive heat causes the protein to lose its shape (denature) by breaking the weak bonds holding it together (hydrogen, ionic, and hydrophobic bonds). This destroys the **secondary, tertiary, and quaternary structures**. However, the **primary structure** remains intact because heat does not break the strong covalent peptide bonds.</p>`
+                }
+            ]
+        }
+    ];
+
+    /* =====================================================================
+       RENDERING FUNCTIONS
+       ===================================================================== */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        let html = '';
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            html += '<div class="question" id="q-' + qid + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span> ' + q.q + '</p>';
+            html += '<div class="options">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                html += '<label><input type="radio" name="' + qid + '" value="' + L + '"> <strong>' + L + ')</strong> ' + opt + '</label>';
+            });
+            html += '</div>';
+            html += '<div class="question-feedback" id="fb-' + qid + '"></div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-A').textContent = sectionA.length;
+    }
+
+    function submitSectionA() {
+        let score = 0;
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            const radios = document.getElementsByName(qid);
+            let selected = null;
+            for (let r = 0; r < radios.length; r++) {
+                if (radios[r].checked) { selected = radios[r]; break; }
+            }
+            const correct = q.correct.toUpperCase();
+            if (selected && selected.value === correct) score++;
+
+            let html = '<div class="answer-block"><div class="answer-list">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                let cls = 'answer-item';
+                if (L === correct) cls += ' answer-correct';
+                if (selected && selected.value === L) {
+                    cls += ' user-choice';
+                    if (L !== correct) cls += ' answer-wrong';
+                }
+                const mark = (selected && selected.value === L) ? ' ◀ your answer' : '';
+                html += '<div class="' + cls + '">' + L + ') ' + opt + mark + '</div>';
+            });
+            html += '</div>';
+
+            const correctIdx = correct.charCodeAt(0) - 65;
+            const correctText = (correctIdx >= 0 && correctIdx < q.options.length) ? q.options[correctIdx] : '';
+
+            if (!selected) {
+                html += '<div class="explanation wrong">No answer selected. Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br>' + q.explanation + '</div>';
+            } else if (selected.value === correct) {
+                html += '<div class="explanation">✅ <strong>Correct.</strong><br>' + q.explanation + '</div>';
+            } else {
+                html += '<div class="explanation wrong">❌ <strong>Incorrect.</strong> Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br>' + q.explanation + '</div>';
+            }
+
+            const fb = document.getElementById('fb-' + qid);
+            if (fb) fb.innerHTML = html;
+        });
+
+        const total = sectionA.length;
+        const pct = Math.round((score / total) * 100);
+        const box = document.getElementById('result-A');
+        box.style.display = 'block';
+        document.getElementById('score-A').innerText = score + ' / ' + total + '  (' + pct + '%)';
+
+        document.querySelectorAll('#panel-A input[type="radio"]').forEach(r => r.disabled = true);
+    }
+
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        let html = '';
+        sectionB.forEach((caseItem, i) => {
+            const caseId = 'B-case' + (i + 1);
+            html += '<div class="question" id="q-' + caseId + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span></p>';
+            html += '<div class="case-block">' + caseItem.q + '</div>';
+            caseItem.subquestions.forEach((sub, j) => {
+                const subId = caseId + '-sub' + (j + 1);
+                html += '<div class="subq">';
+                html += '<div class="subq-text">' + sub.q + ' <span class="subq-marks">(' + sub.marks + ')</span></div>';
+                html += '<button type="button" class="btn btn-sm" onclick="toggleAnswer(\'' + subId + '\')"><i class="fas fa-eye"></i> Show Model Answer</button>';
+                html += '<div class="essay-answer" id="ans-' + subId + '">' + sub.answer + '</div>';
+                html += '</div>';
+            });
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-B').textContent = sectionB.length;
+    }
+
+    function toggleAnswer(qid) {
+        const el = document.getElementById('ans-' + qid);
+        if (el) el.classList.toggle('show');
+    }
+
+    /* ─── INIT ─── */
+    renderSectionA();
+    renderSectionB();
+
+    /* ─── TAB SWITCHING ─── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.dataset.target;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + target).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+    </script>
+
+</body>
+</html>

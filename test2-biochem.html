@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Biochemistry Test 2 – Interactive Exam (Dr Owen)</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.2rem; }
+        .case-block {
+            background: #f8fdfc; border-left: 4px solid var(--accent);
+            padding: 0.8rem 1rem; margin: 0.8rem 0; border-radius: 0 8px 8px 0;
+            font-size: 0.93rem; line-height: 1.6;
+        }
+        .subq {
+            background: #ffffff; border-radius: 10px;
+            padding: 0.9rem 1rem 0.2rem 1rem; margin-top: 0.8rem;
+            border: 1px solid #dde8e8;
+        }
+        .subq .subq-text { font-weight: 500; font-size: 0.93rem; margin-bottom: 0.3rem; }
+        .subq .subq-marks { font-size: 0.75rem; color: #6b8a8a; font-weight: 600; }
+        .chem-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.9rem; }
+        .chem-table th, .chem-table td { border: 1px solid #b8dbd6; padding: 6px; text-align: left; }
+        .chem-table th { background: #e0f0ee; }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-flask"></i>
+                <h1>2026 Biochemistry Test 2 – Interactive Exam</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs (30)</button>
+                <button class="tab-btn" data-target="B">📝 Section B – Descriptive (3)</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Choose the best answer. Select an option for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-book-open"></i> Section B – Descriptive / Scenario Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Click <strong>Show Model Answer</strong> for each part to view the concise explanations.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       SECTION A — 30 MCQs (2026 Biochemistry Test 2 – Dr Owen Marking Key)
+       ===================================================================== */
+    const sectionA = [
+        {
+            q: `A newly diagnosed patient with diabetes avoided table sugar because he knew he had diabetes, but he continued to consume fruits, fruit drinks, milk, honey, and vegetables, with the result being poor diabetic control. The diet the patient was following contained carbohydrates primarily in which form?`,
+            options: [`Sucrose`, `Glucose`, `Fructose`, `Lactose`, `Xylulose`],
+            correct: `C`,
+            explanation: `Fruits, fruit juices, honey, and many vegetables are rich in fructose. Fructose does not require insulin for cellular uptake and is metabolized differently, but excessive intake can still worsen glycemic control in diabetics.`
+        },
+        {
+            q: `A 30-year-old patient gave a history of severe diarrhoea after developing viral gastroenteritis. Now, whenever she drinks milk, she experiences nausea, abdominal pain, and flatulence. She never had this happen before after drinking milk. Which one of the following would be the best advice for this patient?`,
+            options: [
+                `She should never consume milk products again.`,
+                `Her children will have lactose deficiency at birth.`,
+                `Her ability to drink milk should return in a few days.`,
+                `She has developed viral gastroenteritis again and should receive antibiotics.`,
+                `The cause of the symptoms is a defect in the colon.`
+            ],
+            correct: `C`,
+            explanation: `The viral gastroenteritis likely caused transient damage to the intestinal brush border, leading to secondary (acquired) lactase deficiency. This is usually temporary, and lactase activity typically returns to normal once the intestinal lining heals in a few days to weeks.`
+        },
+        {
+            q: `A runner wanted to "carb load" just before a race, and she wanted to pick something to eat that has a high glycaemic index. Which one of the following foods should the runner pick?`,
+            options: [`Ice cream`, `Malted milk balls`, `Oatmeal cookies`, `Spaghetti`, `Potato chips`],
+            correct: `B`,
+            explanation: `Malted milk balls are highly processed and contain simple sugars, giving them a very high glycemic index. They are rapidly digested and absorbed, causing a fast spike in blood glucose, which is desired for immediate energy before a race.`
+        },
+        {
+            q: `Viruses cause many human infections, such as hepatitis, encephalitis, and the common cold. Which one of the following is a common trait of all these viruses?`,
+            options: [
+                `They are small, circular DNA molecules that enter bacteria and replicate outside the host genome.`,
+                `Upon infecting eukaryotic cells, they are called phages.`,
+                `All the common cold viruses contain both DNA and RNA genomes.`,
+                `In order to reproduce, they must use the infected cell's DNA, RNA, and protein-synthesising machinery.`,
+                `Upon becoming infectious, they are called plasmids.`
+            ],
+            correct: `D`,
+            explanation: `Viruses are obligate intracellular parasites. They lack the machinery to replicate on their own and must hijack the host cell's DNA, RNA, and protein synthesis machinery to reproduce.`
+        },
+        {
+            q: `When comparing amylose to glycogen:`,
+            options: [
+                `Only amylose contains hydrogen bonds.`,
+                `Only glycogen contains a reducing end.`,
+                `Only amylose contains 1,4 glycosidic bonds.`,
+                `Only glycogen contains 1,6 glycosidic bonds.`,
+                `Only amylose contains 1,3 glycosidic bonds.`
+            ],
+            correct: `D`,
+            explanation: `Glycogen is a highly branched polysaccharide that contains both α-1,4 and α-1,6 glycosidic bonds at its branch points. Amylose is unbranched and contains only α-1,4 bonds.`
+        },
+        {
+            q: `Gout is caused by the deposition of urate crystals in the joints and kidneys. Purines are metabolised to uric acid, whereas pyrimidines, when metabolised, do not generate uric acid. Which one of the following should be restricted in the diet of a patient with gout?`,
+            options: [`Cytosine`, `Guanine`, `Thymine`, `Uracil`, `Deoxyribose`],
+            correct: `B`,
+            explanation: `Guanine is a purine base. Purines are metabolized into uric acid, which exacerbates gout. Cytosine, thymine, and uracil are pyrimidines.`
+        },
+        {
+            q: `Which property differs between amylopectin and cellulose?`,
+            options: [
+                `The monosaccharide components`,
+                `The orientation of the glycosidic bonds`,
+                `The degree of branching`,
+                `The carbons linked by the glycosidic bonds`,
+                `The carbons linked by the peptide bonds`
+            ],
+            correct: `B`,
+            explanation: `Both amylopectin and cellulose are polymers of glucose. However, amylopectin has α-1,4 glycosidic bonds (and α-1,6 branches), while cellulose has β-1,4 glycosidic bonds. The orientation of these bonds (alpha vs beta) is the key difference.`
+        },
+        {
+            q: `Some chemotherapeutic drugs alter the ability of DNA polymerase to replicate DNA faithfully. For the DNA sequence 5'-ATCGATCGATCGATCG-3', which one of the following represents the sequence and polarity of the complementary strand?`,
+            options: [
+                `5'-ATCTATCGATCGATCG-3'`,
+                `3'-ATCGATCGATCGATCG-5'`,
+                `5'-CGAUCGAUCAUCGAU-3'`,
+                `5'-CGATCGATCGATCGAT-3'`,
+                `3'-CGATCGATCGATCGAT-5'`
+            ],
+            correct: `E`,
+            explanation: `DNA strands are antiparallel. The complementary base pairs for ATCG are TAGC. The sequence 5'-ATCGATCGATCGATCG-3' pairs with 3'-TAGCTAGCTAGCTAGC-5'. However, reading the complementary strand from 5' to 3', it is 5'-CGATCGATCGATCGAT-3'. Therefore, the 3' to 5' direction is 3'-CGATCGATCGATCGAT-5'.`
+        },
+        {
+            q: `Understanding the structure of DNA and the process of replication enabled various drugs to be developed that interfere with DNA replication. In DNA, the bond between the deoxyribose sugar and the phosphate is best described by which one of the following?`,
+            options: [`A polar bond`, `An ionic bond`, `A hydrogen bond`, `A covalent bond`, `A van der Waals bond`],
+            correct: `D`,
+            explanation: `The bond between the deoxyribose sugar and the phosphate group is a phosphodiester bond, which is a type of strong covalent bond.`
+        },
+        {
+            q: `Certain drugs can intercalate between DNA bases and alter the backbone of a DNA strand, which is composed of which of the following?`,
+            options: [`Phosphates and sugars`, `Bases and phosphates`, `Nucleotides and sugars`, `Phosphates and nucleosides`, `Sugars and bases`],
+            correct: `A`,
+            explanation: `The sugar-phosphate backbone of DNA is composed of alternating deoxyribose sugars and phosphate groups. The bases project inward from this backbone.`
+        },
+        {
+            q: `Which of the following is correct about dietary fibre?`,
+            options: [
+                `It is digested in a way similar to that of dietary carbohydrate.`,
+                `It enhances triglyceride formation in the liver.`,
+                `It is found primarily in animal products.`,
+                `It enhances the rate at which chyme moves through the intestine.`,
+                `It tends to decrease stool bulk.`
+            ],
+            correct: `D`,
+            explanation: `Dietary fibre adds bulk to the stool and helps stimulate peristalsis, increasing the rate at which chyme moves through the intestine (reducing constipation). Humans cannot digest fibre.`
+        },
+        {
+            q: `Which of the following statements is false?`,
+            options: [
+                `Saturated fats should predominate over unsaturated fats in the diet.`,
+                `Dietary cholesterol intake should be less than 300 mg/day.`,
+                `Total fat intake should be 30% or less of total calories.`,
+                `Cholesterol is not an essential nutrient.`,
+                `Arachidonic acid can be synthesised from linoleic acid.`
+            ],
+            correct: `A`,
+            explanation: `This statement is false. Health guidelines recommend that unsaturated fats (especially polyunsaturated and monounsaturated) should predominate over saturated fats in the diet to reduce the risk of cardiovascular disease.`
+        },
+        {
+            q: `When comparing cellulose to chitin:`,
+            options: [
+                `Only chitin contains a monosaccharide derivative.`,
+                `Only chitin can be hydrolysed to produce glucose.`,
+                `Only cellulose can be negatively charged.`,
+                `Only cellulose contains peptide crosslinks.`,
+                `Only cellulose can be positively charged.`
+            ],
+            correct: `A`,
+            explanation: `Cellulose is a polymer of pure glucose. Chitin is a polymer of N-acetylglucosamine, which is a derivative of glucose. Therefore, only chitin contains a monosaccharide derivative.`
+        },
+        {
+            q: `Of the following hormones, which one is responsible for lowering blood glucose levels by promoting glucose uptake into the cells?`,
+            options: [`Insulin`, `Glucagon`, `Cortisol`, `Epinephrine`, `Thyroxine`],
+            correct: `A`,
+            explanation: `Insulin is the primary anabolic hormone that lowers blood glucose. It promotes the uptake of glucose into muscle and adipose tissue (via GLUT4 translocation).`
+        },
+        {
+            q: `Which of the following statements best describes the structure of glycogen?`,
+            options: [
+                `Polymer of glucose and galactose.`,
+                `Residues in straight chains are less than the branched residues.`,
+                `Branch points contain α-1,4 glycosidic linkages.`,
+                `Residues of monosaccharides alternate between D- and L-glucose.`,
+                `There is formation of a hemiacetal when new glucose molecules are added to the C1 aldehyde group.`
+            ],
+            correct: `E`,
+            explanation: `When glucose is added to a growing glycogen chain, the anomeric carbon (C1) of the incoming glucose reacts with a hydroxyl group on the existing chain, forming a glycosidic bond. The C1 aldehyde group of the incoming glucose forms a hemiacetal (or rather, an acetal in the polymer), which is the basis for the reducing/non-reducing ends of the polymer. *Self-correction based on standard biochemistry: Glycogen is a homopolymer of D-glucose, straight chains are more abundant than branch points, branch points are α-1,6, and it consists of D-glucose only. The formation of the glycosidic bond involves the C1 hemiacetal reacting with a hydroxyl group.*`
+        },
+        {
+            q: `Which forces or bonds hold the two strands of DNA together?`,
+            options: [`Ionic bonds`, `Phosphodiester bonds`, `Van der Waals forces`, `Covalent bonds`, `Hydrogen bonds`],
+            correct: `E`,
+            explanation: `The two strands of the DNA double helix are held together by hydrogen bonds between complementary base pairs (A-T and G-C). Phosphodiester bonds hold the individual nucleotides together within a single strand.`
+        },
+        {
+            q: `Which of the following statements is true about the structure of DNA?`,
+            options: [
+                `It was proposed by Watson and Crick.`,
+                `It is also known as A-DNA.`,
+                `It is composed of polyribonucleotides.`,
+                `The hydrophilic ribonucleotides are on the interior of the structure.`,
+                `The bases are parallel to the superhelix axis.`
+            ],
+            correct: `A`,
+            explanation: `The double-helix structure of DNA was proposed by James Watson and Francis Crick in 1953.`
+        },
+        {
+            q: `Which one of these is a major lipid in adipose tissue?`,
+            options: [`Phospholipids`, `Triacylglycerol`, `Sphingolipid`, `Cholesterol`, `Cerebrosides`],
+            correct: `B`,
+            explanation: `Adipocytes (fat cells) primarily store energy in the form of triacylglycerols (triglycerides).`
+        },
+        {
+            q: `Which of the following molecules is a typical fatty acid?`,
+            options: [
+                `A molecule that has an even number of carbon atoms in a branched chain.`,
+                `An amphipathic dicarboxylic acid with unconjugated double bonds.`,
+                `A molecule that has one cis double bond in a linear carbon chain.`,
+                `A polar hydrocarbon that reacts with NaOH to form a salt.`,
+                `A non-polar hydrocarbon that dissolves in water.`
+            ],
+            correct: `C`,
+            explanation: `Most naturally occurring unsaturated fatty acids have one or more cis double bonds in an unbranched (linear) carbon chain.`
+        },
+        {
+            q: `Which one of these describes thymine?`,
+            options: [`Synthesised in the body`, `Fat-soluble vitamin`, `Water-soluble vitamin`, `Purine base`, `Pyrimidine base`],
+            correct: `E`,
+            explanation: `Thymine is one of the pyrimidine bases found in DNA (along with cytosine). Adenine and guanine are purines.`
+        },
+        {
+            q: `Which property is shared by two polysaccharides, amylopectin and cellulose?`,
+            options: [
+                `Both function mainly in energy storage.`,
+                `Both have coiled shapes.`,
+                `Both are homopolysaccharides.`,
+                `Both have the same molecular weight.`,
+                `Both are soluble in non-polar solvents.`
+            ],
+            correct: `C`,
+            explanation: `Both amylopectin and cellulose are homopolysaccharides because they are made entirely of glucose monomers. (They differ in the type of glycosidic bond: α-1,4 in amylopectin, β-1,4 in cellulose).`
+        },
+        {
+            q: `The facilitative transporter that is most responsible for transporting glucose into cells is which one of the following?`,
+            options: [`GLUT 1`, `GLUT 2`, `GLUT 3`, `GLUT 4`, `GLUT 5`],
+            correct: `D`,
+            explanation: `GLUT4 is the insulin-responsive glucose transporter found primarily in skeletal muscle and adipose tissue. It is responsible for the majority of insulin-stimulated glucose uptake into cells.`
+        },
+        {
+            q: `A patient with alcoholism developed pancreatitis that affected his exocrine pancreatic function. He exhibited discomfort after eating a high-carbohydrate meal. The patient likely had a reduced ability to digest which one of the following?`,
+            options: [`Starch`, `Lactose`, `Fibre`, `Sucrose`, `Maltose`],
+            correct: `A`,
+            explanation: `The pancreas produces pancreatic α-amylase, which is essential for the digestion of dietary starch (a complex carbohydrate) in the small intestine.`
+        },
+        {
+            q: `A man with type 1 diabetes neglects to take his insulin injections while on a weekend vacation. Cells found within which tissue will be most greatly affected by this mistake?`,
+            options: [`Brain`, `Liver`, `Muscle`, `Red blood cells`, `Pancreas`],
+            correct: `C`,
+            explanation: `Skeletal muscle is highly dependent on insulin for glucose uptake (via GLUT4). Without insulin, muscle cells cannot take up glucose efficiently, leading to hyperglycemia and muscle wasting. Brain and RBCs use insulin-independent transporters (GLUT1/GLUT3 and GLUT1, respectively).`
+        },
+        {
+            q: `After digestion of a piece of cake that contains flour, milk, and sucrose as its primary ingredients, the major carbohydrate products that enter the blood are which of the following?`,
+            options: [
+                `Glucose`,
+                `Fructose and galactose`,
+                `Galactose and glucose`,
+                `Fructose and glucose`,
+                `Glucose, galactose and fructose`
+            ],
+            correct: `E`,
+            explanation: `Flour yields glucose (from starch). Milk yields galactose and glucose (from lactose). Sucrose yields fructose and glucose. Therefore, the final monosaccharide products entering the blood are glucose, galactose, and fructose.`
+        },
+        {
+            q: `A patient has a genetic defect that causes intestinal epithelial cells to produce disaccharidase of much lower activity than normal. Compared with a normal person, after eating a bowl of oatmeal and milk sweetened with table sugar, this patient will exhibit higher levels of which of the following?`,
+            options: [
+                `Maltose, sucrose, and lactose in the stool`,
+                `Starch in the stool`,
+                `Galactose and fructose in the blood`,
+                `Glycogen in the muscles`,
+                `Insulin in the blood`
+            ],
+            correct: `A`,
+            explanation: `Oatmeal contains starch (which breaks down to maltose), milk contains lactose, and table sugar is sucrose. A deficiency in disaccharidases (like maltase, sucrase, and lactase) means these disaccharides cannot be cleaved into monosaccharides. They will remain in the gut lumen and be excreted in the stool.`
+        },
+        {
+            q: `The majority of calories in the US diet are derived from carbohydrates, which can contain a variety of glycosidic bonds. Which one of the following carbohydrates contains glucosyl units linked through α-1,6 glycosidic bonds?`,
+            options: [`Amylose`, `Amylopectin`, `Sucrose`, `Lactose`, `Maltose`],
+            correct: `B`,
+            explanation: `Amylopectin is a branched plant starch. The branch points are formed by α-1,6 glycosidic bonds. Amylose is unbranched.`
+        },
+        {
+            q: `A patient has increased her dietary fibre intake in an effort to decrease constipation. She has recently noticed abdominal cramping and bloating, as well as increased flatulence. Which one of the following best explains why this is happening?`,
+            options: [
+                `Human enzymes in the small intestine can convert fibre to H₂, CO₂, and methane.`,
+                `Bacteria in the small intestine can convert fibre to H₂, CO₂, and methane.`,
+                `Viruses in unwashed vegetables convert fibre to H₂, CO₂, and methane.`,
+                `Bacteria in the colon can convert fibre to H₂, CO₂, and methane.`,
+                `Human enzymes in the colon can convert fibre to H₂, CO₂, and methane.`
+            ],
+            correct: `D`,
+            explanation: `Humans cannot digest fibre. However, colonic bacteria ferment the undigested fibre, producing gases such as hydrogen, carbon dioxide, and methane, which cause bloating and flatulence.`
+        },
+        {
+            q: `Which of the following is a characteristic of both triacylglycerols and glycerophospholipids?`,
+            options: [
+                `Both contain carboxyl groups and are amphipathic.`,
+                `Both contain fatty acids and are saponifiable.`,
+                `Both contain glycerol and ether bonds.`,
+                `Both can be negatively charged at cellular pH.`,
+                `Both contain glycerol and peptide bonds.`
+            ],
+            correct: `B`,
+            explanation: `Both triacylglycerols and glycerophospholipids are esters of glycerol and fatty acids. Because they contain ester bonds, both can undergo saponification (alkaline hydrolysis) to yield soaps (salts of fatty acids).`
+        },
+        {
+            q: `If the DNA strand, 5'-GCTATGCATCGTGATCGAATTGCGT-3', serves as a template for the synthesis of RNA, which one of the following choices gives the sequence and polarity of the newly synthesised RNA?`,
+            options: [
+                `5'-ACGGAATTCGATCACGATGCATAGC-3'`,
+                `5'-UGCGGUAAGCUAGGUCACGUAUCG-3'`,
+                `5'-ACGCAAUUCGAUCACGAUGCAUAGC-3'`,
+                `5'-CGAUACGUAGCUUAACGAUGCAUAGC-3'`,
+                `5'-GCUAUGCAUCGUGAUCGAAUUGCGU-3'`
+            ],
+            correct: `C`,
+            explanation: `RNA is synthesized in the 5' to 3' direction, antiparallel to the DNA template. The DNA template is 3'-CGA...-5' (reading backwards from 5'). The complementary RNA will have U instead of T. Matching the template 5'-GCTATGCATCGTGATCGAATTGCGT-3' from right to left (3' to 5'), the RNA is 5'-ACGCAAUUCGAUCACGAUGCAUAGC-3'.`
+        }
+    ];
+
+    /* =====================================================================
+       SECTION B — Descriptive / Scenario Questions (Continued)
+       ===================================================================== */
+    const sectionB = [
+        {
+            q: `1. A 30-year-old patient gives a history to the doctor that she always experiences severe diarrhoea whenever she drinks milk. She experiences nausea, abdominal pain and flatulence. She further reports that she has visited several health facilities for the same problem but to no avail. Which one of the following would be the best advice for this patient?`,
+            subquestions: [
+                {
+                    q: `a) What is the most probable diagnosis?`,
+                    marks: `2 marks`,
+                    answer: `<h4>Answer</h4><p><strong>Lactose intolerance</strong> (primary or acquired lactase deficiency).</p>`
+                },
+                {
+                    q: `b) Mention the cause of the symptoms in this patient.`,
+                    marks: `2 marks`,
+                    answer: `<h4>Explanation</h4><p>The symptoms are caused by a deficiency or reduced activity of the enzyme **lactase** in the small intestinal mucosa. This results in impaired digestion of dietary lactose.</p>`
+                },
+                {
+                    q: `c) Which carbohydrate do you think causes these symptoms in the patient?`,
+                    marks: `1 mark`,
+                    answer: `<h4>Answer</h4><p><strong>Lactose</strong> (milk sugar).</p>`
+                },
+                {
+                    q: `d) Classify the carbohydrate in (c).`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p>It is a **disaccharide**, specifically a **reducing disaccharide**.</p>`
+                },
+                {
+                    q: `e) Which class of enzymes located in the brush border of the intestinal epithelial cells cleaves the carbohydrate in (c)?`,
+                    marks: `1 mark`,
+                    answer: `<h4>Answer</h4><p>**Disaccharidases**, specifically **lactase** (β-galactosidase).</p>`
+                },
+                {
+                    q: `f) Name the two monosaccharides that are produced when the carbohydrate in (c) is split.`,
+                    marks: `1 mark`,
+                    answer: `<h4>Answer</h4><p>1. <strong>Glucose</strong><br>2. <strong>Galactose</strong></p>`
+                },
+                {
+                    q: `g) Explain the biochemical changes in this disorder.`,
+                    marks: `2 marks`,
+                    answer: `<h4>Explanation</h4>
+                    <ol>
+                        <li><strong>Accumulation:</strong> Without lactase, lactose passes undigested into the colon.</li>
+                        <li><strong>Fermentation:</strong> Colonic bacteria ferment the lactose, producing gases (H₂, CO₂, methane) and organic acids.</li>
+                        <li><strong>Osmotic Effect:</strong> The undigested sugars and acids draw water into the bowel, causing osmotic diarrhoea.</li>
+                        <li><strong>Symptoms:</strong> The gas and fluid lead to bloating, cramps, flatulence, and diarrhoea.</li>
+                    </ol>`
+                },
+                {
+                    q: `h) Advice to the patient:`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p>Reduce or avoid lactose-containing foods, switch to lactose-free dairy products, or take oral lactase enzyme supplements before consuming dairy.</p>`
+                }
+            ]
+        },
+        {
+            q: `2. The figure below shows five monosaccharides presented in a particular projection. (Structures i to v are shown).
+            <img src="quiz-image/structure.JPEG" alt="Hemoglobin Electrophoresis Results" style="max-width: 100%; height: auto; border: 1px solid #ccc; border-radius: 8px;">`,
+            subquestions: [
+                {
+                    q: `a) Name the monosaccharides.`,
+                    marks: `2.5 marks`,
+                    answer: `<h4>Answer</h4>
+                    <table class="chem-table">
+                        <tr><th>Label</th><th>Monosaccharide</th><th>Identification</th></tr>
+                        <tr><td>i</td><td>D-glyceraldehyde</td><td>Three-carbon aldose; -OH on the right</td></tr>
+                        <tr><td>ii</td><td>D-glucose</td><td>Six-carbon aldose; -OH pattern R-L-R-R</td></tr>
+                        <tr><td>iii</td><td>D-glucose (as drawn)</td><td>Six-carbon aldose; -OH pattern R-L-R-R</td></tr>
+                        <tr><td>iv</td><td>D-mannose</td><td>Six-carbon aldose; -OH pattern L-L-R-R</td></tr>
+                        <tr><td>v</td><td>D-galactose</td><td>Six-carbon aldose; -OH pattern R-L-L-R</td></tr>
+                    </table>`
+                },
+                {
+                    q: `b) State the projection in which the monosaccharides have been presented.`,
+                    marks: `0.5 mark`,
+                    answer: `<h4>Answer</h4><p><strong>Fischer projection.</strong></p>`
+                },
+                {
+                    q: `c) Why are these monosaccharides designated as 'D'?`,
+                    marks: `0.5 mark`,
+                    answer: `<h4>Explanation</h4><p>They are designated as 'D' because the hydroxyl group (-OH) on the chiral carbon furthest from the carbonyl group is on the **right-hand side** in the Fischer projection.</p>`
+                },
+                {
+                    q: `d) What are stereoisomers?`,
+                    marks: `0.5 mark`,
+                    answer: `<h4>Explanation</h4><p>Stereoisomers are compounds that have the same molecular formula and structural arrangement of atoms but differ in the three-dimensional spatial arrangement of their atoms or groups.</p>`
+                },
+                {
+                    q: `e) How many stereoisomers does a sugar with n asymmetric centres have?`,
+                    marks: `0.5 mark`,
+                    answer: `<h4>Explanation</h4><p>A sugar with <em>n</em> asymmetric (chiral) carbon atoms has a maximum of <strong>2<sup>n</sup></strong> stereoisomers.</p>`
+                },
+                {
+                    q: `f) Which pairs represent epimers?`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p>Epimers are monosaccharides that differ in configuration at only one specific chiral carbon atom.<br><br>
+                    <strong>Pairs:</strong><br>
+                    1. D-glucose (iii) and D-galactose (v) differ at C-4.<br>
+                    2. D-glucose (iii) and D-mannose (iv) differ at C-2.</p>`
+                },
+                {
+                    q: `g) Which name is given to enzymes that interconvert these epimers?`,
+                    marks: `1 mark`,
+                    answer: `<h4>Answer</h4><p><strong>Epimerases</strong> (which belong to the isomerase class of enzymes).</p>`
+                },
+                {
+                    q: `h) Why is fructose classified as a ketoaldose?`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p>Fructose is classified as a **ketohexose** (note: the term 'ketoaldose' is technically contradictory, as a sugar is either an aldose or a ketose). It is a ketohexose because it contains six carbon atoms and a ketone group at carbon 2 in its open-chain form.</p>`
+                },
+                {
+                    q: `i) Attachment of an oligosaccharide to a protein yields a glycoprotein, which can be either O-linked or N-linked. Which three amino acid residues are usually involved in these attachments?`,
+                    marks: `1.5 marks`,
+                    answer: `<h4>Explanation</h4>
+                    <ol>
+                        <li><strong>Serine:</strong> Involved in O-linked glycosylation through its hydroxyl group.</li>
+                        <li><strong>Threonine:</strong> Involved in O-linked glycosylation through its hydroxyl group.</li>
+                        <li><strong>Asparagine:</strong> Involved in N-linked glycosylation through its side-chain amide nitrogen.</li>
+                    </ol>`
+                },
+                {
+                    q: `j) State one of the functions of glycoproteins.`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p><strong>Cell recognition and adhesion:</strong> Membrane glycoproteins function in cell identification, cell adhesion, and immune recognition.</p>`
+                },
+                {
+                    q: `k) Deoxy sugars are derived sugars in which the hydroxyl group of a sugar is replaced by a hydrogen atom. Name an important deoxy sugar inhibitor of glucose metabolism.`,
+                    marks: `0.5 mark`,
+                    answer: `<h4>Answer</h4><p><strong>2-Deoxy-D-glucose.</strong></p>`
+                },
+                {
+                    q: `l) Which sugar alcohol is implicated in cataractogenesis (formation of cataracts) in a condition known as galactosaemia?`,
+                    marks: `0.5 mark`,
+                    answer: `<h4>Answer</h4><p><strong>Galactitol (dulcitol).</strong></p>`
+                }
+            ]
+        },
+        {
+            q: `3. Lipids are not well defined chemically. In general, they are a heterogeneous group of water-insoluble, oily or greasy substances that can be extracted with non-polar solvents (e.g. benzene or ether), but not with polar solvents. Because of their insolubility in aqueous solutions, body lipids are mostly found in isolated compartments. For example, droplets of triacylglycerols are present in adipocytes, and some lipids are membrane-bound. When present in blood, they form complexes with proteins so that they can be transported in the aqueous plasma.`,
+            subquestions: [
+                {
+                    q: `a) Write the fatty acid structure designated as 20:2 (Δ4,7).`,
+                    marks: `1 mark`,
+                    answer: `<h4>Answer</h4><p>Condensed structural formula:<br>
+                    <strong>CH₃(CH₂)₁₁CH=CHCH₂CH=CH(CH₂)₂COOH</strong><br><br>
+                    This is a 20-carbon fatty acid containing two double bonds between C4 and C5, and C7 and C8, counting from the carboxyl carbon (C1).</p>`
+                },
+                {
+                    q: `b) Is this a saturated fatty acid? Justify your answer.`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p><strong>No</strong>, it is an unsaturated fatty acid, specifically a polyunsaturated fatty acid (PUFA).<br><br>
+                    <strong>Justification:</strong> It contains two carbon-carbon double bonds in its hydrocarbon chain.</p>`
+                },
+                {
+                    q: `c) Another fatty acid is designated as 20:3 (Δ4,9,12). Will the melting point of this fatty acid be higher than that in (a)?`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p><strong>No</strong>, its melting point will generally be lower.<br><br>
+                    <strong>Justification:</strong> Both fatty acids have 20 carbon atoms, but 20:3 contains three double bonds compared to two in 20:2. The additional double bond introduces more kinks in the chain, reducing tight molecular packing and thereby lowering the melting point.</p>`
+                },
+                {
+                    q: `d) Would you classify the two fatty acids as amphipathic? Justify your answer.`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p><strong>Yes</strong>, both are amphipathic.<br><br>
+                    <strong>Justification:</strong> They possess a hydrophilic (water-loving) carboxyl head group (-COOH) and a long hydrophobic (water-fearing) hydrocarbon tail.</p>`
+                },
+                {
+                    q: `e) State two functions of fatty acids in the body.`,
+                    marks: `2 marks`,
+                    answer: `<h4>Explanation</h4>
+                    <ol>
+                        <li><strong>Energy Production:</strong> Fatty acids undergo β-oxidation to produce acetyl-CoA, which feeds into the TCA cycle to generate ATP.</li>
+                        <li><strong>Structural and Regulatory Roles:</strong> They are essential components of cell membranes (as phospholipids) and act as precursors for signaling molecules (like prostaglandins).</li>
+                    </ol>`
+                },
+                {
+                    q: `f) The structure below is a lipid. Name this lipid.
+                    <img src="quiz-image/TGA.JPEG" alt="Hemoglobin Electrophoresis Results" style="max-width: 100%; height: auto; border: 1px solid #ccc; border-radius: 8px;">`,
+                    marks: `1 mark`,
+                    answer: `<h4>Answer</h4><p><strong>Triacylglycerol (triglyceride).</strong></p>`
+                },
+                {
+                    q: `g) State two functions of the lipid above.`,
+                    marks: `2 marks`,
+                    answer: `<h4>Explanation</h4>
+                    <ol>
+                        <li>Serves as a highly concentrated energy storage reservoir in adipose tissue.</li>
+                        <li>Provides thermal insulation and physical cushioning/protection for internal organs.</li>
+                    </ol>`
+                },
+                {
+                    q: `h) Deficiency of essential fatty acids (EFAs) leads to scaly dermatitis in human beings, poor wound healing and loss of hair. Why are deficiency symptoms rare?`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p>EFAs (like linoleic and α-linolenic acid) are abundant in common foods such as vegetable oils, nuts, and seeds. Because they are so widespread in a normal diet and the body requires only small amounts, true deficiencies are rarely seen.</p>`
+                },
+                {
+                    q: `i) Why are these symptoms mostly seen in people suffering from severe fat malabsorption and infants being fed on low-fat milk formula?`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4>
+                    <ol>
+                        <li><strong>Fat malabsorption:</strong> If the gut cannot absorb fats properly, essential fatty acids are lost in the stool.</li>
+                        <li><strong>Low-fat formula:</strong> Infants fed low-fat diets may not get enough EFAs to support their rapid growth and development, leading to deficiencies.</li>
+                    </ol>`
+                },
+                {
+                    q: `j) Do you envisage the lipid above to be polar or non-polar? Explain.`,
+                    marks: `2 marks`,
+                    answer: `<h4>Explanation</h4><p>It is <strong>non-polar and hydrophobic</strong>. All three hydroxyl groups of the glycerol backbone are esterified to fatty acids. This means there is no free, strongly polar head group left, making the entire molecule highly hydrophobic.</p>`
+                }
+            ]
+        },
+        {
+            q: `4. Compound lipids differ from simple lipids in having an additional non-lipid portion. Nearly 60% of lipids in the brain and most membrane lipids belong to this class. In contrast to the non-polar nature of simple lipids, compound lipids are amphipathic molecules.`,
+            subquestions: [
+                {
+                    q: `a) Define the term "amphipathic."`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p>An amphipathic molecule contains both a hydrophilic (polar/water-loving) region and a hydrophobic (non-polar/water-fearing) region within the same structure.</p>`
+                },
+                {
+                    q: `b) Lysophospholipids are compounds formed from phosphoglycerides by the removal of one of their fatty acid moieties. Name the class of enzymes responsible for this action.`,
+                    marks: `1 mark`,
+                    answer: `<h4>Answer</h4><p><strong>Phospholipases A₁ and A₂.</strong></p>`
+                },
+                {
+                    q: `c) Which action, in some snake venom, is responsible for its toxic property?`,
+                    marks: `2 marks`,
+                    answer: `<h4>Explanation</h4>
+                    <ol>
+                        <li><strong>Enzymatic cleavage:</strong> Snake venom contains phospholipase A₂, which hydrolyzes the ester bond at the C2 position of membrane phospholipids, releasing a fatty acid and a lysophospholipid.</li>
+                        <li><strong>Membrane damage:</strong> The resulting lysophospholipids act like detergents, disrupting cell membranes and causing haemolysis (red blood cell rupture) and tissue damage.</li>
+                    </ol>`
+                },
+                {
+                    q: `d) One phosphoglyceride serves a special function as the major constituent of lung surfactant. Name the phosphoglyceride.`,
+                    marks: `1 mark`,
+                    answer: `<h4>Answer</h4><p><strong>Dipalmitoylphosphatidylcholine (DPPC)</strong>, also known as dipalmitoyl lecithin.</p>`
+                },
+                {
+                    q: `e) State the special function performed by the phosphoglyceride in (d).`,
+                    marks: `2 marks`,
+                    answer: `<h4>Explanation</h4>
+                    <ol>
+                        <li>Reduces surface tension at the air-fluid interface in the alveoli of the lungs.</li>
+                        <li>Prevents alveolar collapse during exhalation and improves lung compliance.</li>
+                    </ol>`
+                },
+                {
+                    q: `f) State three major kinds of membrane lipids and, out of these, which one is the most hydrophobic.`,
+                    marks: `1.5 marks`,
+                    answer: `<h4>Explanation</h4>
+                    <p><strong>Major kinds:</strong> 1. Phospholipids, 2. Glycolipids, 3. Cholesterol (sterols).</p>
+                    <p><strong>Most hydrophobic:</strong> Cholesterol. It is predominantly hydrophobic because it consists mainly of a non-polar steroid ring structure and a hydrocarbon tail, with only one small hydroxyl group.</p>`
+                },
+                {
+                    q: `g) Cholesterol is a precursor of three useful compounds. Name the compounds.`,
+                    marks: `1.5 marks`,
+                    answer: `<h4>Explanation</h4>
+                    <ol>
+                        <li><strong>Steroid hormones:</strong> Cortisol, aldosterone, estrogen, progesterone, testosterone.</li>
+                        <li><strong>Bile acids and bile salts:</strong> Cholic acid and chenodeoxycholic acid.</li>
+                        <li><strong>Vitamin D:</strong> Cholesterol-derived 7-dehydrocholesterol in the skin is converted to vitamin D after UV exposure.</li>
+                    </ol>`
+                }
+            ]
+        },
+        {
+            q: `5. DNA is the largest macromolecule in the body, consisting of millions of nucleotide units that are linked covalently. DNA is the storehouse of genetic information, which is translated into perceptible traits like the colour of skin, hair texture, height, etc. (Figure: The Watson-Crick's double helix model).
+            <img src="quiz-image/dna.JPEG" alt="Hemoglobin Electrophoresis Results" style="max-width: 100%; height: auto; border: 1px solid #ccc; border-radius: 8px;">`,
+            subquestions: [
+                {
+                    q: `a) Explain the antiparallel nature of the DNA structure.`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p>The two strands of the DNA double helix run in opposite directions. One strand runs from the 5' end to the 3' end, while the complementary strand runs from the 3' end to the 5' end.</p>`
+                },
+                {
+                    q: `b) What is the size of the human genome in terms of base pairs?`,
+                    marks: `0.5 mark`,
+                    answer: `<h4>Answer</h4><p>• Haploid genome: Approximately <strong>3.2 x 10⁹</strong> base pairs.<br>• Diploid genome: Approximately <strong>6.4 x 10⁹</strong> base pairs.</p>`
+                },
+                {
+                    q: `c) Each strand of DNA is wound into a right-handed helix. How many base pairs does each turn accommodate?`,
+                    marks: `0.5 mark`,
+                    answer: `<h4>Answer</h4><p>Standard B-DNA contains approximately <strong>10 to 10.5 base pairs</strong> per complete helical turn.</p>`
+                },
+                {
+                    q: `d) State three properties that DNA fulfils as a carrier of genetic material.`,
+                    marks: `2 marks`,
+                    answer: `<h4>Explanation</h4>
+                    <ol>
+                        <li><strong>Storage and transmission:</strong> It stores hereditary information and accurately transmits it to daughter cells during division.</li>
+                        <li><strong>Chemical stability:</strong> Its stable double-helical structure and base-stacking interactions protect the information.</li>
+                        <li><strong>Capacity for mutation:</strong> It can undergo mutations, which generates genetic variation necessary for evolution.</li>
+                    </ol>`
+                },
+                {
+                    q: `e) Mention events which proved that DNA is the genetic material.`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4><p><strong>Avery, MacLeod and McCarty's transformation experiment (1944):</strong> DNA extracted from heat-killed virulent <em>Streptococcus pneumoniae</em> transformed non-virulent bacteria into virulent bacteria. Treatment with DNase destroyed this transforming activity, demonstrating that DNA was the genetic material responsible.</p>`
+                },
+                {
+                    q: `f) Outline structural features of DNA double helix.`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4>
+                    <ol>
+                        <li>Consists of two polynucleotide strands coiled into a right-handed double helix.</li>
+                        <li>The sugar-phosphate backbones lie on the outside, while the nitrogenous bases are stacked inside.</li>
+                        <li>Complementary base pairing (A-T, G-C) occurs through hydrogen bonds.</li>
+                        <li>The helix has a diameter of roughly 20 Å, a pitch of 34 Å, and about 10 base pairs per turn, with major and minor grooves.</li>
+                    </ol>`
+                },
+                {
+                    q: `g) What are the distinctive structural features of eukaryotic DNA?`,
+                    marks: `2 marks`,
+                    answer: `<h4>Explanation</h4>
+                    <ol>
+                        <li><strong>Histone association:</strong> DNA is packaged with histone proteins to form nucleosomes and chromatin.</li>
+                        <li><strong>Nuclear localization:</strong> Enclosed within a double-membrane nuclear envelope.</li>
+                        <li><strong>Interrupted genes:</strong> Genes often contain coding regions (exons) separated by non-coding regions (introns).</li>
+                        <li><strong>Multiple chromosomes and origins:</strong> Organized into multiple linear chromosomes, each with multiple origins of replication.</li>
+                    </ol>`
+                },
+                {
+                    q: `h) What are the alternative higher order forms of DNA and how are they different from B-DNA?`,
+                    marks: `1 mark`,
+                    answer: `<h4>Explanation</h4>
+                    <p><strong>A-DNA:</strong> A right-handed, broader, and more compact helix favored under low hydration. It contains roughly 11 base pairs per turn.</p>
+                    <p><strong>Z-DNA:</strong> A left-handed helix with a zigzag sugar-phosphate backbone. It contains roughly 12 base pairs per turn and is favored by alternating purine-pyrimidine sequences.</p>`
+                },
+                {
+                    q: `i) Draw and name one of the building blocks of nucleic acids and name it.`,
+                    marks: `2 marks`,
+                    answer: `<h4>Explanation</h4>
+                    <p>You can draw any of these structures .</p>
+                    <img src="quiz-image/nucleotides.jpg" alt="Hemoglobin Electrophoresis Results" style="max-width: 100%; height: auto; border: 1px solid #ccc; border-radius: 8px;">`
+                }
+            ]
+        }
+    ];    /* =====================================================================
+       RENDERING FUNCTIONS
+       ===================================================================== */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        let html = '';
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            html += '<div class="question" id="q-' + qid + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span> ' + q.q + '</p>';
+            html += '<div class="options">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                html += '<label><input type="radio" name="' + qid + '" value="' + L + '"> <strong>' + L + ')</strong> ' + opt + '</label>';
+            });
+            html += '</div>';
+            html += '<div class="question-feedback" id="fb-' + qid + '"></div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-A').textContent = sectionA.length;
+    }
+
+    function submitSectionA() {
+        let score = 0;
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            const radios = document.getElementsByName(qid);
+            let selected = null;
+            for (let r = 0; r < radios.length; r++) {
+                if (radios[r].checked) { selected = radios[r]; break; }
+            }
+            const correct = q.correct.toUpperCase();
+            if (selected && selected.value === correct) score++;
+
+            let html = '<div class="answer-block"><div class="answer-list">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                let cls = 'answer-item';
+                if (L === correct) cls += ' answer-correct';
+                if (selected && selected.value === L) {
+                    cls += ' user-choice';
+                    if (L !== correct) cls += ' answer-wrong';
+                }
+                const mark = (selected && selected.value === L) ? ' ◀ your answer' : '';
+                html += '<div class="' + cls + '">' + L + ') ' + opt + mark + '</div>';
+            });
+            html += '</div>';
+
+            const correctIdx = correct.charCodeAt(0) - 65;
+            const correctText = (correctIdx >= 0 && correctIdx < q.options.length) ? q.options[correctIdx] : '';
+
+            if (!selected) {
+                html += '<div class="explanation wrong">No answer selected. Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br>' + q.explanation + '</div>';
+            } else if (selected.value === correct) {
+                html += '<div class="explanation">✅ <strong>Correct.</strong><br>' + q.explanation + '</div>';
+            } else {
+                html += '<div class="explanation wrong">❌ <strong>Incorrect.</strong> Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br>' + q.explanation + '</div>';
+            }
+
+            const fb = document.getElementById('fb-' + qid);
+            if (fb) fb.innerHTML = html;
+        });
+
+        const total = sectionA.length;
+        const pct = Math.round((score / total) * 100);
+        const box = document.getElementById('result-A');
+        box.style.display = 'block';
+        document.getElementById('score-A').innerText = score + ' / ' + total + '  (' + pct + '%)';
+
+        document.querySelectorAll('#panel-A input[type="radio"]').forEach(r => r.disabled = true);
+    }
+
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        let html = '';
+        sectionB.forEach((caseItem, i) => {
+            const caseId = 'B-case' + (i + 1);
+            html += '<div class="question" id="q-' + caseId + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span></p>';
+            html += '<div class="case-block">' + caseItem.q + '</div>';
+            caseItem.subquestions.forEach((sub, j) => {
+                const subId = caseId + '-sub' + (j + 1);
+                html += '<div class="subq">';
+                html += '<div class="subq-text">' + sub.q + ' <span class="subq-marks">(' + sub.marks + ')</span></div>';
+                html += '<button type="button" class="btn btn-sm" onclick="toggleAnswer(\'' + subId + '\')"><i class="fas fa-eye"></i> Show Model Answer</button>';
+                html += '<div class="essay-answer" id="ans-' + subId + '">' + sub.answer + '</div>';
+                html += '</div>';
+            });
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-B').textContent = sectionB.length;
+    }
+
+    function toggleAnswer(qid) {
+        const el = document.getElementById('ans-' + qid);
+        if (el) el.classList.toggle('show');
+    }
+
+    /* ─── INIT ─── */
+    renderSectionA();
+    renderSectionB();
+
+    /* ─── TAB SWITCHING ─── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.dataset.target;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + target).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+    </script>
+
+</body>
+</html>
