@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peptides &amp; Proteins – ToToZ Quiz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.2rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-dna"></i>
+                <h1>Peptides &amp; Proteins – ToToZ Quiz</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;60 MCQs &bull; 30 SAQs Pool</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Random selection:</strong> Each refresh picks <strong>15 MCQs</strong> (from 60) and <strong>5 SAQs</strong> (from 30). Reload the page to get a new set.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Section B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Select the most appropriate answer for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Section B – Short Answer Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       FULL RESERVOIR — SECTION A (60 MCQs covering Peptides & 2026 Proteins)
+       ===================================================================== */
+    const sectionAPool = [
+        // --- PEPTIDES (Q1 - Q24) ---
+        {
+            q: `How is a peptide bond formed between two amino acids?`,
+            options: [
+                `By hydrolysis of a water molecule across two R groups`,
+                `By reaction of the amino group of one amino acid with the carboxyl group of another with removal of water`,
+                `By an ionic interaction between an α-amino group and an α-carboxyl group`,
+                `By oxidation of two adjacent sulfhydryl groups`,
+                `By addition of a phosphate group between two α-carbons`
+            ],
+            correct: `B`,
+            explanation: `A peptide bond is a covalent amide linkage formed through a condensation (dehydration) reaction in which the α-carboxyl group of one amino acid reacts with the α-amino group of another amino acid, accompanied by the removal of a molecule of water (H₂O).`
+        },
+        {
+            q: `By convention, in what direction is the primary amino acid sequence of a peptide listed (e.g., Cys-Ala-Tyr-Gly-Leu)?`,
+            options: [
+                `From the carboxyl-terminal (C-terminal) end to the amino-terminal (N-terminal) end`,
+                `From the amino-terminal (N-terminal) end to the carboxyl-terminal (C-terminal) end`,
+                `In alphabetical order of the constituent amino acid residues`,
+                `From the largest R-group to the smallest R-group`,
+                `From the interior hydrophobic core to the hydrophilic exterior`
+            ],
+            correct: `B`,
+            explanation: `The amino acid sequence (primary structure) of a peptide is always written from left to right starting at the amino-terminal (N-terminal) end—which possesses a free α-amino group—and ending at the carboxyl-terminal (C-terminal) end, which possesses a free α-carboxyl group.`
+        },
+        {
+            q: `According to the biochemical size classification in the lecture notes, a chain containing more than 100 amino acid residues is generally classified as a:`,
+            options: [
+                `Dipeptide`,
+                `Oligopeptide`,
+                `Peptide`,
+                `Polypeptide`,
+                `Protein`
+            ],
+            correct: `E`,
+            explanation: `Based on the number of amino acid residues, short chains of 3 to approximately 50 amino acids are termed peptides, chains up to roughly 100 amino acids are termed polypeptides, and polypeptide chains longer than 100 amino acids are classified as proteins.`
+        },
+        {
+            q: `What are the individual constituent amino acids incorporated into a peptide chain called after losing elements of water during peptide bond formation?`,
+            options: [
+                `Zwitterions`,
+                `Prosthetic groups`,
+                `Amino acid residues`,
+                `Apoproteins`,
+                `Anomeric monomers`
+            ],
+            correct: `C`,
+            explanation: `During peptide bond formation, each participating amino acid loses a portion of its carboxyl group (-OH) and/or amino group (-H) as water; the remaining incorporated units are therefore referred to as amino acid residues.`
+        },
+        {
+            q: `Which property characterizes the C-N bond of a peptide linkage?`,
+            options: [
+                `It is a pure single bond allowing unrestricted 360° rotation`,
+                `It is a triple bond formed by dehydration`,
+                `It has partial double-bond character due to resonance and does not rotate freely`,
+                `It is a non-covalent electrostatic interaction`,
+                `It is cleaved readily by 8M urea at room temperature`
+            ],
+            correct: `C`,
+            explanation: `Because of resonance between the carbonyl oxygen and the amide nitrogen, the real structure of the peptide bond is halfway between a single and a double bond. This partial double-bond character restricts rotation around the C-N bond, keeping the peptide group planar.`
+        },
+        {
+            q: `A peptide rich in which of the following amino acids will exhibit base-like behavior at physiological pH?`,
+            options: [
+                `Glutamate and aspartate`,
+                `Lysine, arginine, and histidine`,
+                `Glycine, alanine, and valine`,
+                `Leucine, isoleucine, and phenylalanine`,
+                `Serine, threonine, and tyrosine`
+            ],
+            correct: `B`,
+            explanation: `The acid-base behavior of a peptide depends on its N-terminal amino group, C-terminal carboxyl group, and ionizable R groups. Peptides with a high content of basic amino acids (lysine, arginine, or histidine) carry positive charges and exhibit base-like behavior at physiological pH, whereas those rich in glutamate and aspartate exhibit acid-like behavior.`
+        },
+        {
+            q: `How does boiling a peptide with strong acid or strong base differ from proteolytic cleavage by trypsin or chymotrypsin?`,
+            options: [
+                `Strong acid/base hydrolyzes only N-terminal bonds, whereas trypsin cleaves all bonds`,
+                `Strong acid/base cleaves all available peptide bonds non-specifically, whereas proteolytic enzymes cleave only at specific regions/residues`,
+                `Proteolytic enzymes require boiling temperatures, whereas acids act at 37°C`,
+                `Strong acids cleave disulfide bonds exclusively, whereas trypsin cleaves peptide bonds`,
+                `Trypsin labels the N-terminus yellow without breaking any peptide bonds`
+            ],
+            correct: `B`,
+            explanation: `Hydrolytic cleavage by boiling with strong acids or bases completely breaks all peptide bonds regardless of the nature of the constituent amino acids. In contrast, proteolytic enzymes such as trypsin and chymotrypsin act with high specificity, hydrolyzing peptide bonds only adjacent to specific amino acid residues.`
+        },
+        {
+            q: `What is the biochemical purpose of reacting a peptide with 1-fluoro-2,4-dinitrobenzene (FDNB)?`,
+            options: [
+                `To cleave all internal peptide bonds via acid hydrolysis`,
+                `To label the N-terminal amino acid residue for primary sequence determination`,
+                `To reduce disulfide bridges between cysteine residues`,
+                `To amidate the C-terminal proline residue`,
+                `To precipitate proteins rapidly for centrifugation`
+            ],
+            correct: `B`,
+            explanation: `1-Fluoro-2,4-dinitrobenzene (FDNB, Sanger's reagent) selectively reacts with and labels the free α-amino group of the N-terminal residue of a peptide. Following acid hydrolysis, the labeled N-terminal residue can be identified, aiding in primary structure determination.`
+        },
+        {
+            q: `Which structural feature is characteristic of thyrotropin-releasing hormone (TRH)?`,
+            options: [
+                `It is a nonapeptide secreted from the posterior pituitary`,
+                `It is a tripeptide (pyroGlu-His-Pro-NH₂) in which both the N-terminal and C-terminal ends are blocked`,
+                `It contains a γ-glutamyl pseudopeptide linkage with cysteine`,
+                `It is a pentapeptide that binds endogenous opiate receptors`,
+                `It consists of 10 amino acids with a free N-terminal α-amino group`
+            ],
+            correct: `B`,
+            explanation: `Thyrotropin-releasing hormone (TRH) is a hypothalamic tripeptide (pyroglutamate-histidine-proline) that stimulates TSH release from the anterior pituitary. Its N-terminal glutamate is cyclized into pyroglutamate (γ-carboxyl linked to its own α-amino group) and its C-terminal proline is amidated, leaving neither terminus free.`
+        },
+        {
+            q: `Why is the linkage between glutamate and cysteine in glutathione (γ-Glu-Cys-Gly) referred to as a "pseudopeptide" linkage?`,
+            options: [
+                `Because it is formed by an ester bond rather than an amide bond`,
+                `Because glutamate forms an amide bond through its γ-carboxyl group rather than its α-carboxyl group`,
+                `Because cysteine is in the D-isomeric configuration`,
+                `Because it is a non-covalent hydrogen bond`,
+                `Because it links two C-terminal carboxyl groups together`
+            ],
+            correct: `B`,
+            explanation: `In glutathione (γ-glutamyl-cysteinyl-glycine), the N-terminal glutamate is linked to cysteine via an amide bond involving glutamate's side-chain γ-carboxyl group instead of its α-carboxyl group. This unusual linkage is called a pseudopeptide bond and protects glutathione from cleavage by standard peptidases.`
+        },
+        {
+            q: `Which of the following is a major physiological function of reduced glutathione (GSH)?`,
+            options: [
+                `Stimulating uterine smooth muscle contraction during parturition`,
+                `Serving as a first line of defense against oxidative stress by reducing hydrogen peroxide to water`,
+                `Promoting water reabsorption in the renal collecting ducts`,
+                `Stimulating gastric parietal cells to secrete hydrochloric acid`,
+                `Acting as a vasoconstrictor during anaphylactic shock`
+            ],
+            correct: `B`,
+            explanation: `Glutathione (γ-Glu-Cys-Gly) acts as a coenzyme for peroxidases and transhydrogenases, participates in Phase II xenobiotic metabolism, and serves as a crucial antioxidant that reduces toxic hydrogen peroxide (H₂O₂) to water.`
+        },
+        {
+            q: `Which biologically active peptide consists of 9 amino acid residues and stimulates uterine contractions?`,
+            options: [
+                `Bradykinin`,
+                `Oxytocin`,
+                `Enkephalin`,
+                `Little gastrin`,
+                `Substance P`
+            ],
+            correct: `B`,
+            explanation: `Oxytocin is a nonapeptide (9 amino acid residues) hormone secreted by the posterior pituitary that stimulates uterine contractions (and milk ejection). Vasopressin and bradykinin also have 9 residues, whereas enkephalins have 5, and little gastrin and substance P have 10.`
+        },
+        {
+            q: `Which 9-residue peptide is secreted from the posterior pituitary and causes the kidney to retain water from urine?`,
+            options: [
+                `Oxytocin`,
+                `Bradykinin`,
+                `Vasopressin`,
+                `Glucagon`,
+                `Gramicidin`
+            ],
+            correct: `C`,
+            explanation: `Vasopressin (antidiuretic hormone, ADH) is a 9-amino-acid peptide secreted from the posterior pituitary that acts on the kidneys to promote water retention and reduce urine volume.`
+        },
+        {
+            q: `Which 9-residue peptide inhibits inflammatory reactions in tissues (or mediates vascular/inflammatory responses)?`,
+            options: [
+                `Bradykinin`,
+                `Thyrotropin-releasing hormone`,
+                `Glutathione`,
+                `Substance P`,
+                `Enkephalin`
+            ],
+            correct: `A`,
+            explanation: `According to the table of biologically active peptides in the lecture notes, bradykinin consists of 9 amino acid residues and is listed as inhibiting inflammatory reactions in tissues.`
+        },
+        {
+            q: `Why are enkephalins referred to as "endogenous opiates"?`,
+            options: [
+                `They are derived from exogenous morphine metabolism in the liver`,
+                `They are pentapeptides produced in the CNS that bind the same brain receptors as morphine and heroin to induce analgesia`,
+                `They are 10-residue antibiotics toxic to Gram-positive microorganisms`,
+                `They are synthesized from tyrosine via dopa decarboxylase`,
+                `They inhibit gastric acid secretion by parietal cells`
+            ],
+            correct: `B`,
+            explanation: `Enkephalins ("in the head") are 5-amino-acid analgesia-inducing peptides synthesized in the central nervous system. Because they bind to the exact same brain receptors targeted by synthetic/exogenous opiates like morphine and heroin, they are termed endogenous opiates.`
+        },
+        {
+            q: `Which of the following peptides contains 10 amino acid residues and acts as a neurotransmitter?`,
+            options: [
+                `Enkephalin`,
+                `Substance P`,
+                `Oxytocin`,
+                `Vasopressin`,
+                `Thyrotropin-releasing hormone`
+            ],
+            correct: `B`,
+            explanation: `Substance P is a 10-residue peptide that functions as a neurotransmitter (notably in pain transmission). Little gastrin (stimulates gastric acid secretion) and gramicidin (an antibiotic) also contain 10 amino acid residues.`
+        },
+        {
+            q: `Which amino acids are required for the biosynthesis of creatine?`,
+            options: [
+                `Tyrosine and phenylalanine`,
+                `Tryptophan and histidine`,
+                `Glycine and arginine (with methylation via S-adenosylmethionine)`,
+                `Glutamate, cysteine, and glycine`,
+                `Aspartate and lysine`
+            ],
+            correct: `C`,
+            explanation: `Creatine is synthesized from glycine and arginine (forming guanidinoacetate via amidinotransferase in the kidneys), followed by methylation using S-adenosylmethionine (SAM) in the liver.`
+        },
+        {
+            q: `What is the clinical significance of measuring urinary and blood creatinine levels?`,
+            options: [
+                `Urinary creatinine rises sharply in acute myocardial infarction`,
+                `Urinary creatinine excretion is proportional to total muscle mass, while elevated blood creatinine indicates impaired kidney function`,
+                `Blood creatinine is used to diagnose multiple sclerosis in CSF`,
+                `Low urinary creatinine indicates excessive dietary histidine intake`,
+                `Creatinine is the primary high-energy phosphate donor in cardiac muscle`
+            ],
+            correct: `B`,
+            explanation: `Creatine and phosphocreatine undergo spontaneous non-enzymatic cyclization to form creatinine. Because phosphocreatine stores are proportional to muscle mass, daily urinary creatinine excretion estimates muscle mass, whereas a rise in blood creatinine reflects decreased glomerular filtration and kidney malfunction.`
+        },
+        {
+            q: `How is histamine synthesized in mast cells and other tissues?`,
+            options: [
+                `By hydroxylation of tryptophan followed by methylation`,
+                `By PLP-dependent decarboxylation of histidine via histidine decarboxylase`,
+                `By transamination of glutamate with pyruvate`,
+                `By cyclization of creatine phosphate`,
+                `By oxidation of tyrosine to DOPA`
+            ],
+            correct: `B`,
+            explanation: `Histamine—a potent vasodilator and mediator of allergic, inflammatory, and gastric acid secretory responses—is synthesized in a single step by the decarboxylation of histidine catalyzed by pyridoxal phosphate (PLP)-dependent histidine decarboxylase.`
+        },
+        {
+            q: `Which enzyme-cofactor pair catalyzes the first step in the synthesis of serotonin (5-hydroxytryptamine) from tryptophan?`,
+            options: [
+                `Histidine decarboxylase and PLP`,
+                `Tryptophan hydroxylase and tetrahydrobiopterin (BH₄)`,
+                `Phenylethanolamine-N-methyltransferase and SAM`,
+                `Dopamine β-hydroxylase and copper/vitamin C`,
+                `Amidinotransferase and ATP`
+            ],
+            correct: `B`,
+            explanation: `Serotonin synthesis begins with the hydroxylation of tryptophan to 5-hydroxytryptophan by tryptophan hydroxylase using tetrahydrobiopterin (BH₄) and O₂, followed by PLP-dependent decarboxylation by aromatic L-amino acid decarboxylase.`
+        },
+        {
+            q: `What is the correct biosynthetic sequence for catecholamines starting from tyrosine?`,
+            options: [
+                `Tyrosine → Dopamine → DOPA → Epinephrine → Norepinephrine`,
+                `Tyrosine → DOPA → Dopamine → Norepinephrine → Epinephrine`,
+                `Tyrosine → Norepinephrine → DOPA → Dopamine → Epinephrine`,
+                `Tyrosine → 5-Hydroxytryptophan → Dopamine → Epinephrine`,
+                `Tyrosine → Melanin → DOPA → Norepinephrine → Epinephrine`
+            ],
+            correct: `B`,
+            explanation: `Catecholamine synthesis proceeds sequentially: Tyrosine is hydroxylated to L-DOPA (tyrosine hydroxylase, BH₄), decarboxylated to Dopamine (aromatic amino acid decarboxylase, PLP), hydroxylated to Norepinephrine (dopamine β-hydroxylase, vitamin C & Cu), and N-methylated to Epinephrine (PNMT, S-adenosylmethionine).`
+        },
+        {
+            q: `Which methyl donor is required for the conversion of norepinephrine to epinephrine?`,
+            options: [
+                `Tetrahydrobiopterin (BH₄)`,
+                `Pyridoxal phosphate (PLP)`,
+                `S-Adenosylmethionine (SAM)`,
+                `Flavin adenine dinucleotide (FAD)`,
+                `Nicotinamide adenine dinucleotide (NAD⁺)`
+            ],
+            correct: `C`,
+            explanation: `Epinephrine is formed from norepinephrine by an N-methylation reaction catalyzed by phenylethanolamine-N-methyltransferase (PNMT), which uses S-adenosylmethionine (SAM) as the methyl group donor.`
+        },
+        {
+            q: `Melanin, the pigment found in skin, hair, and eyes, is synthesized from which precursor amino acid?`,
+            options: [
+                `Tryptophan`,
+                `Histidine`,
+                `Tyrosine`,
+                `Arginine`,
+                `Cysteine`
+            ],
+            correct: `C`,
+            explanation: `Melanin is synthesized from the aromatic amino acid tyrosine via hydroxylation (catalyzed by tyrosinase/tyrosine hydroxylase pathways) and subsequent polymerization reactions.`
+        },
+        {
+            q: `Which statement best explains why biologically active peptides such as enkephalins or TRH exhibit potent physiological effects whereas a mixture of their free constituent amino acids does not?`,
+            options: [
+                `Free amino acids cannot cross the intestinal mucosa`,
+                `It is the specific three-dimensional conformation dictated by the exact amino acid sequence that enables receptor recognition`,
+                `Free amino acids carry no net electrical charge at physiological pH`,
+                `Peptide bonds are required to provide caloric ATP upon receptor binding`,
+                `Free amino acids are immediately converted into melanin in the bloodstream`
+            ],
+            correct: `B`,
+            explanation: `As highlighted in the peptides notes, it is the specific sequence of amino acid residues—and the resulting spatial presentation of functional groups—that confers intense, receptor-specific biological activity, whereas the isolated constituent amino acids lack that organized structure and are biologically inactive in those pathways.`
+        },
+
+        // --- PROTEINS (Q25 - Q60) ---
+        {
+            q: `What is the typical mean molecular mass range of proteins stated in the lecture notes?`,
+            options: [
+                `100 to 1,000 Daltons`,
+                `1,000 to 5,000 Daltons`,
+                `11,000 to 220,000 Daltons`,
+                `500,000 to 1,000,000 Daltons`,
+                `5,000,000 to 10,000,000 Daltons`
+            ],
+            correct: `C`,
+            explanation: `Most proteins have a mean molecular mass between 11,000 and 220,000 Daltons (11–220 kDa), though giant structural proteins such as titin (2,990 kDa) exceed this range.`
+        },
+        {
+            q: `In studies of cytochrome c (100 amino acids) across diverse species, how many positions contain identical (invariant) amino acid residues?`,
+            options: [
+                `10 positions`,
+                `27 positions`,
+                `50 positions`,
+                `73 positions`,
+                `99 positions`
+            ],
+            correct: `B`,
+            explanation: `Comparative sequence analysis of mitochondrial cytochrome c (100 amino acids long, an essential component of the electron transport chain) reveals that 27 positions have identical invariant amino acid residues across different species, reflecting residues indispensable for its biological function.`
+        },
+        {
+            q: `Which of the following correctly pairs a protein functional class with its examples from Table 4.5?`,
+            options: [
+                `Contractile proteins — Collagen, elastin, keratin`,
+                `Nutrient and storage proteins — Gliadin (wheat), ovalbumin (egg), casein (milk)`,
+                `Transport proteins — Actin, myosin, tubulin`,
+                `Regulatory proteins — Fibrinogen, thrombin`,
+                `Structural proteins — Haemoglobin, myoglobin, serum albumin`
+            ],
+            correct: `B`,
+            explanation: `According to Table 4.5 (Biological functions of body proteins), gliadin (wheat), ovalbumin (egg), and casein (milk) are nutrient and storage proteins. Collagen/elastin/keratin are structural; actin/myosin/tubulin are contractile; haemoglobin/myoglobin/albumin are transport; and fibrinogen/thrombin are blood clotting proteins.`
+        },
+        {
+            q: `What are "homologous proteins"?`,
+            options: [
+                `Proteins that have identical amino acid compositions but completely unrelated functions`,
+                `Proteins that perform the same or analogous function in different species and exhibit considerable structural and sequence similarity`,
+                `Proteins that consist solely of α-helices without any β-sheets`,
+                `Proteins composed exclusively of non-polar amino acids`,
+                `Misfolded proteins that have lost their native conformation`
+            ],
+            correct: `B`,
+            explanation: `Homologous proteins (such as haemoglobin or insulin across mammals) perform the same or analogous biological function in different species, share similar chain lengths and 3D structures, and retain conserved invariant residues alongside evolutionary variable residues.`
+        },
+        {
+            q: `How does porcine insulin differ in primary structure from human insulin (51 amino acids)?`,
+            options: [
+                `Porcine insulin differs at A8, A9, and A10, as well as B30`,
+                `Porcine insulin is identical to human insulin in 50 positions and differs only at B30 (alanine in porcine vs. threonine in human)`,
+                `Porcine insulin lacks all inter-chain disulfide bonds`,
+                `Porcine insulin has 100 amino acids instead of 51`,
+                `Porcine insulin has valine at A10 and alanine at A8`
+            ],
+            correct: `B`,
+            explanation: `Human and porcine insulin share identical amino acids at 50 of 51 positions, differing only at B-chain position 30 (Thr in humans, Ala in pigs). Bovine insulin additionally differs at A8 (Ala) and A10 (Val).`
+        },
+        {
+            q: `Which statement accurately distinguishes fibrous proteins from globular proteins?`,
+            options: [
+                `Fibrous proteins are tightly folded spheres soluble in blood, whereas globular proteins form insoluble longitudinal fibers`,
+                `Fibrous proteins extend along a longitudinal axis without sharp bends and provide mechanical strength, whereas globular proteins are tightly folded into compact structures with hydrophilic exteriors`,
+                `Fibrous proteins include most enzymes and antibodies, whereas globular proteins include collagen and elastin`,
+                `Fibrous proteins lack secondary structure, whereas globular proteins lack tertiary structure`,
+                `Fibrous proteins are always conjugated proteins, whereas globular proteins are always simple proteins`
+            ],
+            correct: `B`,
+            explanation: `Fibrous proteins (e.g., collagen, elastin) have elongated polypeptide chains extending along a longitudinal axis, conferring high mechanical strength. Globular proteins (e.g., enzymes, haemoglobin, antibodies) fold tightly into compact spherical structures with hydrophilic R groups on the exterior to enable diffusion in aqueous media.`
+        },
+        {
+            q: `In a conjugated protein, what are the polypeptide portion and the non-polypeptide portion called, respectively?`,
+            options: [
+                `Prosthetic group and apoprotein`,
+                `Apoprotein and prosthetic group`,
+                `Holoenzyme and zymogen`,
+                `Domain and random coil`,
+                `Invariant residue and variable residue`
+            ],
+            correct: `B`,
+            explanation: `In a conjugated protein, the pure polypeptide component is termed the apoprotein, and the covalently or tightly bound non-amino-acid chemical component required for biological activity is called the prosthetic group.`
+        },
+        {
+            q: `Which class of conjugated proteins is an exception to the rule that the protein component and the prosthetic group are covalently linked?`,
+            options: [
+                `Glycoproteins`,
+                `Phosphoproteins`,
+                `Haemoproteins`,
+                `Lipoproteins`,
+                `Flavoproteins`
+            ],
+            correct: `D`,
+            explanation: `While the protein and prosthetic groups of most conjugated proteins are covalently attached, lipoproteins (such as chylomicrons) are a notable exception because their lipid and protein components associate as non-covalent molecular complexes.`
+        },
+        {
+            q: `Which of the following correctly matches a conjugated protein class with its prosthetic group and example from Table 4.7?`,
+            options: [
+                `Flavoproteins — Iron porphyrin — Myoglobin`,
+                `Metalloproteins (Zinc) — Zinc — Alcohol dehydrogenase`,
+                `Phosphoproteins — Carbohydrates — Casein of milk`,
+                `Glycoproteins — Flavin nucleotides — Succinate dehydrogenase`,
+                `Haemoproteins — Calcium — Calmodulin`
+            ],
+            correct: `B`,
+            explanation: `From Table 4.7: Alcohol dehydrogenase is a zinc-containing metalloprotein (ferritin contains iron; calmodulin binds calcium). Casein is a phosphoprotein (phosphate groups), myoglobin is a haemoprotein (haem), and succinate dehydrogenase is a flavoprotein (flavin nucleotides).`
+        },
+        {
+            q: `What determines the primary structure of a protein?`,
+            options: [
+                `Only the relative percentages of each of the 20 amino acids present`,
+                `The exact linear sequence of covalently linked amino acids (and locations of disulfide bonds), not merely amino acid composition`,
+                `The pattern of intra-chain hydrogen bonds along the backbone`,
+                `The spatial arrangement of multiple polypeptide subunits`,
+                `The binding of molecular chaperones during translation`
+            ],
+            correct: `B`,
+            explanation: `Primary structure is defined by the specific linear sequence of amino acids in a polypeptide chain (plus the positions of covalent disulfide bonds). Two polypeptides with the exact same amino acid composition arranged in different orders have distinct primary structures.`
+        },
+        {
+            q: `How many different primary amino acid sequences are theoretically possible for a polypeptide chain containing 100 amino acid residues?`,
+            options: [
+                `100²⁰`,
+                `20 × 100`,
+                `20¹⁰⁰`,
+                `100!`,
+                `2¹⁰⁰`
+            ],
+            correct: `C`,
+            explanation: `Because any of the 20 standard amino acids can occupy each of the 100 positions independently, a polypeptide of 100 residues can have 20¹⁰⁰ distinct primary sequences, accounting for the vast structural diversity of proteins.`
+        },
+        {
+            q: `Secondary structure of a protein refers to:`,
+            options: [
+                `The overall 3D folding of distant segments of the polypeptide chain`,
+                `The local spatial arrangement of a polypeptide's backbone atoms without regard to side-chain conformations`,
+                `The association of multiple independent polypeptide chains`,
+                `The sequence of nucleotides in the coding mRNA`,
+                `The covalent attachment of lipid moieties to serine residues`
+            ],
+            correct: `B`,
+            explanation: `Secondary structure describes regular, recurring local spatial conformations of the polypeptide backbone (such as α-helices and β-pleated sheets) stabilized by backbone hydrogen bonds, independent of side-chain conformations.`
+        },
+        {
+            q: `Which structural characteristic accurately describes a classic α-helix?`,
+            options: [
+                `A left-handed helix with 4.5 residues per turn and R groups pointing inward`,
+                `A right-handed (clockwise) helix with 3.6 amino acid residues per turn and R groups extending outward from the central axis`,
+                `An extended zigzag chain stabilized by inter-chain hydrogen bonds perpendicular to the axis`,
+                `A triple-stranded helix composed exclusively of proline and glycine`,
+                `A random coil stabilized solely by ionic salt bridges`
+            ],
+            correct: `B`,
+            explanation: `First defined by Linus Pauling, the α-helix is a right-handed spiral containing 3.6 amino acid residues per turn. The peptide backbone forms the inner core while the R groups project outward radially to minimize steric hindrance.`
+        },
+        {
+            q: `In an α-helix, how are intra-chain hydrogen bonds oriented and between which residues do they form?`,
+            options: [
+                `Perpendicular to the helical axis between adjacent chains`,
+                `Parallel to the helical axis between the C=O of residue n and the N-H of residue (n + 4)`,
+                `Between the R groups of residue n and residue (n + 2)`,
+                `Between the C=O of residue n and the C=O of residue (n + 3)`,
+                `Randomly between side-chain hydroxyl groups and surrounding water`
+            ],
+            correct: `B`,
+            explanation: `In an α-helix, each backbone carbonyl oxygen (C=O) of residue n forms an intra-chain hydrogen bond with the amide hydrogen (N-H) four residues ahead (n + 4). These hydrogen bonds run nearly parallel to the longitudinal axis of the helix.`
+        },
+        {
+            q: `Why is proline incompatible with an α-helical conformation and known as a "helix-breaker"?`,
+            options: [
+                `Its R group carries a strong +2 positive charge that repels adjacent residues`,
+                `Its cyclic R group is geometrically incompatible with the right-handed helix and lacks an amide N-H for hydrogen bonding, causing a sharp bend`,
+                `It forms covalent disulfide bridges with every fourth residue`,
+                `It is a D-amino acid that reverses the chirality of the backbone`,
+                `Its excessively long aliphatic chain blocks solvent access`
+            ],
+            correct: `B`,
+            explanation: `Proline's side chain is covalently cyclized back onto its α-amino nitrogen, locking the N-Cα bond angle and eliminating the amide hydrogen needed for intra-chain hydrogen bonding. Incorporating proline introduces a sharp kink that disrupts the regular α-helix.`
+        },
+        {
+            q: `Besides proline, which two groups of amino acids destabilize or interfere with α-helix formation when present in large numbers?`,
+            options: [
+                `Small uncharged residues (alanine, glycine) and aromatic residues (tyrosine)`,
+                `Amino acids with bulky R groups (valine, leucine, isoleucine) and amino acids with charged R groups (aspartate, glutamate, arginine, lysine)`,
+                `Sulfur-containing residues (cysteine, methionine) and hydroxy residues (serine, threonine)`,
+                `Only glycine and alanine`,
+                `Only tryptophan and histidine`
+            ],
+            correct: `B`,
+            explanation: `Bulky β-branched side chains (Val, Leu, Ile) create steric crowding within the compact helix, while clusters of charged side chains (Asp, Glu, Arg, Lys) disrupt the α-helix via electrostatic repulsion or inappropriate ion-pair attraction.`
+        },
+        {
+            q: `How do the hydrogen bonds in a β-pleated sheet differ from those in an α-helix?`,
+            options: [
+                `β-pleated sheets do not use backbone C=O and N-H groups for hydrogen bonding`,
+                `In β-pleated sheets, hydrogen bonds are inter-chain (or between adjacent folded strands) and run perpendicular to the polypeptide chain axis`,
+                `In β-pleated sheets, hydrogen bonds occur strictly between the nth and (n+4)th residues`,
+                `β-pleated sheets are stabilized by covalent peptide bonds between side chains rather than hydrogen bonds`,
+                `In β-pleated sheets, hydrogen bonds form only between R groups`
+            ],
+            correct: `B`,
+            explanation: `Unlike the α-helix (intra-chain H-bonds parallel to the axis), β-pleated sheets consist of extended zigzag β-strands linked by inter-chain hydrogen bonds (between C=O and N-H of adjacent strands) oriented perpendicular to the chain axis.`
+        },
+        {
+            q: `What distinguishes an antiparallel β-pleated sheet from a parallel β-pleated sheet?`,
+            options: [
+                `Antiparallel sheets contain proline at every turn, whereas parallel sheets contain cysteine`,
+                `In an antiparallel sheet, adjacent β-strands run in opposite directions (N- and C-termini alternate), whereas in a parallel sheet, all N-termini are aligned at the same end`,
+                `Antiparallel sheets occur only in globular proteins, whereas parallel sheets occur only in fibrous proteins`,
+                `Antiparallel sheets lack hydrogen bonds, whereas parallel sheets have two hydrogen bonds per residue`,
+                `Antiparallel sheets are right-handed coils, whereas parallel sheets are left-handed coils`
+            ],
+            correct: `B`,
+            explanation: `In an antiparallel β-sheet, neighboring polypeptide strands run in opposite N→C directions so N-terminal and C-terminal ends alternate. In a parallel β-sheet, neighboring strands run in the same direction with their N-termini aligned together.`
+        },
+        {
+            q: `Which statement best defines the tertiary structure of a globular protein?`,
+            options: [
+                `The linear order of amino acids from N-terminus to C-terminus`,
+                `The local coiling of adjacent backbone atoms into a helix`,
+                `The overall 3D folding pattern of a single polypeptide chain, depicting the spatial relationship between distant segments and side chains`,
+                `The non-covalent assembly of four separate polypeptide chains in haemoglobin`,
+                `The random tangle formed after boiling a protein at 100°C`
+            ],
+            correct: `C`,
+            explanation: `Tertiary structure describes the complete three-dimensional folding of an entire polypeptide chain into a compact native conformation, specifying the exact spatial positions of every atom, side chain, and distant primary segment.`
+        },
+        {
+            q: `In water-soluble globular proteins, how are hydrophobic and hydrophilic amino acid side chains typically distributed in the native tertiary structure?`,
+            options: [
+                `Hydrophilic side chains cluster in the interior core, while hydrophobic side chains face the aqueous exterior`,
+                `Hydrophobic side chains aggregate toward the interior core away from water, while hydrophilic side chains occupy the exterior surface`,
+                `Both hydrophobic and hydrophilic side chains are distributed completely uniformly throughout the interior and surface`,
+                `Hydrophobic side chains form the N-terminus, while hydrophilic side chains form the C-terminus`,
+                `All side chains are buried inside the hollow center of an α-helix`
+            ],
+            correct: `B`,
+            explanation: `Driven by the hydrophobic effect, water-soluble globular proteins sequester non-polar (hydrophobic) side chains into an interior hydrophobic core while exposing polar and charged (hydrophilic) side chains on the exterior surface to interact favorably with water.`
+        },
+        {
+            q: `What does Anfinsen's law state regarding protein folding?`,
+            options: [
+                `All proteins require ATP-dependent chaperones to maintain their primary structure`,
+                `The secondary, tertiary, and quaternary structures of a protein are determined by its primary amino acid sequence`,
+                `Denatured proteins can never regain their native conformation under any laboratory condition`,
+                `Disulfide bonds are the sole driving force that initiates protein folding`,
+                `Quaternary structure represents the highest free-energy state of a protein`
+            ],
+            correct: `B`,
+            explanation: `Anfinsen's law (thermodynamic hypothesis) states that the information dictating a protein's higher-order secondary, tertiary, and quaternary conformations is inherently encoded within its primary amino acid sequence.`
+        },
+        {
+            q: `How do molecular chaperones (polypeptide chain binding proteins) assist in protein folding?`,
+            options: [
+                `They permanently remain bound to the mature protein to maintain its final stability`,
+                `They bind exposed hydrophobic patches on folding intermediates to prevent improper aggregation, often expending ATP`,
+                `They cleave off non-polar amino acids from the primary sequence`,
+                `They convert β-pleated sheets into random coils`,
+                `They oxidize cysteine residues into disulfide bonds without using energy`
+            ],
+            correct: `B`,
+            explanation: `Chaperones (many of which are heat-shock/stress proteins) transiently bind exposed hydrophobic regions on nascent or partially folded polypeptides, preventing non-productive aggregation while folding proceeds (often consuming >120 ATP molecules). They do not form part of the final stable protein.`
+        },
+        {
+            q: `What are protein "domains"?`,
+            options: [
+                `Separate polypeptide subunits held together by non-covalent bonds in an oligomer`,
+                `Structurally independent globular clusters (typically 40–400 residues, mean ~200) within a single long polypeptide (>200 residues), often having distinct functions`,
+                `Short stretches of 3.6 amino acids within an α-helix`,
+                `Non-protein prosthetic groups such as haem or flavin`,
+                `Regions of a protein that have undergone irreversible thermal denaturation`
+            ],
+            correct: `B`,
+            explanation: `Long polypeptides (>200 amino acids) fold into two or more compact, structurally independent globular regions called domains (typically 40–400 residues, averaging ~200 residues), linked by more extended polypeptide segments. Each domain often performs a distinct functional role (as seen in glyceraldehyde 3-phosphate dehydrogenase).`
+        },
+        {
+            q: `Which non-covalent force serves as the major cohesive driving force in determining the native tertiary structure of water-soluble globular proteins?`,
+            options: [
+                `Ionic salt bridges`,
+                `Hydrophobic interactions`,
+                `Peptide bonds`,
+                `Disulfide bridges`,
+                `Coordination bonds with heavy metals`
+            ],
+            correct: `B`,
+            explanation: `Hydrophobic interactions—the tendency of non-polar side chains to minimize unfavorable contact with water by clustering inside the protein core—provide the major thermodynamic driving force for protein folding.`
+        },
+        {
+            q: `How do Van der Waals interactions and London dispersion forces contribute to the stability of a protein's tertiary structure?`,
+            options: [
+                `They act over long distances across the aqueous exterior of the protein`,
+                `They are short-range attractions between tightly packed aliphatic side chains in the interior hydrophobic core that squeeze out gaps and contribute substantially to stability`,
+                `They form covalent cross-links between adjacent cysteine residues`,
+                `They link the α-carboxyl group of glutamate to the α-amino group of lysine`,
+                `They are unaffected by atomic packing density`
+            ],
+            correct: `B`,
+            explanation: `Although individually weak and active only at very short distances, Van der Waals and London dispersion forces operate across thousands of tightly packed atoms in the protein's hydrophobic interior, eliminating empty cavities and contributing enormously to native stability.`
+        },
+        {
+            q: `What is the role of covalent disulfide cross-linkages in tertiary protein structure?`,
+            options: [
+                `They establish and direct the initial folding pathway of the polypeptide`,
+                `They do not establish higher-order structure, but covalently lock and stabilize the structure already formed by non-covalent interactions`,
+                `They are broken by 8M urea during reversible denaturation`,
+                `They form between serine and threonine side chains`,
+                `They are responsible for the optical rotation of -100° in denatured proteins`
+            ],
+            correct: `B`,
+            explanation: `Covalent disulfide bonds (-S-S-) formed between spatially adjacent cysteine residues do not dictate how a protein folds; rather, they act like molecular staples that stabilize the three-dimensional fold already established by non-covalent forces.`
+        },
+        {
+            q: `Which statement accurately describes quaternary structure and cooperative subunit interaction in haemoglobin?`,
+            options: [
+                `Haemoglobin is a monomeric protein with a single polypeptide chain`,
+                `Quaternary structure refers to the number, size, shape, and spatial arrangement of multiple subunits (e.g., 2 α and 2 β chains in Hb), where O₂ binding to one subunit increases the O₂ affinity of the remaining subunits`,
+                `Quaternary structure represents the highest, least stable energy state of a protein`,
+                `Subunits in quaternary structures can only be held together by covalent peptide bonds`,
+                `Haemoglobin consists of four identical γ-polypeptide chains`
+            ],
+            correct: `B`,
+            explanation: `Quaternary structure characterizes oligomeric proteins composed of two or more polypeptide subunits (such as adult haemoglobin's α₂β₂ tetramer). It represents the lowest-energy, most stable conformation and enables cooperative allosteric communication—binding of O₂ to one subunit increases the oxygen affinity of the others.`
+        },
+        {
+            q: `What happens to the covalent bonds and organizational levels of a protein during denaturation?`,
+            options: [
+                `Peptide bonds are hydrolyzed into free amino acids while secondary structure remains intact`,
+                `Non-covalent interactions maintaining secondary, tertiary, and quaternary structures are disrupted, converting the protein into a random coil, while primary structure (peptide bonds) remains intact`,
+                `Only the primary structure is altered, leaving quaternary subunit interactions unaffected`,
+                `Disulfide bonds are newly synthesized between all hydrophobic residues`,
+                `The protein becomes more compact, symmetric, and water-soluble`
+            ],
+            correct: `B`,
+            explanation: `Denaturation disrupts the weak physical (non-covalent) bonds stabilizing secondary, tertiary, and quaternary structures—unfolding the protein into a disorganized random coil—without breaking the covalent peptide bonds of the primary structure.`
+        },
+        {
+            q: `Which set of physical changes occurs when a native globular protein undergoes denaturation?`,
+            options: [
+                `Increased solubility, decreased viscosity, and less negative specific optical rotation (-20°)`,
+                `Decreased solubility (precipitation), increased intrinsic viscosity, decreased sedimentation/diffusion rates, and a more negative specific optical rotation (near -100°)`,
+                `Increased enzymatic activity and faster sedimentation rate`,
+                `Conversion from a random coil into a tightly packed α-helix`,
+                `Shift in specific optical rotation from -100° to -20°`
+            ],
+            correct: `B`,
+            explanation: `Denaturation exposes hydrophobic groups and creates an asymmetric random coil, resulting in decreased water solubility (often precipitation), lower sedimentation and diffusion rates, higher intrinsic viscosity, and a shift in specific optical rotation from between -20° and -40° (native) to near -100° (denatured).`
+        },
+        {
+            q: `Which classic laboratory experiment demonstrates that protein denaturation can sometimes be reversible?`,
+            options: [
+                `Boiling egg white at 100°C and cooling it in ice water`,
+                `Denaturing ribonuclease with 8M urea and subsequently removing the urea by dialysis, restoring enzyme activity`,
+                `Precipitating serum proteins with trichloroacetic acid (TCA) followed by centrifugation`,
+                `Treating haemoglobin with concentrated nitric acid`,
+                `Exposing lens crystallins to high-dose X-rays`
+            ],
+            correct: `B`,
+            explanation: `While denaturation is commonly irreversible (such as boiling an egg), small proteins like bovine pancreatic ribonuclease denatured with 8M urea (and a reducing agent) spontaneously refold into their active native conformation when urea is removed via dialysis.`
+        },
+        {
+            q: `How do 8M urea and 6M guanidine hydrochloride denature proteins?`,
+            options: [
+                `By forming covalent coordinate bonds with sulfhydryl (-SH) groups`,
+                `By disrupting hydrogen bonds between the protein and surrounding water molecules, disordering water structure and weakening internal hydrophobic interactions`,
+                `By hydrolyzing peptide bonds at lysine and arginine residues`,
+                `By increasing temperature above 80°C`,
+                `By donating methyl groups to aspartate side chains`
+            ],
+            correct: `B`,
+            explanation: `8M urea and 6M guanidine hydrochloride are strongly hydrophilic agents with high hydrogen-bonding potential; they disrupt the ordered water shell at aqueous/non-polar interfaces, thereby weakening the hydrophobic interactions that stabilize the protein's interior.`
+        },
+        {
+            q: `How do strong acids and strong bases cause protein denaturation?`,
+            options: [
+                `By inserting non-polar tails between hydrophobic R groups`,
+                `By altering the ionization/charge state of side chains (acids neutralize negative charges; bases neutralize positive charges), thereby disrupting intramolecular salt bridges`,
+                `By binding specifically to iron-porphyrin prosthetic groups`,
+                `By reducing disulfide bonds to free sulfhydryl groups`,
+                `By increasing hydrophobic core packing density`
+            ],
+            correct: `B`,
+            explanation: `Strong acids protonate negatively charged carboxylate groups (eliminating negative charges) and strong bases deprotonate positively charged amino/guanidinium groups (eliminating positive charges); both abolish electrostatic attraction and break intramolecular ionic salt bridges.`
+        },
+        {
+            q: `Which denaturing agent is widely used in clinical laboratories because it rapidly denatures and precipitates proteins so they can be removed by centrifugation?`,
+            options: [
+                `8M Urea`,
+                `Trichloroacetic acid (TCA)`,
+                `Tetrahydrobiopterin`,
+                `0.9% Isotonic saline`,
+                `Glycerol`
+            ],
+            correct: `B`,
+            explanation: `Trichloroacetic acid (TCA) is routinely used in biochemical and clinical laboratories to rapidly denature and precipitate proteins out of solution, allowing protein-free supernatants to be isolated by centrifugation.`
+        },
+        {
+            q: `By what mechanism do heavy metal ions (such as Hg²⁺ or Pb²⁺) denature proteins?`,
+            options: [
+                `By intercalating between aromatic rings in β-sheets`,
+                `By exhibiting high affinity for carboxylate (-COO⁻) groups and sulfhydryl (-SH) groups, disrupting native bonds`,
+                `By raising the solution temperature above 80°C`,
+                `By acting as non-polar detergents`,
+                `By cleaving N-terminal peptide bonds`
+            ],
+            correct: `B`,
+            explanation: `Heavy metal ions bind tightly to negatively charged carboxylate groups and sulfhydryl (-SH) groups of cysteine residues, forming insoluble metal-protein complexes and distorting native tertiary structure.`
+        },
+        {
+            q: `The detection of Bence-Jones proteins in urine is most characteristically associated with which pathological condition?`,
+            options: [
+                `Multiple sclerosis`,
+                `Neurosyphilis`,
+                `Multiple myeloma`,
+                `Acute pancreatitis`,
+                `Iron-deficiency anemia`
+            ],
+            correct: `C`,
+            explanation: `Bence-Jones proteins are abnormal monoclonal immunoglobulin light chains present in plasma and filtered at the renal glomerulus into urine; their detection in urine is a classic diagnostic marker for multiple myeloma.`
+        },
+        {
+            q: `In cerebrospinal fluid (CSF) protein estimation, what do increased turbidity and an elevation in γ-globulins typically indicate?`,
+            options: [
+                `Normal physiological hydration`,
+                `Pathological conditions such as multiple sclerosis and neurosyphilis`,
+                `Increased skeletal muscle mass`,
+                `Excess dietary intake of branched-chain amino acids`,
+                `Isolated glomerular hyperfiltration`
+            ],
+            correct: `B`,
+            explanation: `Increased turbidity during CSF protein testing reflects elevated globulin levels; specifically, an increase in CSF γ-globulins (immunoglobulins) is classically observed in central nervous system disorders such as multiple sclerosis and neurosyphilis.`
+        }
+    ];
+
+    /* =====================================================================
+       FULL RESERVOIR — SECTION B (30 SAQs covering Peptides & 2026 Proteins)
+       ===================================================================== */
+    const sectionBPool = [
+        // --- PEPTIDES SAQs (1 - 12) ---
+        {
+            question: `Define a peptide bond, describe the chemical reaction by which it forms, and explain why the C–N peptide linkage does not rotate freely.`,
+            answer: `<h4>Model Answer</h4>
+            <p>A <strong>peptide bond</strong> is a covalent amide linkage formed between two amino acids through a condensation (dehydration) reaction in which the α-carboxyl group (-COOH) of one amino acid reacts with the α-amino group (-NH₂) of another amino acid, releasing one molecule of water (H₂O).</p>
+            <p><strong>Restricted Rotation:</strong> Because of electron resonance between the carbonyl oxygen (C=O) and the amide nitrogen (N–H), the real structure of the C–N bond is a hybrid halfway between a single bond and a double bond. This <strong>partial double-bond character</strong> prevents free rotation around the C–N axis and keeps the peptide group rigid and planar.</p>`
+        },
+        {
+            question: `Distinguish among peptides, polypeptides, and proteins based on amino acid residue count, and explain the convention for naming and identifying the two ends of a peptide chain.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Peptides:</strong> Short chains containing 3 to approximately 50 amino acid residues (e.g., di-, tri-, tetrapeptides).</li>
+                <li><strong>Polypeptides:</strong> Chains containing up to roughly 100 amino acid residues.</li>
+                <li><strong>Proteins:</strong> Polypeptide chains longer than 100 amino acid residues (or assemblies of multiple polypeptide chains).</li>
+            </ul>
+            <p><strong>Termini &amp; Naming Convention:</strong> A peptide has an <strong>amino-terminal (N-terminal) end</strong> bearing a free α-amino group and a <strong>carboxyl-terminal (C-terminal) end</strong> bearing a free α-carboxyl group. By convention, the sequence is always written from the N-terminus on the left to the C-terminus on the right (e.g., Cys-Ala-Tyr-Gly-Leu), with constituent units termed <em>amino acid residues</em>.</p>`
+        },
+        {
+            question: `Explain the three factors that determine the acid-base behavior of a peptide at physiological pH, and contrast the behavior of glutamate-rich peptides with lysine-rich peptides.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The acid-base behavior of a peptide is a function of:</p>
+            <ol>
+                <li>Its free <strong>N-terminal α-amino group</strong>.</li>
+                <li>Its free <strong>C-terminal α-carboxyl group</strong>.</li>
+                <li>Its <strong>ionizable R groups</strong> (side chains).</li>
+            </ol>
+            <p>A peptide with a high content of dicarboxylic amino acids (<strong>glutamate and aspartate</strong>) carries excess negative charges and displays <strong>acid-like behavior</strong> at physiological pH. Conversely, a peptide rich in basic amino acids (<strong>lysine, arginine, or histidine</strong>) carries excess positive charges and exhibits <strong>base-like behavior</strong> at physiological pH.</p>`
+        },
+        {
+            question: `Compare complete hydrolytic cleavage (using strong acids or bases) with proteolytic cleavage (using trypsin or chymotrypsin), and explain the role of FDNB in sequence analysis.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Hydrolytic Cleavage:</strong> Boiling a peptide with strong acids or strong bases non-specifically hydrolyzes <em>all</em> peptide bonds regardless of the identity of the constituent amino acids, yielding a mixture of free amino acids.</li>
+                <li><strong>Proteolytic Cleavage:</strong> Enzymes such as trypsin and chymotrypsin ("protein-dissolving" enzymes) catalyze hydrolysis with <strong>high specificity</strong>, cleaving peptide bonds only at specific regions/residues along the chain.</li>
+                <li><strong>FDNB Labelling:</strong> <strong>1-Fluoro-2,4-dinitrobenzene (FDNB)</strong> covalently labels the free α-amino group of the N-terminal residue, allowing identification of the N-terminal amino acid during primary sequence determination.</li>
+            </ul>`
+        },
+        {
+            question: `Describe the unique structural modifications of thyrotropin-releasing hormone (TRH) and state its physiological site of release and target action.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Structure:</strong> TRH is a biologically active tripeptide (<strong>pyroGlu-His-Pro-NH₂</strong>) in which both termini are chemically blocked: the N-terminal glutamate residue is in the <em>pyro</em> form (its γ-carboxyl group is covalently linked to its own α-amino group via an internal amide bond), and the C-terminal proline residue is <strong>amidated</strong> (-CONH₂).</p>
+            <p><strong>Function:</strong> TRH is released from the <strong>hypothalamus</strong> and acts on the <strong>anterior pituitary</strong> to stimulate the secretion of thyroid-stimulating hormone (TSH).</p>`
+        },
+        {
+            question: `Explain the structure of glutathione (γ-Glu-Cys-Gly), why its first linkage is termed a pseudopeptide bond, and its major biochemical roles.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Structure &amp; Pseudopeptide Bond:</strong> Glutathione is a tripeptide composed of glutamate, cysteine, and glycine. Glutamate forms an amide bond with cysteine using its side-chain <strong>γ-carboxyl group</strong> rather than its α-carboxyl group; this atypical linkage is called a <strong>pseudopeptide bond</strong>.</p>
+            <p><strong>Functions:</strong></p>
+            <ul>
+                <li>Serves as a <strong>first line of defense against oxidative stress</strong> by reducing toxic reactive oxygen species such as hydrogen peroxide (H₂O₂) to water.</li>
+                <li>Acts as a coenzyme for peroxidases and transhydrogenases.</li>
+                <li>Participates in <strong>Phase II xenobiotic metabolism</strong> (detoxification).</li>
+            </ul>`
+        },
+        {
+            question: `Compare the residue lengths and primary biological effects of five human peptides listed in Table 4.4 (e.g., oxytocin, vasopressin, enkephalins, little gastrin, and glucagon).`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Enkephalins (5 residues):</strong> Produced in the CNS; bind opiate receptors in the brain to alleviate pain (analgesia / endogenous opiates).</li>
+                <li><strong>Oxytocin (9 residues):</strong> Stimulates uterine smooth muscle contractions.</li>
+                <li><strong>Vasopressin (9 residues):</strong> Secreted from the posterior pituitary; acts on the kidney to retain water from urine.</li>
+                <li><strong>Little gastrin (10 residues):</strong> Secreted by gastric mucosal cells; stimulates stomach parietal cells to secrete HCl.</li>
+                <li><strong>Glucagon (10 residues in Table 4.4):</strong> Pancreatic hormone involved in glucose homeostasis (hyperglycaemic effect).</li>
+            </ul>`
+        },
+        {
+            question: `Outline the biosynthesis and degradation of creatine/phosphocreatine, and explain the clinical value of measuring urinary and blood creatinine.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Synthesis:</strong> Synthesized from <strong>glycine and arginine</strong> (forming guanidinoacetate in the kidneys via amidinotransferase), followed by methylation using S-adenosylmethionine in the liver. In muscle, creatine is reversibly phosphorylated to <strong>phosphocreatine</strong>, a high-energy compound that donates Pi to ADP.</p>
+            <p><strong>Degradation &amp; Clinical Value:</strong> Both creatine and phosphocreatine undergo spontaneous cyclization to form <strong>creatinine</strong>. Because phosphocreatine stores are proportional to skeletal muscle mass, daily urinary creatinine excretion estimates <strong>muscle mass</strong> (decreasing when muscle mass falls). Conversely, a rise in <strong>blood creatinine</strong> indicates impaired glomerular filtration and <strong>kidney malfunction</strong>.</p>`
+        },
+        {
+            question: `Describe the biosynthesis of histamine and its major physiological roles in the human body.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Biosynthesis:</strong> Histamine is synthesized in a single step by the <strong>decarboxylation of the amino acid histidine</strong>, catalyzed by the pyridoxal phosphate (PLP)-dependent enzyme <em>histidine decarboxylase</em> (releasing CO₂).</p>
+            <p><strong>Physiological Roles:</strong> Secreted by mast cells during allergic reactions, histamine acts as a potent <strong>vasodilator</strong> and chemical messenger mediating allergic and inflammatory responses, stimulating gastric acid secretion, and functioning as a neurotransmitter in the brain.</p>`
+        },
+        {
+            question: `Outline the two-step biosynthetic pathway of serotonin from tryptophan (including enzymes and cofactors) and list its main physiological roles.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Biosynthesis:</strong></p>
+            <ol>
+                <li><strong>Hydroxylation:</strong> Tryptophan is hydroxylated to <em>5-hydroxytryptophan (5-HTP)</em> by <strong>tryptophan hydroxylase</strong> using tetrahydrobiopterin (BH₄) and O₂.</li>
+                <li><strong>Decarboxylation:</strong> 5-HTP is decarboxylated to <em>serotonin (5-hydroxytryptamine, 5-HT)</em> by <strong>aromatic L-amino acid decarboxylase</strong> requiring pyridoxal phosphate (PLP).</li>
+            </ol>
+            <p><strong>Physiological Roles:</strong> Acts as a neurotransmitter ("happy chemical") regulating mood/behavior, sleep cycles, body temperature, and blood pressure.</p>`
+        },
+        {
+            question: `Trace the complete biosynthetic pathway of catecholamines starting from tyrosine, naming each intermediate, enzyme, and required cofactor.`,
+            answer: `<h4>Model Answer</h4>
+            <ol>
+                <li><strong>Tyrosine → L-DOPA:</strong> Catalyzed by <em>tyrosine hydroxylase</em> (cofactor: tetrahydrobiopterin, BH₄, and O₂).</li>
+                <li><strong>L-DOPA → Dopamine:</strong> Catalyzed by <em>aromatic amino acid decarboxylase</em> (cofactor: pyridoxal phosphate, PLP).</li>
+                <li><strong>Dopamine → Norepinephrine:</strong> Catalyzed by <em>dopamine β-hydroxylase</em> (cofactors: ascorbate/vitamin C, copper, and O₂).</li>
+                <li><strong>Norepinephrine → Epinephrine:</strong> Catalyzed by <em>phenylethanolamine-N-methyltransferase (PNMT)</em> using <strong>S-adenosylmethionine (SAM)</strong> as the methyl donor.</li>
+            </ol>`
+        },
+        {
+            question: `Explain the physiological roles of norepinephrine and epinephrine in "fight-or-flight" responses, and briefly state how melanin is synthesized.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Norepinephrine &amp; Epinephrine:</strong> Released in response to fright, exercise, cold, and hypoglycemia, these catecholamines regulate carbohydrate and lipid metabolism by stimulating the degradation of <strong>triacylglycerol</strong> (lipolysis) and <strong>glycogen</strong> (glycogenolysis), while increasing cardiac output and blood pressure to support fight-or-flight reactions.</p>
+            <p><strong>Melanin:</strong> Melanin is a protective pigment found in skin, hair, and ocular tissues synthesized from the amino acid <strong>tyrosine</strong> via hydroxylation and subsequent oxidative polymerization.</p>`
+        },
+
+        // --- PROTEINS SAQs (13 - 30) ---
+        {
+            question: `List six major biological functions of proteins and provide one specific example for each from your lecture notes.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Biological catalysts (Enzymes):</strong> Amylase, ribonuclease, trypsin.</li>
+                <li><strong>Structural framework:</strong> Collagen, elastin, keratin, fibroin.</li>
+                <li><strong>Transport media:</strong> Haemoglobin, myoglobin, serum albumin, lipoproteins.</li>
+                <li><strong>Hormonal / Regulatory proteins:</strong> Insulin, growth hormone, corticotropin; repressors and inducers.</li>
+                <li><strong>Contractile / Motile proteins (mechanical work):</strong> Actin, myosin, tubulin.</li>
+                <li><strong>Defense &amp; Blood proteins:</strong> Antibodies (immunoglobulins); fibrinogen, thrombin (also nutrient proteins like casein/ovalbumin and vision protein rhodopsin).</li>
+            </ul>`
+        },
+        {
+            question: `Define homologous proteins, distinguish between invariant and variable residues, and explain how insulin sequences across mammals illustrate evolutionary homology.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Homologous proteins</strong> perform the same or analogous biological function in different species and share strong structural and sequence similarities.</p>
+            <ul>
+                <li><strong>Invariant residues:</strong> Amino acid positions occupied by the exact same residue across nearly all species studied (e.g., 27 invariant positions in cytochrome c), reflecting residues critical for function.</li>
+                <li><strong>Variable residues:</strong> Positions showing amino acid substitutions across species; greater phylogenetic distance produces greater sequence variation.</li>
+            </ul>
+            <p><strong>Insulin Example:</strong> Human and porcine insulin (51 residues) are identical at 50 positions, differing only at B30 (Thr in human vs. Ala in porcine), allowing porcine insulin to be used clinically in diabetic patients. Bovine insulin differs at A8 (Ala), A10 (Val), and B30 (Ala).</p>`
+        },
+        {
+            question: `Contrast fibrous proteins and globular proteins in terms of three-dimensional conformation, R-group distribution, solubility, and biological roles.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Fibrous Proteins:</strong> Polypeptide chains extend along a longitudinal axis without sharp bends or tight folding. Their simple elongated structure imparts high mechanical tensile strength and insolubility in water. Examples: collagen and elastin.</li>
+                <li><strong>Globular Proteins:</strong> Polypeptide chains are tightly folded and packed into compact spherical structures. Hydrophilic R groups are exposed on the exterior while hydrophobic R groups cluster inside, allowing diffusion through aqueous systems. Examples: most enzymes, transport proteins (haemoglobin), antibodies, and hormones.</li>
+            </ul>`
+        },
+        {
+            question: `Distinguish between simple proteins and conjugated proteins, define apoprotein and prosthetic group, and give three examples of conjugated protein classes with their prosthetic groups.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Simple proteins</strong> consist solely of amino acids with no additional chemical groups (e.g., pancreatic ribonuclease). <strong>Conjugated proteins</strong> consist of a polypeptide portion (the <strong>apoprotein</strong>) combined with a non-polypeptide chemical group (the <strong>prosthetic group</strong>) required for function.</p>
+            <ul>
+                <li><strong>Haemoproteins:</strong> Prosthetic group = haem (iron porphyrin), e.g., myoglobin, haemoglobin.</li>
+                <li><strong>Glycoproteins:</strong> Prosthetic group = carbohydrates/sugars, e.g., γ-globulin of blood.</li>
+                <li><strong>Lipoproteins:</strong> Prosthetic group = lipids (exceptionally linked non-covalently), e.g., chylomicrons (also flavoproteins with flavin nucleotides, phosphoproteins with phosphate, and metalloproteins with Fe/Zn/Ca).</li>
+            </ul>`
+        },
+        {
+            question: `Define the primary structure of a protein, explain why sequence rather than composition defines it, and note how covalent disulfide bonds relate to primary structure.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Primary structure</strong> is the exact linear sequence of covalently linked amino acids in a polypeptide chain (from N-terminus to C-terminus), together with the specific locations of covalent <strong>disulfide bonds</strong> between cysteine residues (as shown in insulin).</p>
+            <p><strong>Sequence vs. Composition:</strong> Two polypeptides containing the exact same set and proportion of amino acids arranged in different sequences have completely different primary structures and biological functions. For a 100-residue polypeptide, 20¹⁰⁰ sequences are possible, making sequence variation the primary source of protein diversity.</p>`
+        },
+        {
+            question: `Describe the architecture and stabilizing forces of the α-helix, including handedness, residues per turn, R-group orientation, and hydrogen bond geometry.`,
+            answer: `<h4>Model Answer</h4>
+            <p>First defined by Linus Pauling, the <strong>α-helix</strong> is a spiral secondary structure in which the polypeptide backbone coils clockwise into a <strong>right-handed helix</strong> containing <strong>3.6 amino acid residues per turn</strong>. The R groups project radially outward from the central longitudinal axis to minimize steric interference.</p>
+            <p><strong>Stabilizing Forces:</strong></p>
+            <ul>
+                <li><strong>Intra-chain hydrogen bonds:</strong> Formed parallel to the helical axis between each peptide carbonyl oxygen (C=O) of residue <em>n</em> and the amide hydrogen (N–H) four residues ahead (<em>n + 4</em>).</li>
+                <li><strong>Disulfide bonds:</strong> Cross-links between cysteine residues of adjacent helical coils (as in α-keratin) further enhance mechanical strength.</li>
+            </ul>`
+        },
+        {
+            question: `Explain why proline, bulky branched-chain amino acids, and charged amino acids are incompatible with or destabilize α-helix formation.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Proline ("helix-breaker"):</strong> Its cyclic R group is geometrically incompatible with a right-handed helix and lacks an amide N–H proton for hydrogen bonding, forcing a sharp kink that disrupts the regular spiral.</li>
+                <li><strong>Bulky R groups (Valine, Leucine, Isoleucine):</strong> Their large β-branched side chains cause steric crowding when present in high numbers inside the compact α-helix.</li>
+                <li><strong>Charged R groups (Aspartate, Glutamate, Arginine, Lysine):</strong> Adjacent like charges cause electrostatic repulsion, while opposite charges form competing ionic interactions that distort the regular helical geometry.</li>
+            </ul>`
+        },
+        {
+            question: `Compare the α-helix and the β-pleated sheet across four structural features: chain conformation, hydrogen bond orientation, common residues, and chain direction.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Chain Conformation:</strong> The α-helix is coiled tightly around a longitudinal axis; the β-pleated sheet consists of nearly fully extended zigzag polypeptide strands (β-strands).</li>
+                <li><strong>Hydrogen Bonds:</strong> In the α-helix, H-bonds are <em>intra-chain</em> (between <em>n</em> and <em>n+4</em>) and <em>parallel</em> to the helix axis; in the β-sheet, H-bonds are <em>inter-chain</em> (or between adjacent folded segments) and <em>perpendicular</em> to the chain axis.</li>
+                <li><strong>Common Residues:</strong> α-helices favor small/uncharged residues (Ala, Leu, Phe) and never contain proline; β-sheets commonly contain small residues such as Ala, Gly, and Ser.</li>
+                <li><strong>Chain Direction:</strong> α-helices form right-handed helical chains; β-sheets align in either <em>parallel</em> (N-termini together) or <em>antiparallel</em> (N- and C-termini alternating) arrangements.</li>
+            </ul>`
+        },
+        {
+            question: `Define the tertiary structure of a globular protein and explain the spatial arrangement of hydrophobic versus hydrophilic side chains in an aqueous environment.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Tertiary structure</strong> refers to the overall three-dimensional folding pattern of an entire polypeptide chain into a compact spherical or globular conformation, specifying the exact spatial coordinates of every atom and the geometric relationships between distant primary segments and side chains.</p>
+            <p><strong>Side-Chain Distribution:</strong> In water-soluble globular proteins, non-polar (hydrophobic) side chains aggregate inward to form a tightly packed <strong>hydrophobic core</strong> away from water, whereas polar and charged (hydrophilic) side chains face outward to form a <strong>hydrophilic surface</strong> that interacts favorably with the surrounding aqueous medium.</p>`
+        },
+        {
+            question: `State Anfinsen's law of protein folding and explain why molecular chaperones are nevertheless required in vivo, detailing their mechanism and energy requirements.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Anfinsen's Law:</strong> States that a protein's secondary, tertiary, and quaternary structures are inherently determined by its primary amino acid sequence, folding toward the state of lowest free energy.</p>
+            <p><strong>Role of Chaperones:</strong> In the crowded cellular environment (or following stress), nascent polypeptides risk misfolding or clumping together before folding completes. <strong>Chaperones</strong> (polypeptide chain binding / heat-shock proteins) transiently bind exposed hydrophobic patches on folding intermediates, stabilizing them and preventing improper aggregation. They do not remain part of the mature protein and can expend substantial energy (<strong>&gt;120 ATP molecules</strong> per folding cycle).</p>`
+        },
+        {
+            question: `Define protein domains, state their typical amino acid length, and explain their structural and functional significance using an example.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Domains</strong> are distinct, structurally independent globular clusters formed within long polypeptide chains containing more than 200 amino acid residues, connected by more extended segments of the backbone (giving a bi- or multi-lobal appearance).</p>
+            <ul>
+                <li><strong>Size:</strong> Typically 40 to 400 amino acid residues (mean size ~200 residues).</li>
+                <li><strong>Significance &amp; Example:</strong> Each domain behaves like a small globular protein and often carries out a separate biological function (e.g., catalytic vs. cofactor-binding). For instance, each subunit of <strong>glyceraldehyde 3-phosphate dehydrogenase</strong> consists of two distinct domains linked by an extended polypeptide segment.</li>
+            </ul>`
+        },
+        {
+            question: `List and explain the five forces stabilizing the tertiary structure of proteins, indicating which provides the major driving force and which acts only after folding occurs.`,
+            answer: `<h4>Model Answer</h4>
+            <ol>
+                <li><strong>Hydrophobic interactions (Major driving force):</strong> Non-polar side chains cluster inside the protein core to minimize contact with water.</li>
+                <li><strong>Van der Waals &amp; London dispersion forces:</strong> Short-range attractions between tightly packed aliphatic side chains in the interior core that eliminate gaps and contribute enormously to stability.</li>
+                <li><strong>Hydrogen bonds:</strong> Sharing of a hydrogen atom between donors (-NH, -OH, -NH₂) and acceptors (COO⁻, C=O, S–S); make a minor contribution to overall stability.</li>
+                <li><strong>Ionic interactions (salt bridges):</strong> Electrostatic attraction between oppositely charged side chains (e.g., Lys⁺/Arg⁺ with Asp⁻/Glu⁻); individually strong but few in number.</li>
+                <li><strong>Covalent disulfide cross-linkages:</strong> Formed between adjacent cysteine residues; they <em>do not establish</em> higher-order structure, but covalently lock and stabilize the structure already formed by non-covalent interactions.</li>
+            </ol>`
+        },
+        {
+            question: `Define quaternary structure, explain the forces holding subunits together, and describe cooperative subunit interaction in haemoglobin.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Quaternary structure</strong> describes the number, size, shape, and three-dimensional spatial arrangement of multiple polypeptide chains (subunits) in an oligomeric protein, representing the lowest-energy, most stable conformation.</p>
+            <p><strong>Stabilizing Forces &amp; Cooperativity:</strong> Subunits are held together primarily by non-covalent interactions (hydrophobic interactions, hydrogen bonds, electrostatic bonds) and occasionally interchain disulfide bonds. In <strong>haemoglobin</strong> (composed of two α and two β chains), subunits exhibit <strong>cooperative interaction</strong>: binding of O₂ to one subunit triggers conformational signaling to the remaining subunits, increasing their affinity for oxygen.</p>`
+        },
+        {
+            question: `Define protein denaturation, explain its effects on primary versus higher-order protein structures, and describe the resulting changes in biological activity.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Denaturation</strong> is the disruption of a protein's higher-order three-dimensional structure by physical or chemical agents that break weak non-covalent interactions without hydrolyzing covalent peptide bonds.</p>
+            <ul>
+                <li><strong>Structural Effect:</strong> Primary structure remains completely intact, whereas secondary, tertiary, and quaternary structures unfold into a disorganized tangle termed a <strong>random coil</strong> (and oligomeric proteins dissociate into subunits).</li>
+                <li><strong>Biological Effect:</strong> Because function depends on native 3D conformation, denaturation causes loss of biological activity—enzymes are inactivated, antibodies fail to bind antigens, and toxins lose pathogenicity.</li>
+            </ul>`
+        },
+        {
+            question: `Describe four physical property changes that occur when a globular protein is denatured, and contrast reversible versus irreversible denaturation with specific examples.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Physical Changes upon Denaturation:</strong></p>
+            <ol>
+                <li><strong>Solubility decreases:</strong> Exposure of hydrophobic groups renders water-soluble proteins insoluble.</li>
+                <li><strong>Precipitation occurs:</strong> Asymmetric unfolded chains aggregate and precipitate.</li>
+                <li><strong>Optical rotation becomes more negative:</strong> Specific rotation shifts from between -20° and -40° (native) to near <strong>-100°</strong> (denatured).</li>
+                <li><strong>Hydrodynamic changes:</strong> Sedimentation rate and diffusion rate fall, while intrinsic viscosity increases.</li>
+            </ol>
+            <p><strong>Reversibility:</strong> Denaturation is usually irreversible (e.g., boiling an egg white at 50–80°C+). However, small proteins such as <strong>ribonuclease</strong> denatured by 8M urea can undergo <em>renaturation</em> and regain enzymatic activity when urea is removed by dialysis.</p>`
+        },
+        {
+            question: `Explain the distinct molecular mechanisms by which (a) heat, (b) detergents/organic solvents, (c) strong acids/bases, and (d) heavy metal ions denature proteins.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Heat (50°C–80°C):</strong> Supplies thermal kinetic energy that readily breaks weak, non-covalent bonds (hydrogen bonds, Van der Waals forces).</li>
+                <li><strong>Detergents &amp; organic solvents:</strong> Non-polar molecules insert themselves between hydrophobic amino acid side chains, disrupting internal hydrophobic interactions.</li>
+                <li><strong>Strong acids &amp; bases:</strong> Alter side-chain ionization (strong acid eliminates negative charges; strong base eliminates positive charges), breaking intramolecular ionic salt bridges.</li>
+                <li><strong>Heavy metal ions:</strong> Bind with high affinity to negatively charged carboxylate (-COO⁻) groups and sulfhydryl (-SH) groups, distorting native structure and precipitating the protein.</li>
+            </ul>`
+        },
+        {
+            question: `Explain how 8M urea/6M guanidine hydrochloride and trichloroacetic acid (TCA) denature proteins, and note the specific laboratory utility of TCA.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>8M Urea &amp; 6M Guanidine Hydrochloride:</strong> Both are strongly hydrophilic compounds with high hydrogen-bonding potential. They disrupt hydrogen bonds between the protein and surrounding water molecules, abolishing the ordered water shell at aqueous/non-polar interfaces and thereby weakening internal hydrophobic interactions.</li>
+                <li><strong>Trichloroacetic Acid (TCA):</strong> Alters pH/charge interactions and rapidly denatures and precipitates proteins out of solution. In clinical and biochemical laboratories, TCA is routinely used to precipitate proteins so they can be cleanly removed by centrifugation.</li>
+            </ul>`
+        },
+        {
+            question: `Discuss the clinical applications of protein estimation in urine and cerebrospinal fluid (CSF), specifically mentioning glomerular permeability, Bence-Jones proteins, multiple sclerosis, and neurosyphilis.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Urinary Protein Estimation:</strong> Normally, large plasma proteins are retained by the glomerulus. Appearance of <strong>albumin and globulin</strong> in urine serves as an index of kidney impairment and altered glomerular permeability.</li>
+                <li><strong>Bence-Jones Proteins:</strong> Abnormal low-molecular-weight monoclonal immunoglobulin light chains in plasma are filtered at the glomerulus into urine; detecting <strong>Bence-Jones proteinuria</strong> is a classic diagnostic aid for <strong>multiple myeloma</strong>.</li>
+                <li><strong>CSF Protein Estimation:</strong> Increased CSF turbidity indicates elevated globulins; specifically, a rise in <strong>γ-globulins</strong> is characteristically observed in <strong>multiple sclerosis</strong> and <strong>neurosyphilis</strong>.</li>
+            </ul>`
+        }
+    ];
+
+    /* =====================================================================
+       RANDOM SELECTION UTILITIES
+       ===================================================================== */
+    function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function pickRandom(arr, n) {
+        return shuffleArray(arr).slice(0, Math.min(n, arr.length));
+    }
+
+    /* =====================================================================
+       RANDOMIZED SECTIONS (15 MCQs from 60, 5 SAQs from 30 on every refresh)
+       ===================================================================== */
+    const MCQS_TO_SHOW = 15;
+    const SAQS_TO_SHOW = 5;
+
+    const sectionA = pickRandom(sectionAPool, MCQS_TO_SHOW);
+    const sectionB = pickRandom(sectionBPool, SAQS_TO_SHOW);
+
+    /* =====================================================================
+       RENDERING FUNCTIONS
+       ===================================================================== */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        let html = '';
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            html += '<div class="question" id="q-' + qid + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span> ' + q.q + '</p>';
+            html += '<div class="options">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                html += '<label><input type="radio" name="' + qid + '" value="' + L + '"> <strong>' + L + ')</strong> ' + opt + '</label>';
+            });
+            html += '</div>';
+            html += '<div class="question-feedback" id="fb-' + qid + '"></div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-A').textContent = sectionA.length;
+    }
+
+    function submitSectionA() {
+        let score = 0;
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            const radios = document.getElementsByName(qid);
+            let selected = null;
+            for (let r = 0; r < radios.length; r++) {
+                if (radios[r].checked) { selected = radios[r]; break; }
+            }
+            const correct = q.correct.toUpperCase();
+            if (selected && selected.value === correct) score++;
+
+            let html = '<div class="answer-block"><div class="answer-list">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                let cls = 'answer-item';
+                if (L === correct) cls += ' answer-correct';
+                if (selected && selected.value === L) {
+                    cls += ' user-choice';
+                    if (L !== correct) cls += ' answer-wrong';
+                }
+                const mark = (selected && selected.value === L) ? ' ◀ your answer' : '';
+                html += '<div class="' + cls + '">' + L + ') ' + opt + mark + '</div>';
+            });
+            html += '</div>';
+
+            const correctIdx = correct.charCodeAt(0) - 65;
+            const correctText = (correctIdx >= 0 && correctIdx < q.options.length) ? q.options[correctIdx] : '';
+
+            if (!selected) {
+                html += '<div class="explanation wrong">No answer selected. Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            } else if (selected.value === correct) {
+                html += '<div class="explanation">✅ <strong>Correct.</strong><br><br>' + q.explanation + '</div>';
+            } else {
+                html += '<div class="explanation wrong">❌ <strong>Incorrect.</strong> Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            }
+
+            const fb = document.getElementById('fb-' + qid);
+            if (fb) fb.innerHTML = html;
+        });
+
+        const total = sectionA.length;
+        const pct = Math.round((score / total) * 100);
+        const box = document.getElementById('result-A');
+        box.style.display = 'block';
+        document.getElementById('score-A').innerText = score + ' / ' + total + '  (' + pct + '%)';
+
+        document.querySelectorAll('#panel-A input[type="radio"]').forEach(r => r.disabled = true);
+    }
+
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        let html = '';
+        sectionB.forEach((item, i) => {
+            const sqid = 'B-saq' + (i + 1);
+            html += '<div class="saq-block">';
+            html += '<div class="saq-title">Question ' + (i + 1) + '</div>';
+            html += '<div class="saq-text">' + item.question + '</div>';
+            html += '<button type="button" class="btn btn-sm" onclick="toggleAnswer(\'' + sqid + '\')"><i class="fas fa-eye"></i> Show Answer</button>';
+            html += '<div class="essay-answer" id="ans-' + sqid + '">' + item.answer + '</div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-B').textContent = sectionB.length;
+    }
+
+    function toggleAnswer(qid) {
+        const el = document.getElementById('ans-' + qid);
+        if (el) el.classList.toggle('show');
+    }
+
+    /* ─── INIT ─── */
+    renderSectionA();
+    renderSectionB();
+
+    /* ─── TAB SWITCHING ─── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.dataset.target;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + target).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+    </script>
+
+</body>
+</html>
