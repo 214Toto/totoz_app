@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToToZ · ETC & Oxidative Phosphorylation Question Bank</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --theme-primary: #2d7b9e;
+            --theme-primary-dark: #1f5f7a;
+            --theme-primary-deep: #0a2b4a;
+            --theme-primary-light: rgba(45, 123, 158, 0.12);
+            --theme-primary-glow: rgba(45, 123, 158, 0.3);
+            --theme-primary-soft: rgba(45, 123, 158, 0.08);
+            --theme-gradient-start: #0a2b4a;
+            --theme-gradient-end: #2d7b9e;
+            --theme-card-border: #b4d2e8;
+            --theme-chip-bg: #eef4fa;
+            --theme-chip-border: #dce6ef;
+            --theme-btn-bg: #2d7b9e;
+            --theme-btn-hover: #1f5f7a;
+            --theme-btn-shadow: rgba(45, 123, 158, 0.3);
+            --theme-bg-gradient-start: #e4edf5;
+            --theme-bg-gradient-end: #d2e1f0;
+        }
+
+        body {
+            background: linear-gradient(145deg, var(--theme-bg-gradient-start) 0%, var(--theme-bg-gradient-end) 100%);
+            font-family: 'Inter', sans-serif;
+            color: #1a3b4e;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 2rem 1.5rem;
+            background-attachment: fixed;
+        }
+
+        .app-container {
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+        }
+
+        .gold-accent {
+            color: var(--theme-primary);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            background: var(--theme-primary-soft);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid var(--theme-card-border);
+            display: inline-block;
+            margin-bottom: 1.2rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--theme-gradient-start) 0%, var(--theme-gradient-end) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(45, 123, 158, 0.15);
+            margin-bottom: 0.8rem;
+        }
+
+        .header p {
+            color: #3a5a70;
+            max-width: 600px;
+            font-weight: 400;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--theme-card-border);
+            padding-bottom: 1.5rem;
+        }
+
+        .topic-section {
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s 0.1s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: var(--theme-primary-dark);
+            margin-bottom: 1.2rem;
+        }
+
+        .section-label i {
+            font-size: 1rem;
+            color: var(--theme-primary);
+        }
+
+        .topic-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+
+        .topic-btn {
+            background: white;
+            border: 1px solid var(--theme-chip-border);
+            color: var(--theme-primary-deep);
+            padding: 0.75rem 1.8rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 2px 8px rgba(10, 43, 74, 0.04);
+        }
+
+        .topic-btn i {
+            color: var(--theme-primary);
+            font-size: 0.9rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .topic-btn:hover {
+            background: var(--theme-primary-light);
+            border-color: var(--theme-primary);
+            color: var(--theme-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -6px var(--theme-btn-shadow);
+        }
+
+        .topic-btn.active {
+            background: linear-gradient(145deg, var(--theme-primary), var(--theme-primary-dark));
+            border-color: var(--theme-primary-dark);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 20px var(--theme-primary-glow);
+        }
+
+        .topic-btn.active i {
+            color: white;
+            opacity: 1;
+        }
+
+        .questions-panel {
+            animation: fadeInUp 0.9s 0.2s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .year-group {
+            margin-bottom: 2.5rem;
+            border-left: 3px solid var(--theme-primary-light);
+            padding-left: 1.5rem;
+        }
+
+        .year-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .year-badge {
+            background: var(--theme-primary-soft);
+            border: 1px solid var(--theme-card-border);
+            color: var(--theme-primary-dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.3rem 1rem;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .year-badge i {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            color: var(--theme-primary);
+        }
+
+        .year-header .line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--theme-card-border), transparent);
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--theme-card-border);
+            border-radius: 18px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 1.2rem;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+            box-shadow: 0 10px 25px -12px rgba(10, 43, 74, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--theme-primary), var(--theme-primary-dark));
+            opacity: 0;
+            transition: opacity 0.35s;
+        }
+
+        .question-card:hover {
+            border-color: var(--theme-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -15px rgba(10, 43, 74, 0.15), 0 0 20px var(--theme-primary-soft);
+        }
+
+        .question-card:hover::before {
+            opacity: 1;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #1a3b4e;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 0.75rem;
+            line-height: 1.6;
+        }
+
+        .question-number {
+            color: var(--theme-primary);
+            font-weight: 600;
+            font-size: 1rem;
+            opacity: 0.9;
+            min-width: 2rem;
+            font-feature-settings: "tnum";
+        }
+
+        .case-banner {
+            background: var(--theme-primary-soft);
+            border-left: 3px solid var(--theme-primary);
+            border-radius: 8px;
+            padding: 0.85rem 1.1rem;
+            margin-bottom: 0.9rem;
+            font-size: 0.95rem;
+            color: #1f445c;
+            line-height: 1.55;
+        }
+
+        .case-banner strong {
+            color: var(--theme-primary-dark);
+        }
+
+        .sub-questions {
+            margin: 0.5rem 0 0.75rem 2rem;
+            color: #2a4a60;
+            font-size: 0.96rem;
+        }
+
+        .sub-questions div {
+            margin-bottom: 0.45rem;
+            line-height: 1.55;
+        }
+
+        .sub-questions span.sub-label {
+            color: var(--theme-primary);
+            font-weight: 600;
+            margin-right: 6px;
+        }
+
+        .explanation-btn {
+            background: transparent;
+            border: 1px solid var(--theme-primary);
+            color: var(--theme-primary-dark);
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.5px;
+            font-family: 'Inter', sans-serif;
+            margin-top: 0.25rem;
+        }
+
+        .explanation-btn i {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .explanation-btn:hover {
+            background: var(--theme-primary);
+            color: white;
+            border-color: var(--theme-primary);
+            box-shadow: 0 0 18px var(--theme-primary-glow);
+        }
+
+        .explanation-btn:hover i {
+            transform: rotate(90deg);
+        }
+
+        .explanation-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.55s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.4s ease, margin 0.3s ease;
+            margin-top: 0;
+            background: var(--theme-chip-bg);
+            border-radius: 12px;
+            border-left: 2px solid var(--theme-primary);
+            padding: 0 1.5rem;
+        }
+
+        .explanation-content.show {
+            max-height: 2500px;
+            opacity: 1;
+            margin-top: 1.2rem;
+            padding: 1.2rem 1.5rem;
+        }
+
+        .explanation-content p {
+            color: #2a4a60;
+            font-size: 0.98rem;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .explanation-content p strong {
+            color: var(--theme-primary-dark);
+            font-weight: 600;
+        }
+
+        .empty-state {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px dashed var(--theme-card-border);
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            text-align: center;
+            color: #3a5a70;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--theme-primary);
+            opacity: 0.4;
+        }
+
+        .empty-state h3 {
+            color: #3a5a70;
+            font-weight: 400;
+            font-size: 1.4rem;
+        }
+
+        .footer-note {
+            margin-top: 3rem;
+            text-align: center;
+            color: #5a7a90;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            border-top: 1px solid var(--theme-card-border);
+            padding-top: 1.5rem;
+            animation: fadeIn 1.5s 0.6s forwards;
+            opacity: 0;
+        }
+
+        .footer-note i {
+            color: var(--theme-primary);
+            opacity: 0.7;
+            margin: 0 4px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 1.5rem 1rem;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+            .header p {
+                font-size: 0.95rem;
+            }
+            .topic-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.85rem;
+            }
+            .question-card {
+                padding: 1.3rem 1.2rem;
+            }
+            .question-text {
+                font-size: 1.05rem;
+            }
+            .year-group {
+                padding-left: 1rem;
+            }
+            .sub-questions {
+                margin-left: 1rem;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--theme-bg-gradient-start);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--theme-primary);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--theme-primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <div class="gold-accent"><i class="fas fa-bolt"></i> ToToZ - MBS330 · Biochemistry II</div>
+            <!-- <h1>ETC & Oxidative Phosphorylation</h1> -->
+            <!-- <p>Mitochondrial Disorders · Uncouplers · Inhibitors · MELAS & Luft Syndrome</p> -->
+        </div>
+
+        <section class="topic-section">
+            <div class="section-label">
+                <i class="fas fa-layer-group"></i> ETC & Oxidative Phosphorylation
+            </div>
+            <div class="topic-pills" id="topicPills">
+                <!-- Topics injected via JS -->
+            </div>
+        </section>
+
+        <section class="questions-panel" id="questionsPanel">
+            <!-- Content rendered here -->
+        </section>
+
+        <div class="footer-note">
+            <i class="fas fa-crown"></i> ToToZ Collection · ETC & OxPhos Disorders · 2022–2026 <i class="fas fa-crown"></i>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ------------------------------------------------------------
+            // 1. DATA – ETC & OxPhos topics
+            // ------------------------------------------------------------
+            const topics = [
+                { id: 'all', name: 'All Questions', icon: 'fa-layer-group' },
+                { id: 'etc', name: 'ETC & OxPhos', icon: 'fa-bolt' },
+                { id: 'mito', name: 'Mitochondrial Disorders', icon: 'fa-dna' },
+                { id: 'uncoupler', name: 'Uncouplers & Inhibitors', icon: 'fa-fire' }
+            ];
+
+            // All ETC/OxPhos questions from 2022–2026 MBS330 Test 1 papers
+            const questionBank = {
+                2022: [
+                    {
+                        id: 'etc2022_23',
+                        category: 'uncoupler',
+                        text: 'The specialized mammalian tissue/organ in which fuel oxidation serves not to produce ATP but to generate heat is:',
+                        options: [
+                            'Adrenal gland',
+                            'Skeletal muscle',
+                            'Brown adipose tissue',
+                            'Heart',
+                            'Kidney'
+                        ],
+                        explanation: 'Correct answer: <strong>c. Brown adipose tissue</strong> (via uncoupling protein 1, UCP1 / thermogenin).<br><br>Brown adipose tissue expresses <strong>UCP1 (thermogenin)</strong> in the inner mitochondrial membrane, which allows protons to re-enter the matrix without passing through ATP synthase, dissipating the proton-motive force as heat (non-shivering thermogenesis).'
+                    },
+                    {
+                        id: 'etc2022_24',
+                        category: 'uncoupler',
+                        text: 'Many compounds poison the respiratory chain by inhibiting various steps of oxidation or phosphorylation. Which of the following steps is inhibited by carbon monoxide and cyanide?',
+                        options: [
+                            'Oxidation step between cytochrome and coenzyme Q and distal cytochromes',
+                            'Oxidation step involving direct reduction of oxygen',
+                            'Uncoupling of oxidation from phosphorylation',
+                            'Oxidation step between cytochromes c and b',
+                            'Oxidation step of flavin cytochromes to coenzyme Q'
+                        ],
+                        explanation: 'Correct answer: <strong>b. Oxidation step involving direct reduction of oxygen</strong>.<br><br>Both <strong>cyanide (CN⁻)</strong> and <strong>carbon monoxide (CO)</strong> bind tightly to the ferric iron (Fe³⁺) of <strong>cytochrome c oxidase (Complex IV)</strong>, blocking the terminal transfer of electrons to molecular oxygen (O₂ → H₂O). This halts the entire electron transport chain and oxidative phosphorylation.'
+                    },
+                    {
+                        id: 'etc2022_25',
+                        category: 'uncoupler',
+                        text: 'An important difference between respiratory chain inhibitors and uncouplers is which of the following?',
+                        options: [
+                            'The effect of respiratory chain inhibitors cannot be characterized spectroscopically, whereas that of uncouplers can.',
+                            'Uncouplers do not inhibit electron transport, but respiratory chain inhibitors do.',
+                            'Uncouplers are toxic substances, but respiratory chain inhibitors are not.',
+                            'Respiratory chain inhibitors allow leakage of protons across the membrane, but uncouplers do not.',
+                            'Uncouplers accept protons from NADH before they can be transported across the mitochondrial membranes.'
+                        ],
+                        explanation: 'Correct answer: <strong>b. Uncouplers do not inhibit electron transport, but respiratory chain inhibitors do</strong>.<br><br><strong>Respiratory chain inhibitors</strong> (e.g., rotenone, antimycin A, cyanide) block electron flow at specific complexes, stopping both O₂ consumption and ATP synthesis.<br><br><strong>Uncouplers</strong> (e.g., 2,4-dinitrophenol, UCP1) do not block electron transport; instead, they dissipate the proton gradient, allowing electron flow and O₂ consumption to continue (or increase) while ATP synthesis is prevented and energy is released as heat.'
+                    },
+                    {
+                        id: 'etc2022_28',
+                        category: 'uncoupler',
+                        text: 'A comatose 25-year-old Asian female is brought by ambulance to the emergency room from a campus chemistry laboratory where she works as a teaching assistant. Vital signs reveal a temperature of 40.5°C (105°F) with rapid heart and respiratory rates. Along one arm is a yellow stain and her blood pressure is unobtainable. Two students accompany her and report that she was giving a demonstration on metabolic inhibitors and had an accidental spill on her face, first joking and complaining of blurred vision, then having headaches and shaking movements before passing out. Which of the following is the most likely toxin?',
+                        options: [
+                            'Phenobarbital',
+                            'Carboxin',
+                            'Dimercaprol',
+                            'Dinitrophenol',
+                            'Cyanide'
+                        ],
+                        explanation: 'Correct answer: <strong>d. Dinitrophenol</strong>.<br><br><strong>2,4-Dinitrophenol (DNP)</strong> is a yellow solid/compound and a classic chemical uncoupler of oxidative phosphorylation. It causes marked hyperthermia (40.5°C), tachypnea, tachycardia, and cardiovascular collapse due to uncontrolled metabolic stimulation and heat production. The yellow stain on the arm is a key clue.'
+                    },
+                    {
+                        id: 'etc2022_29',
+                        category: 'uncoupler',
+                        text: 'Oligomycin is an antibiotic derived from Streptomyces, a genus of soil bacteria that has contributed over two-thirds of naturally derived antibiotics used in humans. Oligomycin is a macrolide antibiotic (containing a large macrolide ring-like erythromycin or azithromycin) that inhibits ATP synthase required for oxidative phosphorylation. Which of the following options best explains the consequence of this inhibition?',
+                        options: [
+                            'Selective disruption of complex II function',
+                            'Disruption of ubiquinone phosphorylation',
+                            'Disruption of NADH entry into the respiratory chain',
+                            'Disruption of proton flow across the inner mitochondrial membrane',
+                            'Disruption of heme oxygen action'
+                        ],
+                        explanation: 'Correct answer: <strong>d. Disruption of proton flow across the inner mitochondrial membrane</strong>.<br><br><strong>Oligomycin</strong> binds to the F₀ subunit of ATP synthase and blocks the proton channel, preventing H⁺ re-entry into the mitochondrial matrix. This raises the proton gradient and secondarily backs up electron transport (unless relieved by an uncoupler).'
+                    },
+                    {
+                        id: 'etc2022_30',
+                        category: 'etc',
+                        text: 'Patients with riboflavin deficiency will have lower FAD levels, while those with niacin deficiency will have lower NAD levels. How does oxidation involving NAD compare with oxidation involving FAD?',
+                        options: [
+                            'NAD-linked oxidations generate 3 mol ATP per half mole of O₂ consumed, whereas FAD-linked oxidations only generate 2 mol ATP per half mole of O₂ consumed.',
+                            'FAD-linked oxidations generate 3 mol ATP per half mole of O₂ consumed, whereas NAD-linked oxidations only generate 2 mol ATP per half mole of O₂ consumed.',
+                            'Both oxidations generate 2 mol ATP per half mole of O₂ consumed.',
+                            'Both oxidations generate 3 mol ATP per half mole of O₂ consumed.',
+                            'Both oxidations add hydrogens to substrates.'
+                        ],
+                        explanation: 'Correct answer: <strong>a. NAD-linked oxidations generate 3 mol ATP per half mole of O₂ consumed, whereas FAD-linked oxidations only generate 2 mol ATP per half mole of O₂ consumed</strong> (under classical integer stoichiometry; modern biophysics uses ~2.5 and ~1.5 ATP respectively, though option a is the classic multiple-choice key answer).<br><br>NADH enters at Complex I (pumping 4 H⁺), whereas FADH₂ enters at Complex II (bypassing Complex I), yielding fewer protons pumped and thus less ATP per electron pair.'
+                    },
+                    {
+                        id: 'etc2022_31',
+                        category: 'etc',
+                        text: 'Individuals with disorders of the respiratory chain are often placed on supplements containing riboflavin and coenzyme Q. Which of the following is the role of coenzyme Q (ubiquinone) in the respiratory chain?',
+                        options: [
+                            'It links flavoproteins to cytochrome b, the cytochrome of lowest redox potential.',
+                            'It links NAD-dependent dehydrogenases to cytochrome b.',
+                            'It links each of the cytochromes in the respiratory chain to one another.',
+                            'It is the first step in the respiratory chain.',
+                            'It is a hydrogen receptor from NADH.'
+                        ],
+                        explanation: 'Correct answer: <strong>a. It links flavoproteins to cytochrome b, the cytochrome of lowest redox potential</strong>.<br><br><strong>Coenzyme Q (ubiquinone)</strong> accepts electrons from Complex I (NADH dehydrogenase) and Complex II (succinate dehydrogenase, a flavoprotein) and delivers them to Complex III (bc₁ complex / cytochrome b-c₁ complex). It is a mobile, lipid-soluble electron carrier in the inner mitochondrial membrane.'
+                    },
+                    {
+                        id: 'etc2022_33',
+                        category: 'uncoupler',
+                        text: 'In the past, the uncoupler 2,4-dinitrophenol was used as a weight reducing drug until side effects such as fatigue and breathlessness precluded its use. How could the use of this drug result in weight loss?',
+                        options: [
+                            '2,4-dinitrophenol is an allosteric activator of ATP synthase and thus increases the rate of H⁺ translocation and oxidation of fats and other fuels.',
+                            '2,4-dinitrophenol inhibits transport of pyruvate into the mitochondria. Fats are therefore metabolized to glycerol and subsequently to pyruvate, depleting fat stores.',
+                            '2,4-dinitrophenol allows oxidation of fats in adipose tissue without production of ATP. Fat oxidation can thus proceed continuously and fat stores will be used up.',
+                            '2,4-dinitrophenol causes ATP to be produced at a higher rate than normal, thus causing weight loss.',
+                            '2,4-dinitrophenol causes ADP to decrease and thus to increase rates of oxidative phosphorylation.'
+                        ],
+                        explanation: 'Correct answer: <strong>c. 2,4-dinitrophenol allows oxidation of fats in adipose tissue without production of ATP. Fat oxidation can thus proceed continuously and fat stores will be used up</strong>.<br><br>DNP uncouples electron transport from ATP synthesis, so substrate oxidation (including fat oxidation) proceeds without ATP production, leading to increased energy expenditure and weight loss. The energy is dissipated as heat.'
+                    },
+                    {
+                        id: 'etc2022_34',
+                        category: 'etc',
+                        text: 'Why is the yield of ATP from the complete oxidation of glucose lower in muscle and brain than in kidney, liver, and heart?',
+                        options: [
+                            'Different shuttle mechanisms operate to transfer electrons from the cytosol to the mitochondria in the two sets of tissues.',
+                            'Muscle and brain cells have a lower requirement for ATP.',
+                            'There are fewer mitochondria in muscle and brain cells.',
+                            'There are fewer ATP synthases in muscle and brain cells.',
+                            'Mitochondrial glycerophosphate dehydrogenase uses NAD rather than FAD.'
+                        ],
+                        explanation: 'Correct answer: <strong>a. Different shuttle mechanisms operate to transfer electrons from the cytosol to the mitochondria in the two sets of tissues</strong>.<br><br>Tissues such as heart, liver, and kidney predominantly use the <strong>malate–aspartate shuttle</strong> (yielding cytosolic NADH equivalents that enter at Complex I), whereas skeletal muscle and brain rely more heavily on the <strong>glycerol-3-phosphate shuttle</strong> (which transfers reducing equivalents to mitochondrial FAD/Complex II, yielding fewer ATP per cytosolic NADH).'
+                    }
+                ],
+                2024: [
+                    {
+                        id: 'etc2024_3',
+                        category: 'etc',
+                        text: 'How many ATP molecules are produced from the complete oxidation of one molecule glucose during oxidative phosphorylation?',
+                        options: [
+                            '2 ATP',
+                            '15 ATP',
+                            '30 ATP',
+                            '38 ATP',
+                            '24 ATP'
+                        ],
+                        explanation: 'Correct answer: Depending on the textbook/convention used in the course: <strong>c. 30 ATP</strong> (modern P/O ratios: ~2.5 ATP/NADH, ~1.5 ATP/FADH₂) or <strong>d. 38 ATP</strong> (classical integer P/O ratios: 3 ATP/NADH, 2 ATP/FADH₂, often circled in older keys—check your lecture notes for the exact convention emphasized in MBS330).'
+                    },
+                    {
+                        id: 'etc2024_4',
+                        category: 'etc',
+                        text: 'What is the primary function of oxidative phosphorylation in cellular respiration?',
+                        options: [
+                            'Glycolysis',
+                            'ATP production',
+                            'Protein synthesis',
+                            'Lipid storage',
+                            'Pumping of protons'
+                        ],
+                        explanation: 'Correct answer: <strong>b. ATP production</strong>.<br><br>Oxidative phosphorylation is the primary mechanism for ATP synthesis in aerobic organisms, coupling electron transport through Complexes I–IV to proton pumping and ATP synthase (Complex V).'
+                    },
+                    {
+                        id: 'etc2024_25',
+                        category: 'etc',
+                        text: 'The Chemiosmotic theory of oxidative phosphorylation contends that:',
+                        options: [
+                            'the energy of a proton gradient is utilized for the synthesis of ATP',
+                            'an electron gradient is generated at the internal mitochondrial membrane',
+                            'hydrolysis of ATP is used for the formation of an energy rich proton gradient',
+                            'protons accumulate in the mitochondrial matrix and are then pumped out through the complex Fo-F1',
+                            'gradients of electrons as well as protons are generated on both sides of the internal mitochondrial membrane'
+                        ],
+                        explanation: 'Correct answer: <strong>a. the energy of a proton gradient is utilized for the synthesis of ATP</strong>.<br><br>Peter Mitchell\'s chemiosmotic theory states that the electrochemical proton gradient (proton-motive force) generated by electron transport across the inner mitochondrial membrane drives ATP synthesis via ATP synthase.'
+                    },
+                    {
+                        id: 'etc2024_26',
+                        category: 'etc',
+                        text: 'The mitochondria were blocked at the site of NADH oxidation, and succinate was used as substrate. What would the P/O ratio be?',
+                        options: [
+                            'Less than normally produced by succinate',
+                            'Same as that normally produced by succinate',
+                            'More than normally produced by succinate',
+                            'Doubled'
+                        ],
+                        explanation: 'Correct answer: <strong>b. Same as that normally produced by succinate</strong>.<br><br>Succinate donates electrons via <strong>Complex II (succinate dehydrogenase)</strong> to CoQ, bypassing Complex I (the site of NADH oxidation). Therefore, blocking NADH oxidation at Complex I does not impair electron flow or ATP synthesis from succinate.'
+                    },
+                    {
+                        id: 'etc2024_27',
+                        category: 'uncoupler',
+                        text: 'If oxidative phosphorylation were uncoupled in the mitochondria, what would one expect?',
+                        options: [
+                            'A decreased concentration of ADP in the mitochondria',
+                            'Increased inorganic phosphate in the mitochondria',
+                            'A decreased oxidative rate',
+                            'A decreased production of heat',
+                            'An increased concentration of ATP in the mitochondria'
+                        ],
+                        explanation: 'Correct answer: <strong>b. Increased inorganic phosphate in the mitochondria</strong>.<br><br>When oxidative phosphorylation is uncoupled, ATP is not being synthesized from ADP + Pᵢ, so <strong>inorganic phosphate (Pᵢ)</strong> accumulates. Meanwhile, oxidation continues (or increases) and heat production increases, while ATP levels fall.'
+                    },
+                    {
+                        id: 'etc2024_secB_1',
+                        category: 'etc',
+                        text: 'To answer the questions below, refer to ETC and oxidative phosphorylation.',
+                        options: null,
+                        subQuestions: [
+                            { label: 'a)', text: 'Why do we need OxPhos activity in our system? (2 marks)' },
+                            { label: 'b)', text: 'Differentiate oxidative phosphorylation from substrate level phosphorylation. (2 marks)' },
+                            { label: 'c)', text: 'What is the role of uncouplers? (2 marks)' },
+                            { label: 'd)', text: 'Differentiate the mechanism of ETC inhibitors from uncouplers of oxidative phosphorylation. (2 marks)' }
+                        ],
+                        explanation: '<strong>Answers:</strong><br><br>' +
+                            '<strong>a) Need for OxPhos activity:</strong> Oxidative phosphorylation generates the vast majority of cellular ATP efficiently from the oxidation of reduced coenzymes (NADH, FADH₂) using molecular oxygen as the final electron acceptor, powering muscle contraction, active transport, biosynthesis, and neuronal activity.<br><br>' +
+                            '<strong>b) Oxidative phosphorylation vs. substrate-level phosphorylation:</strong><br>' +
+                            '• <strong>Oxidative phosphorylation</strong> occurs in mitochondria via the electron transport chain and chemiosmotic proton gradient using ATP synthase, coupled to electron transfer and O₂ reduction.<br>' +
+                            '• <strong>Substrate-level phosphorylation</strong> occurs in the cytosol or mitochondrial matrix (e.g., glycolysis, TCA cycle) by direct transfer of a high-energy phosphate group from a phosphorylated metabolic intermediate to ADP without needing the ETC or O₂.<br><br>' +
+                            '<strong>c) Role of uncouplers:</strong> Uncouplers (e.g., 2,4-dinitrophenol, thermogenin/UCP1) dissipate the proton gradient across the inner mitochondrial membrane by allowing protons to re-enter the matrix without passing through ATP synthase. This uncouples electron transport/oxygen consumption from ATP synthesis, releasing energy as heat.<br><br>' +
+                            '<strong>d) ETC inhibitors vs. uncouplers:</strong><br>' +
+                            '• <strong>ETC inhibitors</strong> (e.g., rotenone, antimycin A, cyanide) block electron flow along respiratory complexes, which stops proton pumping and halts both O₂ consumption and ATP synthesis (with no extra heat generation from uncoupled proton leak).<br>' +
+                            '• <strong>Uncouplers</strong> do not block electron transport; instead, they dissipate the proton gradient, allowing electron transport and O₂ consumption to continue (or increase) while preventing ATP synthesis and increasing heat production.'
+                    }
+                ],
+                2025: [
+                    {
+                        id: 'etc2025_1',
+                        category: 'etc',
+                        text: 'A 4-year-old boy presented with seizures, progressive muscle weakness, and encephalopathy. Accumulation of lactate, a product of anaerobic metabolism of glucose, in the cerebrospinal fluid (CSF) suggested a defect in mitochondrial oxidative metabolism. Muscle mitochondria were isolated for study. The activities of the individual Complexes I, II, III, and IV were normal, but the combined activities of I+III and II+III were significantly decreased. Treatment with which coenzyme will improve the muscle weakness?',
+                        options: [
+                            'Coenzyme Q10',
+                            'FMN, FAD',
+                            'NAD, NADP',
+                            'TPP',
+                            'PALP'
+                        ],
+                        explanation: 'Correct answer: <strong>A. Coenzyme Q10 (ubiquinone)</strong>.<br><br>Coenzyme Q10 (CoQ) is the mobile electron carrier that shuttles electrons from Complex I and Complex II to Complex III. When individual complex activities are intact but combined I+III and II+III activities are reduced, <strong>CoQ10 deficiency</strong> is indicated.'
+                    },
+                    {
+                        id: 'etc2025_2',
+                        category: 'uncoupler',
+                        text: 'High resistance of "winter-swimmers" (so-called "walruses") to low temperatures is explained by the increased production of certain hormones that stimulate the processes of biological oxidation and heat formation in the cells through the uncoupling of mitochondrial electron transfer and the oxidative phosphorylation. Choose the name of these hormones from the following list:',
+                        options: [
+                            'Glucagon',
+                            'Adrenaline and noradrenaline',
+                            'Thyroid hormones',
+                            'Insulin',
+                            'Corticosteroids'
+                        ],
+                        explanation: 'Correct answer: <strong>C. Thyroid hormones</strong> (and in cold/thermogenic physiology, catecholamines/brown adipose UCP1 also contribute to heat generation; per the question\'s framing of hormones driving biological oxidation/heat via uncoupling, thyroid hormones is the indicated choice).'
+                    },
+                    {
+                        id: 'etc2025_4',
+                        category: 'uncoupler',
+                        text: 'A 16-month-old girl was found to have ingested approximately 30mL of an acetonitrile based cosmetic nail remover when she vomited 15 minutes post-ingestion. No treatment was recommended because it was confused with an acetone based nail polish remover. Respiratory distress developed sometime after the child was put to bed, and she was found dead the following day. Inhibition of which of the ETC enzymes was the most likely cause of this child\'s death?',
+                        options: [
+                            'NADH-CoQ Reductase',
+                            'Succinate-CoQ Reductase',
+                            'CoQ-Cyt c Reductase',
+                            'Cytochrome oxidase',
+                            'ATP synthase'
+                        ],
+                        explanation: 'Correct answer: <strong>D. Cytochrome oxidase (Complex IV)</strong>.<br><br>Acetonitrile is metabolized in the body to <strong>cyanide</strong>, which inhibits cytochrome c oxidase (Complex IV), blocking terminal electron transfer to oxygen and halting oxidative phosphorylation.'
+                    },
+                    {
+                        id: 'etc2025_5',
+                        category: 'etc',
+                        text: 'During the necropsy of a 20-year-old girl a pathologist discovered that her death had resulted from poisoning by cyanides. The disturbance of what process became the most credible cause of the girl\'s death?',
+                        options: [
+                            'Tissue respiration',
+                            'Synthesis of hemoglobin',
+                            'Transport of oxygen by hemoglobin',
+                            'Urea synthesis',
+                            'Transport of hydrogen with malate-aspartate shunt'
+                        ],
+                        explanation: 'Correct answer: <strong>A. Tissue respiration</strong>.<br><br>Cyanide binds tightly to the ferric iron (Fe³⁺) of cytochrome c oxidase (Complex IV) in the electron transport chain, halting electron transfer and oxygen consumption (tissue respiration), which stops mitochondrial ATP synthesis.'
+                    },
+                    {
+                        id: 'etc2025_10',
+                        category: 'uncoupler',
+                        text: 'A 30-year-old male patient presents with obesity and type 2 diabetes. His doctor prescribes a medication that increases energy expenditure by uncoupling oxidative phosphorylation. Which of the following medications is most likely prescribed?',
+                        options: [
+                            '2,4-Dinitrophenol (DNP)',
+                            'Thyroid hormone (T3)',
+                            'Metformin',
+                            'Statins',
+                            'Vitamin D3'
+                        ],
+                        explanation: 'Correct answer: <strong>A. 2,4-Dinitrophenol (DNP)</strong>.<br><br>DNP is a classic chemical uncoupler that dissipates the proton gradient across the inner mitochondrial membrane, increasing energy expenditure and heat production.'
+                    },
+                    {
+                        id: 'etc2025_secB_1',
+                        category: 'mito',
+                        text: 'A 5-year-old girl presents with elevated body temperature, muscle weakness, fatigue, and developmental delays. Her parents report episodes of seizures and neurological regression. Laboratory tests reveal elevated lactate levels in blood and cerebrospinal fluid, and muscle biopsy shows abnormal mitochondrial morphology.',
+                        options: null,
+                        subQuestions: [
+                            { label: 'a)', text: 'What is the most likely diagnosis and what is the biochemical basis for your diagnosis? (1 mark)' },
+                            { label: 'b)', text: 'Explain the biochemical basis of the reported muscle weakness in this condition. (1 mark)' },
+                            { label: 'c)', text: 'Describe the biochemical basis of elevated body temperature in this condition. (1 mark)' },
+                            { label: 'd)', text: 'Explain why there was developmental delays in this condition. (1 mark)' },
+                            { label: 'e)', text: 'Describe the biochemical basis of elevated lactate levels in blood and cerebrospinal fluid in this condition. (1 mark)' },
+                            { label: 'f)', text: 'Explain the biochemical basis of the reported episodes of seizures and neurological regression in this condition. (1 mark)' },
+                            { label: 'g)', text: 'What are the potential consequences of abnormal mitochondrial morphology on cellular and tissue function? (1 mark)' },
+                            { label: 'h)', text: 'Describe briefly the role of the electron transport chain in generating ATP. (1 mark)' },
+                            { label: 'i)', text: 'What would be the effect on ATP production and rate of BMR in this condition? (1 mark)' },
+                            { label: 'j)', text: 'Explain the biochemical basis for your answer to the previous question i). (1 mark)' }
+                        ],
+                        explanation: '<strong>Answers:</strong><br><br>' +
+                            '<strong>a) Most likely diagnosis & biochemical basis:</strong> A mitochondrial encephalomyopathy / oxidative phosphorylation defect (such as MELAS syndrome or a related respiratory chain disorder), biochemically based on impaired mitochondrial electron transport / oxidative phosphorylation leading to defective ATP generation and lactic acidosis.<br><br>' +
+                            '<strong>b) Biochemical basis of muscle weakness:</strong> Skeletal muscle has high ATP demand for contraction and ion pumping; impaired oxidative phosphorylation reduces ATP availability, causing muscle fatigue and weakness.<br><br>' +
+                            '<strong>c) Biochemical basis of elevated body temperature:</strong> Impaired/uncoupled or inefficient coupling of oxidation to phosphorylation or altered metabolic heat dissipation and metabolic stress contributes to elevated body temperature.<br><br>' +
+                            '<strong>d) Developmental delays:</strong> Growth and tissue differentiation require substantial ATP and biosynthetic energy; chronic energy deficiency impairs normal somatic and neurodevelopmental progression.<br><br>' +
+                            '<strong>e) Elevated lactate in blood and CSF:</strong> Defective mitochondrial oxidative phosphorylation impairs NADH reoxidation and aerobic oxidation of pyruvate via the TCA cycle/ETC, driving excess conversion of pyruvate to lactate by lactate dehydrogenase.<br><br>' +
+                            '<strong>f) Seizures and neurological regression:</strong> The brain relies heavily on continuous mitochondrial oxidative ATP synthesis to maintain neuronal membrane potentials and neurotransmitter cycling; ATP depletion and energy failure cause neuronal hyperexcitability (seizures) and progressive neurodegeneration/regression.<br><br>' +
+                            '<strong>g) Consequences of abnormal mitochondrial morphology:</strong> Disrupted cristae or structural abnormalities impair respiratory chain complex organization, proton gradient maintenance, and ATP synthesis, reducing cellular bioenergetic efficiency in high-demand tissues (brain, muscle, heart).<br><br>' +
+                            '<strong>h) Role of the ETC in generating ATP:</strong> Electrons from NADH and FADH₂ pass through Complexes I–IV to O₂, coupled with proton (H⁺) pumping from the mitochondrial matrix into the intermembrane space to create an electrochemical proton gradient that drives ATP synthase (Complex V) to phosphorylate ADP to ATP.<br><br>' +
+                            '<strong>i) Effect on ATP production and BMR:</strong> ATP production is decreased (or inefficient), while basal metabolic rate (BMR) / oxygen consumption may be altered or increased if uncoupling/inefficient substrate oxidation occurs (or show impaired coupled respiration).<br><br>' +
+                            '<strong>j) Biochemical basis for (i):</strong> When proton-motive force generation or coupling to ATP synthase is impaired, less ATP is synthesized per unit of substrate oxidized; if respiratory/metabolic compensation or proton leak occurs, fuel/oxygen turnover rises without matching ATP yield.'
+                    }
+                ],
+                2026: [
+                    {
+                        id: 'etc2026_2',
+                        category: 'etc',
+                        text: 'During the necropsy of a 20-year-old girl a pathologist discovered that her death had resulted from poisoning by cyanides. The disturbance of what process became the most credible cause of the girl\'s death?',
+                        options: [
+                            'Tissue respiration',
+                            'Synthesis of hemoglobin',
+                            'Transport of oxygen by hemoglobin',
+                            'Urea synthesis',
+                            'Transport of hydrogen with malate-aspartate shunt'
+                        ],
+                        explanation: 'Correct answer: <strong>A. Tissue respiration</strong>.<br><br>Cyanide binds tightly to the ferric iron (Fe³⁺) of cytochrome c oxidase (Complex IV) in the electron transport chain, halting electron transfer and oxygen consumption (tissue respiration), which stops mitochondrial ATP synthesis.'
+                    },
+                    {
+                        id: 'etc2026_3',
+                        category: 'uncoupler',
+                        text: 'A 30-year-old male patient presents with obesity and type 2 diabetes. His doctor prescribes a medication that increases energy expenditure by uncoupling oxidative phosphorylation. Which of the following medications is most likely prescribed?',
+                        options: [
+                            '2,4-Dinitrophenol (DNP)',
+                            'Thyroid hormone (T3)',
+                            'Metformin',
+                            'Statins',
+                            'Vitamin D3'
+                        ],
+                        explanation: 'Correct answer: <strong>A. 2,4-Dinitrophenol (DNP)</strong> (note: high/excess thyroid hormone (T3) also promotes uncoupling/thermogenesis, though 2,4-Dinitrophenol (DNP) is the classic chemical uncoupler historically studied for weight loss/increasing energy expenditure).<br><br>Uncouplers act as protonophores that carry protons (H⁺) across the inner mitochondrial membrane back into the matrix independently of ATP synthase, dissipating the proton-motive force as heat while oxygen consumption and substrate oxidation increase.'
+                    },
+                    {
+                        id: 'etc2026_16_20',
+                        category: 'mito',
+                        caseText: '<strong>Case (Questions 16–20):</strong> A 12-year-old boy presents with episodic headaches, vomiting, and seizures. He also has short stature and muscle weakness. Family history reveals similar neurological episodes in the family members with maternal transmission. Laboratory analysis shows elevated lactate levels in blood and cerebrospinal fluid. Muscle biopsy shows ragged red fibers. MRI shows cortical lesions not confined to vascular territories.',
+                        text: 'What is the most likely diagnosis?',
+                        options: [
+                            'Multiple sclerosis',
+                            'MELAS syndrome',
+                            'Brain tumor',
+                            'Epilepsy disorder',
+                            'Luft syndrome'
+                        ],
+                        explanation: 'Correct answer: <strong>B. MELAS syndrome</strong> (Mitochondrial Encephalomyopathy, Lactic Acidosis, and Stroke-like episodes).<br><br>MELAS is a mitochondrial disorder characterized by maternal inheritance, lactic acidosis, stroke-like episodes, seizures, muscle weakness, and ragged red fibers on muscle biopsy.'
+                    },
+                    {
+                        id: 'etc2026_17',
+                        category: 'mito',
+                        caseText: '<strong>Case (Questions 16–20):</strong> A 12-year-old boy presents with episodic headaches, vomiting, and seizures. He also has short stature and muscle weakness. Family history reveals similar neurological episodes in the family members with maternal transmission. Laboratory analysis shows elevated lactate levels in blood and cerebrospinal fluid. Muscle biopsy shows ragged red fibers. MRI shows cortical lesions not confined to vascular territories.',
+                        text: 'Why is lactate elevated in this case?',
+                        options: [
+                            'Increased gluconeogenesis',
+                            'Anaerobic glycolysis due to mitochondrial failure',
+                            'Increased Krebs cycle activity',
+                            'Excess insulin secretion',
+                            'Defect in gluconeogenesis'
+                        ],
+                        explanation: 'Correct answer: <strong>B. Anaerobic glycolysis due to mitochondrial failure</strong>.<br><br>Impaired oxidative phosphorylation and NADH reoxidation cause pyruvate to accumulate and be reduced to lactate by lactate dehydrogenase.'
+                    },
+                    {
+                        id: 'etc2026_18',
+                        category: 'mito',
+                        caseText: '<strong>Case (Questions 16–20):</strong> A 12-year-old boy presents with episodic headaches, vomiting, and seizures. He also has short stature and muscle weakness. Family history reveals similar neurological episodes in the family members with maternal transmission. Laboratory analysis shows elevated lactate levels in blood and cerebrospinal fluid. Muscle biopsy shows ragged red fibers. MRI shows cortical lesions not confined to vascular territories.',
+                        text: 'What is the mode of inheritance?',
+                        options: [
+                            'Autosomal dominant',
+                            'X-linked recessive',
+                            'Mitochondrial inheritance',
+                            'Autosomal recessive',
+                            'X-linked dominant'
+                        ],
+                        explanation: 'Correct answer: <strong>C. Mitochondrial inheritance</strong>.<br><br>Maternal transmission via mitochondrial DNA, most commonly m.3243A>G in MT-TL1.'
+                    },
+                    {
+                        id: 'etc2026_19',
+                        category: 'mito',
+                        caseText: '<strong>Case (Questions 16–20):</strong> A 12-year-old boy presents with episodic headaches, vomiting, and seizures. He also has short stature and muscle weakness. Family history reveals similar neurological episodes in the family members with maternal transmission. Laboratory analysis shows elevated lactate levels in blood and cerebrospinal fluid. Muscle biopsy shows ragged red fibers. MRI shows cortical lesions not confined to vascular territories.',
+                        text: 'Which therapy may improve mitochondrial function?',
+                        options: [
+                            'Aspirin',
+                            'Coenzyme Q10',
+                            'Antibiotics',
+                            'Beta blockers',
+                            '2,4-Dinitrophenol'
+                        ],
+                        explanation: 'Correct answer: <strong>B. Coenzyme Q10</strong>.<br><br>CoQ10 is often used in mitochondrial/ETC disorders as an electron carrier/antioxidant support alongside targeted clinical care.'
+                    },
+                    {
+                        id: 'etc2026_20',
+                        category: 'mito',
+                        caseText: '<strong>Case (Questions 16–20):</strong> A 12-year-old boy presents with episodic headaches, vomiting, and seizures. He also has short stature and muscle weakness. Family history reveals similar neurological episodes in the family members with maternal transmission. Laboratory analysis shows elevated lactate levels in blood and cerebrospinal fluid. Muscle biopsy shows ragged red fibers. MRI shows cortical lesions not confined to vascular territories.',
+                        text: 'What is the underlying pathophysiological mechanism?',
+                        options: [
+                            'Autoimmune demyelination',
+                            'Defective mitochondrial oxidative phosphorylation',
+                            'Embolic stroke from cardiac origin',
+                            'Vasculitis',
+                            'Protons leakage'
+                        ],
+                        explanation: 'Correct answer: <strong>B. Defective mitochondrial oxidative phosphorylation</strong>.'
+                    },
+                    {
+                        id: 'etc2026_secB_1',
+                        category: 'mito',
+                        text: 'A 14-year-old boy presents with progressive muscle weakness, excessive sweating, heat intolerance, and unexplained weight loss despite a markedly increased appetite. His parents report he is constantly fatigued but appears restless and warm to touch. On examination, he is thin, tachycardic, and has mild proximal muscle weakness without thyroid enlargement. Laboratory investigations reveal normal thyroid function tests, elevated resting oxygen consumption, increased lactate levels, mild hyperthermia, and elevated creatine kinase. Muscle biopsy shows markedly increased numbers of abnormal mitochondria with disrupted cristae.',
+                        options: null,
+                        subQuestions: [
+                            { label: 'a)', text: 'What is the most likely diagnosis? (1 mark)' },
+                            { label: 'b)', text: 'What is the primary biochemical defect in this case? (1 mark)' },
+                            { label: 'c)', text: 'What causes the biochemical defect that is mentioned above? (1 mark)' },
+                            { label: 'd)', text: 'What is the consequence of the biochemical defect that is mentioned above in energy production and oxygen consumption? (1 mark)' },
+                            { label: 'e)', text: 'What happens to mitochondrial NADH and FADH₂ oxidation, and ADP levels in this condition? (1 mark)' },
+                            { label: 'f)', text: 'Why does the patient exhibit heat intolerance and excessive sweating in this case? (1 mark)' },
+                            { label: 'g)', text: 'What explains the elevated lactate levels in this case? (1 mark)' },
+                            { label: 'h)', text: 'Why is there weight loss despite increased appetite in this case? (1 mark)' },
+                            { label: 'i)', text: 'Why is creatine kinase elevated in this case? (1 mark)' },
+                            { label: 'j)', text: 'What is the P/O ratio and what is the effect on the P/O ratio in this case? (1 mark)' }
+                        ],
+                        explanation: '<strong>Answers:</strong><br><br>' +
+                            '<strong>a) Most likely diagnosis:</strong> Luft syndrome (non-thyroidal hypermetabolism due to loose coupling of mitochondrial oxidative phosphorylation).<br><br>' +
+                            '<strong>b) Primary biochemical defect:</strong> Uncoupling / loose coupling of mitochondrial electron transport and oxidative phosphorylation (dissipation of the electrochemical proton gradient across the inner mitochondrial membrane without proportional ATP synthesis).<br><br>' +
+                            '<strong>c) Cause of the biochemical defect:</strong> Inherited/genetic mitochondrial abnormality (often autosomal recessive in classic Luft syndrome descriptions) causing increased inner mitochondrial membrane proton leak/abnormal mitochondrial structure.<br><br>' +
+                            '<strong>d) Consequence on energy production and oxygen consumption:</strong> ATP synthesis is inefficient/reduced relative to fuel oxidation, while oxygen consumption and metabolic rate increase as the electron transport chain runs rapidly in an attempt to maintain the proton gradient and meet energy demand.<br><br>' +
+                            '<strong>e) Effect on mitochondrial NADH, FADH₂ oxidation, and ADP levels:</strong> NADH and FADH₂ oxidation are accelerated/increased (since electron transport is not bottlenecked by ATP synthase), while ADP levels remain relatively elevated/unphosphorylated due to impaired ATP generation.<br><br>' +
+                            '<strong>f) Heat intolerance and excessive sweating:</strong> Energy from substrate oxidation that would normally be conserved as ATP is instead dissipated as excess heat, raising body temperature and triggering sweating and heat intolerance despite normal thyroid function.<br><br>' +
+                            '<strong>g) Elevated lactate levels:</strong> When energy demand and rapid glycolysis/substrate turnover exceed oxidative ATP yield or local tissue oxygenation, excess pyruvate is shunted to lactate via lactate dehydrogenase.<br><br>' +
+                            '<strong>h) Weight loss despite increased appetite:</strong> Inefficient ATP generation forces increased mobilization and oxidation of carbohydrates, fats, and proteins to sustain energy needs, leading to weight loss despite a compensatory increase in appetite.<br><br>' +
+                            '<strong>i) Elevated creatine kinase:</strong> Skeletal muscle fiber stress/injury or altered membrane integrity/energy depletion in muscle leads to leakage of creatine kinase (CK) into the bloodstream.<br><br>' +
+                            '<strong>j) P/O ratio and effect on it:</strong> The P/O ratio is the number of moles of ATP synthesized (or inorganic phosphate incorporated into ATP) per mole of oxygen atom (O, i.e., half a mole of O₂) reduced. In this condition, the P/O ratio is markedly decreased/reduced because electron transport and oxygen consumption proceed while less ATP is formed per oxygen atom consumed.'
+                    }
+                ]
+            };
+
+            // ------------------------------------------------------------
+            // 2. STATE
+            // ------------------------------------------------------------
+            let activeTopic = 'all';
+
+            // ------------------------------------------------------------
+            // 3. DOM ELEMENTS
+            // ------------------------------------------------------------
+            const topicPills = document.getElementById('topicPills');
+            const questionsPanel = document.getElementById('questionsPanel');
+
+            // ------------------------------------------------------------
+            // 4. RENDER TOPICS
+            // ------------------------------------------------------------
+            function renderTopics() {
+                topicPills.innerHTML = topics.map(topic => `
+                    <button class="topic-btn ${topic.id === activeTopic ? 'active' : ''}" data-topic="${topic.id}">
+                        <i class="fas ${topic.icon}"></i> ${topic.name}
+                    </button>
+                `).join('');
+
+                document.querySelectorAll('.topic-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const topicId = btn.dataset.topic;
+                        if (topicId === activeTopic) return;
+                        activeTopic = topicId;
+                        document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        renderQuestions();
+                    });
+                });
+            }
+
+            // ------------------------------------------------------------
+            // 5. RENDER QUESTIONS
+            // ------------------------------------------------------------
+            function renderQuestions() {
+                const years = Object.keys(questionBank).sort();
+                let html = '';
+                let totalShown = 0;
+
+                years.forEach(year => {
+                    const allYearQuestions = questionBank[year] || [];
+                    const filteredQuestions = activeTopic === 'all'
+                        ? allYearQuestions
+                        : allYearQuestions.filter(q => q.category === activeTopic);
+
+                    if (filteredQuestions.length === 0) return;
+                    totalShown += filteredQuestions.length;
+
+                    html += `
+                        <div class="year-group">
+                            <div class="year-header">
+                                <span class="year-badge"><i class="fas fa-calendar-alt"></i> ${year} Test 1</span>
+                                <span class="line"></span>
+                            </div>
+                            ${filteredQuestions.map((q, idx) => `
+                                <div class="question-card" data-question-id="${q.id}">
+                                    ${q.caseText ? `<div class="case-banner">${q.caseText}</div>` : ''}
+                                    <div class="question-text">
+                                        <span class="question-number">${idx + 1}.</span>
+                                        <span>${q.text}</span>
+                                    </div>
+                                    ${q.options ? `<div class="options-list" style="margin: 0.5rem 0 0.75rem 2rem; color: #2a4a60; font-size: 0.95rem;">
+                                        ${q.options.map((opt, oi) => `<div style="margin-bottom: 0.25rem;"><span style="color: var(--theme-primary); font-weight: 600; margin-right: 6px;">${String.fromCharCode(97 + oi)}.</span> ${opt}</div>`).join('')}
+                                    </div>` : ''}
+                                    ${q.subQuestions ? `<div class="sub-questions">
+                                        ${q.subQuestions.map(sq => `<div><span class="sub-label">${sq.label}</span> ${sq.text}</div>`).join('')}
+                                    </div>` : ''}
+                                    <button class="explanation-btn" data-target="exp-${q.id}">
+                                        <i class="fas fa-chevron-right"></i> See explanation
+                                    </button>
+                                    <div class="explanation-content" id="exp-${q.id}">
+                                        <p>${q.explanation}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                });
+
+                if (totalShown === 0) {
+                    html = `<div class="empty-state"><i class="fas fa-question-circle"></i><h3>No questions found for this topic.</h3></div>`;
+                }
+
+                questionsPanel.style.opacity = '0';
+                questionsPanel.style.transform = 'translateY(10px)';
+                setTimeout(() => {
+                    questionsPanel.innerHTML = html;
+                    questionsPanel.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                    questionsPanel.style.opacity = '1';
+                    questionsPanel.style.transform = 'translateY(0)';
+                    attachExplanationListeners();
+                }, 80);
+            }
+
+            // ------------------------------------------------------------
+            // 6. EXPLANATION TOGGLE
+            // ------------------------------------------------------------
+            function attachExplanationListeners() {
+                document.querySelectorAll('.explanation-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const targetId = this.dataset.target;
+                        const content = document.getElementById(targetId);
+                        if (!content) return;
+
+                        const isOpen = content.classList.contains('show');
+                        document.querySelectorAll('.explanation-content.show').forEach(openContent => {
+                            if (openContent.id !== targetId) {
+                                openContent.classList.remove('show');
+                                const otherBtn = document.querySelector(`.explanation-btn[data-target="${openContent.id}"]`);
+                                if (otherBtn) {
+                                    otherBtn.innerHTML = '<i class="fas fa-chevron-right"></i> See explanation';
+                                }
+                            }
+                        });
+
+                        if (isOpen) {
+                            content.classList.remove('show');
+                            this.innerHTML = '<i class="fas fa-chevron-right"></i> See explanation';
+                        } else {
+                            content.classList.add('show');
+                            this.innerHTML = '<i class="fas fa-chevron-down"></i> Hide explanation';
+                        }
+                    });
+                });
+            }
+
+            // ------------------------------------------------------------
+            // 7. INITIALISE
+            // ------------------------------------------------------------
+            function init() {
+                renderTopics();
+                renderQuestions();
+            }
+
+            init();
+        })();
+    </script>
+</body>
+</html>
