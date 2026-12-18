@@ -17,6 +17,13 @@
         // ---- NEW: MULTIPLE QUIZZES PER TOPIC ----
         const quizData = {
 
+            'Biological Oxidation: ETC & oxidative phosphorylation': [
+                { title: 'Past Paper Collections Quiz', url: 'med-quiz/etc.html' },
+            ],
+            'Carbohydrate metabolism: Galactose and Fructose': [
+                { title: 'Past Paper Collections Quiz', url: 'med-quiz/fructose-galactose-quiz.html' },
+            ],
+
             'Peptides': [
                 { title: 'Random Questions Quiz', url: 'med-quiz/peptides-quiz.html' },
             ],
