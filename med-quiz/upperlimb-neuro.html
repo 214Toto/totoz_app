@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upper Limb Anatomy – ToToZ Quiz</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.2rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-microscope"></i>
+                <h1>Upper Limb Anatomy – ToToZ Quiz</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Random selection:</strong> Each refresh picks <strong>15 MCQs</strong> and <strong>5 SAQs</strong> from the full reservoir. Reload the page to get a new set.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Section B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Select the most appropriate answer for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Section B – Short Answer Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       FULL RESERVOIR — SECTION A (50 MCQs, each with 4 options & detailed explanations)
+       ===================================================================== */
+    const sectionAPool = [
+        {
+            q: `At which anatomical landmark does the subclavian artery change its name to the axillary artery?`,
+            options: [
+                `Inferior border of teres major`,
+                `Lateral border of pectoralis minor`,
+                `Outer (lateral) border of the 1st rib`,
+                `Medial border of the scalenus anterior`
+            ],
+            correct: `C`,
+            explanation: `The subclavian artery becomes the axillary artery at the outer (lateral) border of the 1st rib. This is a key anatomical landmark: the vessel is called the subclavian artery medial to the 1st rib and the axillary artery lateral to it. The axillary artery then continues through the axilla and becomes the brachial artery at the inferior border of teres major. The lateral border of pectoralis minor divides the axillary artery into its three parts but does not mark the subclavian–axillary transition. The medial border of scalenus anterior is a landmark for the subclavian artery itself (it divides the artery into three parts relative to the scalene muscles), not the transition to the axillary artery.`
+        },
+        {
+            q: `Which of the following arteries is the sole branch of the first part of the axillary artery?`,
+            options: [
+                `Thoracoacromial artery`,
+                `Superior thoracic artery`,
+                `Lateral thoracic artery`,
+                `Subscapular artery`
+            ],
+            correct: `B`,
+            explanation: `The first part of the axillary artery (proximal to the upper border of pectoralis minor) gives off only one branch: the superior thoracic artery. This small artery supplies the subclavius and upper intercostal muscles. The thoracoacromial artery is a branch of the second part (deep to pectoralis minor). The lateral thoracic artery is also a branch of the second part. The subscapular artery is the largest branch of the third part (distal to pectoralis minor). Remember the mnemonic: first part = 1 branch (superior thoracic), second part = 2 branches (thoracoacromial and lateral thoracic), third part = 3 branches (subscapular, anterior circumflex humeral, posterior circumflex humeral).`
+        },
+        {
+            q: `The thoracoacromial artery gives off all of the following branches EXCEPT:`,
+            options: [
+                `Acromial`,
+                `Clavicular`,
+                `Deltoid`,
+                `Scapular`
+            ],
+            correct: `D`,
+            explanation: `The thoracoacromial artery (a branch of the second part of the axillary artery) gives off four branches: acromial, clavicular, deltoid, and pectoral. It does NOT give off a "scapular" branch. The mnemonic for its branches is "ACDP" or "APCD" (Acromial, Pectoral, Clavicular, Deltoid). The scapular region is supplied by other vessels, notably the suprascapular and dorsal scapular arteries (from the thyrocervical trunk and subclavian artery) and the circumflex scapular artery (from the subscapular artery). The thoracoacromial artery supplies the pectoral region, shoulder, and clavicular area.`
+        },
+        {
+            q: `Which artery is the largest branch of the axillary artery?`,
+            options: [
+                `Lateral thoracic artery`,
+                `Thoracoacromial artery`,
+                `Subscapular artery`,
+                `Posterior circumflex humeral artery`
+            ],
+            correct: `C`,
+            explanation: `The subscapular artery is the largest branch of the axillary artery. It arises from the third part of the axillary artery (distal to pectoralis minor) and quickly divides into the circumflex scapular artery and the thoracodorsal artery. The subscapular artery contributes to the scapular anastomosis and supplies the subscapularis, latissimus dorsi, and serratus anterior muscles. The lateral thoracic and thoracoacromial arteries are branches of the second part and are smaller. The posterior circumflex humeral artery is a branch of the third part but is smaller than the subscapular artery. The subscapular artery's large caliber reflects the extensive territory it supplies around the scapula and posterior axillary wall.`
+        },
+        {
+            q: `A 68-year-old man falls onto his shoulder and sustains a fracture of the surgical neck of the humerus. Which artery is most at risk of injury alongside the axillary nerve?`,
+            options: [
+                `Anterior circumflex humeral artery`,
+                `Posterior circumflex humeral artery`,
+                `Profunda brachii artery`,
+                `Thoracodorsal artery`
+            ],
+            correct: `B`,
+            explanation: `The posterior circumflex humeral artery and the axillary nerve both pass through the quadrangular space and wind around the surgical neck of the humerus. A fracture of the surgical neck therefore places both structures at risk. Injury to the axillary nerve causes loss of deltoid and teres minor function (weak abduction) and sensory loss over the "regimental badge" area (lateral upper arm). The anterior circumflex humeral artery is smaller and passes anteriorly around the surgical neck, so it is less commonly injured in this fracture. The profunda brachii artery runs in the radial groove of the humeral shaft (midshaft fractures), and the thoracodorsal artery is a branch of the subscapular artery in the posterior axillary wall.`
+        },
+        {
+            q: `Which landmark divides the axillary artery into its three parts?`,
+            options: [
+                `Pectoralis major`,
+                `Pectoralis minor`,
+                `Coracobrachialis`,
+                `Teres major`
+            ],
+            correct: `B`,
+            explanation: `The axillary artery is divided into three parts by its relationship to the pectoralis minor muscle. The first part lies proximal (medial/superior) to pectoralis minor, the second part lies deep (posterior) to pectoralis minor, and the third part lies distal (lateral/inferior) to pectoralis minor. This division is clinically and surgically important because the branches arise in a predictable pattern: first part = 1 branch (superior thoracic), second part = 2 branches (thoracoacromial and lateral thoracic), third part = 3 branches (subscapular, anterior circumflex humeral, posterior circumflex humeral). Pectoralis major is a more superficial landmark, coracobrachialis is a muscle of the arm, and teres major marks the end of the axillary artery (becoming the brachial artery).`
+        },
+        {
+            q: `At which anatomical landmark does the axillary artery become the brachial artery?`,
+            options: [
+                `Inferior border of pectoralis major`,
+                `Inferior border of teres major`,
+                `Neck of the radius`,
+                `Surgical neck of the humerus`
+            ],
+            correct: `B`,
+            explanation: `The axillary artery becomes the brachial artery at the inferior border of teres major. This is the standard anatomical convention: the vessel is called the axillary artery from the lateral border of the 1st rib to the inferior border of teres major, and the brachial artery from the inferior border of teres major to the neck of the radius (where it bifurcates into the radial and ulnar arteries). The inferior border of pectoralis major is a landmark for the cephalic vein and deltopectoral groove, not the arterial transition. The neck of the radius is where the brachial artery bifurcates. The surgical neck of the humerus is related to the axillary nerve and posterior circumflex humeral artery.`
+        },
+        {
+            q: `Which artery travels alongside the radial nerve in the radial (spiral) groove of the humerus?`,
+            options: [
+                `Superior ulnar collateral artery`,
+                `Inferior ulnar collateral artery`,
+                `Profunda brachii (deep brachial) artery`,
+                `Anterior circumflex humeral artery`
+            ],
+            correct: `C`,
+            explanation: `The profunda brachii (deep brachial) artery arises from the brachial artery just below the inferior border of teres major and accompanies the radial nerve in the radial (spiral) groove on the posterior aspect of the humerus. It supplies the triceps muscle and contributes to the periarticular anastomosis around the elbow (via the radial collateral and middle collateral branches). A midshaft fracture of the humerus can injure both the radial nerve and the profunda brachii artery, leading to wrist drop and potentially compartment syndrome. The superior and inferior ulnar collateral arteries arise from the brachial artery and pass medially toward the medial epicondyle, accompanying the ulnar nerve. The anterior circumflex humeral artery is a branch of the axillary artery around the surgical neck.`
+        },
+        {
+            q: `When measuring blood pressure in the cubital fossa, the stethoscope is placed over the brachial artery just:`,
+            options: [
+                `Lateral to the biceps brachii tendon`,
+                `Medial to the biceps brachii tendon`,
+                `Medial to the median nerve`,
+                `Posterior to the medial epicondyle`
+            ],
+            correct: `B`,
+            explanation: `In the cubital fossa, the brachial artery lies medial to the biceps brachii tendon and lateral to the median nerve. The standard arrangement from lateral to medial is: biceps tendon, brachial artery, median nerve (often remembered as "TAN": Tendon, Artery, Nerve). Therefore, the stethoscope is placed just medial to the biceps brachii tendon to auscultate the brachial artery during blood pressure measurement. Placing it lateral to the tendon would miss the artery. The median nerve lies medial to the artery, so placing the stethoscope medial to the median nerve would be too far medial. The area posterior to the medial epicondyle is the cubital tunnel, where the ulnar nerve passes—not the brachial artery.`
+        },
+        {
+            q: `A 7-year-old child falls on an outstretched hand and sustains a supracondylar fracture of the humerus. Compression of the brachial artery can lead to ischemia and fibrosis of the anterior forearm compartment, known as:`,
+            options: [
+                `Dupuytren’s contracture`,
+                `Volkmann’s ischemic contracture`,
+                `Saturday night palsy`,
+                `Klumpke’s palsy`
+            ],
+            correct: `B`,
+            explanation: `Volkmann’s ischemic contracture is the classic complication of a supracondylar fracture of the humerus in children. The fracture can compress or injure the brachial artery (and median nerve) in the cubital fossa, leading to ischemia of the anterior forearm compartment. Prolonged ischemia causes muscle necrosis and subsequent fibrosis, resulting in a fixed flexion deformity of the wrist and fingers. Dupuytren’s contracture is a fibrotic thickening of the palmar fascia, unrelated to trauma. Saturday night palsy is a radial nerve compression injury (e.g., from hanging the arm over a chair). Klumpke’s palsy is a lower brachial plexus injury (C8–T1) causing claw hand. Volkmann’s contracture is a surgical emergency requiring prompt recognition and decompression.`
+        },
+        {
+            q: `The brachial artery typically bifurcates into the radial and ulnar arteries at the level of the:`,
+            options: [
+                `Olecranon process`,
+                `Neck of the radius`,
+                `Radial styloid process`,
+                `Midshaft of the ulna`
+            ],
+            correct: `B`,
+            explanation: `The brachial artery bifurcates into the radial and ulnar arteries at the level of the neck of the radius, just distal to the cubital fossa. This is a key anatomical landmark: the brachial artery ends at the neck of the radius, where the radial artery continues laterally and the ulnar artery passes medially. The olecranon process is the posterior prominence of the elbow, not the bifurcation level. The radial styloid process is at the wrist, far distal to the bifurcation. The midshaft of the ulna is also distal to the bifurcation. Knowing this landmark is important for procedures such as brachial artery cannulation and for understanding the vascular supply of the forearm.`
+        },
+        {
+            q: `Which artery gives off the common interosseous artery?`,
+            options: [
+                `Brachial artery`,
+                `Radial artery`,
+                `Ulnar artery`,
+                `Profunda brachii artery`
+            ],
+            correct: `C`,
+            explanation: `The common interosseous artery is a branch of the ulnar artery. It arises from the ulnar artery in the proximal forearm and quickly divides into the anterior and posterior interosseous arteries. The anterior interosseous artery supplies the deep anterior compartment of the forearm (flexor pollicis longus, pronator quadratus, and the lateral half of flexor digitorum profundus) and accompanies the anterior interosseous nerve. The posterior interosseous artery supplies the posterior compartment and accompanies the posterior interosseous nerve. The brachial artery is the parent vessel before bifurcation; the radial artery does not give off the common interosseous artery; and the profunda brachii artery is a branch of the brachial artery in the arm.`
+        },
+        {
+            q: `At the wrist, the radial pulse is palpated directly:`,
+            options: [
+                `Medial to the flexor carpi ulnaris tendon`,
+                `Lateral to the flexor carpi radialis tendon`,
+                `Between the palmaris longus and flexor carpi radialis tendons`,
+                `Inside Guyon’s canal`
+            ],
+            correct: `B`,
+            explanation: `The radial pulse is palpated at the wrist just lateral to the flexor carpi radialis tendon, where the radial artery lies superficially against the distal radius. This is the standard site for taking the radial pulse and for radial artery cannulation. The artery is easily compressed here against the bone. Medial to the flexor carpi ulnaris tendon is the ulnar artery's location (and the ulnar nerve). Between the palmaris longus and flexor carpi radialis tendons lies the median nerve, not the radial artery. Guyon’s canal (the ulnar tunnel) contains the ulnar nerve and artery, not the radial artery. The radial artery's superficial position at this site makes it ideal for pulse assessment and arterial access.`
+        },
+        {
+            q: `Before performing radial artery cannulation or taking an arterial blood gas (ABG), the Modified Allen’s test is performed to assess collateral circulation from the:`,
+            options: [
+                `Brachial artery`,
+                `Ulnar artery`,
+                `Anterior interosseous artery`,
+                `Deep palmar branch of the radial artery`
+            ],
+            correct: `B`,
+            explanation: `The Modified Allen’s test assesses collateral circulation to the hand, specifically the adequacy of blood flow through the ulnar artery and the superficial palmar arch. The patient clenches the fist while the examiner occludes both the radial and ulnar arteries at the wrist; the hand is then opened (appearing pale), and the ulnar artery is released. If the hand flushes within a few seconds, ulnar collateral circulation is adequate, and radial artery cannulation is safe. If flushing is delayed, the radial artery should not be cannulated because the ulnar artery cannot adequately perfuse the hand. The brachial artery is the parent vessel, the anterior interosseous artery is deep in the forearm, and the deep palmar branch of the radial artery is part of the deep arch—none of these are the focus of the Allen test.`
+        },
+        {
+            q: `The superficial palmar arch is formed primarily by the terminal continuation of the:`,
+            options: [
+                `Radial artery`,
+                `Ulnar artery`,
+                `Anterior interosseous artery`,
+                `Posterior interosseous artery`
+            ],
+            correct: `B`,
+            explanation: `The superficial palmar arch is formed primarily by the terminal continuation of the ulnar artery, with a contribution from the superficial palmar branch of the radial artery. The ulnar artery enters the hand through Guyon’s canal and continues as the superficial palmar arch, which gives off common palmar digital arteries. The radial artery primarily forms the deep palmar arch (with a contribution from the deep branch of the ulnar artery). The anterior and posterior interosseous arteries are branches of the common interosseous artery in the forearm and do not directly form the palmar arches. The superficial palmar arch lies just deep to the palmar aponeurosis, while the deep palmar arch lies against the metacarpal bases.`
+        },
+        {
+            q: `The radial artery enters the palm by passing dorsally through the anatomical snuffbox and then diving between which two structures?`,
+            options: [
+                `Pisiform and hook of hamate`,
+                `Two heads of the first dorsal interosseous muscle`,
+                `Flexor retinaculum and palmar aponeurosis`,
+                `Tendons of flexor carpi radialis and palmaris longus`
+            ],
+            correct: `B`,
+            explanation: `The radial artery enters the palm by passing dorsally through the anatomical snuffbox and then diving between the two heads of the first dorsal interosseous muscle to reach the deep palmar arch. This is a classic anatomical relationship: the radial artery winds around the lateral aspect of the wrist, crosses the floor of the snuffbox (scaphoid and trapezium), and passes between the two heads of the first dorsal interosseous muscle to enter the palm. The pisiform and hook of hamate are medial wrist landmarks related to the ulnar nerve and artery (Guyon’s canal). The flexor retinaculum and palmar aponeurosis are palmar structures, and the tendons of flexor carpi radialis and palmaris longus are anterior wrist landmarks.`
+        },
+        {
+            q: `Which of the following arteries directly forms the common palmar digital arteries?`,
+            options: [
+                `Deep palmar arch`,
+                `Superficial palmar arch`,
+                `Dorsal carpal arch`,
+                `Princeps pollicis artery`
+            ],
+            correct: `B`,
+            explanation: `The superficial palmar arch gives off the common palmar digital arteries, which then divide into proper palmar digital arteries to supply the digits. The deep palmar arch gives off palmar metacarpal arteries, which anastomose with the common palmar digital arteries. The dorsal carpal arch supplies the dorsum of the hand and gives off dorsal metacarpal arteries. The princeps pollicis artery is a branch of the radial artery that supplies the thumb. The superficial palmar arch is the dominant source of the common palmar digital arteries, which run in the superficial palmar fascia toward the web spaces.`
+        },
+        {
+            q: `If the axillary artery is ligated between the thyrocervical trunk and the subscapular artery, which vessels maintain blood flow to the upper limb?`,
+            options: [
+                `Superior thoracic and lateral thoracic arteries`,
+                `Suprascapular, dorsal scapular, and circumflex scapular arteries`,
+                `Anterior and posterior circumflex humeral arteries`,
+                `Internal thoracic and thoracoacromial arteries`
+            ],
+            correct: `B`,
+            explanation: `If the axillary artery is ligated between the thyrocervical trunk and the subscapular artery, blood flow to the upper limb is maintained by the scapular anastomosis. The key vessels are the suprascapular artery (from the thyrocervical trunk of the subclavian artery), the dorsal scapular artery (from the subclavian artery or transverse cervical artery), and the circumflex scapular artery (from the subscapular artery). These vessels form a rich collateral network around the scapula, allowing blood to bypass the ligated segment and reach the third part of the axillary artery and beyond. The superior thoracic and lateral thoracic arteries are small branches that do not provide significant collateral flow. The circumflex humeral arteries are distal to the ligation and do not receive collateral flow from above. The internal thoracic and thoracoacromial arteries do not form the scapular anastomosis.`
+        },
+        {
+            q: `The superficial veins of the upper limb originate primarily from the:`,
+            options: [
+                `Superficial palmar venous arch`,
+                `Deep palmar venous arch`,
+                `Dorsal venous network of the hand`,
+                `Venae comitantes of the radial artery`
+            ],
+            correct: `C`,
+            explanation: `The superficial veins of the upper limb originate primarily from the dorsal venous network of the hand (also called the dorsal venous arch). This network drains the dorsum of the hand and gives rise to the cephalic vein laterally and the basilic vein medially. The superficial palmar venous arch and deep palmar venous arch are deeper structures that drain into the deep veins. The venae comitantes of the radial artery are paired deep veins that accompany the radial artery and drain into the brachial veins. The dorsal venous network is the most superficial and clinically important origin of the major superficial veins used for venipuncture and cannulation.`
+        },
+        {
+            q: `The cephalic vein ascends along the lateral aspect of the upper limb, runs in the deltopectoral groove, pierces the clavipectoral fascia, and drains directly into the:`,
+            options: [
+                `Brachial vein`,
+                `Axillary vein`,
+                `Subclavian vein`,
+                `Internal jugular vein`
+            ],
+            correct: `B`,
+            explanation: `The cephalic vein ascends along the lateral aspect of the forearm and arm, runs in the deltopectoral groove (between deltoid and pectoralis major), pierces the clavipectoral fascia, and drains into the axillary vein just below the clavicle. It does not drain directly into the subclavian vein (that is the axillary vein's continuation after the 1st rib), nor into the brachial vein (deep vein) or internal jugular vein (neck). The cephalic vein is a common site for venous access, especially for pacemaker lead insertion via a cutdown in the deltopectoral groove. Its constant anatomy and relatively large caliber make it reliable for such procedures.`
+        },
+        {
+            q: `Which superficial vein pierces the deep fascia at the mid-arm level to join the venae comitantes of the brachial artery and form the axillary vein?`,
+            options: [
+                `Cephalic vein`,
+                `Basilic vein`,
+                `Median cubital vein`,
+                `Median antebrachial vein`
+            ],
+            correct: `B`,
+            explanation: `The basilic vein ascends along the medial aspect of the forearm and arm, pierces the deep fascia at the mid-arm level (often at the basilic hiatus), and joins the venae comitantes of the brachial artery to form the axillary vein. This is a key anatomical transition: the basilic vein changes from a superficial to a deep vein at this point. The cephalic vein travels laterally and drains into the axillary vein after piercing the clavipectoral fascia. The median cubital vein is in the cubital fossa and connects the cephalic and basilic veins. The median antebrachial vein drains the anterior forearm and usually drains into the basilic or median cubital vein. The basilic vein's transition at the mid-arm is important for procedures such as basilic vein cannulation and for understanding the deep venous drainage.`
+        },
+        {
+            q: `The median cubital vein is the preferred site for venipuncture because it is well-anchored and separated from the underlying brachial artery and median nerve by the:`,
+            options: [
+                `Flexor retinaculum`,
+                `Bicipital aponeurosis`,
+                `Pronator teres muscle`,
+                `Palmar aponeurosis`
+            ],
+            correct: `B`,
+            explanation: `The median cubital vein lies superficially in the cubital fossa and is separated from the underlying brachial artery and median nerve by the bicipital aponeurosis (also called the lacertus fibrosus). This aponeurosis is a broad fibrous band that extends medially from the biceps tendon and blends into the deep fascia of the forearm. It provides a protective barrier during venipuncture, reducing the risk of accidentally puncturing the brachial artery or median nerve. The flexor retinaculum is at the wrist (carpal tunnel), the pronator teres is a muscle of the forearm, and the palmar aponeurosis is in the palm. The bicipital aponeurosis's protective role makes the median cubital vein the safest and most commonly used site for venipuncture.`
+        },
+        {
+            q: `Which of the following arteriovenous fistulas is most classically created at the wrist for long-term hemodialysis in chronic kidney disease?`,
+            options: [
+                `Brachial artery to basilic vein`,
+                `Ulnar artery to median cubital vein`,
+                `Radial artery to cephalic vein (Brescia-Cimino fistula)`,
+                `Radial artery to basilic vein`
+            ],
+            correct: `C`,
+            explanation: `The Brescia-Cimino fistula is the classic arteriovenous fistula created at the wrist for long-term hemodialysis. It involves surgically connecting the radial artery to the cephalic vein, usually at the level of the distal forearm/wrist. This allows arterial blood to flow directly into the superficial cephalic vein, which becomes dilated and thickened ("arterialized") over time, making it suitable for repeated needle cannulation for dialysis. The brachial artery to basilic vein fistula is another option (often used when the radial-cephalic fistula fails), but it is not the classic wrist-level fistula. Ulnar artery to median cubital vein and radial artery to basilic vein are not standard or classic configurations. The Brescia-Cimino fistula's superficial location and reliable anatomy make it the first choice for hemodialysis access.`
+        },
+        {
+            q: `At which anatomical landmark does the axillary vein become the subclavian vein?`,
+            options: [
+                `Inferior border of teres major`,
+                `Lateral border of the 1st rib`,
+                `Medial border of pectoralis minor`,
+                `Posterior border of the clavicle`
+            ],
+            correct: `B`,
+            explanation: `The axillary vein becomes the subclavian vein at the lateral border of the 1st rib. This is the venous counterpart of the arterial landmark: the subclavian artery becomes the axillary artery at the lateral border of the 1st rib. The axillary vein forms at the inferior border of teres major (from the union of the brachial veins and the basilic vein) and continues to the lateral border of the 1st rib, where it becomes the subclavian vein. The medial border of pectoralis minor and the posterior border of the clavicle are not the defining landmarks for this transition. Understanding this landmark is important for central venous access and for interpreting imaging of the thoracic outlet.`
+        },
+        {
+            q: `The paired deep veins that run closely alongside the radial, ulnar, and brachial arteries are known as:`,
+            options: [
+                `Perforating veins`,
+                `Venae comitantes`,
+                `Tributary sinuses`,
+                `Emissary veins`
+            ],
+            correct: `B`,
+            explanation: `The paired deep veins that accompany the radial, ulnar, and brachial arteries are called venae comitantes (accompanying veins). These paired veins lie on either side of the artery and are connected by small cross-anastomoses. They facilitate countercurrent heat exchange and help maintain venous return. The venae comitantes of the radial and ulnar arteries unite to form the venae comitantes of the brachial artery, which then join the basilic vein to form the axillary vein. Perforating veins connect superficial and deep veins (common in the lower limb), tributary sinuses are dural venous structures in the skull, and emissary veins connect extracranial veins with intracranial dural sinuses. Venae comitantes are a defining feature of the deep venous system of the limbs.`
+        },
+        {
+            q: `A surgical cutdown in the deltopectoral groove for pacemaker lead insertion most commonly utilizes the:`,
+            options: [
+                `Basilic vein`,
+                `Cephalic vein`,
+                `Brachial vein`,
+                `Median cubital vein`
+            ],
+            correct: `B`,
+            explanation: `A surgical cutdown in the deltopectoral groove for pacemaker lead insertion most commonly utilizes the cephalic vein. The cephalic vein runs in the deltopectoral groove (between the deltoid and pectoralis major muscles), making it easily accessible via a small incision. It is large enough to accommodate pacemaker leads and drains directly into the axillary vein, providing a direct route to the heart. The basilic vein is medial and used for other access approaches. The brachial vein is a deep vein in the arm, and the median cubital vein is in the cubital fossa. The cephalic vein's superficial, constant location in the deltopectoral groove makes it the preferred site for pacemaker and defibrillator lead insertion via cutdown.`
+        },
+        {
+            q: `What is the function of valves within the perforating veins of the upper limb?`,
+            options: [
+                `Direct blood from deep veins to superficial veins`,
+                `Direct blood from superficial veins to deep veins`,
+                `Prevent arterial backflow into the palmar arches`,
+                `Regulate lymphatic drainage into the venous angle`
+            ],
+            correct: `B`,
+            explanation: `Valves within perforating veins of the upper limb direct blood from the superficial veins to the deep veins. This is the normal direction of venous flow: superficial veins drain into deep veins via perforating veins, and valves prevent backflow from deep to superficial. This arrangement helps maintain efficient venous return and prevents venous hypertension in the superficial system. The opposite direction (deep to superficial) would be abnormal and is seen in venous insufficiency. Preventing arterial backflow is a function of arterial valves (not relevant here), and regulating lymphatic drainage is a separate system. The perforating veins of the upper limb are fewer and less clinically problematic than those of the lower limb, but their valves serve the same fundamental purpose of ensuring unidirectional flow from superficial to deep.`
+        },
+        {
+            q: `Which vein sits on the medial side of the forearm and arm?`,
+            options: [
+                `Cephalic vein`,
+                `Basilic vein`,
+                `Radial vein`,
+                `Lateral marginal vein`
+            ],
+            correct: `B`,
+            explanation: `The basilic vein sits on the medial side of the forearm and arm. It originates from the medial side of the dorsal venous network of the hand, ascends along the posteromedial forearm, passes anterior to the medial epicondyle, and continues up the medial arm. At the mid-arm, it pierces the deep fascia and joins the venae comitantes of the brachial artery to form the axillary vein. The cephalic vein is on the lateral side. The radial vein is a deep vein accompanying the radial artery, and the lateral marginal vein is a superficial vein on the lateral aspect of the hand/wrist. The basilic vein's medial location makes it a key landmark for venipuncture and for distinguishing it from the laterally placed cephalic vein.`
+        },
+        {
+            q: `The subclavian vein joins which vessel to form the brachiocephalic vein?`,
+            options: [
+                `External jugular vein`,
+                `Internal jugular vein`,
+                `Axillary vein`,
+                `Thoracic duct`
+            ],
+            correct: `B`,
+            explanation: `The subclavian vein joins the internal jugular vein to form the brachiocephalic vein (also called the innominate vein). This union occurs behind the sternoclavicular joint on each side. The right and left brachiocephalic veins then unite to form the superior vena cava. The external jugular vein drains into the subclavian vein, not the other way around. The axillary vein becomes the subclavian vein at the lateral border of the 1st rib; it does not join the subclavian vein (it is the subclavian vein's continuation). The thoracic duct drains lymph into the venous system at the junction of the left internal jugular and left subclavian veins (the left venous angle), not forming a brachiocephalic vein. The internal jugular–subclavian junction is a critical landmark for central venous catheterization.`
+        },
+        {
+            q: `Which structure lies immediately lateral to the median cubital vein and is at risk during careless venipuncture?`,
+            options: [
+                `Medial antebrachial cutaneous nerve`,
+                `Lateral antebrachial cutaneous nerve`,
+                `Ulnar nerve`,
+                `Radial artery`
+            ],
+            correct: `B`,
+            explanation: `The lateral antebrachial cutaneous nerve (the terminal sensory branch of the musculocutaneous nerve) lies immediately lateral to the median cubital vein and is at risk during careless venipuncture. Injury to this nerve can cause pain and sensory loss over the lateral aspect of the forearm. The medial antebrachial cutaneous nerve lies medial to the basilic vein and is also at risk during medial cubital venipuncture, but it is not immediately lateral to the median cubital vein. The ulnar nerve is medial and deeper, passing behind the medial epicondyle. The radial artery is not immediately adjacent to the median cubital vein—it lies deeper and more lateral, under the bicipital aponeurosis. The lateral antebrachial cutaneous nerve's superficial course near the median cubital vein makes it vulnerable during venipuncture, a key clinical correlation.`
+        },
+        {
+            q: `The brachial plexus is formed by the anterior (ventral) rami of which spinal nerve roots?`,
+            options: [
+                `C4–C8`,
+                `C5–T1`,
+                `C5–T2`,
+                `C6–T1`
+            ],
+            correct: `B`,
+            explanation: `The brachial plexus is formed by the anterior (ventral) rami of the spinal nerves C5, C6, C7, C8, and T1. These roots emerge from the intervertebral foramina and pass between the scalene muscles to form the plexus. The brachial plexus provides motor and sensory innervation to the upper limb and shoulder girdle. Variations exist (e.g., prefixed plexus with a C4 contribution or postfixed with T2), but the standard textbook description is C5–T1. C4–C8 would omit T1 (which is important for intrinsic hand muscles) and include C4 (which typically contributes to the phrenic nerve, not the brachial plexus). C5–T2 includes an extra root, and C6–T1 omits C5 (which is crucial for shoulder abduction and elbow flexion). The correct root range is C5–T1.`
+        },
+        {
+            q: `Which part of the brachial plexus is named according to its anatomical relationship to the second part of the axillary artery?`,
+            options: [
+                `Roots`,
+                `Trunks`,
+                `Divisions`,
+                `Cords`
+            ],
+            correct: `D`,
+            explanation: `The cords of the brachial plexus are named according to their anatomical relationship to the second part of the axillary artery: the lateral cord lies lateral to the artery, the medial cord lies medial to the artery, and the posterior cord lies posterior to the artery. This naming convention makes the cords easy to identify surgically and anatomically. The roots are the spinal nerve rami (C5–T1), the trunks are formed in the posterior triangle of the neck (superior, middle, inferior), and the divisions are anterior/posterior divisions behind the clavicle that redistribute fibers into the cords. The cords are the final supraclavicular/axillary level of the plexus before the terminal branches. Their relationship to the axillary artery is a key anatomical landmark.`
+        },
+        {
+            q: `The superior trunk of the brachial plexus is formed by the union of which roots?`,
+            options: [
+                `C5 and C6`,
+                `C6 and C7`,
+                `C7 and C8`,
+                `C8 and T1`
+            ],
+            correct: `A`,
+            explanation: `The superior trunk of the brachial plexus is formed by the union of the C5 and C6 roots. The middle trunk is the continuation of the C7 root, and the inferior trunk is formed by the union of the C8 and T1 roots. This is a fundamental organization of the brachial plexus: the five roots combine to form three trunks in the posterior triangle of the neck. The superior trunk gives off the suprascapular nerve and the nerve to the subclavius. Injury to the superior trunk (C5–C6) causes Erb-Duchenne palsy, with the classic "waiter's tip" deformity. The middle trunk (C7) and inferior trunk (C8–T1) have their own distinct clinical syndromes. The C5–C6 union is the standard textbook description of the superior trunk.`
+        },
+        {
+            q: `A difficult breech delivery causes excessive stretching of the upper trunk (C5–C6) of the brachial plexus. The infant presents with the arm hanging by the side, adducted, medially rotated, and forearm pronated ("waiter’s tip" deformity). This is known as:`,
+            options: [
+                `Klumpke’s palsy`,
+                `Erb-Duchenne palsy`,
+                `Winged scapula`,
+                `Ape hand deformity`
+            ],
+            correct: `B`,
+            explanation: `Erb-Duchenne palsy results from injury to the upper trunk (C5–C6) of the brachial plexus, often from excessive stretching during a difficult delivery (shoulder dystocia) or from trauma. The classic "waiter's tip" deformity includes: arm adducted (deltoid and supraspinatus weakness), medially rotated (infraspinatus and teres minor weakness), and forearm pronated (biceps brachii weakness—loss of supination). The hand hangs by the side because shoulder abductors and external rotators are paralyzed. Klumpke’s palsy is a lower trunk (C8–T1) injury causing claw hand. Winged scapula is a long thoracic nerve injury (serratus anterior paralysis). Ape hand deformity is a median nerve injury (thenar wasting, loss of thumb opposition). Erb’s palsy is the correct diagnosis for upper trunk injury with the waiter’s tip posture.`
+        },
+        {
+            q: `Injury to the lower trunk (C8–T1) of the brachial plexus results in claw hand and is known as:`,
+            options: [
+                `Erb’s palsy`,
+                `Klumpke’s palsy`,
+                `Radial nerve palsy`,
+                `Suprascapular palsy`
+            ],
+            correct: `B`,
+            explanation: `Klumpke’s palsy results from injury to the lower trunk (C8–T1) of the brachial plexus, often from upward traction on the arm (e.g., catching oneself during a fall, or breech delivery with arm extended). The injury affects the intrinsic muscles of the hand (via C8–T1 fibers to the ulnar and median nerves), causing a claw hand deformity (hyperextension at the MCP joints and flexion at the IP joints). There may also be sensory loss along the medial aspect of the forearm and hand (C8–T1 dermatomes) and possible Horner’s syndrome if sympathetic fibers (T1) are involved. Erb’s palsy is upper trunk (C5–C6) injury with waiter’s tip. Radial nerve palsy causes wrist drop. Suprascapular palsy affects the supraspinatus and infraspinatus. Klumpke’s palsy is the classic lower trunk syndrome.`
+        },
+        {
+            q: `Which nerve arises directly from the C5, C6, and C7 roots of the brachial plexus and supplies the serratus anterior muscle?`,
+            options: [
+                `Thoracodorsal nerve`,
+                `Long thoracic nerve`,
+                `Dorsal scapular nerve`,
+                `Suprascapular nerve`
+            ],
+            correct: `B`,
+            explanation: `The long thoracic nerve arises directly from the C5, C6, and C7 roots of the brachial plexus. It descends along the lateral thoracic wall on the surface of the serratus anterior muscle, which it supplies. The long thoracic nerve's superficial course makes it vulnerable during axillary lymph node dissection or chest tube insertion, leading to serratus anterior paralysis and a "winged scapula" (the medial border of the scapula protrudes when the patient pushes against a wall). The thoracodorsal nerve (C6–C8) supplies the latissimus dorsi. The dorsal scapular nerve (C5) supplies the rhomboids and levator scapulae. The suprascapular nerve (C5–C6) supplies the supraspinatus and infraspinatus. The long thoracic nerve is unique in arising directly from the roots rather than from a trunk, and its clinical importance lies in its vulnerability during axillary surgery.`
+        },
+        {
+            q: `A patient cannot abduct their arm beyond 90° and shows a prominent "winged scapula" when pushing against a wall. Which nerve was injured (e.g., during axillary lymph node dissection)?`,
+            options: [
+                `Axillary nerve`,
+                `Thoracodorsal nerve`,
+                `Long thoracic nerve`,
+                `Spinal accessory nerve`
+            ],
+            correct: `C`,
+            explanation: `A winged scapula results from paralysis of the serratus anterior muscle due to injury to the long thoracic nerve. The serratus anterior is the primary muscle that protracts the scapula and holds it against the thoracic wall. When it is paralyzed, the medial border of the scapula protrudes posteriorly, especially when the patient pushes against a wall (the classic "wall push-up" test). The patient also cannot fully abduct the arm beyond 90° because the serratus anterior is needed to upwardly rotate the scapula during abduction. The axillary nerve supplies the deltoid and teres minor—injury causes weak abduction and sensory loss over the regimental badge area but not a winged scapula. The thoracodorsal nerve supplies latissimus dorsi (adduction, extension, internal rotation). The spinal accessory nerve supplies the trapezius, which can also cause a type of scapular winging, but the long thoracic nerve is the classic cause of a prominent medial winging after axillary surgery.`
+        },
+        {
+            q: `Which nerve arises from the posterior cord of the brachial plexus and passes through the quadrangular space?`,
+            options: [
+                `Radial nerve`,
+                `Axillary nerve`,
+                `Subscapular nerve`,
+                `Thoracodorsal nerve`
+            ],
+            correct: `B`,
+            explanation: `The axillary nerve arises from the posterior cord of the brachial plexus (C5–C6) and passes through the quadrangular space along with the posterior circumflex humeral artery. The quadrangular space is bounded by teres minor (superior), teres major (inferior), long head of triceps (medial), and the surgical neck of the humerus (lateral). After exiting the quadrangular space, the axillary nerve winds around the surgical neck of the humerus and divides into anterior and posterior branches, supplying the deltoid and teres minor muscles and giving off the superior lateral cutaneous nerve of the arm (regimental badge area). The radial nerve also arises from the posterior cord but passes through the triangular interval and radial groove, not the quadrangular space. The subscapular nerves supply the subscapularis, and the thoracodorsal nerve supplies the latissimus dorsi—neither passes through the quadrangular space.`
+        },
+        {
+            q: `Loss of sensation over the "regimental badge" area on the lateral upper arm indicates injury to which nerve?`,
+            options: [
+                `Musculocutaneous nerve`,
+                `Radial nerve`,
+                `Axillary nerve`,
+                `Median nerve`
+            ],
+            correct: `C`,
+            explanation: `The "regimental badge" area is the skin over the lateral aspect of the upper arm, supplied by the superior lateral cutaneous nerve of the arm, which is a branch of the axillary nerve. Loss of sensation in this area is a classic sign of axillary nerve injury, which can occur with shoulder dislocation or fracture of the surgical neck of the humerus. The axillary nerve also supplies the deltoid and teres minor, so weakness of shoulder abduction (especially beyond 15°, which is initiated by supraspinatus) is another key sign. The musculocutaneous nerve supplies the anterior arm muscles and gives off the lateral antebrachial cutaneous nerve (forearm sensation). The radial nerve supplies the posterior arm and forearm and the dorsal hand. The median nerve supplies the anterior forearm and lateral palm. The regimental badge area is the hallmark sensory territory of the axillary nerve.`
+        },
+        {
+            q: `The musculocutaneous nerve (C5–C7) arises from the lateral cord, pierces which muscle, and continues in the forearm as the lateral cutaneous nerve of the forearm?`,
+            options: [
+                `Brachialis`,
+                `Biceps brachii`,
+                `Coracobrachialis`,
+                `Pronator teres`
+            ],
+            correct: `C`,
+            explanation: `The musculocutaneous nerve arises from the lateral cord of the brachial plexus (C5–C7) and pierces the coracobrachialis muscle. It then travels between the biceps brachii and brachialis muscles, supplying all three muscles of the anterior compartment of the arm (coracobrachialis, biceps brachii, brachialis). After supplying these muscles, it emerges lateral to the biceps tendon and continues into the forearm as the lateral cutaneous nerve of the forearm (lateral antebrachial cutaneous nerve), providing sensory innervation to the lateral forearm. The nerve does not pierce the brachialis or biceps—it passes between them. The pronator teres is in the forearm and is supplied by the median nerve. The coracobrachialis is the classic muscle pierced by the musculocutaneous nerve, a key anatomical relationship.`
+        },
+        {
+            q: `A midshaft fracture of the humerus damages the radial nerve in the radial groove. Which classic clinical sign results?`,
+            options: [
+                `Claw hand`,
+                `Wrist drop`,
+                `Ape hand`,
+                `Benediction hand`
+            ],
+            correct: `B`,
+            explanation: `A midshaft fracture of the humerus can damage the radial nerve in the radial (spiral) groove, leading to wrist drop. The radial nerve supplies the extensor muscles of the forearm (via the posterior interosseous nerve and direct branches), so injury causes inability to extend the wrist and fingers. The hand hangs flexed at the wrist—the classic "wrist drop." Sensation may also be lost over the dorsum of the hand (especially the first dorsal web space). Claw hand is an ulnar nerve injury (intrinsic hand muscles). Ape hand is a median nerve injury (thenar wasting, loss of thumb opposition). Benediction hand is a proximal median nerve injury (inability to flex the index and middle fingers when making a fist). Wrist drop is the hallmark of radial nerve palsy at the humeral shaft.`
+        },
+        {
+            q: `Which nerve passes through the cubital tunnel posterior to the medial epicondyle of the humerus ("funny bone")?`,
+            options: [
+                `Median nerve`,
+                `Radial nerve`,
+                `Ulnar nerve`,
+                `Musculocutaneous nerve`
+            ],
+            correct: `C`,
+            explanation: `The ulnar nerve passes through the cubital tunnel posterior to the medial epicondyle of the humerus. This is the "funny bone" area—bumping the medial epicondyle compresses the ulnar nerve, causing tingling in the medial forearm and hand (little finger and medial half of ring finger). The cubital tunnel is a fibro-osseous canal formed by the medial epicondyle and the arcuate ligament of the flexor carpi ulnaris. Compression here causes cubital tunnel syndrome, with paresthesia and weakness of the intrinsic hand muscles. The median nerve passes anterior to the elbow in the cubital fossa. The radial nerve passes laterally in the radial groove. The musculocutaneous nerve is in the anterior arm. The ulnar nerve's superficial position behind the medial epicondyle makes it vulnerable to trauma and compression.`
+        },
+        {
+            q: `All of the following muscles in the hand are supplied by the ulnar nerve EXCEPT:`,
+            options: [
+                `Adductor pollicis`,
+                `Palmar interossei`,
+                `Medial two lumbricals`,
+                `Lateral two lumbricals`
+            ],
+            correct: `D`,
+            explanation: `The ulnar nerve supplies all intrinsic hand muscles EXCEPT the lateral two lumbricals (which are supplied by the median nerve), the opponens pollicis, abductor pollicis brevis, and the superficial head of flexor pollicis brevis (the LOAF muscles: Lateral two lumbricals, Opponens pollicis, Abductor pollicis brevis, Flexor pollicis brevis—all median nerve). The ulnar nerve supplies the adductor pollicis, palmar interossei, dorsal interossei, medial two lumbricals, hypothenar muscles (abductor digiti minimi, flexor digiti minimi brevis, opponens digiti minimi), and the deep head of flexor pollicis brevis. The lateral two lumbricals are the exception—they are median nerve–supplied. This distinction is clinically important: ulnar nerve injury causes clawing of the ring and little fingers (medial two lumbricals paralyzed) but spares the index and middle fingers (lateral two lumbricals intact).`
+        },
+        {
+            q: `Which nerve is compressed in carpal tunnel syndrome?`,
+            options: [
+                `Ulnar nerve`,
+                `Median nerve`,
+                `Superficial branch of radial nerve`,
+                `Anterior interosseous nerve`
+            ],
+            correct: `B`,
+            explanation: `Carpal tunnel syndrome is compression of the median nerve within the carpal tunnel. The carpal tunnel is bounded by the carpal bones (deep) and the flexor retinaculum (superficial) and contains the median nerve and the tendons of flexor digitorum superficialis, flexor digitorum profundus, and flexor pollicis longus. Compression causes paresthesia and pain in the median nerve distribution (palmar aspect of the lateral 3½ digits), weakness of thenar muscles (ape hand deformity), and sparing of the central palm (because the palmar cutaneous branch arises proximal to the flexor retinaculum). The ulnar nerve is compressed in Guyon’s canal (ulnar tunnel syndrome). The superficial radial nerve is not in the carpal tunnel. The anterior interosseous nerve is a deep branch of the median nerve in the forearm and is not compressed in the carpal tunnel. The median nerve is the correct answer.`
+        },
+        {
+            q: `In carpal tunnel syndrome, sensation is typically spared over the central palm because it is supplied by which branch given off *proximal* to the flexor retinaculum?`,
+            options: [
+                `Recurrent branch of the median nerve`,
+                `Palmar cutaneous branch of the median nerve`,
+                `Palmar cutaneous branch of the ulnar nerve`,
+                `Deep branch of the ulnar nerve`
+            ],
+            correct: `B`,
+            explanation: `In carpal tunnel syndrome, sensation over the central palm (thenar eminence and central palmar skin) is typically spared because it is supplied by the palmar cutaneous branch of the median nerve, which arises proximal to the flexor retinaculum and therefore does not pass through the carpal tunnel. The median nerve fibers that pass through the carpal tunnel supply sensation to the palmar aspect of the lateral 3½ digits and the dorsal nail beds, as well as motor innervation to the thenar muscles (recurrent branch). Compression in the tunnel affects these fibers but spares the palmar cutaneous branch. The palmar cutaneous branch of the ulnar nerve supplies the medial palm (not affected by carpal tunnel syndrome). The deep branch of the ulnar nerve is motor to the intrinsic hand muscles. The palmar cutaneous branch of the median nerve's sparing is a key diagnostic clue for carpal tunnel syndrome.`
+        },
+        {
+            q: `A patient asked to make a fist cannot flex the index and middle fingers, producing the "hand of benediction." This indicates a proximal lesion of which nerve?`,
+            options: [
+                `Ulnar nerve`,
+                `Radial nerve`,
+                `Median nerve`,
+                `Musculocutaneous nerve`
+            ],
+            correct: `C`,
+            explanation: `The "hand of benediction" occurs when a patient with a proximal median nerve lesion attempts to make a fist. The median nerve supplies the flexor digitorum superficialis and the lateral half of the flexor digitorum profundus (to the index and middle fingers), so these fingers cannot flex at the PIP and DIP joints. The ring and little fingers (supplied by the ulnar nerve) can still flex, producing a posture resembling a blessing. This is a sign of a proximal median nerve lesion (e.g., at the elbow or forearm). A distal median nerve lesion (at the wrist, such as carpal tunnel syndrome) primarily causes thenar wasting and sensory loss but does not cause the hand of benediction because the forearm flexors are spared. The ulnar nerve lesion causes claw hand (affecting the ring and little fingers). The radial nerve lesion causes wrist drop. The musculocutaneous nerve supplies the anterior arm muscles. The hand of benediction is a classic sign of proximal median nerve injury.`
+        },
+        {
+            q: `Which muscle in the forearm is supplied by the ulnar nerve (along with the medial half of flexor digitorum profundus)?`,
+            options: [
+                `Flexor carpi radialis`,
+                `Flexor carpi ulnaris`,
+                `Palmaris longus`,
+                `Flexor pollicis longus`
+            ],
+            correct: `B`,
+            explanation: `The ulnar nerve supplies only one and a half muscles in the forearm: the flexor carpi ulnaris and the medial half of the flexor digitorum profundus (the half serving the ring and little fingers). All other forearm flexors (flexor carpi radialis, palmaris longus, flexor digitorum superficialis, lateral half of flexor digitorum profundus, and flexor pollicis longus) are supplied by the median nerve (often via the anterior interosseous nerve). The flexor carpi ulnaris is the key ulnar-innervated forearm muscle—it flexes and adducts the wrist. The medial half of the flexor digitorum profundus flexes the DIP joints of the ring and little fingers. This limited forearm supply contrasts with the ulnar nerve's extensive intrinsic hand muscle innervation. The other options are all median nerve–supplied muscles.`
+        },
+        {
+            q: `Which nerve is purely motor in the hand and supplies the LOAF muscles (lateral two lumbricals, opponens pollicis, abductor pollicis brevis, flexor pollicis brevis)?`,
+            options: [
+                `Deep branch of the ulnar nerve`,
+                `Recurrent branch of the median nerve`,
+                `Posterior interosseous nerve`,
+                `Anterior interosseous nerve`
+            ],
+            correct: `B`,
+            explanation: `The recurrent branch of the median nerve is a purely motor branch in the hand that supplies the LOAF muscles: Lateral two lumbricals, Opponens pollicis, Abductor pollicis brevis, and the superficial head of Flexor pollicis brevis. It arises from the median nerve just distal to the carpal tunnel and curls back (recurrent) into the thenar eminence. It is clinically important because it is vulnerable during carpal tunnel release surgery, and its injury causes thenar wasting and loss of thumb opposition (ape hand deformity). The deep branch of the ulnar nerve supplies the intrinsic hand muscles except the LOAF muscles (i.e., interossei, medial lumbricals, hypothenar muscles, adductor pollicis). The posterior interosseous nerve is a branch of the radial nerve in the forearm (extensor muscles). The anterior interosseous nerve is a branch of the median nerve in the forearm (deep flexors). The recurrent branch of the median nerve is the pure motor nerve to the LOAF muscles.`
+        },
+        {
+            q: `The anterior interosseous nerve is a branch of which major nerve?`,
+            options: [
+                `Ulnar nerve`,
+                `Radial nerve`,
+                `Median nerve`,
+                `Musculocutaneous nerve`
+            ],
+            correct: `C`,
+            explanation: `The anterior interosseous nerve is a branch of the median nerve. It arises in the proximal forearm and travels down the anterior aspect of the interosseous membrane, accompanying the anterior interosseous artery. It supplies the flexor pollicis longus, the lateral half of the flexor digitorum profundus (to the index and middle fingers), and the pronator quadratus. It is a purely motor nerve (with some proprioceptive fibers) and does not supply skin. Compression or injury (anterior interosseous nerve syndrome) causes weakness of thumb and index finger flexion (the "OK sign" cannot be made—the patient cannot form a round "O" with the thumb and index finger). The ulnar nerve does not give off the anterior interosseous nerve. The radial nerve gives off the posterior interosseous nerve. The musculocutaneous nerve gives off the lateral cutaneous nerve of the forearm. The anterior interosseous nerve is a key branch of the median nerve.`
+        },
+        {
+            q: `What is the sensory distribution of the superficial branch of the radial nerve in the hand?`,
+            options: [
+                `Palmar aspect of the medial 1½ digits`,
+                `Palmar aspect of the lateral 3½ digits`,
+                `Dorsal aspect of the lateral 3½ digits (excluding the nail beds)`,
+                `Dorsal aspect of the medial 1½ digits`
+            ],
+            correct: `C`,
+            explanation: `The superficial branch of the radial nerve provides sensory innervation to the dorsal aspect of the lateral 3½ digits (thumb, index, middle, and lateral half of ring finger) and the associated dorsum of the hand, excluding the nail beds (which are supplied by the palmar digital branches of the median nerve). This is a classic sensory territory: the radial nerve supplies the dorsolateral hand, the ulnar nerve supplies the dorsomedial hand and medial 1½ digits, and the median nerve supplies the palmar aspect of the lateral 3½ digits and the dorsal nail beds. The superficial radial nerve is vulnerable to compression or trauma at the wrist (e.g., tight handcuffs or watchbands), causing paresthesia over the first dorsal web space. The dorsal aspect of the lateral 3½ digits (excluding nail beds) is the correct distribution.`
+        }
+    ];
+
+    /* =====================================================================
+       FULL RESERVOIR — SECTION B (25 SAQs)
+       ===================================================================== */
+    const sectionBPool = [
+        {
+            question: `Trace the continuous arterial pathway from the subclavian artery to the palmar arches, explicitly stating each anatomical landmark where the vessel changes its name.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The arterial pathway from the subclavian artery to the palmar arches is as follows:</p>
+            <ul>
+                <li><strong>Subclavian artery</strong> begins at the brachiocephalic trunk (right) or aortic arch (left) and becomes the <strong>axillary artery</strong> at the <strong>outer (lateral) border of the 1st rib</strong>.</li>
+                <li>The <strong>axillary artery</strong> becomes the <strong>brachial artery</strong> at the <strong>inferior border of teres major</strong>.</li>
+                <li>The <strong>brachial artery</strong> bifurcates at the <strong>neck of the radius</strong> into the <strong>radial artery</strong> and <strong>ulnar artery</strong>.</li>
+                <li>The <strong>radial artery</strong> winds dorsally through the anatomical snuffbox and enters the palm between the two heads of the first dorsal interosseous muscle to form the <strong>deep palmar arch</strong>.</li>
+                <li>The <strong>ulnar artery</strong> enters the palm through Guyon’s canal and continues as the <strong>superficial palmar arch</strong>.</li>
+            </ul>
+            <p>Thus, the sequential name changes are: subclavian → axillary (1st rib) → brachial (teres major) → radial/ulnar (neck of radius) → palmar arches (hand).</p>`
+        },
+        {
+            question: `Describe the three parts of the axillary artery, their relationship to the pectoralis minor muscle, and list every branch arising from each part.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The axillary artery is divided into three parts by the pectoralis minor muscle:</p>
+            <ul>
+                <li><strong>First part</strong> (proximal to pectoralis minor): gives off <strong>1 branch</strong> — the <strong>superior thoracic artery</strong>.</li>
+                <li><strong>Second part</strong> (deep/posterior to pectoralis minor): gives off <strong>2 branches</strong> — the <strong>thoracoacromial artery</strong> (which gives off acromial, clavicular, deltoid, and pectoral branches) and the <strong>lateral thoracic artery</strong>.</li>
+                <li><strong>Third part</strong> (distal to pectoralis minor): gives off <strong>3 branches</strong> — the <strong>subscapular artery</strong> (largest branch, dividing into circumflex scapular and thoracodorsal), the <strong>anterior circumflex humeral artery</strong>, and the <strong>posterior circumflex humeral artery</strong>.</li>
+            </ul>
+            <p>The mnemonic is: 1st part = 1 branch, 2nd part = 2 branches, 3rd part = 3 branches. This branching pattern is surgically important for ligation and for understanding collateral circulation.</p>`
+        },
+        {
+            question: `Explain the scapular arterial anastomosis. Name the participating arteries and discuss its clinical significance following ligation of the axillary artery.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The scapular arterial anastomosis is a collateral network around the scapula that connects branches of the subclavian artery with branches of the axillary artery. The participating arteries are:</p>
+            <ul>
+                <li><strong>Suprascapular artery</strong> (from the thyrocervical trunk of the subclavian artery).</li>
+                <li><strong>Dorsal scapular artery</strong> (from the subclavian artery or transverse cervical artery).</li>
+                <li><strong>Circumflex scapular artery</strong> (from the subscapular artery, a branch of the third part of the axillary artery).</li>
+            </ul>
+            <p><strong>Clinical significance:</strong> If the axillary artery is ligated between the thyrocervical trunk and the subscapular artery, blood flow to the upper limb is maintained via this anastomosis. Blood travels from the subclavian artery → suprascapular and dorsal scapular arteries → circumflex scapular artery → subscapular artery → third part of the axillary artery, bypassing the ligated segment. This collateral pathway is vital for preserving limb viability after proximal axillary artery injury or ligation.</p>`
+        },
+        {
+            question: `Describe the course, relations, and branches of the brachial artery in the arm and cubital fossa.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Course and relations:</strong> The brachial artery begins at the inferior border of teres major as the continuation of the axillary artery. It descends through the anterior compartment of the arm, lying medial to the biceps brachii muscle and anterior to the brachialis muscle. In the cubital fossa, it lies medial to the biceps tendon and lateral to the median nerve (TAN: Tendon, Artery, Nerve). It ends at the neck of the radius by bifurcating into the radial and ulnar arteries.</p>
+            <p><strong>Branches:</strong></p>
+            <ul>
+                <li><strong>Profunda brachii (deep brachial) artery:</strong> accompanies the radial nerve in the radial groove; gives off radial and middle collateral arteries.</li>
+                <li><strong>Superior ulnar collateral artery:</strong> passes medially with the ulnar nerve.</li>
+                <li><strong>Inferior ulnar collateral artery:</strong> arises above the elbow and passes medially.</li>
+                <li><strong>Nutrient artery of the humerus.</strong></li>
+                <li><strong>Muscular branches</strong> to the anterior arm muscles.</li>
+            </ul>
+            <p>The brachial artery is the main arterial supply to the arm and is the vessel auscultated during blood pressure measurement in the cubital fossa.</p>`
+        },
+        {
+            question: `Discuss the pathophysiology and clinical presentation of Volkmann’s ischemic contracture following a supracondylar fracture of the humerus.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Pathophysiology:</strong> A supracondylar fracture of the humerus (common in children) can compress or injure the brachial artery in the cubital fossa. The resulting ischemia of the anterior forearm compartment leads to muscle necrosis. Over time, the necrotic muscle is replaced by fibrous tissue, causing a fixed flexion contracture of the wrist and fingers (Volkmann’s ischemic contracture).</p>
+            <p><strong>Clinical presentation:</strong> The child presents with severe pain, pallor, pulselessness, paresthesia, and paralysis (the “5 Ps” of ischemia) in the affected forearm. If untreated, the forearm becomes swollen and tense, and the hand becomes cold and cyanotic. Later, a fixed flexion deformity of the wrist and fingers develops, with muscle wasting and clawing. Prompt recognition and immediate decompression (fasciotomy) are essential to prevent permanent disability. The median nerve is also at risk, contributing to sensory and motor deficits.</p>`
+        },
+        {
+            question: `Compare and contrast the radial and ulnar arteries in terms of origin, course in the forearm, entry into the hand, and major branches.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Origin:</strong> Both arise from the bifurcation of the brachial artery at the neck of the radius.</p>
+            <p><strong>Radial artery:</strong> Descends along the lateral aspect of the forearm, lateral to the flexor carpi radialis tendon. It is superficial at the wrist, where the radial pulse is palpable. It winds dorsally through the anatomical snuffbox, passes between the two heads of the first dorsal interosseous muscle, and enters the palm to form the deep palmar arch. Major branches include the radial recurrent artery, palmar carpal branch, superficial palmar branch, princeps pollicis artery, and radialis indicis artery.</p>
+            <p><strong>Ulnar artery:</strong> Descends along the medial aspect of the forearm, deep to the superficial flexors. It passes medial to the pisiform and enters the palm through Guyon’s canal, continuing as the superficial palmar arch. Major branches include the anterior and posterior interosseous arteries (via the common interosseous artery), the ulnar recurrent artery, and the common palmar digital arteries.</p>
+            <p><strong>Key differences:</strong> The radial artery is lateral, superficial at the wrist, and forms the deep palmar arch; the ulnar artery is medial, passes through Guyon’s canal, and forms the superficial palmar arch.</p>`
+        },
+        {
+            question: `Describe the anatomical boundaries and neurovascular contents of the anatomical snuffbox. What is the clinical relevance of the radial artery in this region?`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Boundaries:</strong></p>
+            <ul>
+                <li><strong>Lateral (anterior):</strong> tendons of abductor pollicis longus and extensor pollicis brevis.</li>
+                <li><strong>Medial (posterior):</strong> tendon of extensor pollicis longus.</li>
+                <li><strong>Floor:</strong> scaphoid and trapezium bones.</li>
+                <li><strong>Roof:</strong> skin and superficial fascia.</li>
+            </ul>
+            <p><strong>Contents:</strong> The radial artery passes through the floor of the snuffbox (over the scaphoid and trapezium). The cephalic vein and the superficial branch of the radial nerve also traverse the snuffbox region.</p>
+            <p><strong>Clinical relevance:</strong> The radial artery in the snuffbox is a site for pulse palpation (especially when the wrist is flexed) and for arterial cannulation when the standard volar site is inaccessible. The scaphoid bone in the floor is vulnerable to fracture (scaphoid fracture), which can lead to avascular necrosis of the proximal pole. The superficial radial nerve is at risk during procedures in this area, which can cause paresthesia over the dorsolateral hand.</p>`
+        },
+        {
+            question: `Explain the Modified Allen’s test. How is it performed, what does a positive vs. negative result indicate, and why is it mandatory before radial artery cannulation?`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Performance:</strong> The patient clenches the fist while the examiner compresses both the radial and ulnar arteries at the wrist. The hand is then opened, appearing pale. The ulnar artery is released, and the time for the hand to flush (reperfuse) is observed.</p>
+            <p><strong>Interpretation:</strong> A normal (negative) test is when the hand flushes within 5–15 seconds, indicating adequate ulnar collateral circulation. An abnormal (positive) test is when flushing is delayed (>15 seconds), indicating inadequate collateral flow through the ulnar artery and superficial palmar arch.</p>
+            <p><strong>Why mandatory:</strong> Before radial artery cannulation (for arterial blood gas monitoring or continuous blood pressure monitoring), the Allen test ensures that the ulnar artery can adequately perfuse the hand if the radial artery becomes occluded. If the test is positive, radial artery cannulation is contraindicated because the risk of hand ischemia is high. The test is a simple, non-invasive bedside assessment of collateral circulation.</p>`
+        },
+        {
+            question: `Compare the superficial and deep palmar arches regarding their primary and completing vessels, surface landmarks, anatomical level, and major digital/metacarpal branches.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Superficial palmar arch:</strong></p>
+            <ul>
+                <li><strong>Primary vessel:</strong> Ulnar artery (terminal continuation).</li>
+                <li><strong>Completing vessel:</strong> Superficial palmar branch of the radial artery.</li>
+                <li><strong>Surface landmark:</strong> Lies just deep to the palmar aponeurosis, approximately at the level of the distal border of the fully extended thumb (Kaplan’s cardinal line).</li>
+                <li><strong>Anatomical level:</strong> Superficial to the long flexor tendons.</li>
+                <li><strong>Branches:</strong> Common palmar digital arteries (which divide into proper palmar digital arteries).</li>
+            </ul>
+            <p><strong>Deep palmar arch:</strong></p>
+            <ul>
+                <li><strong>Primary vessel:</strong> Radial artery (terminal continuation).</li>
+                <li><strong>Completing vessel:</strong> Deep branch of the ulnar artery.</li>
+                <li><strong>Surface landmark:</strong> Lies against the bases of the metacarpals, approximately at the level of the proximal border of the fully extended thumb.</li>
+                <li><strong>Anatomical level:</strong> Deep to the long flexor tendons, on the interosseous muscles.</li>
+                <li><strong>Branches:</strong> Palmar metacarpal arteries (which anastomose with the common palmar digital arteries).</li>
+            </ul>`
+        },
+        {
+            question: `Describe the superficial venous drainage of the upper limb, tracing the origin, course, and termination of the cephalic and basilic veins.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Origin:</strong> Both cephalic and basilic veins arise from the dorsal venous network of the hand.</p>
+            <p><strong>Cephalic vein:</strong> Ascends along the lateral aspect of the forearm and arm, passes through the deltopectoral groove (between deltoid and pectoralis major), pierces the clavipectoral fascia, and drains into the axillary vein just below the clavicle. It is a common site for venipuncture and pacemaker lead insertion.</p>
+            <p><strong>Basilic vein:</strong> Ascends along the medial aspect of the forearm and arm, pierces the deep fascia at the mid-arm level, and joins the venae comitantes of the brachial artery to form the axillary vein. It is often used for basilic vein cannulation and for arteriovenous fistula creation when the cephalic vein is unsuitable.</p>
+            <p><strong>Median cubital vein:</strong> A superficial connecting vein in the cubital fossa that shunts blood from the cephalic to the basilic vein; it is the most common site for venipuncture.</p>`
+        },
+        {
+            question: `Explain why the median cubital vein is the gold standard for venipuncture. Describe its anatomical relationship to the bicipital aponeurosis, brachial artery, and median nerve.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The median cubital vein is the gold standard for venipuncture because it is superficial, large, well-anchored, and separated from deep structures by the bicipital aponeurosis.</p>
+            <p><strong>Anatomical relationships:</strong> The median cubital vein lies in the cubital fossa, superficial to the bicipital aponeurosis. The bicipital aponeurosis (lacertus fibrosus) separates the vein from the underlying brachial artery and median nerve. The brachial artery lies medial to the biceps tendon, and the median nerve lies medial to the artery. The lateral antebrachial cutaneous nerve lies immediately lateral to the vein and is at risk during careless venipuncture.</p>
+            <p><strong>Clinical significance:</strong> The bicipital aponeurosis provides a protective barrier, reducing the risk of accidental arterial puncture or nerve injury. The vein's anchoring and superficial location make it easy to access and stabilize. These features make the median cubital vein the preferred site for blood sampling, intravenous injection, and central venous access.</p>`
+        },
+        {
+            question: `Discuss the deep venous system of the upper limb (venae comitantes) and explain how the axillary and subclavian veins are formed.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The deep venous system of the upper limb consists of paired veins that accompany the major arteries, known as venae comitantes. These paired veins run on either side of the radial, ulnar, and brachial arteries and are connected by small cross-anastomoses. They facilitate countercurrent heat exchange and help maintain venous return.</p>
+            <p><strong>Formation of the axillary vein:</strong> The venae comitantes of the brachial artery unite with the basilic vein at the inferior border of teres major to form the axillary vein.</p>
+            <p><strong>Formation of the subclavian vein:</strong> The axillary vein becomes the subclavian vein at the lateral border of the 1st rib. The subclavian vein then joins the internal jugular vein to form the brachiocephalic vein.</p>
+            <p>The deep venous system is clinically important for understanding venous thrombosis, collateral circulation, and for central venous catheterization via the basilic or axillary veins.</p>`
+        },
+        {
+            question: `Outline three major clinical applications of the upper limb veins (e.g., venipuncture, Brescia-Cimino AV fistula, and pacemaker cutdown).`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Venipuncture:</strong> The median cubital vein is the most common site for blood sampling and intravenous injection because it is superficial, large, and protected by the bicipital aponeurosis.</li>
+                <li><strong>Brescia-Cimino arteriovenous fistula:</strong> Created at the wrist by connecting the radial artery to the cephalic vein for long-term hemodialysis access. The cephalic vein becomes arterialized and suitable for repeated cannulation.</li>
+                <li><strong>Pacemaker lead insertion:</strong> A surgical cutdown in the deltopectoral groove is used to access the cephalic vein for inserting pacemaker or defibrillator leads. The cephalic vein drains directly into the axillary vein, providing a direct route to the heart.</li>
+            </ul>
+            <p>Other applications include PICC line placement (via the basilic or cephalic vein) and central venous catheterization (via the subclavian or internal jugular veins).</p>`
+        },
+        {
+            question: `Draw and label (or outline in structured text) the brachial plexus from roots (C5–T1) through trunks, divisions, cords, and the five terminal branches.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Roots:</strong> C5, C6, C7, C8, T1 (anterior rami).</p>
+            <p><strong>Trunks:</strong></p>
+            <ul>
+                <li>Superior trunk = C5 + C6</li>
+                <li>Middle trunk = C7</li>
+                <li>Inferior trunk = C8 + T1</li>
+            </ul>
+            <p><strong>Divisions:</strong> Each trunk divides into an anterior and a posterior division (6 divisions total).</p>
+            <p><strong>Cords:</strong></p>
+            <ul>
+                <li>Lateral cord = anterior divisions of superior + middle trunks (C5–C7)</li>
+                <li>Medial cord = anterior division of inferior trunk (C8–T1)</li>
+                <li>Posterior cord = posterior divisions of all three trunks (C5–T1)</li>
+            </ul>
+            <p><strong>Terminal branches (5):</strong></p>
+            <ul>
+                <li><strong>Musculocutaneous nerve</strong> (from lateral cord, C5–C7)</li>
+                <li><strong>Axillary nerve</strong> (from posterior cord, C5–C6)</li>
+                <li><strong>Radial nerve</strong> (from posterior cord, C5–T1)</li>
+                <li><strong>Median nerve</strong> (from lateral and medial cords, C5–T1)</li>
+                <li><strong>Ulnar nerve</strong> (from medial cord, C8–T1)</li>
+            </ul>`
+        },
+        {
+            question: `Compare Erb-Duchenne palsy and Klumpke’s palsy in terms of affected roots/trunk, mechanism of injury, muscles paralyzed, and classic limb deformities.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Erb-Duchenne palsy:</strong></p>
+            <ul>
+                <li><strong>Affected roots/trunk:</strong> C5–C6 (upper trunk).</li>
+                <li><strong>Mechanism:</strong> Excessive stretching of the upper trunk (e.g., shoulder dystocia during delivery, fall onto the shoulder).</li>
+                <li><strong>Muscles paralyzed:</strong> Deltoid, supraspinatus, infraspinatus, teres minor, biceps brachii, brachialis, coracobrachialis, and supinator.</li>
+                <li><strong>Classic deformity:</strong> “Waiter’s tip” — arm adducted, medially rotated, forearm pronated, wrist flexed.</li>
+            </ul>
+            <p><strong>Klumpke’s palsy:</strong></p>
+            <ul>
+                <li><strong>Affected roots/trunk:</strong> C8–T1 (lower trunk).</li>
+                <li><strong>Mechanism:</strong> Upward traction on the arm (e.g., catching oneself during a fall, breech delivery with extended arm).</li>
+                <li><strong>Muscles paralyzed:</strong> Intrinsic hand muscles (via ulnar and median nerves), long flexors of the digits.</li>
+                <li><strong>Classic deformity:</strong> Claw hand (hyperextension at MCP joints, flexion at IP joints). May have Horner’s syndrome if T1 sympathetic fibers are involved.</li>
+            </ul>`
+        },
+        {
+            question: `Describe the origin, course, muscle supply, and clinical lesion presentation of the long thoracic nerve.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Origin:</strong> Arises directly from the C5, C6, and C7 roots of the brachial plexus.</p>
+            <p><strong>Course:</strong> Descends along the lateral thoracic wall on the surface of the serratus anterior muscle. It is superficial and vulnerable during axillary surgery (e.g., axillary lymph node dissection, chest tube insertion).</p>
+            <p><strong>Muscle supply:</strong> Serratus anterior muscle.</p>
+            <p><strong>Clinical lesion presentation:</strong> Injury causes paralysis of the serratus anterior, resulting in a “winged scapula” — the medial border of the scapula protrudes posteriorly, especially when the patient pushes against a wall. The patient also has difficulty abducting the arm beyond 90° because the serratus anterior is needed to upwardly rotate the scapula. Long thoracic nerve injury is a known complication of axillary lymph node dissection for breast cancer.</p>`
+        },
+        {
+            question: `Describe the course and branches of the axillary nerve. Explain the "regimental badge" sensory loss following a shoulder dislocation or surgical neck fracture.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Course:</strong> The axillary nerve arises from the posterior cord of the brachial plexus (C5–C6) and passes through the quadrangular space with the posterior circumflex humeral artery. It winds around the surgical neck of the humerus and divides into anterior and posterior branches.</p>
+            <p><strong>Branches:</strong></p>
+            <ul>
+                <li><strong>Anterior branch:</strong> supplies the deltoid muscle.</li>
+                <li><strong>Posterior branch:</strong> supplies the teres minor and gives off the superior lateral cutaneous nerve of the arm.</li>
+            </ul>
+            <p><strong>Regimental badge sensory loss:</strong> The superior lateral cutaneous nerve of the arm supplies sensation to the skin over the lateral aspect of the upper arm (the “regimental badge” area). Injury to the axillary nerve (e.g., from shoulder dislocation or surgical neck fracture) causes loss of sensation in this area. This sensory loss, combined with deltoid weakness (difficulty abducting the arm beyond 15°), is the classic presentation of axillary nerve injury.</p>`
+        },
+        {
+            question: `Outline the course, muscular supply, and terminal cutaneous branch of the musculocutaneous nerve.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Course:</strong> The musculocutaneous nerve arises from the lateral cord of the brachial plexus (C5–C7). It pierces the coracobrachialis muscle and travels between the biceps brachii and brachialis muscles. It then emerges lateral to the biceps tendon and continues into the forearm as the lateral cutaneous nerve of the forearm.</p>
+            <p><strong>Muscular supply:</strong> Coracobrachialis, biceps brachii, and brachialis (all muscles of the anterior compartment of the arm).</p>
+            <p><strong>Terminal cutaneous branch:</strong> The lateral cutaneous nerve of the forearm (lateral antebrachial cutaneous nerve), which provides sensory innervation to the lateral aspect of the forearm. It lies immediately lateral to the median cubital vein and is at risk during careless venipuncture.</p>`
+        },
+        {
+            question: `Trace the radial nerve from the posterior cord to the hand. List its major motor and sensory territories and explain why a midshaft humeral fracture causes wrist drop.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Course:</strong> The radial nerve arises from the posterior cord of the brachial plexus (C5–T1). It passes through the triangular interval and enters the radial (spiral) groove of the humerus with the profunda brachii artery. It then pierces the lateral intermuscular septum, enters the cubital fossa between the brachialis and brachioradialis, and divides into the superficial (sensory) branch and the posterior interosseous (motor) nerve.</p>
+            <p><strong>Motor territory:</strong> Triceps brachii, anconeus, brachioradialis, extensor carpi radialis longus, extensor carpi radialis brevis, supinator, and all extensor muscles of the posterior forearm (via the posterior interosseous nerve).</p>
+            <p><strong>Sensory territory:</strong> Posterior arm and forearm, dorsolateral hand, dorsal aspect of the lateral 3½ digits (excluding nail beds).</p>
+            <p><strong>Wrist drop:</strong> A midshaft humeral fracture can damage the radial nerve in the radial groove. The extensor muscles of the forearm are paralyzed, so the patient cannot extend the wrist and fingers. The hand hangs flexed — “wrist drop.” Triceps function may be partially preserved if the injury is distal to its branches, but wrist and finger extension are lost.</p>`
+        },
+        {
+            question: `Differentiate between a radial nerve injury in the axilla (e.g., crutch palsy) versus the radial groove in terms of triceps function and sensory loss.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Radial nerve injury in the axilla (crutch palsy):</strong> The radial nerve is compressed in the axilla (e.g., by crutches or hanging the arm over a chair). This is a proximal injury, so the triceps brachii is paralyzed (loss of elbow extension). Sensory loss involves the posterior arm, posterior forearm, and dorsolateral hand. Wrist drop is present.</p>
+            <p><strong>Radial nerve injury in the radial groove (midshaft humeral fracture):</strong> The nerve is injured in the spiral groove of the humerus. The triceps branches often arise proximal to the groove, so triceps function may be partially preserved. However, the extensor muscles of the forearm are paralyzed, causing wrist drop. Sensory loss is typically limited to the dorsolateral hand (superficial radial nerve territory), with possible sparing of the posterior forearm. The key difference is that axillary injury affects triceps function, whereas radial groove injury often spares the triceps but still causes wrist drop. Both injuries cause wrist drop.</p>`
+        },
+        {
+            question: `Trace the course of the median nerve through the arm, cubital fossa, forearm, and carpal tunnel. List the intrinsic hand muscles it supplies (LOAF).`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Course:</strong> The median nerve arises from the lateral and medial cords of the brachial plexus (C5–T1). It descends through the arm medial to the brachial artery, passes through the cubital fossa medial to the brachial artery (and medial to the biceps tendon), and enters the forearm between the two heads of the pronator teres. It descends between the flexor digitorum superficialis and flexor digitorum profundus, gives off the anterior interosseous nerve, and passes through the carpal tunnel deep to the flexor retinaculum.</p>
+            <p><strong>Intrinsic hand muscles supplied (LOAF):</strong></p>
+            <ul>
+                <li><strong>L</strong>ateral two lumbricals</li>
+                <li><strong>O</strong>pponens pollicis</li>
+                <li><strong>A</strong>bductor pollicis brevis</li>
+                <li><strong>F</strong>lexor pollicis brevis (superficial head)</li>
+            </ul>
+            <p>The recurrent branch of the median nerve supplies these LOAF muscles (except the lateral two lumbricals, which are supplied by the median nerve's palmar digital branches in the hand). The median nerve also supplies sensation to the palmar aspect of the lateral 3½ digits and the dorsal nail beds.</p>`
+        },
+        {
+            question: `Describe the clinical features of carpal tunnel syndrome. Explain why palmar sensation over the thenar eminence is typically preserved.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Clinical features:</strong> Carpal tunnel syndrome is compression of the median nerve in the carpal tunnel. Symptoms include paresthesia, pain, and numbness in the palmar aspect of the lateral 3½ digits (thumb, index, middle, and lateral half of ring finger). Symptoms are often worse at night and may be relieved by shaking the hand. Motor weakness and wasting of the thenar muscles (ape hand deformity) occur in advanced cases. Sensation over the thenar eminence and central palm is typically spared.</p>
+            <p><strong>Why palmar sensation is preserved:</strong> The palmar cutaneous branch of the median nerve arises proximal to the flexor retinaculum and does not pass through the carpal tunnel. It supplies sensation to the thenar eminence and central palm. Compression within the carpal tunnel affects the median nerve fibers that pass through the tunnel (sensory to the digits and motor to the thenar muscles) but spares the palmar cutaneous branch. This sparing of palmar sensation is a key diagnostic clue for carpal tunnel syndrome.</p>`
+        },
+        {
+            question: `Differentiate between a proximal median nerve lesion (elbow) and a distal median nerve lesion (wrist) regarding thumb opposition and the "hand of benediction" vs. "ape hand."`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Proximal median nerve lesion (elbow):</strong> Causes weakness of forearm flexors (flexor digitorum superficialis, lateral half of flexor digitorum profundus, flexor pollicis longus, pronator teres, pronator quadratus) and thenar muscles. When the patient attempts to make a fist, the index and middle fingers cannot flex, producing the “hand of benediction.” Thumb opposition is lost, and thenar wasting develops over time.</p>
+            <p><strong>Distal median nerve lesion (wrist, e.g., carpal tunnel syndrome):</strong> Spares the forearm flexors because their nerve branches arise proximal to the wrist. The thenar muscles (LOAF) are paralyzed, causing thenar wasting and loss of thumb opposition (“ape hand” deformity). Sensation is lost over the lateral 3½ digits, but palmar sensation is spared. The “hand of benediction” does NOT occur because the forearm flexors are intact.</p>
+            <p><strong>Key difference:</strong> Proximal lesion → hand of benediction (inability to flex index and middle fingers) plus thenar wasting. Distal lesion → ape hand (thenar wasting, loss of thumb opposition) without hand of benediction. Thumb opposition is affected in both, but the hand of benediction is specific to a proximal lesion.</p>`
+        },
+        {
+            question: `Trace the course of the ulnar nerve from the medial cord to the hand (including the cubital tunnel and Guyon’s canal). List its motor supply in the forearm and hand, and its cutaneous distribution.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Course:</strong> The ulnar nerve arises from the medial cord of the brachial plexus (C8–T1). It descends through the arm medial to the brachial artery, passes behind the medial epicondyle through the cubital tunnel, enters the forearm between the two heads of the flexor carpi ulnaris, and descends along the medial aspect of the forearm. At the wrist, it passes through Guyon’s canal (the ulnar tunnel) and divides into superficial and deep branches.</p>
+            <p><strong>Motor supply in the forearm:</strong> Flexor carpi ulnaris and the medial half of the flexor digitorum profundus (to the ring and little fingers).</p>
+            <p><strong>Motor supply in the hand:</strong> All intrinsic hand muscles except the LOAF muscles (median nerve). This includes the hypothenar muscles (abductor digiti minimi, flexor digiti minimi brevis, opponens digiti minimi), interossei (palmar and dorsal), medial two lumbricals, adductor pollicis, and the deep head of flexor pollicis brevis.</p>
+            <p><strong>Cutaneous distribution:</strong> Palmar and dorsal aspects of the medial 1½ digits (little finger and medial half of ring finger) and the associated medial palm and dorsum of the hand.</p>`
+        },
+        {
+            question: `Explain the "ulnar paradox." Why is the claw hand deformity more severe in a distal ulnar nerve lesion at the wrist than in a proximal lesion at the elbow?`,
+            answer: `<h4>Model Answer</h4>
+            <p>The “ulnar paradox” refers to the observation that a distal ulnar nerve lesion at the wrist causes a more severe claw hand deformity than a proximal lesion at the elbow.</p>
+            <p><strong>Explanation:</strong> In a distal lesion at the wrist, the ulnar nerve’s supply to the medial half of the flexor digitorum profundus (which flexes the DIP joints of the ring and little fingers) is spared because those branches arise in the forearm. However, the intrinsic hand muscles (lumbricals, interossei) are paralyzed, so the MCP joints hyperextend and the IP joints flex (due to unopposed action of the flexor digitorum profundus and superficialis). This produces a severe claw hand.</p>
+            <p>In a proximal lesion at the elbow, the medial half of the flexor digitorum profundus is also paralyzed. This means the DIP joints of the ring and little fingers cannot flex, so the clawing is less pronounced (the IP joints are not pulled into flexion). Thus, the claw hand is less severe in proximal lesions because the flexor digitorum profundus is also denervated, reducing the flexion deformity. The paradox highlights the importance of understanding the level of the lesion when predicting clinical signs.</p>`
+        }
+    ];
+
+    /* =====================================================================
+       RANDOM SELECTION UTILITIES
+       ===================================================================== */
+    function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function pickRandom(arr, n) {
+        return shuffleArray(arr).slice(0, Math.min(n, arr.length));
+    }
+
+    /* =====================================================================
+       RANDOMIZED SECTIONS
+       ===================================================================== */
+    const MCQS_TO_SHOW = 15;
+    const SAQS_TO_SHOW = 5;
+
+    const sectionA = pickRandom(sectionAPool, MCQS_TO_SHOW);
+    const sectionB = pickRandom(sectionBPool, SAQS_TO_SHOW);
+
+    /* =====================================================================
+       RENDERING FUNCTIONS
+       ===================================================================== */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        let html = '';
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            html += '<div class="question" id="q-' + qid + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span> ' + q.q + '</p>';
+            html += '<div class="options">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                html += '<label><input type="radio" name="' + qid + '" value="' + L + '"> <strong>' + L + ')</strong> ' + opt + '</label>';
+            });
+            html += '</div>';
+            html += '<div class="question-feedback" id="fb-' + qid + '"></div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-A').textContent = sectionA.length;
+    }
+
+    function submitSectionA() {
+        let score = 0;
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            const radios = document.getElementsByName(qid);
+            let selected = null;
+            for (let r = 0; r < radios.length; r++) {
+                if (radios[r].checked) { selected = radios[r]; break; }
+            }
+            const correct = q.correct.toUpperCase();
+            if (selected && selected.value === correct) score++;
+
+            let html = '<div class="answer-block"><div class="answer-list">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                let cls = 'answer-item';
+                if (L === correct) cls += ' answer-correct';
+                if (selected && selected.value === L) {
+                    cls += ' user-choice';
+                    if (L !== correct) cls += ' answer-wrong';
+                }
+                const mark = (selected && selected.value === L) ? ' ◀ your answer' : '';
+                html += '<div class="' + cls + '">' + L + ') ' + opt + mark + '</div>';
+            });
+            html += '</div>';
+
+            const correctIdx = correct.charCodeAt(0) - 65;
+            const correctText = (correctIdx >= 0 && correctIdx < q.options.length) ? q.options[correctIdx] : '';
+
+            if (!selected) {
+                html += '<div class="explanation wrong">No answer selected. Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            } else if (selected.value === correct) {
+                html += '<div class="explanation">✅ <strong>Correct.</strong><br><br>' + q.explanation + '</div>';
+            } else {
+                html += '<div class="explanation wrong">❌ <strong>Incorrect.</strong> Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            }
+
+            const fb = document.getElementById('fb-' + qid);
+            if (fb) fb.innerHTML = html;
+        });
+
+        const total = sectionA.length;
+        const pct = Math.round((score / total) * 100);
+        const box = document.getElementById('result-A');
+        box.style.display = 'block';
+        document.getElementById('score-A').innerText = score + ' / ' + total + '  (' + pct + '%)';
+
+        document.querySelectorAll('#panel-A input[type="radio"]').forEach(r => r.disabled = true);
+    }
+
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        let html = '';
+        sectionB.forEach((item, i) => {
+            const sqid = 'B-saq' + (i + 1);
+            html += '<div class="saq-block">';
+            html += '<div class="saq-title">Question ' + (i + 1) + '</div>';
+            html += '<div class="saq-text">' + item.question + '</div>';
+            html += '<button type="button" class="btn btn-sm" onclick="toggleAnswer(\'' + sqid + '\')"><i class="fas fa-eye"></i> Show Answer</button>';
+            html += '<div class="essay-answer" id="ans-' + sqid + '">' + item.answer + '</div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-B').textContent = sectionB.length;
+    }
+
+    function toggleAnswer(qid) {
+        const el = document.getElementById('ans-' + qid);
+        if (el) el.classList.toggle('show');
+    }
+
+    /* ─── INIT ─── */
+    renderSectionA();
+    renderSectionB();
+
+    /* ─── TAB SWITCHING ─── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.dataset.target;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + target).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+    </script>
+
+</body>
+</html>

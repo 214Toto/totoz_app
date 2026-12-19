@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToToZ · Hypnotics, Sedatives & Antiepileptics Question Bank</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --theme-primary: #2d7b9e;
+            --theme-primary-dark: #1f5f7a;
+            --theme-primary-deep: #0a2b4a;
+            --theme-primary-light: rgba(45, 123, 158, 0.12);
+            --theme-primary-glow: rgba(45, 123, 158, 0.3);
+            --theme-primary-soft: rgba(45, 123, 158, 0.08);
+            --theme-gradient-start: #0a2b4a;
+            --theme-gradient-end: #2d7b9e;
+            --theme-card-border: #b4d2e8;
+            --theme-chip-bg: #eef4fa;
+            --theme-chip-border: #dce6ef;
+            --theme-btn-bg: #2d7b9e;
+            --theme-btn-hover: #1f5f7a;
+            --theme-btn-shadow: rgba(45, 123, 158, 0.3);
+            --theme-bg-gradient-start: #e4edf5;
+            --theme-bg-gradient-end: #d2e1f0;
+        }
+
+        body {
+            background: linear-gradient(145deg, var(--theme-bg-gradient-start) 0%, var(--theme-bg-gradient-end) 100%);
+            font-family: 'Inter', sans-serif;
+            color: #1a3b4e;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 2rem 1.5rem;
+            background-attachment: fixed;
+        }
+
+        .app-container {
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+        }
+
+        .gold-accent {
+            color: var(--theme-primary);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            background: var(--theme-primary-soft);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid var(--theme-card-border);
+            display: inline-block;
+            margin-bottom: 1.2rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--theme-gradient-start) 0%, var(--theme-gradient-end) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(45, 123, 158, 0.15);
+            margin-bottom: 0.8rem;
+        }
+
+        .header p {
+            color: #3a5a70;
+            max-width: 600px;
+            font-weight: 400;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--theme-card-border);
+            padding-bottom: 1.5rem;
+        }
+
+        .topic-section {
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s 0.1s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: var(--theme-primary-dark);
+            margin-bottom: 1.2rem;
+        }
+
+        .section-label i {
+            font-size: 1rem;
+            color: var(--theme-primary);
+        }
+
+        .topic-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+
+        .topic-btn {
+            background: white;
+            border: 1px solid var(--theme-chip-border);
+            color: var(--theme-primary-deep);
+            padding: 0.75rem 1.8rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 2px 8px rgba(10, 43, 74, 0.04);
+        }
+
+        .topic-btn i {
+            color: var(--theme-primary);
+            font-size: 0.9rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .topic-btn:hover {
+            background: var(--theme-primary-light);
+            border-color: var(--theme-primary);
+            color: var(--theme-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -6px var(--theme-btn-shadow);
+        }
+
+        .topic-btn.active {
+            background: linear-gradient(145deg, var(--theme-primary), var(--theme-primary-dark));
+            border-color: var(--theme-primary-dark);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 20px var(--theme-primary-glow);
+        }
+
+        .topic-btn.active i {
+            color: white;
+            opacity: 1;
+        }
+
+        .questions-panel {
+            animation: fadeInUp 0.9s 0.2s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .year-group {
+            margin-bottom: 2.5rem;
+            border-left: 3px solid var(--theme-primary-light);
+            padding-left: 1.5rem;
+        }
+
+        .year-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .year-badge {
+            background: var(--theme-primary-soft);
+            border: 1px solid var(--theme-card-border);
+            color: var(--theme-primary-dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.3rem 1rem;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .year-badge i {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            color: var(--theme-primary);
+        }
+
+        .year-header .line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--theme-card-border), transparent);
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--theme-card-border);
+            border-radius: 18px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 1.2rem;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+            box-shadow: 0 10px 25px -12px rgba(10, 43, 74, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--theme-primary), var(--theme-primary-dark));
+            opacity: 0;
+            transition: opacity 0.35s;
+        }
+
+        .question-card:hover {
+            border-color: var(--theme-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -15px rgba(10, 43, 74, 0.15), 0 0 20px var(--theme-primary-soft);
+        }
+
+        .question-card:hover::before {
+            opacity: 1;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #1a3b4e;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 0.75rem;
+            line-height: 1.6;
+        }
+
+        .question-number {
+            color: var(--theme-primary);
+            font-weight: 600;
+            font-size: 1rem;
+            opacity: 0.9;
+            min-width: 2rem;
+            font-feature-settings: "tnum";
+        }
+
+        .case-banner {
+            background: var(--theme-primary-soft);
+            border-left: 3px solid var(--theme-primary);
+            border-radius: 8px;
+            padding: 0.85rem 1.1rem;
+            margin-bottom: 0.9rem;
+            font-size: 0.95rem;
+            color: #1f445c;
+            line-height: 1.55;
+        }
+
+        .case-banner strong {
+            color: var(--theme-primary-dark);
+        }
+
+        .sub-questions {
+            margin: 0.5rem 0 0.75rem 2rem;
+            color: #2a4a60;
+            font-size: 0.96rem;
+        }
+
+        .sub-questions div {
+            margin-bottom: 0.45rem;
+            line-height: 1.55;
+        }
+
+        .sub-questions span.sub-label {
+            color: var(--theme-primary);
+            font-weight: 600;
+            margin-right: 6px;
+        }
+
+        .explanation-btn {
+            background: transparent;
+            border: 1px solid var(--theme-primary);
+            color: var(--theme-primary-dark);
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.5px;
+            font-family: 'Inter', sans-serif;
+            margin-top: 0.25rem;
+        }
+
+        .explanation-btn i {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .explanation-btn:hover {
+            background: var(--theme-primary);
+            color: white;
+            border-color: var(--theme-primary);
+            box-shadow: 0 0 18px var(--theme-primary-glow);
+        }
+
+        .explanation-btn:hover i {
+            transform: rotate(90deg);
+        }
+
+        .explanation-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.55s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.4s ease, margin 0.3s ease;
+            margin-top: 0;
+            background: var(--theme-chip-bg);
+            border-radius: 12px;
+            border-left: 2px solid var(--theme-primary);
+            padding: 0 1.5rem;
+        }
+
+        .explanation-content.show {
+            max-height: 5000px;
+            opacity: 1;
+            margin-top: 1.2rem;
+            padding: 1.2rem 1.5rem;
+        }
+
+        .explanation-content p {
+            color: #2a4a60;
+            font-size: 0.98rem;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .explanation-content p strong {
+            color: var(--theme-primary-dark);
+            font-weight: 600;
+        }
+
+        .empty-state {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px dashed var(--theme-card-border);
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            text-align: center;
+            color: #3a5a70;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--theme-primary);
+            opacity: 0.4;
+        }
+
+        .empty-state h3 {
+            color: #3a5a70;
+            font-weight: 400;
+            font-size: 1.4rem;
+        }
+
+        .footer-note {
+            margin-top: 3rem;
+            text-align: center;
+            color: #5a7a90;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            border-top: 1px solid var(--theme-card-border);
+            padding-top: 1.5rem;
+            animation: fadeIn 1.5s 0.6s forwards;
+            opacity: 0;
+        }
+
+        .footer-note i {
+            color: var(--theme-primary);
+            opacity: 0.7;
+            margin: 0 4px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 1.5rem 1rem;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+            .header p {
+                font-size: 0.95rem;
+            }
+            .topic-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.85rem;
+            }
+            .question-card {
+                padding: 1.3rem 1.2rem;
+            }
+            .question-text {
+                font-size: 1.05rem;
+            }
+            .year-group {
+                padding-left: 1rem;
+            }
+            .sub-questions {
+                margin-left: 1rem;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--theme-bg-gradient-start);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--theme-primary);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--theme-primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <div class="gold-accent"><i class="fas fa-pills"></i> ToToZ · Therapeutics Question Bank</div>
+            <!-- <h1>Hypnotics, Sedatives & Antiepileptics</h1> -->
+            <!-- <p>Benzodiazepines · Barbiturates · Antiepileptic Drugs · Status Epilepticus · Alcohol Withdrawal</p> -->
+        </div>
+
+        <section class="topic-section">
+            <div class="section-label">
+                <i class="fas fa-layer-group"></i> Hypnotics, Sedatives & Antiepileptics
+            </div>
+            <div class="topic-pills" id="topicPills">
+                <!-- Topics injected via JS -->
+            </div>
+        </section>
+
+        <section class="questions-panel" id="questionsPanel">
+            <!-- Content rendered here -->
+        </section>
+
+        <div class="footer-note">
+            <i class="fas fa-crown"></i> ToToZ Collection · Hypnotics, Sedatives & Antiepileptics · 2019–2024 <i class="fas fa-crown"></i>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ------------------------------------------------------------
+            // 1. DATA – Hypnotics, Sedatives & Antiepileptics topics
+            // ------------------------------------------------------------
+            const topics = [
+                { id: 'all', name: 'All Questions', icon: 'fa-layer-group' },
+                { id: 'sedative', name: 'Sedative-Hypnotics', icon: 'fa-moon' },
+                { id: 'antiepileptic', name: 'Antiepileptics', icon: 'fa-bolt' },
+                { id: 'essay', name: 'Short Notes & Essays', icon: 'fa-pen-fancy' }
+            ];
+
+            // All questions from the provided papers
+            const questionBank = [
+                // ==================== 2022 Sessional Therapeutics ====================
+                {
+                    id: '2022_mcq28',
+                    year: '2022',
+                    category: 'sedative',
+                    text: 'All the following drugs can potentiate the effects of alcohol EXCEPT:',
+                    options: [
+                        'Phenytoin',
+                        'Phenobarbitone',
+                        'Lorazepam',
+                        'Codeine',
+                        'Midazolam'
+                    ],
+                    explanation: 'Correct answer: <strong>a. Phenytoin</strong>.<br><br><strong>Phenytoin</strong> is an antiepileptic drug that does <em>not</em> significantly potentiate the effects of alcohol. The other drugs listed—<strong>phenobarbitone</strong> (a barbiturate), <strong>lorazepam</strong> and <strong>midazolam</strong> (benzodiazepines), and <strong>codeine</strong> (an opioid)—are all CNS depressants that synergistically potentiate the depressant effects of alcohol, increasing the risk of respiratory depression, sedation, and coma. This is a critical clinical interaction, especially in patients with alcohol use disorder.'
+                },
+                {
+                    id: '2022_mcq29',
+                    year: '2022',
+                    category: 'sedative',
+                    text: 'Which of the following barbiturate is used as anaesthesia?',
+                    options: [
+                        'Phenobarbitone',
+                        'Pentobarbitone',
+                        'Thiopental',
+                        'Flumazenil',
+                        'Phenobarbital'
+                    ],
+                    explanation: 'Correct answer: <strong>c. Thiopental</strong>.<br><br><strong>Thiopental</strong> (thiopentone) is an ultra-short-acting barbiturate used for induction of general anesthesia. It is highly lipid-soluble, crosses the blood-brain barrier rapidly, and produces rapid onset of anesthesia. <strong>Phenobarbitone/phenobarbital</strong> is a long-acting barbiturate used as an antiepileptic. <strong>Pentobarbital</strong> is a short-acting barbiturate used for sedation and as a hypnotic. <strong>Flumazenil</strong> is a benzodiazepine antagonist, not a barbiturate.'
+                },
+                {
+                    id: '2022_mcq30',
+                    year: '2022',
+                    category: 'sedative',
+                    text: 'Regarding sedative hypnotics, which of the following is true?',
+                    options: [
+                        'Drugs used in anxiety may be used alone without psychotherapy',
+                        'Therapy of insomnia can be started with or without alternative methods like exercises',
+                        'Administering low doses for a short period helps prevent drug dependence',
+                        'Termination of hypnotic therapy can be done at any time',
+                        'Drug dosage is dependent on the symptoms presenting and can be increased as high as the severity of the symptoms'
+                    ],
+                    explanation: 'Correct answer: <strong>c. Administering low doses for a short period helps prevent drug dependence</strong>.<br><br>Sedative-hypnotics (especially benzodiazepines) carry a risk of <strong>dependence and tolerance</strong>, particularly with long-term use. To minimize this risk, guidelines recommend using the <strong>lowest effective dose for the shortest possible duration</strong>. Drugs for anxiety should <em>not</em> be used alone without psychotherapy (option a is false). Insomnia should first be managed with non-pharmacological measures (sleep hygiene, exercise) before starting hypnotics (option b is false). Termination of hypnotic therapy should be gradual, not abrupt, to avoid withdrawal symptoms (option d is false). Dosage should be individualized and not simply increased to match symptom severity (option e is false).'
+                },
+                {
+                    id: '2022_mcq39',
+                    year: '2022',
+                    category: 'antiepileptic',
+                    text: 'Read the following statements and state which one is correct:',
+                    options: [
+                        'Carbamazepine works by blocking the Ca²⁺ ion channels',
+                        'Diazepam enhances the activity of GABA',
+                        'Valproate enhances the breakdown of GABA and blocks Na²⁺ channels',
+                        'Phenobarbital increases the GABA levels',
+                        'Epilepsy is represented by any form of a seizure'
+                    ],
+                    explanation: 'Correct answer: <strong>b. Diazepam enhances the activity of GABA</strong>.<br><br><strong>Diazepam</strong> is a benzodiazepine that enhances the inhibitory activity of <strong>GABA</strong> at GABA<sub>A</sub> receptors by increasing the frequency of chloride channel opening. Carbamazepine blocks voltage-gated <strong>Na⁺</strong> channels, not Ca²⁺ channels (option a is false). Valproate <em>inhibits</em> GABA breakdown and blocks Na⁺ channels, not "enhances breakdown" (option c is false). Phenobarbital enhances GABA activity but does not directly "increase GABA levels" (option d is false). Epilepsy is a disorder characterized by recurrent seizures, not "any form of a seizure" (option e is false).'
+                },
+                {
+                    id: '2022_mcq40',
+                    year: '2022',
+                    category: 'antiepileptic',
+                    text: 'Which of the following drug works by blocking the Ca²⁺ channels?',
+                    options: [
+                        'Vigabatrin',
+                        'Phenytoin',
+                        'Ethosuximide',
+                        'Carbamazepine',
+                        'Valproate'
+                    ],
+                    explanation: 'Correct answer: <strong>c. Ethosuximide</strong>.<br><br><strong>Ethosuximide</strong> is the drug of choice for absence seizures and works by blocking <strong>T-type Ca²⁺ channels</strong> in thalamic neurons. <strong>Phenytoin</strong> and <strong>carbamazepine</strong> block voltage-gated Na⁺ channels. <strong>Vigabatrin</strong> inhibits GABA transaminase (increasing GABA levels). <strong>Valproate</strong> has multiple mechanisms, including Na⁺ channel blockade and GABA enhancement, but its primary action is not Ca²⁺ channel blockade.'
+                },
+                {
+                    id: '2022_mcq41',
+                    year: '2022',
+                    category: 'antiepileptic',
+                    text: 'The following can trigger an epileptic seizure EXCEPT:',
+                    options: [
+                        'Insulin',
+                        'Hyperglycemia',
+                        'Antipsychotics',
+                        'Meningitis',
+                        'Tricyclic antidepressants'
+                    ],
+                    explanation: 'Correct answer: <strong>b. Hyperglycemia</strong>.<br><br><strong>Hyperglycemia</strong> is not a typical trigger for epileptic seizures; in fact, <em>hypoglycemia</em> (low blood sugar) is a well-known seizure trigger. <strong>Insulin</strong> can cause hypoglycemia, which can trigger seizures. <strong>Antipsychotics</strong> and <strong>tricyclic antidepressants</strong> lower the seizure threshold and can trigger seizures. <strong>Meningitis</strong> causes CNS inflammation and can trigger seizures. Hyperglycemia is more associated with other neurological complications (e.g., hyperosmolar coma) but is not a classic seizure trigger.'
+                },
+                {
+                    id: '2022_short7',
+                    year: '2022',
+                    category: 'essay',
+                    text: 'What is the antidote for benzodiazepines? Also indicate the mechanism of action. (2 marks)',
+                    explanation: '<strong>Answer:</strong><br><br>The antidote for benzodiazepines is <strong>flumazenil</strong>.<br><br><strong>Mechanism of action:</strong> Flumazenil is a competitive antagonist at the <strong>benzodiazepine binding site</strong> on the GABA<sub>A</sub> receptor complex. It binds to the receptor but does not activate it, thereby preventing benzodiazepines from binding and reversing their CNS depressant effects. It is used in benzodiazepine overdose and to reverse benzodiazepine-induced sedation. Caution is needed in patients with benzodiazepine dependence, as flumazenil can precipitate withdrawal seizures.'
+                },
+                {
+                    id: '2022_short8',
+                    year: '2022',
+                    category: 'essay',
+                    text: 'What is status epilepticus and how is it managed? (2 marks)',
+                    explanation: '<strong>Answer:</strong><br><br><strong>Status epilepticus</strong> is a medical emergency defined as a seizure lasting more than 5 minutes, or recurrent seizures without recovery of consciousness between them. It requires immediate treatment to prevent permanent brain damage.<br><br><strong>Management:</strong><br><br><strong>1. First-line (immediate):</strong> Intravenous <strong>lorazepam</strong> (0.1 mg/kg) or <strong>diazepam</strong> (0.15–0.2 mg/kg) or <strong>midazolam</strong> (IM if no IV access).<br><br><strong>2. Second-line (if seizures persist):</strong> Intravenous <strong>phenytoin</strong> (loading dose 15–20 mg/kg), <strong>fosphenytoin</strong>, or <strong>valproate</strong>.<br><br><strong>3. Third-line (refractory status epilepticus):</strong> Anaesthetic doses of <strong>midazolam</strong>, <strong>propofol</strong>, or <strong>thiopental</strong> with ICU monitoring.<br><br><strong>4. Supportive care:</strong> Airway protection, oxygen, glucose monitoring, correction of electrolyte abnormalities, and identification/treatment of the underlying cause.'
+                },
+                {
+                    id: '2022_essay1',
+                    year: '2022',
+                    category: 'essay',
+                    text: 'Briefly describe the different mechanisms of antiepileptic drugs with specific examples. (5 marks)',
+                    explanation: '<strong>Answer:</strong><br><br>Antiepileptic drugs work by several mechanisms to suppress neuronal hyperexcitability:<br><br><strong>1. Blockade of voltage-gated Na⁺ channels:</strong> Prolongs the inactivated state of Na⁺ channels, reducing high-frequency neuronal firing. Examples: <strong>phenytoin, carbamazepine, lamotrigine, valproate</strong>.<br><br><strong>2. Enhancement of GABAergic inhibition:</strong> Increases GABA activity at GABA<sub>A</sub> receptors. Examples: <strong>benzodiazepines (diazepam, lorazepam), phenobarbital, vigabatrin</strong> (inhibits GABA transaminase), <strong>valproate</strong> (inhibits GABA breakdown).<br><br><strong>3. Blockade of voltage-gated Ca²⁺ channels:</strong> Particularly T-type Ca²⁺ channels in thalamic neurons. Example: <strong>ethosuximide</strong> (drug of choice for absence seizures).<br><br><strong>4. Inhibition of glutamate-mediated excitation:</strong> Antagonism of NMDA/AMPA receptors. Examples: <strong>topiramate, felbamate</strong>.<br><br><strong>5. Other mechanisms:</strong> <strong>Gabapentin</strong> and <strong>pregabalin</strong> bind to the α2δ subunit of voltage-gated Ca²⁺ channels; <strong>levetiracetam</strong> binds to SV2A synaptic vesicle protein.'
+                },
+                {
+                    id: '2022_essay3',
+                    year: '2022',
+                    category: 'essay',
+                    text: 'Discuss what sedative hypnotic drugs are with specific examples and also highlight the guidelines and cautions on the use of these drugs. (10 marks)',
+                    explanation: '<strong>Answer:</strong><br><br><strong>Sedative-hypnotic drugs</strong> are CNS depressants that produce calming (sedative) and sleep-inducing (hypnotic) effects. They are used for anxiety, insomnia, and as pre-anesthetic medications.<br><br><strong>Examples:</strong><br><br><strong>1. Benzodiazepines:</strong> Diazepam, lorazepam, midazolam, alprazolam, clonazepam, temazepam.<br><br><strong>2. Barbiturates:</strong> Phenobarbital (long-acting), pentobarbital (short-acting), thiopental (ultra-short-acting).<br><br><strong>3. Non-benzodiazepine hypnotics (Z-drugs):</strong> Zolpidem, zopiclone, zaleplon.<br><br><strong>4. Melatonin agonists:</strong> Ramelteon.<br><br><strong>5. Orexin receptor antagonists:</strong> Suvorexant.<br><br><strong>Guidelines and cautions:</strong><br><br><strong>1. Use the lowest effective dose for the shortest duration</strong> to minimize dependence and tolerance.<br><br><strong>2. Avoid long-term use</strong>—benzodiazepines are recommended for short-term use (2–4 weeks) only.<br><br><strong>3. Gradual withdrawal</strong>—abrupt discontinuation can cause rebound insomnia, anxiety, and seizures.<br><br><strong>4. Avoid in pregnancy</strong>—benzodiazepines can cause fetal abnormalities (cleft palate) and neonatal depression.<br><br><strong>5. Caution in the elderly</strong>—increased risk of falls, confusion, and cognitive impairment.<br><br><strong>6. Avoid combining with alcohol or other CNS depressants</strong>—risk of respiratory depression and coma.<br><br><strong>7. Contraindicated in respiratory depression, sleep apnea, and myasthenia gravis</strong>.<br><br><strong>8. Dependence and abuse potential</strong>—especially with benzodiazepines and barbiturates.<br><br><strong>9. Flumazenil</strong> is the antidote for benzodiazepine overdose; there is no specific antidote for barbiturates (supportive care only).'
+                },
+
+                // ==================== 2024 MBS 330 Sessional ====================
+                {
+                    id: '2024_mcq1',
+                    year: '2024',
+                    category: 'sedative',
+                    text: 'The following is a long acting barbiturate:',
+                    options: [
+                        'Pentobarbital',
+                        'Flumazenil',
+                        'Phenobarbital',
+                        'Thiopental',
+                        'Buspirone'
+                    ],
+                    explanation: 'Correct answer: <strong>c. Phenobarbital</strong>.<br><br><strong>Phenobarbital</strong> (phenobarbitone) is a long-acting barbiturate used primarily as an antiepileptic. <strong>Pentobarbital</strong> is short-acting, <strong>thiopental</strong> is ultra-short-acting (used for anesthesia induction), <strong>flumazenil</strong> is a benzodiazepine antagonist, and <strong>buspirone</strong> is a non-benzodiazepine anxiolytic.'
+                },
+                {
+                    id: '2024_mcq3',
+                    year: '2024',
+                    category: 'sedative',
+                    text: 'Regarding sedative hypnotics, which of the following is true?',
+                    options: [
+                        'Drugs used in anxiety may be used alone without psychotherapy',
+                        'Therapy of insomnia can be started with or without alternative methods like exercises',
+                        'Administering low doses for a short period helps prevent drug dependence',
+                        'Termination of hypnotic therapy can be done at any time',
+                        'Drug dosage is dependent on the symptoms presenting and can be increased as high as the severity of the symptoms'
+                    ],
+                    explanation: 'Correct answer: <strong>c. Administering low doses for a short period helps prevent drug dependence</strong>.<br><br>As in the 2022 paper, the correct statement is that using the <strong>lowest effective dose for the shortest duration</strong> minimizes the risk of dependence and tolerance. Drugs for anxiety should not be used alone without psychotherapy (a is false). Insomnia should first be managed with non-pharmacological measures (b is false). Termination should be gradual, not abrupt (d is false). Dosage should be individualized, not simply increased to match symptom severity (e is false).'
+                },
+                {
+                    id: '2024_mcq8',
+                    year: '2024',
+                    category: 'antiepileptic',
+                    text: 'The following drugs works against the breaking down of GABA:',
+                    options: [
+                        'Valproate',
+                        'Phenytoin',
+                        'Diazepam',
+                        'Ethosuximide',
+                        'Carbamazepine'
+                    ],
+                    explanation: 'Correct answer: <strong>a. Valproate</strong>.<br><br><strong>Valproate</strong> inhibits the breakdown of GABA by inhibiting GABA transaminase and succinic semialdehyde dehydrogenase, thereby increasing GABA levels in the brain. It also blocks voltage-gated Na⁺ channels. <strong>Phenytoin</strong> and <strong>carbamazepine</strong> block Na⁺ channels. <strong>Diazepam</strong> enhances GABA<sub>A</sub> receptor activity (does not inhibit GABA breakdown). <strong>Ethosuximide</strong> blocks T-type Ca²⁺ channels.'
+                },
+                {
+                    id: '2024_mcq9',
+                    year: '2024',
+                    category: 'antiepileptic',
+                    text: 'Gingival hyperplasia is a known side effect of the following drug:',
+                    options: [
+                        'Gabapentin',
+                        'Phenytoin',
+                        'Primidone',
+                        'Lamotrigine',
+                        'Carbamazepine'
+                    ],
+                    explanation: 'Correct answer: <strong>b. Phenytoin</strong>.<br><br><strong>Gingival hyperplasia</strong> (gum hypertrophy) is a well-known and characteristic side effect of long-term <strong>phenytoin</strong> therapy, occurring in about 20–50% of patients. It is more common in young patients and is related to poor oral hygiene and genetic factors. Other side effects of phenytoin include hirsutism, coarsening of facial features, and folate deficiency. <strong>Gabapentin</strong> can cause edema but not gingival hyperplasia. <strong>Primidone</strong>, <strong>lamotrigine</strong>, and <strong>carbamazepine</strong> are not typically associated with gingival hyperplasia.'
+                },
+                {
+                    id: '2024_short1',
+                    year: '2024',
+                    category: 'essay',
+                    text: 'James is found beside the road in an unconscious state by well-wishers who bring him to the casualty where you are an intern. Upon gaining some consciousness, he begins to hallucinate, irrelevant talk and with a strong smell of alcohol all around his body, you conclude this is a case of alcohol withdrawal syndrome.<br><br>a. What drug do you think will be most suitable for him? (1 mark)<br>b. What is the mechanism of the drug you have cited above? (1 mark)',
+                    explanation: '<strong>Answer:</strong><br><br><strong>a. Most suitable drug:</strong> <strong>Diazepam</strong> (or lorazepam).<br><br><strong>b. Mechanism of action:</strong> Diazepam is a <strong>benzodiazepine</strong> that enhances the inhibitory activity of <strong>GABA</strong> at GABA<sub>A</sub> receptors by increasing the frequency of chloride channel opening. This produces CNS depression, anxiolysis, sedation, and anticonvulsant effects, which are beneficial in managing alcohol withdrawal symptoms (tremor, hallucination, agitation, and risk of seizures). Benzodiazepines are the drugs of choice for alcohol withdrawal syndrome because they are cross-tolerant with alcohol and can prevent withdrawal seizures and delirium tremens.'
+                },
+
+                // ==================== 2019 Pharmacology Sessional ====================
+                {
+                    id: '2019_mcq9',
+                    year: '2019',
+                    category: 'sedative',
+                    text: 'The benzodiazepine, diazepam, produces its anticonvulsant effects by:',
+                    options: [
+                        'Stimulating adenosine receptors',
+                        'Augmenting GABA activity in the brain',
+                        'Blocking voltage-gated sodium channels',
+                        'Augmenting serotonin activity in the brain'
+                    ],
+                    explanation: 'Correct answer: <strong>B. Augmenting GABA activity in the brain</strong>.<br><br><strong>Diazepam</strong> binds to the benzodiazepine site on the GABA<sub>A</sub> receptor and enhances the inhibitory effect of GABA, increasing chloride influx and hyperpolarizing neurons. This is the basis of its anticonvulsant, anxiolytic, sedative, and muscle relaxant effects. It does not act via adenosine receptors, sodium channel blockade (that is phenytoin/carbamazepine), or serotonin augmentation.'
+                },
+                {
+                    id: '2019_mcq17',
+                    year: '2019',
+                    category: 'sedative',
+                    text: 'The following drugs exert their action through the GABA<sub>A</sub> benzodiazepine receptor Cl⁻ channel complex EXCEPT:',
+                    options: [
+                        'Baclofen',
+                        'Zolpidem',
+                        'Phenobarbital',
+                        'Temazepam'
+                    ],
+                    explanation: 'Correct answer: <strong>A. Baclofen</strong>.<br><br><strong>Baclofen</strong> is a <strong>GABA<sub>B</sub> receptor agonist</strong>, not a GABA<sub>A</sub> receptor ligand. It is used as a muscle relaxant (e.g., in spasticity). <strong>Zolpidem</strong> (a Z-drug) binds to the benzodiazepine site on GABA<sub>A</sub> receptors. <strong>Phenobarbital</strong> binds to a distinct site on the GABA<sub>A</sub> receptor and enhances GABA activity. <strong>Temazepam</strong> is a benzodiazepine that binds to the benzodiazepine site on GABA<sub>A</sub> receptors.'
+                },
+                {
+                    id: '2019_mcq18',
+                    year: '2019',
+                    category: 'sedative',
+                    text: 'The following drug is used to reverse the CNS depression produced by diazepam:',
+                    options: [
+                        'Methadone',
+                        'Naloxone',
+                        'Flumazenil',
+                        'Diclofenac'
+                    ],
+                    explanation: 'Correct answer: <strong>C. Flumazenil</strong>.<br><br><strong>Flumazenil</strong> is a competitive antagonist at the benzodiazepine binding site on the GABA<sub>A</sub> receptor and reverses the CNS depressant effects of benzodiazepines such as diazepam. <strong>Naloxone</strong> is an opioid antagonist (reverses morphine, heroin). <strong>Methadone</strong> is an opioid agonist. <strong>Diclofenac</strong> is an NSAID.'
+                },
+                {
+                    id: '2019_short6',
+                    year: '2019',
+                    category: 'essay',
+                    text: 'Compare and contrast the effects of Benzodiazepines and Barbiturates on the GABA receptor. (4 marks)',
+                    explanation: '<strong>Answer:</strong><br><br><strong>Benzodiazepines:</strong><br><br><strong>1. Binding site:</strong> Bind to a specific benzodiazepine site on the GABA<sub>A</sub> receptor (at the interface of α and γ subunits).<br><br><strong>2. Effect on GABA:</strong> Increase the <strong>frequency</strong> of chloride channel opening in the presence of GABA.<br><br><strong>3. Efficacy:</strong> Have a <strong>ceiling effect</strong>—increasing the dose does not produce proportionally greater CNS depression (safer in overdose).<br><br><strong>4. Clinical uses:</strong> Anxiolytic, sedative, anticonvulsant, muscle relaxant.<br><br><strong>5. Antidote:</strong> Flumazenil.<br><br><strong>Barbiturates:</strong><br><br><strong>1. Binding site:</strong> Bind to a distinct site on the GABA<sub>A</sub> receptor (within the chloride channel pore).<br><br><strong>2. Effect on GABA:</strong> Increase the <strong>duration</strong> of chloride channel opening.<br><br><strong>3. Efficacy:</strong> Have <strong>no ceiling effect</strong>—increasing the dose can cause profound CNS depression, coma, and respiratory arrest (dangerous in overdose).<br><br><strong>4. Clinical uses:</strong> Antiepileptic (phenobarbital), anesthesia (thiopental), sedation.<br><br><strong>5. Antidote:</strong> No specific antidote; supportive care only.<br><br><strong>Key differences:</strong> Benzodiazepines are safer in overdose due to the ceiling effect, have a specific antidote (flumazenil), and are more commonly used for anxiety and sedation. Barbiturates have a narrower therapeutic index, higher risk of respiratory depression, and no specific antidote.'
+                },
+
+                // ==================== 2021 Therapeutics Sessional ====================
+                {
+                    id: '2021_short5',
+                    year: '2021',
+                    category: 'essay',
+                    text: 'List three drugs that can be used in each of the following categories:<br><br>a. Myoclonic seizures (3 marks)<br>b. Absence seizures (3 marks)',
+                    explanation: '<strong>Answer:</strong><br><br><strong>a. Myoclonic seizures:</strong><br><br>1. <strong>Valproate</strong> (drug of choice for myoclonic seizures)<br>2. <strong>Levetiracetam</strong><br>3. <strong>Clonazepam</strong><br><br><strong>b. Absence seizures:</strong><br><br>1. <strong>Ethosuximide</strong> (drug of choice for absence seizures)<br>2. <strong>Valproate</strong><br>3. <strong>Lamotrigine</strong><br><br>Note: Ethosuximide is the first-line drug for absence seizures. Valproate is also effective and is preferred if the patient has mixed seizure types (absence + tonic-clonic). Lamotrigine is an alternative.'
+                },
+                {
+                    id: '2021_short6',
+                    year: '2021',
+                    category: 'essay',
+                    text: 'State three general mechanisms of action of antiepileptic drugs. (6 marks)',
+                    explanation: '<strong>Answer:</strong><br><br><strong>1. Blockade of voltage-gated Na⁺ channels:</strong> Prolongs the inactivated state of Na⁺ channels, reducing high-frequency neuronal firing. Examples: phenytoin, carbamazepine, lamotrigine, valproate.<br><br><strong>2. Enhancement of GABAergic inhibition:</strong> Increases GABA activity at GABA<sub>A</sub> receptors. Examples: benzodiazepines (diazepam, lorazepam), phenobarbital, vigabatrin (inhibits GABA transaminase), valproate (inhibits GABA breakdown).<br><br><strong>3. Blockade of voltage-gated Ca²⁺ channels:</strong> Particularly T-type Ca²⁺ channels in thalamic neurons. Example: ethosuximide (drug of choice for absence seizures).<br><br>Other mechanisms include inhibition of glutamate-mediated excitation (topiramate, felbamate) and binding to SV2A synaptic vesicle protein (levetiracetam).'
+                },
+                {
+                    id: '2021_short7',
+                    year: '2021',
+                    category: 'essay',
+                    text: 'List central nervous system (CNS) effects associated with increasing dose of sedative-hypnotic drugs. (2 marks)',
+                    explanation: '<strong>Answer:</strong><br><br>The CNS effects of sedative-hypnotic drugs are dose-dependent and progress as the dose increases:<br><br><strong>1. Low dose:</strong> Anxiolysis (reduction of anxiety).<br><br><strong>2. Moderate dose:</strong> Sedation (calming, drowsiness).<br><br><strong>3. Higher dose:</strong> Hypnosis (sleep induction).<br><br><strong>4. Very high dose:</strong> Anesthesia (loss of consciousness).<br><br><strong>5. Toxic dose:</strong> Coma and respiratory depression (potentially fatal).<br><br>This dose-dependent continuum from anxiolysis to coma is a key concept in understanding the pharmacology and toxicity of sedative-hypnotics, especially barbiturates, which have a steeper dose-response curve and narrower therapeutic index than benzodiazepines.'
+                },
+
+                // ==================== 2021 Therapeutics Test 3 ====================
+                {
+                    id: '2021_test3_1',
+                    year: '2021',
+                    category: 'antiepileptic',
+                    text: 'Which one of the following statements concerning proposed mechanisms of action of anticonvulsant drugs is false?',
+                    options: [
+                        'Diazepam facilitates GABA-mediated inhibitory actions',
+                        'Ethosuximide selectively blocks K⁺ ion channels in thalamic neurons',
+                        'Phenobarbital has multiple actions, including enhancement of the effects of GABA, antagonism of glutamate receptors, and blockade of Na⁺ ion channels',
+                        'Phenytoin prolongs the inactivated state of the Na⁺ ion channel'
+                    ],
+                    explanation: 'Correct answer: <strong>Ethosuximide selectively blocks K⁺ ion channels in thalamic neurons</strong> (this statement is false).<br><br><strong>Ethosuximide</strong> selectively blocks <strong>T-type Ca²⁺ channels</strong> in thalamic neurons, not K⁺ channels. This is the basis of its efficacy in absence seizures. The other statements are true: diazepam facilitates GABA-mediated inhibition, phenobarbital has multiple actions (GABA enhancement, glutamate antagonism, Na⁺ channel blockade), and phenytoin prolongs the inactivated state of Na⁺ channels.'
+                },
+                {
+                    id: '2021_test3_2',
+                    year: '2021',
+                    category: 'antiepileptic',
+                    text: 'Which one of the following statements about vigabatrin is accurate?',
+                    options: [
+                        'Blocks neuronal reuptake of GABA',
+                        'Drug of choice in absence seizures',
+                        'Is established to be teratogenic in humans',
+                        'Visual field defects occur in up to one-third of patients'
+                    ],
+                    explanation: 'Correct answer: <strong>Visual field defects occur in up to one-third of patients</strong>.<br><br><strong>Vigabatrin</strong> inhibits GABA transaminase, increasing GABA levels. It is <em>not</em> a drug of choice for absence seizures (that is ethosuximide). It is <em>not</em> established as teratogenic in humans (though caution is advised). Its most notable adverse effect is <strong>visual field defects</strong>, which occur in up to one-third of patients and require regular visual field monitoring. It does not block GABA reuptake (that is tiagabine).'
+                },
+                {
+                    id: '2021_test3_3',
+                    year: '2021',
+                    category: 'antiepileptic',
+                    text: 'Withdrawal of antiseizure drugs can cause increased seizure frequency and severity. Withdrawal is least likely to be a problem with:',
+                    options: [
+                        'Clonazepam',
+                        'Diazepam',
+                        'Ethosuximide',
+                        'Phenobarbital'
+                    ],
+                    explanation: 'Correct answer: <strong>Ethosuximide</strong>.<br><br><strong>Ethosuximide</strong> is used for absence seizures and is <em>least likely</em> to cause withdrawal seizures because it is not effective for tonic-clonic seizures and does not have significant dependence liability. <strong>Clonazepam</strong> and <strong>diazepam</strong> are benzodiazepines and can cause withdrawal seizures. <strong>Phenobarbital</strong> is a barbiturate and can also cause withdrawal seizures. Abrupt withdrawal of any antiepileptic drug should be avoided; tapering is recommended.'
+                },
+                {
+                    id: '2021_test3_4',
+                    year: '2021',
+                    category: 'antiepileptic',
+                    text: 'A 9-year-old child is having learning difficulties at school. He has brief lapses of awareness with eyelid fluttering that occur every 5–10 minutes. EEG studies reveal brief 3-Hz spike and wave discharges appearing synchronously in all leads. Which one of the following drugs would be effective in this child but has the disadvantages of causing sedation and tolerance?',
+                    options: [
+                        'Clonazepam',
+                        'Diazepam',
+                        'Ethosuximide',
+                        'Phenobarbital'
+                    ],
+                    explanation: 'Correct answer: <strong>Clonazepam</strong>.<br><br>The clinical picture is classic for <strong>absence seizures</strong> (brief lapses of awareness, eyelid fluttering, 3-Hz spike-and-wave on EEG). <strong>Ethosuximide</strong> is the drug of choice for absence seizures and does not typically cause sedation and tolerance. <strong>Clonazepam</strong> is effective for absence seizures but causes <strong>sedation and tolerance</strong>, which are disadvantages. <strong>Diazepam</strong> is used for status epilepticus and is not first-line for absence seizures. <strong>Phenobarbital</strong> is not effective for absence seizures and can worsen them.'
+                },
+                {
+                    id: '2021_test3_5',
+                    year: '2021',
+                    category: 'antiepileptic',
+                    text: 'Which of the following antiseizure drugs is most likely to elevate the plasma concentration of other drugs administered concomitantly?',
+                    options: [
+                        'Carbamazepine',
+                        'Diazepam',
+                        'Phenobarbital',
+                        'Valproic acid'
+                    ],
+                    explanation: 'Correct answer: <strong>Valproic acid</strong>.<br><br><strong>Valproic acid</strong> inhibits hepatic drug metabolism (especially glucuronidation and cytochrome P450 enzymes) and can elevate the plasma concentrations of other drugs, including phenytoin, carbamazepine, and lamotrigine. <strong>Carbamazepine</strong> and <strong>phenobarbital</strong> are enzyme inducers and tend to <em>decrease</em> the plasma concentrations of other drugs. <strong>Diazepam</strong> does not significantly affect the plasma concentrations of other antiepileptic drugs.'
+                },
+
+                // ==================== 2022 Test 3 Therap ====================
+                {
+                    id: '2022_test3_1',
+                    year: '2022',
+                    category: 'sedative',
+                    text: 'The following is a long acting barbiturate:',
+                    options: [
+                        'Pentobarbital',
+                        'Flumazenil',
+                        'Phenobarbital',
+                        'Thiopental',
+                        'Buspirone'
+                    ],
+                    explanation: 'Correct answer: <strong>c. Phenobarbital</strong>.<br><br><strong>Phenobarbital</strong> is a long-acting barbiturate used as an antiepileptic. <strong>Pentobarbital</strong> is short-acting, <strong>thiopental</strong> is ultra-short-acting (used for anesthesia induction), <strong>flumazenil</strong> is a benzodiazepine antagonist, and <strong>buspirone</strong> is a non-benzodiazepine anxiolytic.'
+                },
+                {
+                    id: '2022_test3_2',
+                    year: '2022',
+                    category: 'sedative',
+                    text: 'Which of the following drug is a short acting benzodiazepine?',
+                    options: [
+                        'Midazolam',
+                        'Alprazolam',
+                        'Diazepam',
+                        'Clonazepam'
+                    ],
+                    explanation: 'Correct answer: <strong>a. Midazolam</strong>.<br><br><strong>Midazolam</strong> is a short-acting benzodiazepine used for sedation, anxiolysis, and induction of anesthesia. It has a rapid onset and short duration of action due to its rapid metabolism. <strong>Alprazolam</strong> is intermediate-acting, <strong>diazepam</strong> is long-acting (due to active metabolites), and <strong>clonazepam</strong> is long-acting.'
+                },
+                {
+                    id: '2022_test3_3',
+                    year: '2022',
+                    category: 'sedative',
+                    text: 'Which of the following drugs is known to cause anterograde amnesia as a notable side effect?',
+                    options: [
+                        'Pentobarbital',
+                        'Lorazepam',
+                        'Thiopental',
+                        'Phenobarbitone',
+                        'Valproate'
+                    ],
+                    explanation: 'Correct answer: <strong>b. Lorazepam</strong>.<br><br><strong>Lorazepam</strong> (and other benzodiazepines, especially midazolam) is known to cause <strong>anterograde amnesia</strong>—the inability to form new memories after drug administration. This is a notable side effect, particularly when used for sedation or pre-anesthesia. <strong>Pentobarbital</strong> and <strong>thiopental</strong> are barbiturates used for anesthesia/sedation, but anterograde amnesia is more characteristically associated with benzodiazepines. <strong>Phenobarbitone</strong> is a long-acting barbiturate. <strong>Valproate</strong> is an antiepileptic and does not typically cause anterograde amnesia.'
+                },
+                {
+                    id: '2022_test3_4',
+                    year: '2022',
+                    category: 'sedative',
+                    text: 'Regarding sedative hypnotics, which of the following is true?',
+                    options: [
+                        'Drugs used in anxiety may be used alone without psychotherapy',
+                        'Therapy of insomnia can be started with or without alternative methods like exercises',
+                        'Administering low doses for a short period helps prevent drug dependence',
+                        'Termination of hypnotic therapy can be done at any time',
+                        'Drug dosage is dependent on the symptoms presenting and can be increased as high as the severity of the symptoms'
+                    ],
+                    explanation: 'Correct answer: <strong>c. Administering low doses for a short period helps prevent drug dependence</strong>.<br><br>As in previous papers, the correct statement is that using the <strong>lowest effective dose for the shortest duration</strong> minimizes the risk of dependence and tolerance. The other options are false for the reasons explained in earlier entries.'
+                },
+                {
+                    id: '2022_test3_5',
+                    year: '2022',
+                    category: 'sedative',
+                    text: 'Which of the following drugs can cause an additive effect on alcohol?',
+                    options: [
+                        'Ketamine',
+                        'Atropine',
+                        'Thiopental',
+                        'Phenytoin',
+                        'Carbamazepine'
+                    ],
+                    explanation: 'Correct answer: <strong>c. Thiopental</strong>.<br><br><strong>Thiopental</strong> is an ultra-short-acting barbiturate used for anesthesia induction. Like other CNS depressants, it has an <strong>additive effect with alcohol</strong>, increasing the risk of respiratory depression, sedation, and coma. <strong>Ketamine</strong> is an NMDA antagonist used for anesthesia but does not have a classic additive effect with alcohol in the same way. <strong>Atropine</strong> is an anticholinergic. <strong>Phenytoin</strong> and <strong>carbamazepine</strong> are antiepileptics that do not significantly potentiate alcohols effects (phenytoin may actually be an exception as noted in the 2022 paper where phenytoin was the exception).'
+                },
+                {
+                    id: '2022_test3_6',
+                    year: '2022',
+                    category: 'sedative',
+                    text: 'All the following are used as pre anesthetic drugs EXCEPT:',
+                    options: [
+                        'Phenobarbital',
+                        'Thiopental',
+                        'Midazolam',
+                        'Diazepam',
+                        'Clonazepam'
+                    ],
+                    explanation: 'Correct answer: <strong>e. Clonazepam</strong>.<br><br><strong>Clonazepam</strong> is a long-acting benzodiazepine used primarily as an antiepileptic (for absence and myoclonic seizures) and for panic disorder. It is <em>not</em> commonly used as a pre-anesthetic medication. <strong>Phenobarbital</strong> (barbiturate), <strong>thiopental</strong> (ultra-short-acting barbiturate), <strong>midazolam</strong> (short-acting benzodiazepine), and <strong>diazepam</strong> (benzodiazepine) are all used as pre-anesthetic medications for sedation, anxiolysis, and amnesia before surgery.'
+                },
+                {
+                    id: '2022_test3_7',
+                    year: '2022',
+                    category: 'sedative',
+                    text: 'James is found beside the road in an unconscious state by well-wishers who bring him to the casualty where you are an intern. Upon gaining some consciousness, he begins to hallucinate, irrelevant talk and with a strong smell of alcohol all around his body, you conclude this is a case of alcohol withdrawal syndrome. Which of the following drugs will be very useful in this patient?',
+                    options: [
+                        'Midazolam',
+                        'Thiopental',
+                        'Lorazepam',
+                        'Alprazolam',
+                        'Diazepam'
+                    ],
+                    explanation: 'Correct answer: <strong>e. Diazepam</strong> (or lorazepam).<br><br><strong>Diazepam</strong> is the drug of choice for alcohol withdrawal syndrome because it is a long-acting benzodiazepine with a rapid onset of action, provides good seizure prophylaxis, and is cross-tolerant with alcohol. <strong>Lorazepam</strong> is also effective (especially in patients with liver disease, as it does not undergo hepatic metabolism). <strong>Midazolam</strong> is short-acting and not ideal for maintenance. <strong>Thiopental</strong> is an anesthetic agent. <strong>Alprazolam</strong> is a short-acting benzodiazepine and is not preferred for alcohol withdrawal.'
+                },
+                {
+                    id: '2022_test3_25',
+                    year: '2022',
+                    category: 'antiepileptic',
+                    text: 'Facilitation of GABA action is the mechanism of action of the following drug:',
+                    options: [
+                        'Valproate',
+                        'Vigabatrin',
+                        'Ethosuximide',
+                        'Phenobarbital',
+                        'Phenytoin'
+                    ],
+                    explanation: 'Correct answer: <strong>d. Phenobarbital</strong>.<br><br><strong>Phenobarbital</strong> is a barbiturate that enhances GABA<sub>A</sub> receptor activity by increasing the duration of chloride channel opening, thereby facilitating GABA-mediated inhibition. <strong>Valproate</strong> has multiple mechanisms, including inhibition of GABA breakdown, but its primary action is not simply "facilitation of GABA action." <strong>Vigabatrin</strong> inhibits GABA transaminase (increases GABA levels). <strong>Ethosuximide</strong> blocks T-type Ca²⁺ channels. <strong>Phenytoin</strong> blocks Na⁺ channels.'
+                },
+                {
+                    id: '2022_test3_26',
+                    year: '2022',
+                    category: 'antiepileptic',
+                    text: 'The following can trigger an epileptic seizure EXCEPT:',
+                    options: [
+                        'Insulin',
+                        'Hyperglycemia',
+                        'Antipsychotics',
+                        'Meningitis',
+                        'Tricyclic antidepressants'
+                    ],
+                    explanation: 'Correct answer: <strong>b. Hyperglycemia</strong>.<br><br><strong>Hyperglycemia</strong> is not a typical trigger for epileptic seizures; <em>hypoglycemia</em> is. <strong>Insulin</strong> can cause hypoglycemia, which can trigger seizures. <strong>Antipsychotics</strong> and <strong>tricyclic antidepressants</strong> lower the seizure threshold and can trigger seizures. <strong>Meningitis</strong> causes CNS inflammation and can trigger seizures.'
+                },
+                {
+                    id: '2022_test3_27',
+                    year: '2022',
+                    category: 'antiepileptic',
+                    text: 'The following is the first line drug treatment for tonic clonic attack (Grand mal):',
+                    options: [
+                        'Lamotrigine',
+                        'Phenobarbital',
+                        'Carbamazepine',
+                        'Phenytoin',
+                        'Valproate'
+                    ],
+                    explanation: 'Correct answer: <strong>d. Phenytoin</strong> (or valproate/carbamazepine depending on the source).<br><br>For <strong>generalized tonic-clonic seizures</strong>, first-line drugs include <strong>valproate</strong>, <strong>phenytoin</strong>, and <strong>carbamazepine</strong>. <strong>Phenytoin</strong> is a classic first-line drug for tonic-clonic seizures and status epilepticus. <strong>Lamotrigine</strong> is an alternative but not typically first-line. <strong>Phenobarbital</strong> is used but is not first-line in modern practice due to sedation and dependence. <strong>Valproate</strong> is also first-line, especially if there are mixed seizure types. The question likely expects <strong>phenytoin</strong> as the classic first-line agent.'
+                },
+                {
+                    id: '2022_test3_28',
+                    year: '2022',
+                    category: 'antiepileptic',
+                    text: 'The following drugs works against the breaking down of GABA:',
+                    options: [
+                        'Valproate',
+                        'Phenytoin',
+                        'Diazepam',
+                        'Ethosuximide',
+                        'Carbamazepine'
+                    ],
+                    explanation: 'Correct answer: <strong>a. Valproate</strong>.<br><br><strong>Valproate</strong> inhibits GABA transaminase and succinic semialdehyde dehydrogenase, thereby inhibiting GABA breakdown and increasing GABA levels. <strong>Phenytoin</strong> and <strong>carbamazepine</strong> block Na⁺ channels. <strong>Diazepam</strong> enhances GABA<sub>A</sub> receptor activity. <strong>Ethosuximide</strong> blocks T-type Ca²⁺ channels.'
+                },
+                {
+                    id: '2022_test3_29',
+                    year: '2022',
+                    category: 'antiepileptic',
+                    text: 'Gingival hyperplasia is a side effect of the following drug:',
+                    options: [
+                        'Gabapentin',
+                        'Phenytoin',
+                        'Primidone',
+                        'Lamotrigine',
+                        'Carbamazepine'
+                    ],
+                    explanation: 'Correct answer: <strong>b. Phenytoin</strong>.<br><br><strong>Gingival hyperplasia</strong> is a classic side effect of long-term <strong>phenytoin</strong> therapy, occurring in 20–50% of patients. It is more common in young patients and is related to poor oral hygiene. Other side effects of phenytoin include hirsutism, coarsening of facial features, and folate deficiency. The other drugs listed are not typically associated with gingival hyperplasia.'
+                },
+                {
+                    id: '2022_test3_30',
+                    year: '2022',
+                    category: 'antiepileptic',
+                    text: 'Which of the following drug works by blocking the Ca²⁺ channels?',
+                    options: [
+                        'Vigabatrin',
+                        'Phenytoin',
+                        'Ethosuximide',
+                        'Carbamazepine',
+                        'Valproate'
+                    ],
+                    explanation: 'Correct answer: <strong>c. Ethosuximide</strong>.<br><br><strong>Ethosuximide</strong> blocks T-type Ca²⁺ channels in thalamic neurons and is the drug of choice for absence seizures. <strong>Phenytoin</strong> and <strong>carbamazepine</strong> block Na⁺ channels. <strong>Vigabatrin</strong> inhibits GABA transaminase. <strong>Valproate</strong> has multiple mechanisms but is not primarily a Ca²⁺ channel blocker.'
+                },
+                {
+                    id: '2022_test3_31',
+                    year: '2022',
+                    category: 'antiepileptic',
+                    text: 'The following is used as first line in simple partial seizures:',
+                    options: [
+                        'Phenobarbital',
+                        'Valproic acid',
+                        'Phenytoin',
+                        'Carbamazepine',
+                        'Primidone'
+                    ],
+                    explanation: 'Correct answer: <strong>d. Carbamazepine</strong>.<br><br><strong>Carbamazepine</strong> is the drug of choice for <strong>simple partial (focal) seizures</strong> and trigeminal neuralgia. <strong>Phenytoin</strong> is also effective but is not preferred due to its side effect profile. <strong>Valproic acid</strong> is broad-spectrum but is not first-line for simple partial seizures. <strong>Phenobarbital</strong> and <strong>primidone</strong> are older drugs with more side effects and are not first-line.'
+                },
+                {
+                    id: '2022_test3_32',
+                    year: '2022',
+                    category: 'antiepileptic',
+                    text: 'Miss MK aged 21 is brought in an emergency room as a patient presenting with seizures. The next of kin mentions that the symptoms are a long standing condition which she has had for past 7 years. It is said that the frequency of fitting has increased in the recent 4 weeks. Furthermore, it is reported that this current seizure has now lasted 25 minutes since she started at home and has rendered the patient restless. Which of the following drugs would you prescribe for this patient?',
+                    options: [
+                        'Lamotrigine i.v',
+                        'Thiopental',
+                        'Midazolam i.v',
+                        'Phenobarbital i.v',
+                        'Lorazepam i.v'
+                    ],
+                    explanation: 'Correct answer: <strong>e. Lorazepam i.v</strong>.<br><br>The patient is in <strong>status epilepticus</strong> (seizure lasting >5 minutes). The first-line treatment is an intravenous benzodiazepine—<strong>lorazepam</strong> (0.1 mg/kg) or <strong>diazepam</strong> (0.15–0.2 mg/kg). <strong>Midazolam</strong> is an alternative (especially IM if no IV access). <strong>Lamotrigine</strong> is not used IV for status epilepticus. <strong>Thiopental</strong> and <strong>phenobarbital</strong> are second/third-line agents. Lorazepam is preferred because of its longer duration of action compared to diazepam.'
+                },
+                {
+                    id: '2022_test3_55',
+                    year: '2022',
+                    category: 'antiepileptic',
+                    text: 'Which of the following falls within the category of adjuvant analgesics?',
+                    options: [
+                        'Phenobarbitone',
+                        'Valproate',
+                        'Gabapentin',
+                        'Pethidine',
+                        'Diazepam'
+                    ],
+                    explanation: 'Correct answer: <strong>c. Gabapentin</strong>.<br><br><strong>Gabapentin</strong> (and pregabalin) is an <strong>adjuvant analgesic</strong> used for neuropathic pain, postherpetic neuralgia, and diabetic neuropathy. It binds to the α2δ subunit of voltage-gated Ca²⁺ channels. <strong>Phenobarbitone</strong> and <strong>valproate</strong> are antiepileptics without primary analgesic use. <strong>Pethidine</strong> is an opioid analgesic (not an adjuvant). <strong>Diazepam</strong> is a benzodiazepine used for anxiety and muscle relaxation, not as an adjuvant analgesic.'
+                }
+            ];
+
+            // ------------------------------------------------------------
+            // 2. STATE
+            // ------------------------------------------------------------
+            let activeTopic = 'all';
+
+            // ------------------------------------------------------------
+            // 3. DOM ELEMENTS
+            // ------------------------------------------------------------
+            const topicPills = document.getElementById('topicPills');
+            const questionsPanel = document.getElementById('questionsPanel');
+
+            // ------------------------------------------------------------
+            // 4. RENDER TOPICS
+            // ------------------------------------------------------------
+            function renderTopics() {
+                topicPills.innerHTML = topics.map(topic => `
+                    <button class="topic-btn ${topic.id === activeTopic ? 'active' : ''}" data-topic="${topic.id}">
+                        <i class="fas ${topic.icon}"></i> ${topic.name}
+                    </button>
+                `).join('');
+
+                document.querySelectorAll('.topic-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const topicId = btn.dataset.topic;
+                        if (topicId === activeTopic) return;
+                        activeTopic = topicId;
+                        document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        renderQuestions();
+                    });
+                });
+            }
+
+            // ------------------------------------------------------------
+            // 5. RENDER QUESTIONS
+            // ------------------------------------------------------------
+            function renderQuestions() {
+                let html = '';
+                let totalShown = 0;
+
+                // Filter by topic
+                let filteredQuestions;
+                if (activeTopic === 'all') {
+                    filteredQuestions = questionBank;
+                } else {
+                    filteredQuestions = questionBank.filter(q => q.category === activeTopic);
+                }
+
+                if (filteredQuestions.length === 0) {
+                    html = `<div class="empty-state"><i class="fas fa-question-circle"></i><h3>No questions found for this topic.</h3></div>`;
+                } else {
+                    totalShown = filteredQuestions.length;
+
+                    // Group by year for display
+                    const years = [...new Set(filteredQuestions.map(q => q.year))].sort();
+
+                    years.forEach(year => {
+                        const yearQs = filteredQuestions.filter(q => q.year === year);
+                        if (yearQs.length === 0) return;
+
+                        html += `
+                            <div class="year-group">
+                                <div class="year-header">
+                                    <span class="year-badge"><i class="fas fa-calendar-alt"></i> ${year} Therapeutics Papers</span>
+                                    <span class="line"></span>
+                                </div>
+                                ${yearQs.map((q, idx) => `
+                                    <div class="question-card" data-question-id="${q.id}">
+                                        <div class="question-text">
+                                            <span class="question-number">${idx + 1}.</span>
+                                            <span>${q.text}</span>
+                                        </div>
+                                        ${q.options ? `<div class="options-list" style="margin: 0.5rem 0 0.75rem 2rem; color: #2a4a60; font-size: 0.95rem;">
+                                            ${q.options.map((opt, oi) => `<div style="margin-bottom: 0.25rem;"><span style="color: var(--theme-primary); font-weight: 600; margin-right: 6px;">${String.fromCharCode(97 + oi)}.</span> ${opt}</div>`).join('')}
+                                        </div>` : ''}
+                                        ${q.subQuestions ? `<div class="sub-questions">
+                                            ${q.subQuestions.map(sq => `<div><span class="sub-label">${sq.label}</span> ${sq.text}</div>`).join('')}
+                                        </div>` : ''}
+                                        <button class="explanation-btn" data-target="exp-${q.id}">
+                                            <i class="fas fa-chevron-right"></i> See explanation
+                                        </button>
+                                        <div class="explanation-content" id="exp-${q.id}">
+                                            <p>${q.explanation}</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `;
+                    });
+                }
+
+                questionsPanel.style.opacity = '0';
+                questionsPanel.style.transform = 'translateY(10px)';
+                setTimeout(() => {
+                    questionsPanel.innerHTML = html;
+                    questionsPanel.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                    questionsPanel.style.opacity = '1';
+                    questionsPanel.style.transform = 'translateY(0)';
+                    attachExplanationListeners();
+                }, 80);
+            }
+
+            // ------------------------------------------------------------
+            // 6. EXPLANATION TOGGLE
+            // ------------------------------------------------------------
+            function attachExplanationListeners() {
+                document.querySelectorAll('.explanation-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const targetId = this.dataset.target;
+                        const content = document.getElementById(targetId);
+                        if (!content) return;
+
+                        const isOpen = content.classList.contains('show');
+                        document.querySelectorAll('.explanation-content.show').forEach(openContent => {
+                            if (openContent.id !== targetId) {
+                                openContent.classList.remove('show');
+                                const otherBtn = document.querySelector(`.explanation-btn[data-target="${openContent.id}"]`);
+                                if (otherBtn) {
+                                    otherBtn.innerHTML = '<i class="fas fa-chevron-right"></i> See explanation';
+                                }
+                            }
+                        });
+
+                        if (isOpen) {
+                            content.classList.remove('show');
+                            this.innerHTML = '<i class="fas fa-chevron-right"></i> See explanation';
+                        } else {
+                            content.classList.add('show');
+                            this.innerHTML = '<i class="fas fa-chevron-down"></i> Hide explanation';
+                        }
+                    });
+                });
+            }
+
+            // ------------------------------------------------------------
+            // 7. INITIALISE
+            // ------------------------------------------------------------
+            function init() {
+                renderTopics();
+                renderQuestions();
+            }
+
+            init();
+        })();
+    </script>
+</body>
+</html>
