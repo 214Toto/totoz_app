@@ -16,9 +16,23 @@
 
         // ---- NEW: MULTIPLE QUIZZES PER TOPIC ----
         const quizData = {
-
+            'drugs used in epilepsy': [
+                { title: 'Past Paper Collections Quiz', url: 'med-quiz/sedetive-epilepsy.html' },
+            ],
+            'Introduction to Pathology': [
+                { title: 'Past Paper Collections Quiz', url: 'med-quiz/intro-pathology.html' },
+            ],
+            'Cell Injury and Cell Death': [
+                { title: 'Past Paper Collections Quiz', url: 'med-quiz/cell-injury.html' },
+            ],
+            'Upper limb Neurovasculature': [
+                { title: 'Past Paper Collections Quiz', url: 'med-quiz/upperlimb-neuro.html' },
+            ],
             'Biological Oxidation: ETC & oxidative phosphorylation': [
                 { title: 'Past Paper Collections Quiz', url: 'med-quiz/etc.html' },
+            ],
+            'Overview of metabolism (metabolic pathways)': [
+                { title: 'Past Paper Collections Quiz', url: 'med-quiz/intro-metabolism.html' },
             ],
             'Carbohydrate metabolism: Galactose and Fructose': [
                 { title: 'Past Paper Collections Quiz', url: 'med-quiz/fructose-galactose-quiz.html' },
