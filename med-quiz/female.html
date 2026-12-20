@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Female Reproductive Pathology – ToToZ Quiz</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.2rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-microscope"></i>
+                <h1>Female Reproductive Pathology – ToToZ Quiz</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Random selection:</strong> Each refresh picks <strong>15 MCQs</strong> and <strong>5 SAQs</strong> from the full reservoir. Reload the page to get a new set.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Section B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Select the most appropriate answer for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Section B – Short Answer Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       FULL RESERVOIR — SECTION A (40 MCQs, each with 4 options & detailed explanations)
+       ===================================================================== */
+    const sectionAPool = [
+        {
+            q: `Which structure is lined by squamous epithelium and includes the labia majora, labia minora, vestibule, and clitoris?`,
+            options: [
+                `Endocervix`,
+                `Vulva`,
+                `Upper vagina`,
+                `Lower uterine segment`
+            ],
+            correct: `B`,
+            explanation: `The vulva is the collective term for the external female genitalia and includes the labia majora, labia minora, vestibule, and clitoris. It is lined by squamous epithelium (specifically stratified squamous epithelium). The endocervix is lined by columnar epithelium, the upper vagina is lined by stratified squamous epithelium but is not part of the vulva, and the lower uterine segment is lined by endometrium (columnar epithelium). The vulva is derived from the ectoderm and is lined by squamous epithelium, which is important for understanding the types of tumours that arise there (e.g., squamous cell carcinoma).`
+        },
+        {
+            q: `A Bartholin cyst arises due to:`,
+            options: [
+                `Hyperplasia of squamous epithelium from scratching`,
+                `Inflammation and obstruction of the Bartholin gland`,
+                `Persistent columnar epithelium in the vagina`,
+                `Destruction of p53 by viral proteins`
+            ],
+            correct: `B`,
+            explanation: `A Bartholin cyst arises due to inflammation and obstruction of the Bartholin gland (greater vestibular gland), which is located in the lower vestibule adjacent to the vaginal canal. The gland's duct becomes blocked, and secretions accumulate, forming a cyst. Hyperplasia of squamous epithelium from scratching describes lichen simplex chronicus. Persistent columnar epithelium in the vagina describes vaginal adenosis. Destruction of p53 by viral proteins is a mechanism of HPV-related carcinogenesis. Bartholin cysts are unilateral, painful swellings in the lower vestibule and may become infected (Bartholin abscess).`
+        },
+        {
+            q: `Where is a Bartholin cyst typically located?`,
+            options: [
+                `Anterior uterine wall`,
+                `Lower vestibule adjacent to the vaginal canal`,
+                `Upper third of the vagina`,
+                `External cervical os`
+            ],
+            correct: `B`,
+            explanation: `A Bartholin cyst is typically located in the lower vestibule adjacent to the vaginal canal (at the 4 o'clock and 8 o'clock positions). The Bartholin glands are located in the superficial perineal pouch and open into the vestibule on either side of the vaginal orifice. Obstruction of the duct causes cystic dilatation. The anterior uterine wall, upper third of the vagina, and external cervical os are not the sites of Bartholin glands. Understanding the location is important for clinical examination and for distinguishing Bartholin cysts from other vulvar masses (e.g., epidermal inclusion cysts, Skene duct cysts).`
+        },
+        {
+            q: `Condyloma is most commonly associated with which HPV types?`,
+            options: [
+                `16 and 18`,
+                `31 and 33`,
+                `6 and 11`,
+                `18 and 33`
+            ],
+            correct: `C`,
+            explanation: `Condyloma (genital wart) is most commonly associated with low-risk HPV types 6 and 11. These types cause benign proliferative lesions and rarely progress to malignancy. High-risk HPV types 16 and 18 are associated with vulvar intraepithelial neoplasia (VIN), cervical intraepithelial neoplasia (CIN), and squamous cell carcinoma. Types 31 and 33 are also high-risk types. The distinction between low-risk (6, 11) and high-risk (16, 18, 31, 33) HPV is important for understanding the risk of malignant progression and for vaccine coverage (the quadrivalent vaccine covers 6, 11, 16, and 18).`
+        },
+        {
+            q: `Which microscopic feature characterizes condyloma?`,
+            options: [
+                `Cytoplasmic cross-striations`,
+                `Koilocytic change`,
+                `Clear cytoplasm glands`,
+                `Reserve cell hyperplasia`
+            ],
+            correct: `B`,
+            explanation: `Koilocytic change is the microscopic hallmark of condyloma (and HPV infection in general). Koilocytes are squamous cells with perinuclear halos (clear spaces around the nucleus), wrinkled or irregular nuclei, and often binucleation. These changes reflect the viral cytopathic effect of HPV. Cytoplasmic cross-striations are seen in rhabdomyoblasts (embryonal rhabdomyosarcoma). Clear cytoplasm glands are seen in clear cell adenocarcinoma. Reserve cell hyperplasia is seen at the squamocolumnar junction and in response to irritation, not specifically condyloma. Koilocytic change is a key diagnostic feature of HPV-related lesions.`
+        },
+        {
+            q: `How can high-risk and low-risk HPV types be differentiated?`,
+            options: [
+                `PAS staining`,
+                `DNA sequencing`,
+                `Desmin immunohistochemistry`,
+                `Speculum examination`
+            ],
+            correct: `B`,
+            explanation: `High-risk and low-risk HPV types can be differentiated by DNA sequencing (or other molecular methods such as PCR and hybridization). This allows identification of the specific HPV type, which is important for risk stratification and clinical management. PAS staining is used for carbohydrates (e.g., glycogen in clear cell adenocarcinoma). Desmin immunohistochemistry is used for muscle differentiation (e.g., rhabdomyosarcoma). Speculum examination is a clinical examination, not a method for differentiating HPV types. DNA sequencing is the definitive method for HPV typing and is used in clinical practice for high-risk HPV testing.`
+        },
+        {
+            q: `Which condition presents with thinning of the epidermis, fibrosis of the dermis, and parchment-like vulvar skin?`,
+            options: [
+                `Lichen simplex chronicus`,
+                `Condyloma`,
+                `Lichen sclerosis`,
+                `Embryonal rhabdomyosarcoma`
+            ],
+            correct: `C`,
+            explanation: `Lichen sclerosis presents with thinning of the epidermis, fibrosis of the dermis, and parchment-like (thin, wrinkled, white) vulvar skin. It is a chronic inflammatory dermatosis of unknown cause, most common in postmenopausal women, and can cause itching, soreness, and scarring (e.g., narrowing of the introitus). Lichen simplex chronicus presents with squamous hyperplasia and thick, leathery skin from chronic scratching. Condyloma presents with papillary lesions and koilocytic change. Embryonal rhabdomyosarcoma presents with a grape-like mass in children. Lichen sclerosis is associated with a slightly increased risk of squamous cell carcinoma.`
+        },
+        {
+            q: `Which statement applies to lichen sclerosis?`,
+            options: [
+                `No association with squamous cell carcinoma`,
+                `Benign, with a slightly increased risk of squamous cell carcinoma`,
+                `Caused by embryonal rhabdomyoblasts`,
+                `Characterized by thick, leathery skin from scratching`
+            ],
+            correct: `B`,
+            explanation: `Lichen sclerosis is a benign chronic inflammatory dermatosis with a slightly increased risk of squamous cell carcinoma (about 3–5%). It is characterized by epidermal thinning, dermal fibrosis, and parchment-like skin. It is not caused by embryonal rhabdomyoblasts (that is embryonal rhabdomyosarcoma). Thick, leathery skin from scratching describes lichen simplex chronicus, not lichen sclerosis. The slight increase in SCC risk means that long-standing lichen sclerosis should be followed and biopsied if suspicious areas develop. The risk is much lower than that of high-grade VIN, but it is not zero.`
+        },
+        {
+            q: `Leukoplakia is best described as:`,
+            options: [
+                `A malignant mesenchymal tumor`,
+                `Opaque, white, plaque-like areas of epithelial thickening`,
+                `Loss of the squamocolumnar junction`,
+                `Cystic dilatation of a vestibular gland`
+            ],
+            correct: `B`,
+            explanation: `Leukoplakia is a descriptive clinical term for opaque, white, plaque-like areas of epithelial thickening on the vulva (or other mucosal surfaces). It is not a specific diagnosis—it can be caused by lichen sclerosis, lichen simplex chronicus, HPV infection, or carcinoma. A biopsy may be required to distinguish carcinoma from other causes of leukoplakia. A malignant mesenchymal tumor describes embryonal rhabdomyosarcoma. Loss of the squamocolumnar junction is not leukoplakia. Cystic dilatation of a vestibular gland describes a Bartholin cyst. Leukoplakia is a clinical finding that requires further evaluation (biopsy) to determine the underlying pathology.`
+        },
+        {
+            q: `Which term is preferred over "vulvar dystrophy" for non-neoplastic or infectious white vulvar lesions?`,
+            options: [
+                `Adenosis`,
+                `Vulvar dermatosis`,
+                `Metaplasia`,
+                `Hydronephrosis`
+            ],
+            correct: `B`,
+            explanation: `Vulvar dermatosis is the preferred term over "vulvar dystrophy" for non-neoplastic or infectious white vulvar lesions. "Vulvar dystrophy" is an older, imprecise term that has been replaced because it grouped together conditions with different etiologies and behaviours. "Vulvar dermatosis" encompasses conditions such as lichen sclerosis, lichen simplex chronicus, and other inflammatory dermatoses. Adenosis refers to persistent columnar epithelium in the vagina. Metaplasia is a cellular change (e.g., squamous metaplasia). Hydronephrosis is dilatation of the renal pelvis, unrelated to vulvar lesions. The terminology change reflects a better understanding of the pathogenesis of these conditions.`
+        },
+        {
+            q: `Lichen simplex chronicus is associated with:`,
+            options: [
+                `Thinning of the epidermis and fibrosis`,
+                `Chronic irritation and scratching with thick, leathery skin`,
+                `DES exposure in utero`,
+                `Invasion into the urinary bladder`
+            ],
+            correct: `B`,
+            explanation: `Lichen simplex chronicus is associated with chronic irritation and scratching, leading to thick, leathery skin (squamous hyperplasia). It is a reactive condition caused by the itch-scratch cycle. Thinning of the epidermis and fibrosis describes lichen sclerosis. DES exposure in utero is associated with vaginal adenosis and clear cell adenocarcinoma. Invasion into the urinary bladder is a complication of advanced cervical carcinoma, not lichen simplex chronicus. Lichen simplex chronicus is a benign condition with no increased risk of squamous cell carcinoma. Treatment involves breaking the itch-scratch cycle (e.g., topical corticosteroids, antihistamines).`
+        },
+        {
+            q: `Which risk applies to lichen simplex chronicus?`,
+            options: [
+                `No increased risk of squamous cell carcinoma`,
+                `High risk of clear cell adenocarcinoma`,
+                `Inevitable progression to invasive carcinoma`,
+                `Direct spread to inguinal lymph nodes`
+            ],
+            correct: `A`,
+            explanation: `Lichen simplex chronicus has no increased risk of squamous cell carcinoma. It is a benign reactive condition caused by chronic irritation and scratching. It does not progress to invasive carcinoma, and it is not associated with clear cell adenocarcinoma (which is linked to DES exposure). Direct spread to inguinal lymph nodes is a feature of invasive carcinoma, not lichen simplex chronicus. The key point is that lichen simplex chronicus is benign and does not require oncological surveillance, unlike lichen sclerosis (which has a slight SCC risk) or VIN (which is premalignant).`
+        },
+        {
+            q: `A biopsy of vulvar leukoplakia may be required to:`,
+            options: [
+                `Measure serum p53 levels`,
+                `Distinguish carcinoma from other causes of leukoplakia`,
+                `Replace colposcopy for cervical lesions`,
+                `Confirm DES-induced metaplasia`
+            ],
+            correct: `B`,
+            explanation: `A biopsy of vulvar leukoplakia may be required to distinguish carcinoma from other causes of leukoplakia (e.g., lichen sclerosis, lichen simplex chronicus, HPV infection). Leukoplakia is a clinical descriptive term, not a diagnosis, and biopsy provides the histological diagnosis. Measuring serum p53 levels is not a standard procedure for vulvar leukoplakia (p53 immunohistochemistry can be done on tissue, but not serum). Colposcopy is used for cervical lesions, not vulvar leukoplakia. Confirming DES-induced metaplasia is not the purpose of biopsy for leukoplakia (DES exposure is historical and would be known from the patient's history). Biopsy is essential for any persistent or suspicious vulvar white lesion.`
+        },
+        {
+            q: `HPV-related vulvar carcinoma is linked to which high-risk HPV types?`,
+            options: [
+                `6 and 11`,
+                `16 and 18`,
+                `11 and 31`,
+                `6 and 33`
+            ],
+            correct: `B`,
+            explanation: `HPV-related vulvar carcinoma is linked to high-risk HPV types, most commonly 16 and 18 (and also 31, 33). These high-risk types are associated with vulvar intraepithelial neoplasia (VIN) and squamous cell carcinoma. Low-risk types 6 and 11 are associated with condyloma (benign genital warts) and rarely progress to carcinoma. The distinction between HPV-related and non-HPV-related vulvar carcinoma is important because they have different precursor lesions and clinical behaviours. HPV-related vulvar carcinoma is more common in younger women and is associated with VIN. Non-HPV-related vulvar carcinoma is associated with long-standing lichen sclerosis and chronic inflammation.`
+        },
+        {
+            q: `Non-HPV-related vulvar carcinoma arises from:`,
+            options: [
+                `Long-standing lichen sclerosis and chronic inflammation/irritation`,
+                `Endocervical reserve cells`,
+                `Vaginal adenosis`,
+                `Quadrivalent vaccination`
+            ],
+            correct: `A`,
+            explanation: `Non-HPV-related vulvar carcinoma arises from long-standing lichen sclerosis and chronic inflammation/irritation. This type of carcinoma is more common in older women and is not associated with HPV infection. It develops through a pathway of chronic inflammation and epithelial damage, often with p53 mutations. Endocervical reserve cells are involved in cervical metaplasia and CIN, not vulvar carcinoma. Vaginal adenosis is associated with DES exposure and clear cell adenocarcinoma. Quadrivalent vaccination is protective against HPV types 6, 11, 16, and 18, not a cause of carcinoma. The distinction between HPV-related and non-HPV-related vulvar carcinoma is important for understanding the different precursor lesions and risk factors.`
+        },
+        {
+            q: `Extramammary Paget disease of the vulva represents:`,
+            options: [
+                `Invasive sarcomatous change`,
+                `Carcinoma in situ, usually without an underlying carcinoma`,
+                `Cystic obstruction of a gland`,
+                `Squamous metaplasia of the transformation zone`
+            ],
+            correct: `B`,
+            explanation: `Extramammary Paget disease of the vulva represents carcinoma in situ (intraepithelial adenocarcinoma), usually without an underlying carcinoma. It presents as an erythematous, scaly, eczematous plaque on the vulva. Histologically, it shows large, pale, mucin-producing Paget cells scattered within the epidermis. In most cases, it is confined to the epidermis (in situ) and does not have an underlying invasive carcinoma, although it can be associated with an underlying adnexal or visceral carcinoma in a minority of cases. Invasive sarcomatous change describes embryonal rhabdomyosarcoma. Cystic obstruction of a gland describes a Bartholin cyst. Squamous metaplasia of the transformation zone is a cervical change. Paget disease requires careful evaluation to exclude an underlying malignancy.`
+        },
+        {
+            q: `Which staining profile matches extramammary Paget disease?`,
+            options: [
+                `PAS -ve, keratin -ve, S100 +ve`,
+                `PAS +ve, keratin +ve, S100 -ve`,
+                `PAS +ve, keratin -ve, S100 +ve`,
+                `PAS -ve, keratin +ve, S100 +ve`
+            ],
+            correct: `B`,
+            explanation: `Extramammary Paget disease has a staining profile of PAS positive (due to mucin in Paget cells), keratin positive (epithelial marker), and S100 negative (melanoma marker). This profile helps distinguish Paget disease from melanoma, which is PAS negative, keratin negative, and S100 positive. PAS positivity reflects the mucin-producing nature of the Paget cells (adenocarcinoma in situ). Keratin positivity confirms the epithelial origin. S100 negativity excludes melanoma. This immunohistochemical profile is important for the differential diagnosis of vulvar lesions with pale cells.`
+        },
+        {
+            q: `Which staining profile distinguishes melanoma from extramammary Paget disease?`,
+            options: [
+                `PAS -ve, keratin -ve, S100 +ve`,
+                `PAS +ve, keratin +ve, S100 -ve`,
+                `Desmin +ve, myoglobin -ve`,
+                `Keratin +ve, S100 +ve`
+            ],
+            correct: `A`,
+            explanation: `Melanoma has a staining profile of PAS negative, keratin negative, and S100 positive. This distinguishes it from extramammary Paget disease, which is PAS positive, keratin positive, and S100 negative. S100 is a sensitive marker for melanoma (and other neural crest-derived tumours). Keratin negativity helps exclude epithelial tumours (including Paget disease). PAS negativity helps exclude mucin-producing tumours (including Paget disease). Desmin and myoglobin are muscle markers (used for rhabdomyosarcoma), not relevant to melanoma vs. Paget disease. The immunohistochemical profile is essential for accurate diagnosis of these vulvar lesions.`
+        },
+        {
+            q: `Vaginal adenosis is defined as:`,
+            options: [
+                `Squamous hyperplasia of the lower vestibule`,
+                `Focal persistence of columnar epithelium in the upper one-third of the vagina`,
+                `Fibrosis of the dermal papillae`,
+                `Malignant proliferation of skeletal muscle`
+            ],
+            correct: `B`,
+            explanation: `Vaginal adenosis is defined as the focal persistence of columnar epithelium in the upper one-third of the vagina. Normally, the vagina is lined by stratified squamous epithelium, but in adenosis, columnar (glandular) epithelium persists in areas where it should have been replaced by squamous epithelium. This condition is associated with in utero DES (diethylstilbestrol) exposure. Squamous hyperplasia of the lower vestibule is not adenosis. Fibrosis of the dermal papillae is not adenosis. Malignant proliferation of skeletal muscle describes embryonal rhabdomyosarcoma. Vaginal adenosis is a benign condition but is important because it is a precursor to clear cell adenocarcinoma (in DES-exposed females).`
+        },
+        {
+            q: `Vaginal adenosis shows increased occurrence in females exposed to:`,
+            options: [
+                `Quadrivalent HPV vaccine`,
+                `DES (used in threatened abortion)`,
+                `Topical corticosteroids`,
+                `Endocervical curettage`
+            ],
+            correct: `B`,
+            explanation: `Vaginal adenosis shows increased occurrence in females exposed to DES (diethylstilbestrol) in utero. DES was a synthetic estrogen prescribed to pregnant women in the mid-20th century to prevent threatened abortion. Female offspring exposed to DES in utero have an increased risk of vaginal adenosis and clear cell adenocarcinoma of the vagina. The quadrivalent HPV vaccine is protective against HPV, not a cause of adenosis. Topical corticosteroids are used to treat dermatoses. Endocervical curettage is a diagnostic procedure. The DES association is a classic example of transplacental carcinogenesis and led to the cessation of DES use in pregnancy.`
+        },
+        {
+            q: `Clear cell adenocarcinoma of the vagina is characterized by:`,
+            options: [
+                `Malignant proliferation of glands with clear cytoplasm`,
+                `Parchment-like epidermal atrophy`,
+                `Grape-like polypoid masses in infants`,
+                `Koilocytic atypia restricted to the basal layer`
+            ],
+            correct: `A`,
+            explanation: `Clear cell adenocarcinoma of the vagina is characterized by a malignant proliferation of glands with clear cytoplasm (due to glycogen). It is a rare adenocarcinoma that is associated with in utero DES exposure. It typically presents in young women (adolescents and young adults) with vaginal bleeding. Parchment-like epidermal atrophy describes lichen sclerosis. Grape-like polypoid masses in infants describes embryonal rhabdomyosarcoma (sarcoma botryoides). Koilocytic atypia restricted to the basal layer is not clear cell adenocarcinoma (koilocytosis is an HPV-related change). Clear cell adenocarcinoma is important because of its association with DES and its aggressive behaviour.`
+        },
+        {
+            q: `Discovery of clear cell adenocarcinoma and related complications led to:`,
+            options: [
+                `Cessation of DES usage`,
+                `Elimination of Pap smear screening`,
+                `Replacement of biopsy with DNA sequencing`,
+                `Discontinuation of immunization`
+            ],
+            correct: `A`,
+            explanation: `The discovery of clear cell adenocarcinoma and related complications led to the cessation of DES usage in pregnancy. DES was found to cause vaginal adenosis and clear cell adenocarcinoma in female offspring exposed in utero. This led to the discontinuation of DES for threatened abortion in the 1970s. The discovery did not lead to the elimination of Pap smear screening (which remains important for cervical cancer screening), replacement of biopsy with DNA sequencing (biopsy remains essential), or discontinuation of immunization (HPV vaccination is now recommended). The DES story is a classic example of iatrogenic transplacental carcinogenesis and the importance of pharmacovigilance.`
+        },
+        {
+            q: `Embryonal rhabdomyosarcoma is a malignant mesenchymal proliferation of:`,
+            options: [
+                `Stratified squamous epithelium`,
+                `Immature skeletal muscle`,
+                `Endocervical columnar cells`,
+                `Bartholin gland ducts`
+            ],
+            correct: `B`,
+            explanation: `Embryonal rhabdomyosarcoma is a malignant mesenchymal proliferation of immature skeletal muscle (rhabdomyoblasts). It is a soft tissue sarcoma that can arise in the vagina (and other sites) in infants and children. Stratified squamous epithelium is the lining of the vagina, not the origin of rhabdomyosarcoma. Endocervical columnar cells are the origin of endocervical adenocarcinoma. Bartholin gland ducts are the origin of Bartholin cysts and carcinomas. Embryonal rhabdomyosarcoma is important because it is a paediatric malignancy that presents with a grape-like mass protruding from the vagina (sarcoma botryoides) and requires aggressive treatment.`
+        },
+        {
+            q: `A classic presentation of embryonal rhabdomyosarcoma is:`,
+            options: [
+                `Painless white plaques on the labia majora`,
+                `Bleeding and a grape-like mass protruding from the vagina or penis of a child`,
+                `Fish-mouth cervical os`,
+                `Hydronephrosis without vaginal bleeding`
+            ],
+            correct: `B`,
+            explanation: `A classic presentation of embryonal rhabdomyosarcoma is bleeding and a grape-like mass protruding from the vagina (or penis) of a child. This is called sarcoma botryoides because of its grape-like appearance. It typically occurs in infants and young children (usually under 5 years of age). Painless white plaques on the labia majora are not typical (that might suggest leukoplakia or lichen sclerosis). Fish-mouth cervical os is a normal finding after pregnancy. Hydronephrosis without vaginal bleeding is not the classic presentation (hydronephrosis is a complication of advanced cervical carcinoma). The grape-like mass is a hallmark of sarcoma botryoides and requires urgent investigation and treatment.`
+        },
+        {
+            q: `Rhabdomyoblasts in embryonal rhabdomyosarcoma show:`,
+            options: [
+                `Negative desmin and negative myoglobin`,
+                `Cytoplasmic cross-striations and positive IHC for desmin and myoglobin`,
+                `PAS-positive mucin droplets only`,
+                `S100 positivity`
+            ],
+            correct: `B`,
+            explanation: `Rhabdomyoblasts in embryonal rhabdomyosarcoma show cytoplasmic cross-striations and positive immunohistochemistry for desmin and myoglobin. These features confirm skeletal muscle differentiation. Desmin is an intermediate filament protein found in muscle cells, and myoglobin is an oxygen-binding protein found in muscle cells. Negative desmin and negative myoglobin would be inconsistent with rhabdomyosarcoma. PAS-positive mucin droplets are not characteristic (PAS can be positive in clear cell adenocarcinoma). S100 positivity is a marker for melanoma and neural crest tumours, not rhabdomyosarcoma. The immunohistochemical profile is essential for confirming the diagnosis of rhabdomyosarcoma.`
+        },
+        {
+            q: `In the provided notes, myoglobin is described as:`,
+            options: [
+                `An intermediate filament between muscle cells`,
+                `An iron- and oxygen-binding protein found in muscle cells`,
+                `A tumor suppressor protein`,
+                `A viral oncoprotein`
+            ],
+            correct: `B`,
+            explanation: `Myoglobin is described as an iron- and oxygen-binding protein found in muscle cells. It is a small protein that stores oxygen in muscle and is released into the blood when muscle is damaged (e.g., in rhabdomyolysis or myocardial infarction). It is used as an immunohistochemical marker for muscle differentiation (e.g., in rhabdomyosarcoma). It is not an intermediate filament (desmin is an intermediate filament). It is not a tumor suppressor protein (p53 and RB are tumor suppressors). It is not a viral oncoprotein (E6 and E7 are HPV oncoproteins). Myoglobin's role in oxygen storage and its use as a muscle marker are important for understanding muscle pathology.`
+        },
+        {
+            q: `Squamous cell carcinoma of the lower two-thirds of the vagina spreads primarily to:`,
+            options: [
+                `Regional iliac nodes`,
+                `Inguinal nodes`,
+                `Para-aortic nodes`,
+                `Mediastinal nodes`
+            ],
+            correct: `B`,
+            explanation: `Squamous cell carcinoma of the lower two-thirds of the vagina spreads primarily to the inguinal lymph nodes. This is because the lower vagina drains to the superficial inguinal nodes (similar to the vulva). Squamous cell carcinoma of the upper one-third of the vagina spreads primarily to the regional iliac lymph nodes (similar to the cervix). Para-aortic nodes are involved in advanced cervical cancer (via the iliac nodes). Mediastinal nodes are not a primary drainage site for vaginal carcinoma. The difference in lymphatic drainage between the upper and lower vagina is important for staging and treatment planning.`
+        },
+        {
+            q: `Squamous cell carcinoma of the upper one-third of the vagina spreads primarily to:`,
+            options: [
+                `Inguinal nodes`,
+                `Regional iliac nodes`,
+                `Axillary nodes`,
+                `Supraclavicular nodes`
+            ],
+            correct: `B`,
+            explanation: `Squamous cell carcinoma of the upper one-third of the vagina spreads primarily to the regional iliac lymph nodes. This is because the upper vagina drains to the iliac nodes (similar to the cervix). The lower two-thirds of the vagina drains to the inguinal nodes (similar to the vulva). Axillary nodes and supraclavicular nodes are not primary drainage sites for vaginal carcinoma (they may be involved in advanced disease). The lymphatic drainage pattern is important for understanding the spread of vaginal carcinoma and for planning radiotherapy and surgery.`
+        },
+        {
+            q: `The precursor lesion of vaginal squamous cell carcinoma is:`,
+            options: [
+                `Lichen simplex chronicus`,
+                `Vaginal intraepithelial neoplasia (VAIN)`,
+                `Adenosis`,
+                `Bartholin cyst`
+            ],
+            correct: `B`,
+            explanation: `The precursor lesion of vaginal squamous cell carcinoma is vaginal intraepithelial neoplasia (VAIN). VAIN is a pre-invasive dysplastic lesion of the vaginal squamous epithelium, analogous to CIN in the cervix and VIN in the vulva. It is associated with high-risk HPV infection. Lichen simplex chronicus is a benign reactive condition with no increased risk of SCC. Adenosis is associated with clear cell adenocarcinoma, not squamous cell carcinoma. Bartholin cyst is a benign cystic lesion. VAIN is graded (I, II, III) based on the extent of dysplasia and can progress to invasive carcinoma if untreated.`
+        },
+        {
+            q: `The cervical os in a nulliparous woman is typically:`,
+            options: [
+                `Fish-mouth shaped`,
+                `Small and round`,
+                `Obliterated by fibrosis`,
+                `Widely dilated with polyps`
+            ],
+            correct: `B`,
+            explanation: `The cervical os in a nulliparous woman (a woman who has not given birth) is typically small and round. After one or more pregnancies, the cervical os takes on a fish-mouth shape (transverse slit-like opening) due to stretching and tearing during childbirth. Obliterated by fibrosis is not a normal finding. Widely dilated with polyps is not a normal finding. The appearance of the cervical os is a useful clinical clue to a woman's parity (whether she has given birth). This is important for understanding the normal anatomy and for interpreting cervical examination findings.`
+        },
+        {
+            q: `After one or more pregnancies, the cervical os takes on a:`,
+            options: [
+                `Pinpoint shape`,
+                `Fish-mouth shape`,
+                `Stellate ulcerated shape`,
+                `Funnel shape`
+            ],
+            correct: `B`,
+            explanation: `After one or more pregnancies, the cervical os takes on a fish-mouth shape (transverse slit-like opening). This change results from stretching and tearing of the cervix during childbirth, followed by healing. The nulliparous cervix is small and round. Pinpoint shape is not a typical description. Stellate ulcerated shape is not a normal finding. Funnel shape is not a typical description (though cervical funneling can be seen on ultrasound in cervical insufficiency). The fish-mouth appearance is a normal finding in parous women and is important for clinical examination and for understanding the anatomy of the cervix.`
+        },
+        {
+            q: `Metaplastic changes at the squamocolumnar junction involve:`,
+            options: [
+                `Reserve cells`,
+                `Rhabdomyoblasts`,
+                `Desmin-positive fibroblasts`,
+                `Melanocytes`
+            ],
+            correct: `A`,
+            explanation: `Metaplastic changes at the squamocolumnar junction involve reserve cells. The squamocolumnar junction (transformation zone) is the boundary between the columnar epithelium of the endocervix and the squamous epithelium of the ectocervix. Reserve cells (subcolumnar cells) proliferate and undergo squamous metaplasia, replacing the columnar epithelium with squamous epithelium. This process is important because the transformation zone is the site of origin of most cervical neoplasms (CIN and cervical carcinoma). Rhabdomyoblasts are muscle cells (rhabdomyosarcoma). Desmin-positive fibroblasts are not involved in cervical metaplasia. Melanocytes are pigment cells (melanoma). Reserve cell hyperplasia and metaplasia are key concepts in cervical pathology.`
+        },
+        {
+            q: `High-risk HPV E6 protein acts by:`,
+            options: [
+                `Increasing destruction of RB`,
+                `Increasing destruction of p53`,
+                `Blocking viral DNA entry`,
+                `Inducing keratinization of columnar cells`
+            ],
+            correct: `B`,
+            explanation: `High-risk HPV E6 protein acts by increasing the destruction of p53. p53 is a tumor suppressor protein that normally induces cell cycle arrest or apoptosis in response to DNA damage. E6 binds to p53 and promotes its degradation via the ubiquitin-proteasome pathway, thereby preventing p53-mediated tumor suppression. This allows cells with DNA damage to continue dividing, contributing to carcinogenesis. E7 (not E6) increases the destruction of RB (retinoblastoma protein). E6 does not block viral DNA entry (it is a viral protein that acts within the host cell). Inducing keratinization of columnar cells is not the mechanism of E6. The E6-p53 and E7-RB interactions are key mechanisms of HPV-induced carcinogenesis.`
+        },
+        {
+            q: `High-risk HPV E7 protein acts by:`,
+            options: [
+                `Increasing destruction of p53`,
+                `Increasing destruction of RB`,
+                `Repairing double-strand breaks`,
+                `Clearing persistent infection`
+            ],
+            correct: `B`,
+            explanation: `High-risk HPV E7 protein acts by increasing the destruction of RB (retinoblastoma protein). RB is a tumor suppressor protein that normally binds and inhibits E2F transcription factors, preventing cell cycle progression. E7 binds to RB and promotes its degradation, releasing E2F and allowing the cell cycle to proceed unchecked. This contributes to carcinogenesis. E6 (not E7) increases the destruction of p53. E7 does not repair double-strand breaks (it promotes genomic instability). E7 does not clear persistent infection (it promotes viral replication and carcinogenesis). The E6-p53 and E7-RB interactions are the two key mechanisms of HPV-induced carcinogenesis.`
+        },
+        {
+            q: `Which features characterize CIN?`,
+            options: [
+                `Koilocytic change, increased mitotic activity, and nuclear atypia`,
+                `Cytoplasmic cross-striations and S100 positivity`,
+                `Dermal fibrosis and parchment-like skin`,
+                `Absence of reserve cells`
+            ],
+            correct: `A`,
+            explanation: `CIN (cervical intraepithelial neoplasia) is characterized by koilocytic change, increased mitotic activity, and nuclear atypia. Koilocytes are squamous cells with perinuclear halos and wrinkled nuclei (HPV cytopathic effect). Increased mitotic activity and nuclear atypia (pleomorphism, hyperchromasia) reflect dysplasia. CIN is graded (I, II, III) based on the extent of dysplasia. Cytoplasmic cross-striations and S100 positivity describe rhabdomyosarcoma and melanoma, respectively. Dermal fibrosis and parchment-like skin describe lichen sclerosis. Absence of reserve cells is not a feature of CIN (reserve cells are involved in metaplasia). Koilocytic change, mitotic activity, and nuclear atypia are the key histological features of CIN.`
+        },
+        {
+            q: `Which statement about CIN progression is true?`,
+            options: [
+                `Progression from CIN I to invasive carcinoma is inevitable`,
+                `CIN progresses stepwise and can regress`,
+                `CIN only affects the upper vagina`,
+                `CIN cannot be detected before invasion`
+            ],
+            correct: `B`,
+            explanation: `CIN progresses stepwise (CIN I → CIN II → CIN III → invasive carcinoma) and can regress. CIN I (mild dysplasia) often regresses spontaneously, especially in young women. CIN II and III have a higher risk of progression but can also regress. Progression from CIN I to invasive carcinoma is not inevitable—many cases regress. CIN affects the cervix, not the upper vagina (vaginal intraepithelial neoplasia is the vaginal equivalent). CIN can be detected before invasion by Pap smear and biopsy. The stepwise nature and potential for regression are important for understanding the natural history of CIN and for guiding management (e.g., observation for CIN I vs. treatment for CIN II/III).`
+        },
+        {
+            q: `What is the most common cause of death in cervical cancer patients?`,
+            options: [
+                `Hemorrhagic shock from post-coital bleeding`,
+                `Renal failure secondary to bladder invasion and hydronephrosis`,
+                `Pulmonary embolism from inguinal nodes`,
+                `Vaginal adenosis`
+            ],
+            correct: `B`,
+            explanation: `The most common cause of death in cervical cancer patients is renal failure secondary to bladder invasion and hydronephrosis. Advanced cervical carcinoma can invade through the anterior uterine wall into the bladder, causing ureteric obstruction and hydronephrosis. Bilateral ureteric obstruction leads to renal failure, which is the most common cause of death. Hemorrhagic shock from post-coital bleeding is a presenting symptom but not the most common cause of death. Pulmonary embolism from inguinal nodes is not the typical mechanism (cervical cancer spreads to iliac nodes, not inguinal nodes, and pulmonary embolism is not the most common cause of death). Vaginal adenosis is a benign condition associated with DES exposure, not a cause of death in cervical cancer. The anatomical pathway of bladder invasion and hydronephrosis is important for understanding the natural history of advanced cervical cancer.`
+        },
+        {
+            q: `Which screening test is described as the gold standard for detecting dysplastic cervical cells?`,
+            options: [
+                `DNA sequencing`,
+                `Pap smear`,
+                `Desmin IHC`,
+                `PAS staining`
+            ],
+            correct: `B`,
+            explanation: `The Pap smear is described as the gold standard for detecting dysplastic cervical cells. It is a cytological screening test that samples cells from the cervix (transformation zone) and examines them for dysplasia. It has been highly effective in reducing the incidence and mortality of cervical cancer. DNA sequencing is used for HPV typing, not as a primary screening test for dysplasia. Desmin IHC is used for muscle differentiation (rhabdomyosarcoma). PAS staining is used for carbohydrates (e.g., glycogen in clear cell adenocarcinoma). The Pap smear's success is due to its ability to detect pre-invasive lesions (CIN) before they progress to invasive carcinoma.`
+        },
+        {
+            q: `An abnormal Pap smear is followed by confirmatory:`,
+            options: [
+                `Desmin staining`,
+                `Colposcopy and biopsy`,
+                `Quadrivalent vaccination`,
+                `Cessation of screening`
+            ],
+            correct: `B`,
+            explanation: `An abnormal Pap smear is followed by confirmatory colposcopy and biopsy. Colposcopy allows visualization of the cervix and targeted biopsy of abnormal areas. This confirms the diagnosis and determines the grade of CIN. Desmin staining is not used for cervical lesions (it is a muscle marker). Quadrivalent vaccination is preventive, not a confirmatory test. Cessation of screening is inappropriate after an abnormal Pap smear (further evaluation is required). The sequence of Pap smear → colposcopy → biopsy is the standard diagnostic pathway for cervical dysplasia and carcinoma.`
+        },
+        {
+            q: `Which HPV types are covered by the quadrivalent vaccine?`,
+            options: [
+                `16, 18, 31, and 33`,
+                `6, 11, 16, and 18`,
+                `6, 11, 31, and 33`,
+                `18, 31, 33, and 45`
+            ],
+            correct: `B`,
+            explanation: `The quadrivalent HPV vaccine covers HPV types 6, 11, 16, and 18. Types 6 and 11 are low-risk types that cause genital warts (condyloma). Types 16 and 18 are high-risk types that cause cervical, vulvar, and vaginal dysplasia and carcinoma. The vaccine is prophylactic and is most effective when given before sexual debut. It does not cover all high-risk HPV types (e.g., 31, 33, 45), so Pap smear screening remains necessary even after vaccination. The bivalent vaccine covers types 16 and 18 only; the nonavalent vaccine covers 6, 11, 16, 18, 31, 33, 45, 52, and 58. The quadrivalent vaccine's coverage of both low-risk and high-risk types is important for preventing genital warts and HPV-related cancers.`
+        }
+    ];
+
+    /* =====================================================================
+       FULL RESERVOIR — SECTION B (20 SAQs)
+       ===================================================================== */
+    const sectionBPool = [
+        {
+            question: `Define the vulva and list its included external structures and epithelial lining.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The vulva is the collective term for the external female genitalia. It includes the following structures external to the hymen:</p>
+            <ul>
+                <li><strong>Labia majora:</strong> The outer, larger folds of skin.</li>
+                <li><strong>Labia minora:</strong> The inner, smaller folds of skin.</li>
+                <li><strong>Vestibule:</strong> The area between the labia minora, containing the openings of the urethra and vagina.</li>
+                <li><strong>Clitoris:</strong> The erectile organ at the anterior aspect of the vulva.</li>
+            </ul>
+            <p><strong>Epithelial lining:</strong> The vulva is lined by squamous epithelium (stratified squamous epithelium). The vulva is derived from the ectoderm, which explains its squamous lining and the types of tumours that arise there (e.g., squamous cell carcinoma).</p>`
+        },
+        {
+            question: `Explain the pathogenesis and typical clinical presentation of a Bartholin cyst.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Pathogenesis:</strong> A Bartholin cyst arises from inflammation and obstruction of the Bartholin gland (greater vestibular gland), which is located in the lower vestibule adjacent to the vaginal canal. The gland's duct becomes blocked, and secretions accumulate, forming a cyst. The obstruction may be due to infection, trauma, or inspissated secretions.</p>
+            <p><strong>Clinical presentation:</strong> A Bartholin cyst is typically a unilateral, painful swelling in the lower vestibule adjacent to the vaginal canal (at the 4 o'clock and 8 o'clock positions). It may be asymptomatic if small, but can become painful if large or infected (Bartholin abscess). Diagnosis is clinical, and treatment may include drainage, marsupialization, or excision if recurrent.</p>`
+        },
+        {
+            question: `Contrast condyloma with high-risk HPV-associated lesions in terms of HPV types, histology, and malignant potential.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Condyloma:</strong></p>
+            <ul>
+                <li><strong>HPV types:</strong> Typically HPV 6 and 11 (low-risk types).</li>
+                <li><strong>Histology:</strong> Koilocytic change (perinuclear halos, wrinkled nuclei), papillomatosis, acanthosis, hyperkeratosis.</li>
+                <li><strong>Malignant potential:</strong> Rarely progresses to carcinoma; benign lesion.</li>
+            </ul>
+            <p><strong>High-risk HPV-associated lesions:</strong></p>
+            <ul>
+                <li><strong>HPV types:</strong> HPV 16, 18, 31, 33 (high-risk types).</li>
+                <li><strong>Histology:</strong> Dysplasia (VIN, CIN, VAIN) with nuclear atypia, increased mitoses, loss of maturation; koilocytic change may be present.</li>
+                <li><strong>Malignant potential:</strong> Can progress to squamous cell carcinoma if untreated.</li>
+            </ul>
+            <p><strong>Key difference:</strong> Condyloma is a benign low-risk HPV lesion with koilocytic change and no significant malignant potential; high-risk HPV lesions are premalignant with dysplasia and potential for progression to carcinoma. High-risk and low-risk HPV types can be differentiated by DNA sequencing.</p>`
+        },
+        {
+            question: `Differentiate lichen sclerosis from lichen simplex chronicus based on histology, skin appearance, and carcinoma risk.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Lichen sclerosis:</strong></p>
+            <ul>
+                <li><strong>Histology:</strong> Thinning of the epidermis, fibrosis of the dermis, loss of rete ridges.</li>
+                <li><strong>Skin appearance:</strong> Parchment-like (thin, wrinkled, white) vulvar skin.</li>
+                <li><strong>Carcinoma risk:</strong> Slightly increased risk of squamous cell carcinoma (about 3–5%).</li>
+            </ul>
+            <p><strong>Lichen simplex chronicus:</strong></p>
+            <ul>
+                <li><strong>Histology:</strong> Squamous hyperplasia (thickened epidermis), hyperkeratosis, chronic inflammatory infiltrate.</li>
+                <li><strong>Skin appearance:</strong> Thick, leathery skin from chronic scratching.</li>
+                <li><strong>Carcinoma risk:</strong> No increased risk of squamous cell carcinoma.</li>
+            </ul>
+            <p><strong>Key difference:</strong> Lichen sclerosis is an atrophic/fibrotic condition with a slight SCC risk; lichen simplex chronicus is a hyperplastic reactive condition (itch-scratch cycle) with no increased SCC risk. Both are benign dermatoses but have different histological appearances and clinical implications.</p>`
+        },
+        {
+            question: `Define leukoplakia and explain the current terminology preference for non-neoplastic or infectious white vulvar lesions.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Definition:</strong> Leukoplakia is a descriptive clinical term for opaque, white, plaque-like areas of epithelial thickening on the vulva (or other mucosal surfaces). It is not a specific diagnosis—it can be caused by lichen sclerosis, lichen simplex chronicus, HPV infection, or carcinoma.</p>
+            <p><strong>Terminology preference:</strong> "Vulvar dermatosis" is preferred over "vulvar dystrophy" for non-neoplastic or infectious white vulvar lesions. "Vulvar dystrophy" is an older, imprecise term that grouped together conditions with different etiologies and behaviours. "Vulvar dermatosis" encompasses conditions such as lichen sclerosis, lichen simplex chronicus, and other inflammatory dermatoses, and reflects a better understanding of their pathogenesis.</p>
+            <p><strong>Clinical significance:</strong> A biopsy of vulvar leukoplakia may be required to distinguish carcinoma from other causes of leukoplakia, because leukoplakia is a clinical finding that requires histological diagnosis.</p>`
+        },
+        {
+            question: `Compare HPV-related and non-HPV-related vulvar carcinoma in terms of etiology and precursor mechanisms.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>HPV-related vulvar carcinoma:</strong></p>
+            <ul>
+                <li><strong>Etiology:</strong> High-risk HPV infection (types 16, 18, 31, 33).</li>
+                <li><strong>Precursor mechanism:</strong> Vulvar intraepithelial neoplasia (VIN), usually high-grade (usual-type VIN), associated with HPV.</li>
+                <li><strong>Clinical:</strong> More common in younger women.</li>
+            </ul>
+            <p><strong>Non-HPV-related vulvar carcinoma:</strong></p>
+            <ul>
+                <li><strong>Etiology:</strong> Long-standing lichen sclerosis and chronic inflammation/irritation.</li>
+                <li><strong>Precursor mechanism:</strong> Differentiated VIN (dVIN) or progression from lichen sclerosis, often with p53 mutations.</li>
+                <li><strong>Clinical:</strong> More common in older women.</li>
+            </ul>
+            <p><strong>Key difference:</strong> HPV-related vulvar carcinoma arises through HPV-driven VIN (usually usual-type VIN) in younger women; non-HPV-related vulvar carcinoma arises through chronic inflammation (lichen sclerosis) and differentiated VIN in older women. The two pathways have different precursor lesions, molecular mechanisms, and clinical profiles.</p>`
+        },
+        {
+            question: `Explain the differential diagnosis between extramammary Paget disease and melanoma using special stains and immunohistochemistry.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Extramammary Paget disease:</strong></p>
+            <ul>
+                <li><strong>Staining profile:</strong> PAS positive (mucin), keratin positive (epithelial marker), S100 negative (melanoma marker).</li>
+                <li><strong>Histology:</strong> Large, pale, mucin-producing Paget cells scattered within the epidermis.</li>
+            </ul>
+            <p><strong>Melanoma:</strong></p>
+            <ul>
+                <li><strong>Staining profile:</strong> PAS negative, keratin negative, S100 positive.</li>
+                <li><strong>Histology:</strong> Atypical melanocytes with pleomorphic nuclei, prominent nucleoli, and pigment (may be present).</li>
+            </ul>
+            <p><strong>Key difference:</strong> Paget disease is PAS positive, keratin positive, and S100 negative; melanoma is PAS negative, keratin negative, and S100 positive. The immunohistochemical profile is essential for distinguishing these two conditions, which can have similar clinical appearances (e.g., erythematous or pigmented vulvar lesions). Accurate diagnosis is important because the treatment and prognosis differ.</p>`
+        },
+        {
+            question: `Define vaginal adenosis and explain its link to DES exposure.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Definition:</strong> Vaginal adenosis is the focal persistence of columnar epithelium in the upper one-third of the vagina. Normally, the vagina is lined by stratified squamous epithelium, but in adenosis, columnar (glandular) epithelium persists in areas where it should have been replaced by squamous epithelium.</p>
+            <p><strong>Link to DES exposure:</strong> Vaginal adenosis shows increased occurrence in females exposed to DES (diethylstilbestrol) in utero. DES was a synthetic estrogen prescribed to pregnant women in the mid-20th century to prevent threatened abortion. Female offspring exposed to DES in utero have an increased risk of vaginal adenosis and clear cell adenocarcinoma of the vagina. The discovery of this association led to the cessation of DES usage in pregnancy.</p>
+            <p><strong>Clinical significance:</strong> Vaginal adenosis is a benign condition but is important because it is a precursor to clear cell adenocarcinoma (in DES-exposed females). It is also a marker of DES exposure and warrants surveillance.</p>`
+        },
+        {
+            question: `Describe clear cell adenocarcinoma of the vagina and the clinical consequence of its discovery.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Description:</strong> Clear cell adenocarcinoma of the vagina is a rare malignant glandular tumour characterized by a proliferation of glands with clear cytoplasm (due to glycogen). It is associated with in utero DES exposure and typically presents in young women (adolescents and young adults) with vaginal bleeding.</p>
+            <p><strong>Clinical consequence of its discovery:</strong> The discovery of clear cell adenocarcinoma and its association with DES exposure led to the cessation of DES usage in pregnancy in the 1970s. This was a landmark event in iatrogenic transplacental carcinogenesis and pharmacovigilance. The discovery also led to increased surveillance of DES-exposed females for vaginal adenosis and clear cell adenocarcinoma.</p>
+            <p><strong>Histology:</strong> Glands lined by cells with clear cytoplasm (glycogen-rich), hobnail cells, and hyalinized stroma. The tumour is aggressive and requires radical surgery and/or radiotherapy.</p>`
+        },
+        {
+            question: `Describe embryonal rhabdomyosarcoma, including its presentation, cell morphology, and IHC markers.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Definition:</strong> Embryonal rhabdomyosarcoma is a malignant mesenchymal proliferation of immature skeletal muscle (rhabdomyoblasts).</p>
+            <p><strong>Presentation:</strong> It typically presents in infants and young children (usually under 5 years of age) with bleeding and a grape-like mass protruding from the vagina (or penis)—sarcoma botryoides.</p>
+            <p><strong>Cell morphology:</strong> Rhabdomyoblasts show cytoplasmic cross-striations (indicating skeletal muscle differentiation), pleomorphic nuclei, and eosinophilic cytoplasm. The tumour may have a cambium layer (condensed layer of tumour cells beneath the epithelium).</p>
+            <p><strong>IHC markers:</strong> Positive for desmin (intermediate filament in muscle cells) and myoglobin (iron- and oxygen-binding protein in muscle cells). These markers confirm skeletal muscle differentiation.</p>
+            <p><strong>Clinical:</strong> Embryonal rhabdomyosarcoma is a paediatric malignancy that requires aggressive treatment (surgery, chemotherapy, radiotherapy).</p>`
+        },
+        {
+            question: `Contrast the regional lymph node drainage of carcinomas arising in the lower two-thirds versus the upper one-third of the vagina.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Lower two-thirds of the vagina:</strong></p>
+            <ul>
+                <li><strong>Drainage:</strong> Inguinal lymph nodes.</li>
+                <li><strong>Rationale:</strong> The lower vagina drains to the superficial inguinal nodes, similar to the vulva.</li>
+            </ul>
+            <p><strong>Upper one-third of the vagina:</strong></p>
+            <ul>
+                <li><strong>Drainage:</strong> Regional iliac lymph nodes.</li>
+                <li><strong>Rationale:</strong> The upper vagina drains to the iliac nodes, similar to the cervix.</li>
+            </ul>
+            <p><strong>Key difference:</strong> Lower vaginal carcinomas spread to inguinal nodes; upper vaginal carcinomas spread to iliac nodes. This difference is important for staging and treatment planning (e.g., radiation fields, lymph node dissection).</p>`
+        },
+        {
+            question: `Compare the appearance of the cervical os in nulliparous women versus women who have had one or more pregnancies.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Nulliparous women:</strong> The cervical os is typically small and round (a small circular opening).</p>
+            <p><strong>After one or more pregnancies:</strong> The cervical os takes on a fish-mouth shape (transverse slit-like opening). This change results from stretching and tearing of the cervix during childbirth, followed by healing.</p>
+            <p><strong>Clinical significance:</strong> The appearance of the cervical os is a useful clinical clue to a woman's parity. The fish-mouth appearance is a normal finding in parous women and should not be mistaken for pathology. The transformation zone (squamocolumnar junction) is also more easily visualized in parous women because the cervix is more everted.</p>`
+        },
+        {
+            question: `Describe the histology of the squamocolumnar junction and the role of reserve cells.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Histology:</strong> The squamocolumnar junction (transformation zone) is the boundary between the columnar epithelium of the endocervix and the squamous epithelium of the ectocervix. It is a dynamic area where metaplastic changes occur.</p>
+            <p><strong>Role of reserve cells:</strong> Reserve cells (subcolumnar cells) are located beneath the columnar epithelium. They proliferate and undergo squamous metaplasia, replacing the columnar epithelium with squamous epithelium. This process is important because the transformation zone is the site of origin of most cervical neoplasms (CIN and cervical carcinoma).</p>
+            <p><strong>Clinical significance:</strong> The transformation zone is the target of cervical screening (Pap smear) because it is where dysplasia and carcinoma arise. Reserve cell hyperplasia and metaplasia are key concepts in cervical pathology. High-risk HPV infection of reserve cells can lead to CIN and cervical carcinoma.</p>`
+        },
+        {
+            question: `Explain how high-risk HPV E6 and E7 proteins contribute to carcinogenesis.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>E6 protein:</strong> E6 binds to p53 (a tumor suppressor protein) and promotes its degradation via the ubiquitin-proteasome pathway. p53 normally induces cell cycle arrest or apoptosis in response to DNA damage. Its destruction allows cells with DNA damage to continue dividing, contributing to carcinogenesis.</p>
+            <p><strong>E7 protein:</strong> E7 binds to RB (retinoblastoma protein) and promotes its degradation. RB normally binds and inhibits E2F transcription factors, preventing cell cycle progression. Its destruction releases E2F and allows the cell cycle to proceed unchecked.</p>
+            <p><strong>Combined effect:</strong> E6 and E7 together inactivate two key tumor suppressor pathways (p53 and RB), leading to genomic instability, uncontrolled cell proliferation, and progression to dysplasia and carcinoma. This is the molecular basis of HPV-induced carcinogenesis.</p>`
+        },
+        {
+            question: `List the microscopic features of CIN and explain its stepwise nature and potential for regression.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Microscopic features of CIN:</strong></p>
+            <ul>
+                <li>Koilocytic change (perinuclear halos, wrinkled nuclei).</li>
+                <li>Increased mitotic activity.</li>
+                <li>Nuclear atypia (pleomorphism, hyperchromasia, irregular contours).</li>
+                <li>Loss of epithelial maturation (dysplasia).</li>
+                <li>Graded by the extent of immature dysplastic cells: CIN I (lower third), CIN II (lower two-thirds), CIN III (full thickness, including carcinoma in situ).</li>
+            </ul>
+            <p><strong>Stepwise nature:</strong> CIN progresses stepwise from CIN I → CIN II → CIN III → invasive carcinoma. However, progression is not inevitable—CIN I often regresses spontaneously, especially in young women. CIN II and III have a higher risk of progression but can also regress.</p>
+            <p><strong>Potential for regression:</strong> The stepwise nature and potential for regression are important for guiding management (e.g., observation for CIN I vs. treatment for CIN II/III).</p>`
+        },
+        {
+            question: `Identify the main presenting symptom and two most common subtypes of cervical carcinoma.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Main presenting symptom:</strong> Vaginal bleeding, often post-coital (after intercourse). Other symptoms include abnormal vaginal discharge, dyspareunia, and pelvic pain.</p>
+            <p><strong>Two most common subtypes:</strong></p>
+            <ul>
+                <li><strong>Squamous cell carcinoma:</strong> The most common subtype (about 80–90% of cases), arising from the ectocervix/transformation zone.</li>
+                <li><strong>Adenocarcinoma:</strong> The second most common subtype (about 10–20% of cases), arising from the endocervical glands.</li>
+            </ul>
+            <p><strong>Clinical significance:</strong> Squamous cell carcinoma is associated with high-risk HPV infection and arises from CIN. Adenocarcinoma arises from endocervical glands and may be less effectively detected by Pap smear (which is better at detecting squamous lesions). Both subtypes require staging and treatment (surgery, radiotherapy, chemotherapy).</p>`
+        },
+        {
+            question: `Explain the anatomical pathway by which advanced cervical carcinoma leads to death in patients.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Anatomical pathway:</strong></p>
+            <ol>
+                <li><strong>Local invasion:</strong> Advanced cervical carcinoma invades through the anterior uterine wall into the bladder.</li>
+                <li><strong>Ureteric obstruction:</strong> The tumour compresses or invades the ureters, causing obstruction.</li>
+                <li><strong>Hydronephrosis:</strong> Bilateral ureteric obstruction leads to dilatation of the renal pelvis and calyces (hydronephrosis).</li>
+                <li><strong>Renal failure:</strong> Prolonged obstruction leads to renal failure, which is the most common cause of death in cervical cancer patients.</li>
+            </ol>
+            <p><strong>Clinical significance:</strong> The anatomical relationship between the cervix and the bladder/ureters explains why advanced cervical cancer causes renal failure. Early detection and treatment of cervical cancer (via Pap smear screening) prevent this complication. Post-coital bleeding is an early symptom, but advanced disease often presents with pelvic pain, urinary symptoms, and renal failure.</p>`
+        },
+        {
+            question: `State the goal of cervical screening and explain the timeframe that enables detection of dysplasia.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Goal of cervical screening:</strong> The goal is to detect dysplastic cells (CIN) before invasive carcinoma develops, allowing treatment of pre-invasive lesions and prevention of cancer.</p>
+            <p><strong>Timeframe:</strong> Cervical cancer takes approximately 10–20 years to develop from initial HPV infection through CIN to invasive carcinoma. This provides a long window of opportunity to detect and treat dysplasia before it becomes malignant.</p>
+            <p><strong>Clinical significance:</strong> The long timeframe enables screening (Pap smear) to be effective in reducing the incidence and mortality of cervical cancer. Regular screening (e.g., every 3 years) can detect CIN at a pre-invasive stage. This is why cervical cancer is largely preventable with appropriate screening and follow-up.</p>`
+        },
+        {
+            question: `Outline the procedure for taking a Pap smear and the confirmatory steps after an abnormal result.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Procedure for taking a Pap smear:</strong></p>
+            <ol>
+                <li>The patient is placed in the lithotomy position.</li>
+                <li>A speculum is inserted to visualize the cervix.</li>
+                <li>A cervical brush is used to sample cells from the transformation zone (squamocolumnar junction).</li>
+                <li>The cells are smeared onto a slide (or placed in liquid medium) for microscopic examination.</li>
+            </ol>
+            <p><strong>Confirmatory steps after an abnormal result:</strong></p>
+            <ol>
+                <li><strong>Colposcopy:</strong> Visualization of the cervix with a colposcope to identify abnormal areas.</li>
+                <li><strong>Biopsy:</strong> Targeted biopsy of abnormal areas for histological diagnosis.</li>
+                <li><strong>Further management:</strong> Depending on the biopsy result (CIN grade), treatment may include observation, excision (e.g., LLETZ), or cone biopsy.</li>
+            </ol>
+            <p><strong>Clinical significance:</strong> The Pap smear → colposcopy → biopsy sequence is the standard diagnostic pathway for cervical dysplasia and carcinoma. Early detection and treatment of CIN prevent invasive carcinoma.</p>`
+        },
+        {
+            question: `Discuss two limitations of the Pap smear and explain why screening remains necessary after quadrivalent immunization.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Two limitations of the Pap smear:</strong></p>
+            <ul>
+                <li><strong>Inadequate transformation zone sampling:</strong> If the transformation zone is not adequately sampled, dysplastic cells may be missed (false-negative result).</li>
+                <li><strong>Limited efficacy for adenocarcinoma:</strong> The Pap smear is better at detecting squamous lesions (CIN/SCC) than glandular lesions (adenocarcinoma), which may be missed.</li>
+            </ul>
+            <p><strong>Why screening remains necessary after quadrivalent immunization:</strong></p>
+            <ul>
+                <li>The quadrivalent vaccine covers HPV types 6, 11, 16, and 18, but does not cover all high-risk HPV types (e.g., 31, 33, 45, 52, 58).</li>
+                <li>Therefore, vaccinated women remain at risk of HPV-related dysplasia and carcinoma from non-vaccine types, and Pap smear screening remains necessary.</li>
+            </ul>
+            <p><strong>Clinical significance:</strong> Vaccination and screening are complementary strategies for cervical cancer prevention. Vaccination prevents infection with the most common high-risk types, while screening detects dysplasia caused by any high-risk type.</p>`
+        }
+    ];
+
+    /* =====================================================================
+       RANDOM SELECTION UTILITIES
+       ===================================================================== */
+    function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function pickRandom(arr, n) {
+        return shuffleArray(arr).slice(0, Math.min(n, arr.length));
+    }
+
+    /* =====================================================================
+       RANDOMIZED SECTIONS
+       ===================================================================== */
+    const MCQS_TO_SHOW = 15;
+    const SAQS_TO_SHOW = 5;
+
+    const sectionA = pickRandom(sectionAPool, MCQS_TO_SHOW);
+    const sectionB = pickRandom(sectionBPool, SAQS_TO_SHOW);
+
+    /* =====================================================================
+       RENDERING FUNCTIONS
+       ===================================================================== */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        let html = '';
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            html += '<div class="question" id="q-' + qid + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span> ' + q.q + '</p>';
+            html += '<div class="options">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                html += '<label><input type="radio" name="' + qid + '" value="' + L + '"> <strong>' + L + ')</strong> ' + opt + '</label>';
+            });
+            html += '</div>';
+            html += '<div class="question-feedback" id="fb-' + qid + '"></div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-A').textContent = sectionA.length;
+    }
+
+    function submitSectionA() {
+        let score = 0;
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            const radios = document.getElementsByName(qid);
+            let selected = null;
+            for (let r = 0; r < radios.length; r++) {
+                if (radios[r].checked) { selected = radios[r]; break; }
+            }
+            const correct = q.correct.toUpperCase();
+            if (selected && selected.value === correct) score++;
+
+            let html = '<div class="answer-block"><div class="answer-list">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                let cls = 'answer-item';
+                if (L === correct) cls += ' answer-correct';
+                if (selected && selected.value === L) {
+                    cls += ' user-choice';
+                    if (L !== correct) cls += ' answer-wrong';
+                }
+                const mark = (selected && selected.value === L) ? ' ◀ your answer' : '';
+                html += '<div class="' + cls + '">' + L + ') ' + opt + mark + '</div>';
+            });
+            html += '</div>';
+
+            const correctIdx = correct.charCodeAt(0) - 65;
+            const correctText = (correctIdx >= 0 && correctIdx < q.options.length) ? q.options[correctIdx] : '';
+
+            if (!selected) {
+                html += '<div class="explanation wrong">No answer selected. Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            } else if (selected.value === correct) {
+                html += '<div class="explanation">✅ <strong>Correct.</strong><br><br>' + q.explanation + '</div>';
+            } else {
+                html += '<div class="explanation wrong">❌ <strong>Incorrect.</strong> Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            }
+
+            const fb = document.getElementById('fb-' + qid);
+            if (fb) fb.innerHTML = html;
+        });
+
+        const total = sectionA.length;
+        const pct = Math.round((score / total) * 100);
+        const box = document.getElementById('result-A');
+        box.style.display = 'block';
+        document.getElementById('score-A').innerText = score + ' / ' + total + '  (' + pct + '%)';
+
+        document.querySelectorAll('#panel-A input[type="radio"]').forEach(r => r.disabled = true);
+    }
+
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        let html = '';
+        sectionB.forEach((item, i) => {
+            const sqid = 'B-saq' + (i + 1);
+            html += '<div class="saq-block">';
+            html += '<div class="saq-title">Question ' + (i + 1) + '</div>';
+            html += '<div class="saq-text">' + item.question + '</div>';
+            html += '<button type="button" class="btn btn-sm" onclick="toggleAnswer(\'' + sqid + '\')"><i class="fas fa-eye"></i> Show Answer</button>';
+            html += '<div class="essay-answer" id="ans-' + sqid + '">' + item.answer + '</div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-B').textContent = sectionB.length;
+    }
+
+    function toggleAnswer(qid) {
+        const el = document.getElementById('ans-' + qid);
+        if (el) el.classList.toggle('show');
+    }
+
+    /* ─── INIT ─── */
+    renderSectionA();
+    renderSectionB();
+
+    /* ─── TAB SWITCHING ─── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.dataset.target;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + target).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+    </script>
+
+</body>
+</html>

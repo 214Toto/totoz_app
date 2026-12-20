@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ovarian Tumours – ToToZ Quiz</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.2rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-microscope"></i>
+                <h1>Ovarian Tumours – ToToZ Quiz</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Random selection:</strong> Each refresh picks <strong>15 MCQs</strong> and <strong>5 SAQs</strong> from the full reservoir. Reload the page to get a new set.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Section B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Select the most appropriate answer for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Section B – Short Answer Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       FULL RESERVOIR — SECTION A (40 MCQs, each with 4 options & detailed explanations)
+       ===================================================================== */
+    const sectionAPool = [
+        {
+            q: `Which of the following is one of the three cell types that make up the ovary?`,
+            options: [
+                `Smooth muscle`,
+                `Sex cord stroma`,
+                `Transitional endothelium`,
+                `Neuroectoderm`
+            ],
+            correct: `B`,
+            explanation: `The ovary is made up of three native cell types: (1) surface (coelomic) epithelium, (2) sex cord-stromal cells, and (3) germ cells. These three cell types give rise to the three major categories of primary ovarian tumours: surface epithelial tumours, sex cord-stromal tumours, and germ cell tumours. Smooth muscle, transitional endothelium, and neuroectoderm are not native ovarian cell types. Understanding the three cell types is fundamental to classifying ovarian neoplasms and understanding their histogenesis.`
+        },
+        {
+            q: `Surface epithelial tumors are derived from which lining?`,
+            options: [
+                `Mesonephric duct`,
+                `Coelomic epithelium`,
+                `Paramesonephric ridge`,
+                `Yolk sac endoderm`
+            ],
+            correct: `B`,
+            explanation: `Surface epithelial tumours of the ovary are derived from the coelomic epithelium (the mesothelial lining of the ovary, also called the surface epithelium). This epithelium is continuous with the peritoneum and is embryologically derived from the coelomic lining. It gives rise to the most common category of ovarian tumours (about 60–70% of all ovarian neoplasms). The mesonephric duct gives rise to structures like the Gartner duct and is not the origin of surface epithelial tumours. The paramesonephric (Müllerian) ridge gives rise to the fallopian tubes, uterus, and upper vagina. The yolk sac endoderm gives rise to germ cell tumours (e.g., yolk sac tumour).`
+        },
+        {
+            q: `What are the two most common subtypes of surface epithelial tumors?`,
+            options: [
+                `Endometrioid and Brenner`,
+                `Dysgerminoma and choriocarcinoma`,
+                `Serous and mucinous`,
+                `Granulosa-theca and Sertoli-Leydig`
+            ],
+            correct: `C`,
+            explanation: `The two most common subtypes of surface epithelial tumours are serous and mucinous tumours. Serous tumours are the most common (about 50–60% of surface epithelial tumours) and may be benign (cystadenoma), borderline, or malignant (cystadenocarcinoma). Mucinous tumours are the second most common (about 20–25%) and are usually cystic. Endometrioid and Brenner tumours are less common subtypes. Dysgerminoma and choriocarcinoma are germ cell tumours. Granulosa-theca and Sertoli-Leydig tumours are sex cord-stromal tumours. The serous and mucinous subtypes dominate the surface epithelial category.`
+        },
+        {
+            q: `Surface epithelial tumors of the serous and mucinous subtypes are usually:`,
+            options: [
+                `Solid`,
+                `Cystic`,
+                `Calcified`,
+                `Papillary-only`
+            ],
+            correct: `B`,
+            explanation: `Surface epithelial tumours of the serous and mucinous subtypes are usually cystic (cystadenomas/cystadenocarcinomas). They form fluid-filled cysts lined by epithelium. Serous tumours may be unilocular or multilocular and may have papillary projections. Mucinous tumours are typically multilocular with mucin-filled cysts. Solid surface epithelial tumours are less common (though some tumours can have solid areas). Calcification may occur (e.g., psammoma bodies in serous tumours) but is not the defining feature. Papillary-only is not accurate—papillary projections can be present but the tumours are primarily cystic. The cystic nature of these tumours is important for gross examination and imaging.`
+        },
+        {
+            q: `A benign cystadenoma is characterized by:`,
+            options: [
+                `Complex cysts with thick, shaggy lining`,
+                `A single cyst with simple, flat lining`,
+                `Absence of cystic spaces`,
+                `Mandatory peritoneal implants`
+            ],
+            correct: `B`,
+            explanation: `A benign cystadenoma is characterized by a single cyst (or a few cysts) with a simple, flat lining. The cyst wall is thin and smooth, and the lining epithelium is benign (no atypia, no invasion). Complex cysts with thick, shaggy lining characterize malignant cystadenocarcinoma. Absence of cystic spaces would suggest a solid tumour, not a cystadenoma. Mandatory peritoneal implants are a feature of malignant or borderline tumours, not benign cystadenomas. The simple, flat lining of a benign cystadenoma is a key gross and histological feature that distinguishes it from malignant counterparts.`
+        },
+        {
+            q: `A malignant cystadenocarcinoma is characterized by:`,
+            options: [
+                `A single cyst with simple, flat lining`,
+                `Complex cysts with thick, shaggy lining`,
+                `Purely calcified walls`,
+                `Absence of epithelial cells`
+            ],
+            correct: `B`,
+            explanation: `A malignant cystadenocarcinoma is characterized by complex cysts with a thick, shaggy lining. The cysts are often multilocular with papillary projections, solid areas, and areas of necrosis or hemorrhage. The lining epithelium shows malignant features (atypia, invasion). A single cyst with simple, flat lining describes a benign cystadenoma. Purely calcified walls are not characteristic (though psammoma bodies may be present in serous tumours). Absence of epithelial cells is incorrect—cystadenocarcinomas are epithelial tumours. The thick, shaggy lining reflects the proliferative, malignant nature of the tumour and is a key gross feature distinguishing it from benign cystadenoma.`
+        },
+        {
+            q: `Which statement accurately describes borderline ovarian tumors?`,
+            options: [
+                `Worse prognosis than clearly malignant tumors`,
+                `Zero metastatic potential`,
+                `Features between benign and malignant tumors with metastatic potential`,
+                `Restricted to germ cell lineage`
+            ],
+            correct: `C`,
+            explanation: `Borderline ovarian tumours (also called tumours of low malignant potential) have features between benign and malignant tumours. They show epithelial proliferation and atypia (more than benign) but lack stromal invasion (unlike carcinoma). They have metastatic potential (can spread to the peritoneum, omentum, and lymph nodes), but their prognosis is much better than that of clearly malignant tumours. They are not restricted to the germ cell lineage—most are surface epithelial (serous or mucinous). Zero metastatic potential is incorrect—borderline tumours can metastasize (though less aggressively than carcinomas). Worse prognosis than clearly malignant tumours is incorrect—borderline tumours have a better prognosis. The intermediate features and metastatic potential are key to understanding borderline tumours.`
+        },
+        {
+            q: `Carriers of a BRCA1 mutation have an increased risk for carcinoma of the ovary and fallopian tube of which type?`,
+            options: [
+                `Mucinous`,
+                `Serous`,
+                `Brenner`,
+                `Endometrioid`
+            ],
+            correct: `B`,
+            explanation: `Carriers of a BRCA1 mutation have an increased risk for serous carcinoma of the ovary and fallopian tube. BRCA1 and BRCA2 mutations are strongly associated with high-grade serous carcinoma (the most common and aggressive type of ovarian cancer). The risk is significantly elevated (lifetime risk of ovarian cancer in BRCA1 carriers is about 40–50%). Mucinous, Brenner, and endometrioid carcinomas are not specifically associated with BRCA1 mutations. This association is clinically important for genetic counselling, risk-reducing surgery (salpingo-oophorectomy), and screening in BRCA mutation carriers.`
+        },
+        {
+            q: `Which tumor is listed among the other types of surface tumors alongside endometrioid tumors?`,
+            options: [
+                `Struma ovarii`,
+                `Brenner tumor`,
+                `Fibroma`,
+                `Dysgerminoma`
+            ],
+            correct: `B`,
+            explanation: `Brenner tumour is listed among the other types of surface epithelial tumours alongside endometrioid tumours. Brenner tumours are composed of transitional-type epithelium (resembling urothelium) and are usually benign. They are less common than serous and mucinous tumours. Struma ovarii is a germ cell tumour (teratoma composed of thyroid tissue). Fibroma is a sex cord-stromal tumour. Dysgerminoma is a germ cell tumour. The surface epithelial category includes serous, mucinous, endometrioid, Brenner, and other less common types. Brenner tumour is the correct answer.`
+        },
+        {
+            q: `Which symptom is listed as a sign of compression in late-presenting surface tumors?`,
+            options: [
+                `Hemoptysis`,
+                `Urinary frequency`,
+                `Diplopia`,
+                `Melena`
+            ],
+            correct: `B`,
+            explanation: `Urinary frequency is listed as a sign of compression in late-presenting surface epithelial tumours. Large ovarian tumours can compress the bladder, causing urinary frequency, urgency, and sometimes obstruction. Other compressive symptoms include constipation (bowel compression), pelvic pain, and abdominal distension. Hemoptysis (coughing blood) is a respiratory symptom, diplopia (double vision) is a neurological symptom, and melena (black stools) is a gastrointestinal symptom—none are directly related to pelvic compression by ovarian tumours. The compressive symptoms reflect the mass effect of large tumours in the pelvis.`
+        },
+        {
+            q: `Epithelial carcinomas tend to spread locally, especially to the:`,
+            options: [
+                `Pleura`,
+                `Peritoneum`,
+                `Cranial vault`,
+                `Thyroid capsule`
+            ],
+            correct: `B`,
+            explanation: `Epithelial ovarian carcinomas tend to spread locally, especially to the peritoneum. The tumour cells shed into the peritoneal cavity and implant on the peritoneal surfaces (peritoneal carcinomatosis), omentum, and other abdominal organs. This transcoelomic spread is a hallmark of ovarian carcinoma and is responsible for the typical presentation with ascites and peritoneal implants. The pleura, cranial vault, and thyroid capsule are not the primary sites of local spread (though pleural effusion can occur in advanced disease via transdiaphragmatic spread). The peritoneal route of spread is important for staging and treatment (e.g., cytoreductive surgery, intraperitoneal chemotherapy).`
+        },
+        {
+            q: `Which serum marker is useful for monitoring treatment response and screening for recurrence?`,
+            options: [
+                `AFP`,
+                `LDH`,
+                `CA-125`,
+                `Inhibin`
+            ],
+            correct: `C`,
+            explanation: `CA-125 is a serum marker useful for monitoring treatment response and screening for recurrence in ovarian carcinoma (especially serous carcinoma). It is elevated in about 80% of advanced ovarian carcinomas and correlates with tumour burden. It is used to monitor response to chemotherapy and to detect recurrence. AFP (alpha-fetoprotein) is a marker for yolk sac tumour (a germ cell tumour). LDH is a nonspecific marker for germ cell tumours (especially dysgerminoma). Inhibin is a marker for sex cord-stromal tumours (granulosa-theca tumours). CA-125 is the standard marker for epithelial ovarian carcinoma.`
+        },
+        {
+            q: `Subtypes of germ cell tumors generally:`,
+            options: [
+                `Lack tissue differentiation`,
+                `Mimic tissues normally produced by germ cells`,
+                `Originate from coelomic epithelium`,
+                `Exclusively affect men`
+            ],
+            correct: `B`,
+            explanation: `Subtypes of germ cell tumours generally mimic tissues normally produced by germ cells (or embryonic/fetal tissues). For example, teratomas contain mature tissues from all three germ layers (ectoderm, mesoderm, endoderm); yolk sac tumours mimic the yolk sac; choriocarcinoma mimics placental trophoblasts; and dysgerminoma resembles primitive germ cells. They do not lack tissue differentiation (many are well-differentiated, e.g., mature teratoma). They do not originate from coelomic epithelium (that is the origin of surface epithelial tumours). They do not exclusively affect men—germ cell tumours occur in both ovaries and testes (and in extragonadal sites). The mimicry of normal germ cell derivatives is a key concept in germ cell tumour pathology.`
+        },
+        {
+            q: `A cystic teratoma is composed of fetal tissue derived from:`,
+            options: [
+                `Only mesoderm`,
+                `Two or three embryologic layers`,
+                `Trophoblasts alone`,
+                `Fibroblasts only`
+            ],
+            correct: `B`,
+            explanation: `A cystic teratoma (dermoid cyst) is composed of fetal tissue derived from two or three embryologic layers: ectoderm (skin, hair, teeth, neural tissue), mesoderm (bone, cartilage, fat, muscle), and endoderm (thyroid, respiratory, gastrointestinal epithelium). Most cystic teratomas contain at least ectoderm and mesoderm, and many contain all three layers. Only mesoderm is incorrect—teratomas typically contain multiple layers. Trophoblasts alone describes choriocarcinoma. Fibroblasts only describes a fibroma. The presence of multiple embryologic layers is the defining feature of a teratoma and reflects the totipotent nature of germ cells.`
+        },
+        {
+            q: `In a cystic teratoma, what indicates malignant potential?`,
+            options: [
+                `Simple, flat lining`,
+                `Presence of immature tissue or somatic malignancy`,
+                `Bilaterality`,
+                `Absence of keratin`
+            ],
+            correct: `B`,
+            explanation: `In a cystic teratoma, malignant potential is indicated by the presence of immature tissue (e.g., immature neural tissue) or somatic malignancy (e.g., squamous cell carcinoma arising in a teratoma). Mature cystic teratomas (dermoid cysts) are benign. Immature teratomas contain immature fetal-type tissue and have malignant potential (grade depends on the amount of immature tissue). Somatic malignancy can arise in a mature teratoma (e.g., squamous cell carcinoma, thyroid carcinoma). Simple, flat lining describes a benign cystadenoma, not a teratoma. Bilaterality is not an indicator of malignancy (many benign teratomas are bilateral). Absence of keratin is not relevant (keratin is often present in teratomas). The presence of immature tissue or somatic malignancy is the key indicator of malignant potential.`
+        },
+        {
+            q: `Struma ovarii is a cystic teratoma composed primarily of:`,
+            options: [
+                `Cartilage`,
+                `Thyroid tissue`,
+                `Sebaceous glands`,
+                `Smooth muscle`
+            ],
+            correct: `B`,
+            explanation: `Struma ovarii is a cystic teratoma composed primarily of thyroid tissue (more than 50% of the tumour). It is a specialized monodermal teratoma. The thyroid tissue may be functional and produce thyroxine, causing hyperthyroidism (thyroid storm) in some cases. Cartilage, sebaceous glands, and smooth muscle can be present in ordinary teratomas but do not define struma ovarii. Struma ovarii is important because of its potential endocrine activity and because it can be mistaken for a thyroid neoplasm. The thyroid tissue in struma ovarii is histologically similar to normal thyroid and may form follicles with colloid.`
+        },
+        {
+            q: `Which histologic feature describes dysgerminoma?`,
+            options: [
+                `Small spindle cells with eccentric nuclei`,
+                `Large cells with clear cytoplasm and central nuclei`,
+                `Multinucleated giant cells with villi`,
+                `Sheets of keratinizing squamous cells`
+            ],
+            correct: `B`,
+            explanation: `Dysgerminoma is characterized histologically by large cells with clear cytoplasm (due to glycogen) and central nuclei. The cells are uniform and arranged in nests or sheets separated by fibrous septa containing lymphocytes. This appearance resembles the primitive germ cells of the gonad. Small spindle cells with eccentric nuclei describe a different tumour (e.g., fibroma or theca cell tumour). Multinucleated giant cells with villi describe choriocarcinoma. Sheets of keratinizing squamous cells describe squamous cell carcinoma. The large clear cells with central nuclei and lymphocytic infiltrate are the classic features of dysgerminoma.`
+        },
+        {
+            q: `What is the testicular counterpart of dysgerminoma?`,
+            options: [
+                `Leydig cell tumor`,
+                `Seminoma`,
+                `Yolk sac tumor`,
+                `Teratocarcinoma`
+            ],
+            correct: `B`,
+            explanation: `The testicular counterpart of dysgerminoma is seminoma. Both are germ cell tumours composed of uniform, primitive germ cells with clear cytoplasm and lymphocytic infiltrate. They are morphologically identical and share the same immunohistochemical profile (PLAP positive, CD117 positive). Leydig cell tumour is a sex cord-stromal tumour. Yolk sac tumour is a different germ cell tumour (counterpart of endodermal sinus tumour). Teratocarcinoma is a mixed germ cell tumour. The dysgerminoma–seminoma correspondence is a classic example of the homology between ovarian and testicular germ cell tumours.`
+        },
+        {
+            q: `Dysgerminoma is noted to have:`,
+            options: [
+                `Poor response to radiotherapy`,
+                `Good prognosis and response to radiotherapy`,
+                `Mandatory early hematogenous failure`,
+                `Absence of serum markers`
+            ],
+            correct: `B`,
+            explanation: `Dysgerminoma is noted to have a good prognosis and response to radiotherapy. It is a highly radiosensitive and chemosensitive tumour. Most patients present with stage I disease and have an excellent prognosis (over 90% survival). It can also be treated with chemotherapy (e.g., BEP regimen) with good results. Poor response to radiotherapy is incorrect—dysgerminoma is radiosensitive. Mandatory early hematogenous failure is incorrect—dysgerminoma spreads primarily via lymphatics and has a good prognosis. Absence of serum markers is incorrect—LDH may be elevated in dysgerminoma. The good prognosis and radiosensitivity are important clinical features of dysgerminoma.`
+        },
+        {
+            q: `Which serum marker may be elevated in dysgerminoma?`,
+            options: [
+                `CA-125`,
+                `AFP`,
+                `LDH`,
+                `TSH`
+            ],
+            correct: `C`,
+            explanation: `LDH (lactate dehydrogenase) may be elevated in dysgerminoma. LDH is a nonspecific marker of tumour burden and cellular turnover and is often elevated in dysgerminoma (and other germ cell tumours). CA-125 is a marker for epithelial ovarian carcinoma (especially serous). AFP is a marker for yolk sac tumour (and some embryonal carcinomas). TSH is a thyroid marker, not relevant to dysgerminoma (though struma ovarii can produce thyroxine). LDH is the marker associated with dysgerminoma and is used for monitoring treatment response.`
+        },
+        {
+            q: `Which tumor mimics the yolk sac?`,
+            options: [
+                `Choriocarcinoma`,
+                `Endodermal sinus tumor`,
+                `Brenner tumor`,
+                `Fibroma`
+            ],
+            correct: `B`,
+            explanation: `Endodermal sinus tumour (yolk sac tumour) mimics the yolk sac. It is a germ cell tumour that recapitulates the embryonic yolk sac. Histologically, it shows reticular, microcystic, or papillary patterns with Schiller-Duval bodies (glomeruloid structures resembling the yolk sac). Choriocarcinoma mimics placental trophoblasts. Brenner tumour is a surface epithelial tumour with transitional epithelium. Fibroma is a sex cord-stromal tumour of fibroblasts. The endodermal sinus tumour's mimicry of the yolk sac is reflected in its name and its histological patterns.`
+        },
+        {
+            q: `Which serum marker is often elevated in endodermal sinus tumor?`,
+            options: [
+                `Beta-hCG`,
+                `AFP`,
+                `CA-125`,
+                `Estrogen`
+            ],
+            correct: `B`,
+            explanation: `AFP (alpha-fetoprotein) is often elevated in endodermal sinus tumour (yolk sac tumour). AFP is a fetal protein produced by the yolk sac and fetal liver. Endodermal sinus tumour recapitulates the yolk sac and produces AFP, which is elevated in virtually 100% of cases. Beta-hCG is elevated in choriocarcinoma (and some embryonal carcinomas). CA-125 is elevated in epithelial ovarian carcinoma. Estrogen is elevated in granulosa-theca cell tumours. AFP is the characteristic marker for endodermal sinus tumour and is used for diagnosis and monitoring.`
+        },
+        {
+            q: `Choriocarcinoma is composed of:`,
+            options: [
+                `Trophoblasts and syncytiotrophoblasts without villi`,
+                `Granulosa and theca cells`,
+                `Sertoli tubules and Reinke crystals`,
+                `Mature ectodermal derivatives`
+            ],
+            correct: `A`,
+            explanation: `Choriocarcinoma is composed of trophoblasts and syncytiotrophoblasts without villi. It is a malignant germ cell tumour that mimics placental trophoblastic tissue. The tumour consists of cytotrophoblasts and syncytiotrophoblasts in a biphasic pattern, with hemorrhage and necrosis. Villi are absent (unlike a normal placenta or hydatidiform mole). Granulosa and theca cells describe granulosa-theca cell tumours. Sertoli tubules and Reinke crystals describe Sertoli-Leydig cell tumours. Mature ectodermal derivatives describe a mature teratoma. The absence of villi and the presence of trophoblastic cells are key features of choriocarcinoma.`
+        },
+        {
+            q: `Which feature describes choriocarcinoma?`,
+            options: [
+                `Large cystic masses without hemorrhage`,
+                `Small, hemorrhagic tumor with early hematogenous spread`,
+                `Slow lymphatic spread only`,
+                `Excellent response to chemotherapy`
+            ],
+            correct: `B`,
+            explanation: `Choriocarcinoma is characterized as a small, hemorrhagic tumour with early hematogenous spread. It is a highly aggressive tumour that invades blood vessels early, leading to hematogenous metastases (especially to the lungs, brain, and liver). The tumour is typically hemorrhagic and necrotic. Large cystic masses without hemorrhage describe a benign cystadenoma, not choriocarcinoma. Slow lymphatic spread only is incorrect—choriocarcinoma spreads early via the bloodstream. Excellent response to chemotherapy is actually true for choriocarcinoma (it is highly chemosensitive), but the question asks for the feature that describes it, and the small, hemorrhagic, early hematogenous spread is the classic description of its aggressive behaviour. The combination of hemorrhage and early hematogenous spread is the key characteristic.`
+        },
+        {
+            q: `Which serum hormone is high in choriocarcinoma?`,
+            options: [
+                `Progesterone`,
+                `Beta-hCG`,
+                `Estradiol`,
+                `Cortisol`
+            ],
+            correct: `B`,
+            explanation: `Beta-hCG (human chorionic gonadotropin) is high in choriocarcinoma. The tumour cells (syncytiotrophoblasts) produce hCG, which is the basis for its use as a tumour marker. Beta-hCG is markedly elevated in choriocarcinoma and is used for diagnosis, monitoring treatment response, and detecting recurrence. Progesterone, estradiol, and cortisol are not typically elevated in choriocarcinoma. The high beta-hCG level can also cause clinical effects such as gynecomastia (in males) or hyperthyroidism (due to cross-reactivity with TSH receptors). Beta-hCG is the characteristic hormone of choriocarcinoma.`
+        },
+        {
+            q: `Embryonal carcinoma is characterized by:`,
+            options: [
+                `Large primitive cells with aggressive behavior and early metastasis`,
+                `Benign fibroblast proliferation`,
+                `Well-differentiated thyroid follicles`,
+                `Single flat-lined cysts`
+            ],
+            correct: `A`,
+            explanation: `Embryonal carcinoma is characterized by large primitive cells with aggressive behaviour and early metastasis. It is a malignant germ cell tumour composed of primitive, totipotent cells that can differentiate into other germ cell components (hence its presence in mixed germ cell tumours). The cells are large, pleomorphic, with prominent nucleoli and frequent mitoses. The tumour is aggressive and metastasizes early (both lymphatic and hematogenous). Benign fibroblast proliferation describes a fibroma. Well-differentiated thyroid follicles describe struma ovarii. Single flat-lined cysts describe a benign cystadenoma. The primitive cells and aggressive behaviour are key features of embryonal carcinoma.`
+        },
+        {
+            q: `Sex cord-stromal tumors resemble which ovarian tissue?`,
+            options: [
+                `Coelomic surface`,
+                `Sex cord-stroma tissue`,
+                `Extraembryonic membranes`,
+                `Metastatic glands`
+            ],
+            correct: `B`,
+            explanation: `Sex cord-stromal tumours resemble the sex cord-stroma tissue of the ovary (the granulosa and theca cells of the follicle, and the Sertoli and Leydig cells of the testis). These tumours recapitulate the embryonic sex cords and stroma of the gonad. They include granulosa-theca cell tumours, Sertoli-Leydig cell tumours, and fibromas. They do not resemble the coelomic surface (that is the origin of surface epithelial tumours), extraembryonic membranes (that is the origin of germ cell tumours like yolk sac tumour and choriocarcinoma), or metastatic glands (that would be a metastatic adenocarcinoma). The resemblance to sex cord-stroma tissue is the defining feature of this tumour category.`
+        },
+        {
+            q: `Granulosa-theca cell tumors are neoplasms of:`,
+            options: [
+                `Sertoli and Leydig cells`,
+                `Granulosa and theca cells`,
+                `Trophoblasts and fibroblasts`,
+                `Mesothelial cells`
+            ],
+            correct: `B`,
+            explanation: `Granulosa-theca cell tumours are neoplasms of granulosa and theca cells. These are the cells of the ovarian follicle that normally produce estrogen. The tumours may be composed predominantly of granulosa cells, predominantly of theca cells, or a mixture of both. They are sex cord-stromal tumours and are often hormonally active (producing estrogen). Sertoli and Leydig cells are the male counterparts (Sertoli-Leydig cell tumours). Trophoblasts and fibroblasts are not the cells of granulosa-theca tumours. Mesothelial cells are the origin of surface epithelial tumours. The granulosa and theca cell origin is the defining feature of these tumours.`
+        },
+        {
+            q: `Which hormone is often produced by granulosa-theca cell tumors?`,
+            options: [
+                `Testosterone`,
+                `Estrogen`,
+                `Thyroxine`,
+                `Glucagon`
+            ],
+            correct: `B`,
+            explanation: `Estrogen is often produced by granulosa-theca cell tumours. These tumours are hormonally active and can produce estrogen, leading to clinical effects such as precocious puberty in girls, menstrual irregularities in premenopausal women, and postmenopausal bleeding (due to endometrial hyperplasia) in older women. Testosterone is produced by Sertoli-Leydig cell tumours (causing virilization). Thyroxine is produced by struma ovarii (thyroid tissue). Glucagon is produced by pancreatic tumours. Estrogen production is the classic endocrine feature of granulosa-theca cell tumours and is important for clinical presentation and diagnosis.`
+        },
+        {
+            q: `How do symptoms of estrogen excess from a granulosa-theca cell tumor behave?`,
+            options: [
+                `Identical at all ages`,
+                `Vary with age`,
+                `Absent before menopause`,
+                `Limited to respiratory distress`
+            ],
+            correct: `B`,
+            explanation: `Symptoms of estrogen excess from a granulosa-theca cell tumour vary with age. In girls (prepubertal), estrogen excess causes precocious puberty (breast development, vaginal bleeding). In premenopausal women, it causes menstrual irregularities (oligomenorrhea, menorrhagia). In postmenopausal women, it causes postmenopausal bleeding (due to endometrial hyperplasia or carcinoma). The symptoms are not identical at all ages—they depend on the patient's age and hormonal status. They are not absent before menopause (they occur in premenopausal women). They are not limited to respiratory distress. The age-dependent presentation is a key clinical feature of granulosa-theca cell tumours.`
+        },
+        {
+            q: `In Sertoli-Leydig cell tumors, Sertoli cells form:`,
+            options: [
+                `Papillae`,
+                `Tubules`,
+                `Villi`,
+                `Psammoma bodies`
+            ],
+            correct: `B`,
+            explanation: `In Sertoli-Leydig cell tumours, Sertoli cells form tubules. These tubules resemble the seminiferous tubules of the testis. The tumour is composed of Sertoli cells (forming tubules) and Leydig cells (in the stroma). Papillae are formed by surface epithelial tumours (e.g., serous tumours). Villi are formed by choriocarcinoma (though choriocarcinoma lacks villi) or placental tissue. Psammoma bodies are calcifications seen in serous tumours (especially papillary serous carcinoma). The tubule formation by Sertoli cells is a key histological feature of Sertoli-Leydig cell tumours.`
+        },
+        {
+            q: `Which characteristic inclusions are found in Leydig cells of Sertoli-Leydig cell tumors?`,
+            options: [
+                `Russell bodies`,
+                `Reinke crystals`,
+                `Call-Exner rosettes`,
+                `Auer rods`
+            ],
+            correct: `B`,
+            explanation: `Reinke crystals are characteristic inclusions found in Leydig cells of Sertoli-Leydig cell tumours. These are rod-shaped, eosinophilic crystalline structures found in the cytoplasm of Leydig cells. They are also found in normal Leydig cells and in Leydig cell tumours. Russell bodies are found in plasma cells (chronic inflammation). Call-Exner rosettes are found in granulosa cell tumours (small rosettes of cells around eosinophilic material). Auer rods are found in acute myeloid leukemia (promyelocytic leukemia). Reinke crystals are the characteristic inclusion of Leydig cells and are a key diagnostic feature of Sertoli-Leydig cell tumours.`
+        },
+        {
+            q: `Androgen production by a Sertoli-Leydig cell tumor may cause:`,
+            options: [
+                `Galactorrhea`,
+                `Hirsutism or virilization`,
+                `Gynecomastia`,
+                `Hypocalcemia`
+            ],
+            correct: `B`,
+            explanation: `Androgen production by a Sertoli-Leydig cell tumour may cause hirsutism or virilization. These tumours produce androgens (testosterone), leading to male-pattern hair growth (hirsutism), deepening of the voice, clitoromegaly, and other signs of virilization in female patients. Galactorrhea is caused by prolactin (e.g., prolactinoma). Gynecomastia is caused by estrogen (e.g., in males with estrogen-producing tumours). Hypocalcemia is not typically caused by Sertoli-Leydig cell tumours. The androgen production and resulting virilization are classic clinical features of Sertoli-Leydig cell tumours.`
+        },
+        {
+            q: `A fibroma is a benign tumor of:`,
+            options: [
+                `Epithelial cells`,
+                `Fibroblasts`,
+                `Germ cells`,
+                `Syncytiotrophoblasts`
+            ],
+            correct: `B`,
+            explanation: `A fibroma is a benign tumour of fibroblasts. It is a sex cord-stromal tumour composed of spindle-shaped fibroblast-like cells and collagen. Fibromas are the most common benign sex cord-stromal tumours of the ovary. Epithelial cells give rise to surface epithelial tumours. Germ cells give rise to germ cell tumours (e.g., teratoma, dysgerminoma). Syncytiotrophoblasts are components of choriocarcinoma. The fibroblast origin is the defining feature of a fibroma.`
+        },
+        {
+            q: `Fibroma is associated with:`,
+            options: [
+                `Pleural effusions and ascites`,
+                `Osteolytic bone lesions`,
+                `Thyroid storm`,
+                `Retinal detachment`
+            ],
+            correct: `A`,
+            explanation: `Fibroma is associated with pleural effusions and ascites. This combination is known as Meigs syndrome (ovarian fibroma, ascites, and pleural effusion). The effusions resolve after removal of the tumour. Osteolytic bone lesions are associated with metastases or myeloma, not fibroma. Thyroid storm is associated with struma ovarii (thyroid tissue). Retinal detachment is not associated with fibroma. Meigs syndrome is a classic clinical association of ovarian fibroma and is important to recognize because it can mimic malignant ascites.`
+        },
+        {
+            q: `Which metastatic entity is explicitly listed?`,
+            options: [
+                `Krukenberg tumor`,
+                `Wilms tumor`,
+                `Medulloblastoma`,
+                `Ewing sarcoma`
+            ],
+            correct: `A`,
+            explanation: `Krukenberg tumour is explicitly listed as a metastatic entity to the ovary. It is a metastatic signet-ring cell adenocarcinoma, most commonly from the stomach (gastric carcinoma), but also from the colon, breast, or other sites. It typically presents as bilateral ovarian masses. Wilms tumour is a renal tumour in children. Medulloblastoma is a brain tumour. Ewing sarcoma is a bone/soft tissue tumour. Krukenberg tumour is the classic metastatic tumour to the ovary and is important for the differential diagnosis of ovarian masses.`
+        },
+        {
+            q: `Which peritoneal condition is listed under metastasis?`,
+            options: [
+                `Chylothorax`,
+                `Pseudomyxoma peritonei`,
+                `Hemopericardium`,
+                `Pneumoperitoneum`
+            ],
+            correct: `B`,
+            explanation: `Pseudomyxoma peritonei is listed under metastasis (peritoneal spread). It is a condition characterized by mucinous ascites and peritoneal implants, most commonly arising from a mucinous tumour of the appendix or ovary. The mucin accumulates in the peritoneal cavity, causing abdominal distension and "jelly belly." Chylothorax is a pleural effusion containing chyle (lymph), not a peritoneal condition. Hemopericardium is blood in the pericardial sac. Pneumoperitoneum is free air in the peritoneal cavity. Pseudomyxoma peritonei is a classic peritoneal condition associated with mucinous ovarian tumours and appendiceal tumours.`
+        },
+        {
+            q: `Which tumor category can arise from metastasis in addition to the three native ovarian cell types?`,
+            options: [
+                `Only germ cell tumors`,
+                `Ovarian tumors in general`,
+                `Only sex cord-stromal tumors`,
+                `Only borderline tumors`
+            ],
+            correct: `B`,
+            explanation: `Ovarian tumours in general can arise from metastasis in addition to the three native ovarian cell types (surface epithelium, sex cord-stroma, germ cells). Metastatic tumours to the ovary (e.g., Krukenberg tumour from the stomach, breast carcinoma, colon carcinoma) are important because they can mimic primary ovarian tumours. The three native cell types give rise to primary ovarian tumours, but metastatic tumours are an additional category. Only germ cell tumours, only sex cord-stromal tumours, and only borderline tumours are too restrictive—metastasis can occur in any category. The recognition of metastatic tumours is important for staging and treatment.`
+        },
+        {
+            q: `Which pairing correctly matches a tumor with its listed histologic or biochemical clue?`,
+            options: [
+                `Fibroma — Reinke crystals`,
+                `Endodermal sinus tumor — elevated AFP`,
+                `Choriocarcinoma — elevated AFP`,
+                `Dysgerminoma — villous trophoblasts`
+            ],
+            correct: `B`,
+            explanation: `Endodermal sinus tumour — elevated AFP is a correct pairing. Endodermal sinus tumour (yolk sac tumour) produces AFP, which is elevated in virtually 100% of cases. Fibroma — Reinke crystals is incorrect (Reinke crystals are found in Leydig cells of Sertoli-Leydig cell tumours, not fibromas). Choriocarcinoma — elevated AFP is incorrect (choriocarcinoma has elevated hCG, not AFP). Dysgerminoma — villous trophoblasts is incorrect (dysgerminoma has large clear cells with lymphocytes, not villous trophoblasts—villous trophoblasts are seen in choriocarcinoma, though choriocarcinoma lacks villi). The correct pairing is endodermal sinus tumour with elevated AFP.`
+        },
+        {
+            q: `Which pairing matches a surface tumor feature with its classification?`,
+            options: [
+                `Single cyst with simple, flat lining — cystadenocarcinoma`,
+                `Complex cysts with thick, shaggy lining — cystadenocarcinoma`,
+                `Absence of metastatic potential — borderline tumor`,
+                `Derived from yolk sac — serous cystadenoma`
+            ],
+            correct: `B`,
+            explanation: `Complex cysts with thick, shaggy lining — cystadenocarcinoma is the correct pairing. Malignant cystadenocarcinomas are characterized by complex cysts with thick, shaggy lining, papillary projections, and solid areas. Single cyst with simple, flat lining describes a benign cystadenoma, not cystadenocarcinoma. Absence of metastatic potential is incorrect for borderline tumours (they have metastatic potential). Derived from yolk sac is incorrect for serous cystadenoma (serous tumours are derived from coelomic epithelium; yolk sac tumours are germ cell tumours). The correct pairing is complex cysts with thick, shaggy lining with cystadenocarcinoma.`
+        }
+    ];
+
+    /* =====================================================================
+       FULL RESERVOIR — SECTION B (20 SAQs)
+       ===================================================================== */
+    const sectionBPool = [
+        {
+            question: `Name the three native ovarian cell types and state the additional origin listed for ovarian tumors.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Three native ovarian cell types:</strong></p>
+            <ul>
+                <li><strong>Surface (coelomic) epithelium:</strong> Gives rise to surface epithelial tumours.</li>
+                <li><strong>Sex cord-stromal cells:</strong> Gives rise to sex cord-stromal tumours (e.g., granulosa-theca, Sertoli-Leydig, fibroma).</li>
+                <li><strong>Germ cells:</strong> Gives rise to germ cell tumours (e.g., teratoma, dysgerminoma, yolk sac tumour, choriocarcinoma).</li>
+            </ul>
+            <p><strong>Additional origin:</strong> Metastasis. Metastatic tumours to the ovary (e.g., Krukenberg tumour from the stomach) can arise from extra-ovarian primary sites.</p>`
+        },
+        {
+            question: `Identify the embryonic derivation and two most common subtypes of surface epithelial tumors.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Embryonic derivation:</strong> Surface epithelial tumours are derived from the coelomic epithelium (the mesothelial lining of the ovary, also called the surface epithelium).</p>
+            <p><strong>Two most common subtypes:</strong></p>
+            <ul>
+                <li><strong>Serous tumours:</strong> The most common subtype (about 50–60% of surface epithelial tumours). They may be benign (cystadenoma), borderline, or malignant (cystadenocarcinoma).</li>
+                <li><strong>Mucinous tumours:</strong> The second most common subtype (about 20–25%). They are usually cystic and multilocular.</li>
+            </ul>
+            <p>Other less common subtypes include endometrioid and Brenner tumours. Surface epithelial tumours account for about 60–70% of all ovarian neoplasms.</p>`
+        },
+        {
+            question: `Contrast the gross cystic and lining features of benign cystadenomas versus malignant cystadenocarcinomas.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Benign cystadenoma:</strong></p>
+            <ul>
+                <li><strong>Gross:</strong> Single cyst (or a few cysts) with a thin, smooth wall.</li>
+                <li><strong>Lining:</strong> Simple, flat lining epithelium (no atypia, no invasion).</li>
+            </ul>
+            <p><strong>Malignant cystadenocarcinoma:</strong></p>
+            <ul>
+                <li><strong>Gross:</strong> Complex cysts with thick, shaggy lining; multilocular; papillary projections; solid areas; necrosis and hemorrhage.</li>
+                <li><strong>Lining:</strong> Malignant epithelium with atypia, stratification, and stromal invasion.</li>
+            </ul>
+            <p><strong>Key difference:</strong> Benign cystadenomas have simple, flat linings and thin walls; malignant cystadenocarcinomas have complex, thick, shaggy linings with papillary projections and solid areas. These gross features are important for intraoperative assessment and for distinguishing benign from malignant tumours.</p>`
+        },
+        {
+            question: `Define borderline ovarian tumors in terms of histologic features, prognosis, and metastatic potential.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Definition:</strong> Borderline ovarian tumours (tumours of low malignant potential) have features between benign and malignant tumours.</p>
+            <p><strong>Histologic features:</strong> Epithelial proliferation and atypia (more than benign) but lack stromal invasion (unlike carcinoma). They may show papillary projections, cellular stratification, and mild-to-moderate nuclear atypia.</p>
+            <p><strong>Prognosis:</strong> Much better than that of clearly malignant tumours. Most patients have an excellent prognosis, especially when the tumour is confined to the ovary.</p>
+            <p><strong>Metastatic potential:</strong> They have metastatic potential (can spread to the peritoneum, omentum, and lymph nodes), but the metastases are often non-invasive implants and the clinical course is indolent. The metastatic potential distinguishes them from benign tumours, while the lack of stromal invasion distinguishes them from carcinomas.</p>`
+        },
+        {
+            question: `State the association between BRCA1 mutations and ovarian/fallopian tube carcinoma.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Association:</strong> Carriers of a BRCA1 mutation have an increased risk for serous carcinoma of the ovary and fallopian tube. BRCA1 and BRCA2 mutations are strongly associated with high-grade serous carcinoma, the most common and aggressive type of ovarian cancer.</p>
+            <p><strong>Clinical significance:</strong> The lifetime risk of ovarian cancer in BRCA1 carriers is about 40–50%. This association is important for genetic counselling, risk-reducing surgery (salpingo-oophorectomy), and screening in BRCA mutation carriers. The fallopian tube is now recognized as a common site of origin for high-grade serous carcinoma in BRCA carriers.</p>`
+        },
+        {
+            question: `List the two additional surface tumor types noted alongside serous and mucinous subtypes.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Alongside serous and mucinous subtypes, the two additional surface tumour types noted are:</p>
+            <ul>
+                <li><strong>Endometrioid tumours:</strong> Resemble endometrial adenocarcinoma and may be associated with endometriosis.</li>
+                <li><strong>Brenner tumours:</strong> Composed of transitional-type epithelium (resembling urothelium) and are usually benign.</li>
+            </ul>
+            <p>Other less common surface epithelial tumours include clear cell carcinoma and undifferentiated carcinoma. Serous and mucinous tumours are the most common, while endometrioid and Brenner tumours are less common but important for differential diagnosis.</p>`
+        },
+        {
+            question: `Describe the typical clinical presentation and prognosis of late-presenting surface tumors.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Clinical presentation:</strong> Late-presenting surface epithelial tumours typically present with:</p>
+            <ul>
+                <li>Abdominal distension and bloating (due to ascites and tumour mass).</li>
+                <li>Pelvic pain or pressure.</li>
+                <li>Urinary frequency or urgency (due to bladder compression).</li>
+                <li>Constipation (due to bowel compression).</li>
+                <li>Early satiety and weight loss.</li>
+                <li>Signs of compression (e.g., urinary frequency, hydronephrosis).</li>
+            </ul>
+            <p><strong>Prognosis:</strong> Late-presenting tumours (advanced stage, with peritoneal spread) have a poor prognosis. The prognosis depends on the stage, grade, and histological subtype. Early detection is important for improving outcomes, but ovarian cancer is often diagnosed at an advanced stage because early symptoms are nonspecific.</p>`
+        },
+        {
+            question: `Identify the preferred route of local spread for epithelial carcinomas.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Preferred route of local spread:</strong> Epithelial ovarian carcinomas tend to spread locally, especially to the peritoneum. The tumour cells shed into the peritoneal cavity and implant on the peritoneal surfaces (peritoneal carcinomatosis), omentum, and other abdominal organs.</p>
+            <p><strong>Clinical significance:</strong> This transcoelomic spread is a hallmark of ovarian carcinoma and is responsible for the typical presentation with ascites and peritoneal implants. It is important for staging (peritoneal implants indicate advanced stage) and treatment (cytoreductive surgery, intraperitoneal chemotherapy). Other routes of spread include lymphatic spread to pelvic and para-aortic lymph nodes and hematogenous spread (less common, usually in advanced disease).</p>`
+        },
+        {
+            question: `State the two clinical uses of CA-125.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Two clinical uses of CA-125:</strong></p>
+            <ul>
+                <li><strong>Monitoring treatment response:</strong> CA-125 levels correlate with tumour burden and decline with effective treatment (e.g., chemotherapy, surgery).</li>
+                <li><strong>Screening for recurrence:</strong> Rising CA-125 levels after treatment can indicate recurrence, often before clinical symptoms develop.</li>
+            </ul>
+            <p>CA-125 is elevated in about 80% of advanced ovarian carcinomas (especially serous carcinoma). It is not specific for ovarian cancer (it can be elevated in endometriosis, pelvic inflammatory disease, and other conditions), so it is used primarily for monitoring and surveillance rather than as a standalone screening test.</p>`
+        },
+        {
+            question: `Explain how germ cell tumor subtypes relate to normal tissue production.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Germ cell tumour subtypes generally mimic the tissues normally produced by germ cells (or embryonic/fetal tissues). This reflects the totipotent nature of germ cells, which can differentiate into various cell types:</p>
+            <ul>
+                <li><strong>Teratoma:</strong> Contains mature tissues from ectoderm, mesoderm, and endoderm (e.g., skin, hair, bone, cartilage, thyroid).</li>
+                <li><strong>Dysgerminoma:</strong> Resembles primitive germ cells (counterpart of seminoma).</li>
+                <li><strong>Yolk sac tumour (endodermal sinus tumour):</strong> Mimics the yolk sac; produces AFP.</li>
+                <li><strong>Choriocarcinoma:</strong> Mimics placental trophoblasts; produces hCG.</li>
+                <li><strong>Embryonal carcinoma:</strong> Composed of primitive, totipotent cells that can differentiate into other germ cell components.</li>
+            </ul>
+            <p>The mimicry of normal germ cell derivatives is a key concept in germ cell tumour pathology and explains the diverse histology and marker production of these tumours.</p>`
+        },
+        {
+            question: `Define cystic teratoma and state its embryologic composition.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Definition:</strong> A cystic teratoma (dermoid cyst) is a benign germ cell tumour composed of mature fetal tissue derived from two or three embryologic layers. It is the most common ovarian germ cell tumour and is often found in young women.</p>
+            <p><strong>Embryologic composition:</strong> Derived from two or three embryologic layers:</p>
+            <ul>
+                <li><strong>Ectoderm:</strong> Skin, hair, teeth, neural tissue.</li>
+                <li><strong>Mesoderm:</strong> Bone, cartilage, fat, muscle.</li>
+                <li><strong>Endoderm:</strong> Thyroid, respiratory, gastrointestinal epithelium.</li>
+            </ul>
+            <p>Most cystic teratomas contain at least ectoderm and mesoderm, and many contain all three layers. The presence of multiple embryologic layers is the defining feature of a teratoma.</p>`
+        },
+        {
+            question: `Identify the histologic findings that indicate malignant potential in a cystic teratoma.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Histologic findings indicating malignant potential in a cystic teratoma:</strong></p>
+            <ul>
+                <li><strong>Immature tissue:</strong> Presence of immature fetal-type tissue (especially immature neural tissue). The grade of immature teratoma depends on the amount of immature tissue.</li>
+                <li><strong>Somatic malignancy:</strong> Development of a malignant tumour from one of the teratoma components (e.g., squamous cell carcinoma, thyroid carcinoma, melanoma).</li>
+            </ul>
+            <p>Mature cystic teratomas (dermoid cysts) are benign. Immature teratomas contain immature tissue and have malignant potential. Somatic malignancy can arise in a mature teratoma (e.g., squamous cell carcinoma in a dermoid cyst). The presence of immature tissue or somatic malignancy is the key indicator of malignant potential.</p>`
+        },
+        {
+            question: `Define struma ovarii.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Definition:</strong> Struma ovarii is a cystic teratoma composed primarily of thyroid tissue (more than 50% of the tumour). It is a specialized monodermal teratoma.</p>
+            <p><strong>Clinical significance:</strong> The thyroid tissue may be functional and produce thyroxine, causing hyperthyroidism (thyroid storm) in some cases. Struma ovarii is important because of its potential endocrine activity and because it can be mistaken for a thyroid neoplasm. The thyroid tissue is histologically similar to normal thyroid and may form follicles with colloid.</p>`
+        },
+        {
+            question: `Describe the cellular features, testicular counterpart, prognosis, and treatment response of dysgerminoma.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Cellular features:</strong> Large cells with clear cytoplasm (due to glycogen) and central nuclei, arranged in nests or sheets separated by fibrous septa containing lymphocytes.</p>
+            <p><strong>Testicular counterpart:</strong> Seminoma.</p>
+            <p><strong>Prognosis:</strong> Good prognosis (over 90% survival for stage I disease).</p>
+            <p><strong>Treatment response:</strong> Highly radiosensitive and chemosensitive. Most patients present with stage I disease and have an excellent prognosis. Treatment may include surgery (oophorectomy) followed by radiotherapy or chemotherapy (BEP regimen).</p>
+            <p><strong>Serum marker:</strong> LDH may be elevated.</p>`
+        },
+        {
+            question: `Name the serum marker that may be elevated in dysgerminoma.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Serum marker:</strong> LDH (lactate dehydrogenase) may be elevated in dysgerminoma. LDH is a nonspecific marker of tumour burden and cellular turnover and is often elevated in dysgerminoma (and other germ cell tumours).</p>
+            <p>Other markers: PLAP (placental alkaline phosphatase) is positive in dysgerminoma. AFP and hCG are typically normal (elevated AFP would suggest yolk sac tumour; elevated hCG would suggest choriocarcinoma or embryonal carcinoma). LDH is used for monitoring treatment response.</p>`
+        },
+        {
+            question: `Describe endodermal sinus tumor and its associated serum marker.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Description:</strong> Endodermal sinus tumour (yolk sac tumour) is a malignant germ cell tumour that mimics the yolk sac. It is the most common testicular tumour in infants and young children (around 3 years of age). Histologically, it shows reticular, microcystic, or papillary patterns with Schiller-Duval bodies (glomeruloid structures resembling the yolk sac).</p>
+            <p><strong>Serum marker:</strong> AFP (alpha-fetoprotein) is elevated in virtually 100% of cases. AFP is a fetal protein produced by the yolk sac and fetal liver. It is used for diagnosis and monitoring.</p>
+            <p><strong>Clinical significance:</strong> Endodermal sinus tumour is aggressive but has an excellent prognosis with appropriate treatment (orchiectomy and chemotherapy). AFP is a reliable marker for diagnosis and monitoring.</p>`
+        },
+        {
+            question: `Outline the cellular composition, villi status, gross/spread pattern, hormone level, and chemotherapy response of choriocarcinoma.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Cellular composition:</strong> Trophoblasts and syncytiotrophoblasts (biphasic pattern).</p>
+            <p><strong>Villi status:</strong> Villi are absent (unlike a normal placenta or hydatidiform mole).</p>
+            <p><strong>Gross/spread pattern:</strong> Small, hemorrhagic tumour with early hematogenous spread (especially to lungs, brain, liver).</p>
+            <p><strong>Hormone level:</strong> Beta-hCG is markedly elevated.</p>
+            <p><strong>Chemotherapy response:</strong> Excellent response to chemotherapy (highly chemosensitive). Despite its aggressive behaviour, choriocarcinoma is highly curable with chemotherapy (e.g., EMA-CO regimen).</p>`
+        },
+        {
+            question: `Summarize the key features of embryonal carcinoma.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Key features of embryonal carcinoma:</strong></p>
+            <ul>
+                <li><strong>Cells:</strong> Large primitive cells with pleomorphic nuclei, prominent nucleoli, and frequent mitoses.</li>
+                <li><strong>Behaviour:</strong> Aggressive with early metastasis (lymphatic and hematogenous).</li>
+                <li><strong>Histology:</strong> Variegated cut surface with hemorrhage and necrosis; alveolar, tubular, or papillary patterns.</li>
+                <li><strong>Markers:</strong> AFP and/or hCG elevated in about 90% of cases.</li>
+                <li><strong>Treatment:</strong> Chemotherapy is effective (cisplatin-based regimens such as BEP).</li>
+                <li><strong>Association:</strong> Often part of mixed germ cell tumours (totipotent cells can differentiate into other components).</li>
+            </ul>`
+        },
+        {
+            question: `Describe the hormone production and clinical presentation of granulosa-theca cell tumors.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Hormone production:</strong> Granulosa-theca cell tumours often produce estrogen. They are sex cord-stromal tumours composed of granulosa and theca cells.</p>
+            <p><strong>Clinical presentation:</strong> Symptoms of estrogen excess vary with age:</p>
+            <ul>
+                <li><strong>Prepubertal girls:</strong> Precocious puberty (breast development, vaginal bleeding).</li>
+                <li><strong>Premenopausal women:</strong> Menstrual irregularities (oligomenorrhea, menorrhagia).</li>
+                <li><strong>Postmenopausal women:</strong> Postmenopausal bleeding (due to endometrial hyperplasia or carcinoma).</li>
+            </ul>
+            <p><strong>Other features:</strong> The tumours may be solid or cystic and may be associated with endometrial hyperplasia/carcinoma due to estrogen stimulation. They are usually benign but can be malignant in a small percentage of cases.</p>`
+        },
+        {
+            question: `Contrast the features of Sertoli-Leydig cell tumors and fibromas (cell types, inclusions/associations, and hormone effects).`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Sertoli-Leydig cell tumours:</strong></p>
+            <ul>
+                <li><strong>Cell types:</strong> Sertoli cells (forming tubules) and Leydig cells (in the stroma).</li>
+                <li><strong>Inclusions:</strong> Reinke crystals in Leydig cells.</li>
+                <li><strong>Hormone effects:</strong> Androgen production causing hirsutism or virilization.</li>
+            </ul>
+            <p><strong>Fibromas:</strong></p>
+            <ul>
+                <li><strong>Cell types:</strong> Fibroblasts (spindle-shaped cells) and collagen.</li>
+                <li><strong>Associations:</strong> Meigs syndrome (pleural effusions and ascites).</li>
+                <li><strong>Hormone effects:</strong> No hormone production (non-functioning).</li>
+            </ul>
+            <p><strong>Key difference:</strong> Sertoli-Leydig cell tumours are androgen-producing with Reinke crystals and tubule formation; fibromas are non-functioning fibroblastic tumours associated with Meigs syndrome. Both are sex cord-stromal tumours but have different cellular compositions, endocrine effects, and clinical associations.</p>`
+        }
+    ];
+
+    /* =====================================================================
+       RANDOM SELECTION UTILITIES
+       ===================================================================== */
+    function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function pickRandom(arr, n) {
+        return shuffleArray(arr).slice(0, Math.min(n, arr.length));
+    }
+
+    /* =====================================================================
+       RANDOMIZED SECTIONS
+       ===================================================================== */
+    const MCQS_TO_SHOW = 15;
+    const SAQS_TO_SHOW = 5;
+
+    const sectionA = pickRandom(sectionAPool, MCQS_TO_SHOW);
+    const sectionB = pickRandom(sectionBPool, SAQS_TO_SHOW);
+
+    /* =====================================================================
+       RENDERING FUNCTIONS
+       ===================================================================== */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        let html = '';
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            html += '<div class="question" id="q-' + qid + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span> ' + q.q + '</p>';
+            html += '<div class="options">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                html += '<label><input type="radio" name="' + qid + '" value="' + L + '"> <strong>' + L + ')</strong> ' + opt + '</label>';
+            });
+            html += '</div>';
+            html += '<div class="question-feedback" id="fb-' + qid + '"></div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-A').textContent = sectionA.length;
+    }
+
+    function submitSectionA() {
+        let score = 0;
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            const radios = document.getElementsByName(qid);
+            let selected = null;
+            for (let r = 0; r < radios.length; r++) {
+                if (radios[r].checked) { selected = radios[r]; break; }
+            }
+            const correct = q.correct.toUpperCase();
+            if (selected && selected.value === correct) score++;
+
+            let html = '<div class="answer-block"><div class="answer-list">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                let cls = 'answer-item';
+                if (L === correct) cls += ' answer-correct';
+                if (selected && selected.value === L) {
+                    cls += ' user-choice';
+                    if (L !== correct) cls += ' answer-wrong';
+                }
+                const mark = (selected && selected.value === L) ? ' ◀ your answer' : '';
+                html += '<div class="' + cls + '">' + L + ') ' + opt + mark + '</div>';
+            });
+            html += '</div>';
+
+            const correctIdx = correct.charCodeAt(0) - 65;
+            const correctText = (correctIdx >= 0 && correctIdx < q.options.length) ? q.options[correctIdx] : '';
+
+            if (!selected) {
+                html += '<div class="explanation wrong">No answer selected. Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            } else if (selected.value === correct) {
+                html += '<div class="explanation">✅ <strong>Correct.</strong><br><br>' + q.explanation + '</div>';
+            } else {
+                html += '<div class="explanation wrong">❌ <strong>Incorrect.</strong> Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            }
+
+            const fb = document.getElementById('fb-' + qid);
+            if (fb) fb.innerHTML = html;
+        });
+
+        const total = sectionA.length;
+        const pct = Math.round((score / total) * 100);
+        const box = document.getElementById('result-A');
+        box.style.display = 'block';
+        document.getElementById('score-A').innerText = score + ' / ' + total + '  (' + pct + '%)';
+
+        document.querySelectorAll('#panel-A input[type="radio"]').forEach(r => r.disabled = true);
+    }
+
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        let html = '';
+        sectionB.forEach((item, i) => {
+            const sqid = 'B-saq' + (i + 1);
+            html += '<div class="saq-block">';
+            html += '<div class="saq-title">Question ' + (i + 1) + '</div>';
+            html += '<div class="saq-text">' + item.question + '</div>';
+            html += '<button type="button" class="btn btn-sm" onclick="toggleAnswer(\'' + sqid + '\')"><i class="fas fa-eye"></i> Show Answer</button>';
+            html += '<div class="essay-answer" id="ans-' + sqid + '">' + item.answer + '</div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-B').textContent = sectionB.length;
+    }
+
+    function toggleAnswer(qid) {
+        const el = document.getElementById('ans-' + qid);
+        if (el) el.classList.toggle('show');
+    }
+
+    /* ─── INIT ─── */
+    renderSectionA();
+    renderSectionB();
+
+    /* ─── TAB SWITCHING ─── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.dataset.target;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + target).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+    </script>
+
+</body>
+</html>

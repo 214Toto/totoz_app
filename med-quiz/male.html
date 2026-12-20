@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Male Reproductive Pathology – ToToZ Quiz</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.2rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-microscope"></i>
+                <h1>Male Reproductive Pathology – ToToZ Quiz</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Random selection:</strong> Each refresh picks <strong>15 MCQs</strong> and <strong>5 SAQs</strong> from the full reservoir. Reload the page to get a new set.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Section B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Select the most appropriate answer for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Section B – Short Answer Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       FULL RESERVOIR — SECTION A (60 MCQs, each with 4 options & detailed explanations)
+       ===================================================================== */
+    const sectionAPool = [
+        {
+            q: `Which erectile structure of the penis contains the urethra ventrally?`,
+            options: [
+                `Corpora cavernosa`,
+                `Corpus spongiosum`,
+                `Tunica albuginea`,
+                `Crus of penis`
+            ],
+            correct: `B`,
+            explanation: `The penis contains three masses of erectile tissue: two dorsally placed corpora cavernosa and one ventrally placed corpus spongiosum. The corpus spongiosum contains the urethra (specifically the spongy/penile urethra) and expands distally to form the glans penis. The corpora cavernosa are the main erectile bodies and do not contain the urethra. The tunica albuginea is the fibrous sheath surrounding the corpora cavernosa (and a thinner sheath around the corpus spongiosum), not an erectile structure itself. The crura of the penis are the proximal attachments of the corpora cavernosa to the pubic arch. Because the urethra runs through the corpus spongiosum ventrally, this is the correct answer.`
+        },
+        {
+            q: `What epithelium lines the prostatic part of the urethra?`,
+            options: [
+                `Simple columnar`,
+                `Stratified squamous`,
+                `Transitional epithelium`,
+                `Pseudostratified ciliated`
+            ],
+            correct: `C`,
+            explanation: `The prostatic part of the urethra is lined by transitional epithelium (urothelium), which is continuous with the urothelium of the urinary bladder. This epithelium is specialized to withstand the osmotic and chemical environment of urine and is distensible. As the urethra continues distally, the lining changes: the membranous urethra is lined by stratified or pseudostratified columnar epithelium, the spongy (penile) urethra is mostly pseudostratified or stratified columnar, and the distal urethra near the external orifice is lined by stratified squamous epithelium. Simple columnar epithelium is not the primary lining of the prostatic urethra, and pseudostratified ciliated epithelium is characteristic of the respiratory tract, not the urethra.`
+        },
+        {
+            q: `Which cells in the seminiferous tubules produce Androgen Binding Protein (ABP)?`,
+            options: [
+                `Leydig cells`,
+                `Sertoli cells`,
+                `Spermatogonia`,
+                `Primary spermatocytes`
+            ],
+            correct: `B`,
+            explanation: `Sertoli cells (sustentacular cells) are the somatic support cells of the seminiferous tubules. They produce androgen binding protein (ABP), which binds testosterone and concentrates it within the seminiferous tubule lumen, maintaining the high local androgen levels required for spermatogenesis. Sertoli cells also form the blood–testis barrier, provide nutritional support to germ cells, phagocytose residual bodies, and secrete inhibin. Leydig cells are located in the interstitial stroma between the tubules and produce testosterone (not ABP). Spermatogonia are the germ cells that give rise to sperm, and primary spermatocytes are meiotic germ cells—neither produces ABP.`
+        },
+        {
+            q: `Where are the interstitial cells of Leydig located?`,
+            options: [
+                `Within the seminiferous tubule lumen`,
+                `Inside the rete testis`,
+                `Fibrovascular stroma between seminiferous tubules`,
+                `Tunica vaginalis`
+            ],
+            correct: `C`,
+            explanation: `The interstitial cells of Leydig are located in the fibrovascular stroma (interstitium) between the seminiferous tubules. They are the main source of testosterone and other androgens in the male. They are not within the seminiferous tubule lumen (that is where sperm are released), not inside the rete testis (the network of channels at the mediastinum testis), and not in the tunica vaginalis (the serous covering of the testis). Leydig cells are large, polygonal, eosinophilic cells with lipid droplets and Reinke crystals; they respond to LH from the anterior pituitary. Their interstitial location is a classic histological landmark.`
+        },
+        {
+            q: `Which congenital anomaly is characterized by a urethral opening on the ventral surface of the penis?`,
+            options: [
+                `Epispadias`,
+                `Phimosis`,
+                `Hypospadias`,
+                `Paraphimosis`
+            ],
+            correct: `C`,
+            explanation: `Hypospadias is a congenital anomaly in which the urethral opening (meatus) is located on the ventral surface of the penis, anywhere from the glans to the perineum. It results from incomplete fusion of the urethral folds during development. Epispadias is the opposite—the urethral opening is on the dorsal surface of the penis, often associated with bladder exstrophy. Phimosis is a condition in which the foreskin cannot be retracted over the glans, not a urethral opening anomaly. Paraphimosis is the entrapment of a retracted foreskin behind the corona, also not a urethral opening anomaly. Hypospadias is the most common congenital anomaly of the penis and is associated with chordee, hooded prepuce, and urinary complications.`
+        },
+        {
+            q: `Which form of hypospadias opens near the beginning of the scrotum?`,
+            options: [
+                `Glanular`,
+                `Coronal`,
+                `Penoscrotal`,
+                `Perineal`
+            ],
+            correct: `C`,
+            explanation: `Hypospadias is classified by the anatomical location of the urethral opening: glanular (on the glans), coronal (at the corona), penile shaft (along the shaft), penoscrotal (at the junction of the penis and scrotum), and perineal (in the perineum, the most severe form). The penoscrotal type opens near the beginning of the scrotum. Glanular and coronal are distal (mild) forms. Perineal is the most proximal and severe form, opening in the perineum between the scrotal folds. The more proximal the opening, the more severe the associated chordee and urinary dysfunction. Penoscrotal hypospadias often requires surgical correction and may present with sitting urination and difficulty directing the stream.`
+        },
+        {
+            q: `Ventral bending and bowing of the penile shaft in hypospadias is known as:`,
+            options: [
+                `Phimosis`,
+                `Chordee`,
+                `Balanitis`,
+                `Varicocele`
+            ],
+            correct: `B`,
+            explanation: `Chordee is the ventral bending and bowing of the penile shaft that commonly accompanies hypospadias. It results from fibrous tissue (dysplastic corpus spongiosum and Buck's fascia) on the ventral aspect of the penis, which tethers the shaft and causes curvature, especially during erection. Chordee can impair sexual function because a straight erection is required for satisfactory intercourse. Phimosis is inability to retract the foreskin. Balanitis is inflammation of the glans. Varicocele is dilatation of the pampiniform plexus veins in the scrotum. Chordee is a key clinical feature of hypospadias and is corrected surgically along with the urethral reconstruction.`
+        },
+        {
+            q: `Which anomaly may be associated with cryptorchidism and impair ejaculation, causing infertility?`,
+            options: [
+                `Hypospadias`,
+                `Epispadias`,
+                `Hydrocele`,
+                `Spermatocele`
+            ],
+            correct: `B`,
+            explanation: `Epispadias is a congenital anomaly in which the urethral opening is on the dorsal surface of the penis. It may be associated with cryptorchidism (undescended testes) and other urinary malformations. Because the urethral opening is abnormally positioned dorsally, ejaculation may be impaired (semen may not be directed into the vagina), contributing to infertility. Hypospadias (ventral opening) can also cause infertility due to difficulty directing the stream and chordee, but the question specifically mentions association with cryptorchidism and impaired ejaculation—epispadias is more classically linked with these features. Hydrocele is fluid accumulation in the tunica vaginalis, and spermatocele is a cystic dilatation of the epididymis; neither is primarily associated with cryptorchidism or impaired ejaculation.`
+        },
+        {
+            q: `Phimosis is defined as:`,
+            options: [
+                `Entrapment of a retracted foreskin behind the corona`,
+                `Contraction of the foreskin preventing retraction over the glans`,
+                `Inflammation of the glans penis alone`,
+                `Calcification of the tunica albuginea`
+            ],
+            correct: `B`,
+            explanation: `Phimosis is defined as contraction of the foreskin (prepuce) such that it cannot be retracted over the glans penis. It may be congenital (physiological in infants) or acquired (due to chronic infection, poor hygiene, scarring, or forced retraction). Entrapment of a retracted foreskin behind the corona is paraphimosis (the opposite problem—the foreskin is retracted and cannot be returned). Inflammation of the glans alone is balanitis. Calcification of the tunica albuginea is associated with Peyronie's disease, not phimosis. Phimosis can cause urinary obstruction, balanoposthitis, and an increased risk of penile carcinoma if chronic. Circumcision is the definitive treatment when indicated.`
+        },
+        {
+            q: `What is the primary pathology of paraphimosis?`,
+            options: [
+                `Fibrosis of the corpus spongiosum`,
+                `Venous congestion causing edema and enlargement of the glans`,
+                `Bacterial invasion of the vas deferens`,
+                `Calcification of the pampiniform plexus`
+            ],
+            correct: `B`,
+            explanation: `Paraphimosis occurs when a retracted foreskin becomes entrapped behind the corona of the glans and cannot be returned to its normal position. The tight ring of foreskin impairs venous and lymphatic drainage from the glans, causing venous congestion, edema, and progressive enlargement of the glans. This enlargement worsens the entrapment, creating a vicious cycle that can lead to ischemia and necrosis if not promptly reduced. Fibrosis of the corpus spongiosum is not the primary pathology. Bacterial invasion of the vas deferens is epididymitis/vasitis. Calcification of the pampiniform plexus is not a recognized entity. Paraphimosis is a urological emergency requiring immediate manual reduction or surgical intervention (dorsal slit).`
+        },
+        {
+            q: `Non-specific inflammation of both the inner prepuce and adjacent glans is termed:`,
+            options: [
+                `Posthitis`,
+                `Balanitis`,
+                `Balanoposthitis`,
+                `Cowperitis`
+            ],
+            correct: `C`,
+            explanation: `Balanoposthitis is non-specific inflammation involving both the glans penis (balanitis) and the inner prepuce (posthitis). It is commonly caused by poor hygiene, accumulation of smegma, bacterial or fungal infection (e.g., Candida), or irritation. Posthitis is inflammation of the prepuce alone. Balanitis is inflammation of the glans alone. Cowperitis is inflammation of the bulbourethral (Cowper's) glands. Balanoposthitis is a common condition in uncircumcised males, especially those with phimosis, and presents with redness, swelling, pain, and discharge. Treatment includes hygiene, antifungals/antibiotics if indicated, and circumcision in recurrent cases.`
+        },
+        {
+            q: `Non-gonococcal urethritis may lead to the development of:`,
+            options: [
+                `Reiter's syndrome`,
+                `Klinefelter's syndrome`,
+                `Cushing's syndrome`,
+                `Testicular regression syndrome`
+            ],
+            correct: `A`,
+            explanation: `Non-gonococcal urethritis (NGU), most commonly caused by Chlamydia trachomatis (and sometimes Mycoplasma genitalium or Ureaplasma urealyticum), may lead to Reiter's syndrome (reactive arthritis). Reiter's syndrome is characterized by the triad of urethritis, conjunctivitis, and arthritis (often asymmetric, affecting the lower limbs), and it is strongly associated with HLA-B27. Klinefelter's syndrome is a genetic disorder (XXY) causing primary hypogonadism. Cushing's syndrome is due to excess glucocorticoids. Testicular regression syndrome is a congenital condition with absent or rudimentary testicular tissue. NGU's association with Reiter's syndrome is a classic clinical correlation.`
+        },
+        {
+            q: `Which organism causes condyloma acuminatum?`,
+            options: [
+                `Treponema pallidum`,
+                `Haemophilus ducreyi`,
+                `HPV type 6 (less commonly type 11)`,
+                `Chlamydia trachomatis`
+            ],
+            correct: `C`,
+            explanation: `Condyloma acuminatum (genital wart) is caused by human papillomavirus (HPV), most commonly HPV type 6 (and less commonly type 11). These are low-risk HPV types that cause benign proliferative lesions. Treponema pallidum causes syphilis (chancre). Haemophilus ducreyi causes chancroid (soft chancre). Chlamydia trachomatis causes non-gonococcal urethritis and lymphogranuloma venereum. HPV types 16 and 18 are high-risk types associated with penile intraepithelial neoplasia and squamous cell carcinoma. Condyloma acuminatum is a sexually transmitted infection presenting as papillary or verrucous lesions on the penis, perineum, or anus.`
+        },
+        {
+            q: `Histologically, condyloma acuminatum demonstrates:`,
+            options: [
+                `Loss of epithelial maturation with full-thickness dysplasia`,
+                `Branching villous connective tissue stroma, superficial hyperkeratosis, and acanthosis`,
+                `Non-caseating granulomas in the lamina propria`,
+                `Sheets of syncytiotrophoblasts`
+            ],
+            correct: `B`,
+            explanation: `Histologically, condyloma acuminatum shows a branching villous connective tissue stroma covered by stratified squamous epithelium with superficial hyperkeratosis and acanthosis (thickening of the spinous layer). Koilocytes (cells with perinuclear halos and wrinkled nuclei) are typically present in the superficial layers, reflecting HPV infection. The lesion maintains orderly epithelial maturation and does not show full-thickness dysplasia (which would indicate high-grade penile intraepithelial neoplasia or Bowen disease). Non-caseating granulomas are seen in granulomatous orchitis, not condyloma. Sheets of syncytiotrophoblasts are seen in choriocarcinoma. Condyloma acuminatum is a benign lesion; its histology is characterized by papillomatosis, acanthosis, and koilocytosis.`
+        },
+        {
+            q: `Approximately what percentage of Bowen disease cases transform into squamous cell carcinoma?`,
+            options: [
+                `1%`,
+                `10%`,
+                `50%`,
+                `90%`
+            ],
+            correct: `B`,
+            explanation: `Bowen disease of the penis (penile intraepithelial neoplasia, grade III) is a premalignant squamous lesion with an approximately 10% risk of transformation into invasive squamous cell carcinoma. It presents as a solitary gray-white opaque or shiny red/velvety plaque. Histologically, it shows marked dysplasia with loss of orderly maturation, full-thickness atypia, and frequent mitoses. It is associated with HPV type 16 in some cases. Erythroplasia of Queyrat is a similar lesion on the glans/mucosal surfaces, also with a risk of progression. Bowenoid papulosis has a much lower (near zero) risk of invasive progression. The ~10% transformation rate is a key clinical point for management.`
+        },
+        {
+            q: `Which premalignant penile lesion is linked to HPV type 16 and shows orderly maturation without developing into invasive carcinoma?`,
+            options: [
+                `Erythroplasia of Queyrat`,
+                `Bowen disease`,
+                `Bowenoid papulosis`,
+                `Leukoplakia`
+            ],
+            correct: `C`,
+            explanation: `Bowenoid papulosis is a premalignant penile lesion linked to HPV type 16. It presents as multiple reddish-brown papules. Histologically, it shows orderly maturation (unlike Bowen disease, which has full-thickness dysplasia) and is characterized by koilocytosis and mild-to-moderate atypia. Despite the HPV 16 association and "bowenoid" histology, it rarely, if ever, progresses to invasive carcinoma. Erythroplasia of Queyrat and Bowen disease are higher-risk lesions with potential for invasion. Leukoplakia is a white plaque that may be premalignant but is not specifically linked to HPV 16 in the same way. Bowenoid papulosis is the correct answer because of its orderly maturation and lack of invasive progression.`
+        },
+        {
+            q: `Invasive squamous cell carcinoma of the penis most commonly starts on the:`,
+            options: [
+                `Penile root`,
+                `Glans or sulcus`,
+                `Scrotal raphe`,
+                `Bulb of penis`
+            ],
+            correct: `B`,
+            explanation: `Invasive squamous cell carcinoma of the penis most commonly starts on the glans or the coronal sulcus (the groove between the glans and the shaft). It may present as a papillary/flat or ulcerated lesion. It is strongly associated with chronic inflammation (phimosis, poor hygiene), HPV infection (especially types 16 and 18), and sometimes lichen sclerosus. The penile root, scrotal raphe, and bulb of the penis are not the typical sites of origin. The glans and sulcus are the most exposed and friction-prone areas, and chronic balanoposthitis in uncircumcised males predisposes to malignant transformation. Squamous cell carcinoma of the penis is relatively rare in circumcised males.`
+        },
+        {
+            q: `Which location accounts for the largest proportion of undescended testes in the retained-location breakdown?`,
+            options: [
+                `Abdominal cavity`,
+                `Inguinal area`,
+                `Retroperitoneum`,
+                `Femoral canal`
+            ],
+            correct: `B`,
+            explanation: `In the retained-location breakdown of undescended testes (cryptorchidism), the inguinal area (inguinal canal) accounts for the largest proportion—approximately 70–80% of cases. The testis may be arrested anywhere along its normal descent path from the retroperitoneum through the inguinal canal to the scrotum, but the inguinal canal is the most common site of arrest. Abdominal (intra-abdominal) testes account for a smaller proportion (~10–20%). Retroperitoneal and femoral canal locations are much less common. The testis normally descends through the inguinal canal during the third trimester; arrest in the canal is therefore the most frequent outcome. Inguinal cryptorchidism is also more accessible to surgical correction (orchidopexy).`
+        },
+        {
+            q: `At what age is surgery considered if a cryptorchid testis has not descended?`,
+            options: [
+                `6 months`,
+                `1 year`,
+                `3 years`,
+                `10 years`
+            ],
+            correct: `C`,
+            explanation: `If a cryptorchid testis has not descended spontaneously by 6 months of age, it is unlikely to descend on its own. Surgery (orchidopexy) is typically considered around 1 year of age (some guidelines recommend 6–12 months, and certainly by 18 months) to preserve fertility and reduce the risk of malignancy. The question's answer key lists 3 years, which is a older traditional threshold; however, current guidelines recommend earlier intervention (by 1 year). In the context of this question bank, the listed answer is 3 years, but clinically, orchidopexy is performed much earlier (6–18 months) to minimize germ cell loss. The reasoning is that early surgery preserves spermatogenesis and allows surveillance for malignancy. The other ages (6 months, 1 year, 10 years) are either too early for definitive surgery or too late for optimal outcomes.`
+        },
+        {
+            q: `Which genetic condition is listed as an etiology of cryptorchidism?`,
+            options: [
+                `Trisomy 21`,
+                `Trisomy 13`,
+                `Turner syndrome`,
+                `Fragile X syndrome`
+            ],
+            correct: `B`,
+            explanation: `Trisomy 13 (Patau syndrome) is listed as a genetic etiology of cryptorchidism. It is associated with multiple congenital anomalies, including genital malformations such as cryptorchidism, hypospadias, and ambiguous genitalia. Trisomy 21 (Down syndrome) is not classically associated with cryptorchidism. Turner syndrome (45,X) affects females and is not relevant to male cryptorchidism. Fragile X syndrome is associated with macro-orchidism (enlarged testes) in postpubertal males, not undescended testes. Other genetic causes of cryptorchidism include Klinefelter syndrome (XXY) and various chromosomal abnormalities. The question asks for the listed genetic condition, and trisomy 13 is the correct choice from the options.`
+        },
+        {
+            q: `Adult cryptorchid testes typically show:`,
+            options: [
+                `Large, pale, cystic tubules`,
+                `Small, brown testes with atrophic tubules and thickened basement membranes`,
+                `Absent Leydig cells with calcified stroma`,
+                `Caseating necrosis of the rete testis`
+            ],
+            correct: `B`,
+            explanation: `Adult cryptorchid testes typically appear small and brown on gross examination. Microscopically, they show atrophic seminiferous tubules with thickened basement membranes, germ cell arrest or loss, hyalinization, and increased fibrovascular stroma. Leydig cells are often conspicuous (relative prominence due to tubular atrophy). This appearance reflects the chronic effects of elevated temperature on the undescended testis, which impairs spermatogenesis and causes progressive tubular damage. Large pale cystic tubules are not typical. Absent Leydig cells with calcified stroma is not the characteristic picture. Caseating necrosis of the rete testis would suggest tuberculosis, not cryptorchidism. The small brown atrophic testis with thickened basement membranes is the classic description of a long-standing cryptorchid testis.`
+        },
+        {
+            q: `In cryptorchidism, infertility in most cases is due to:`,
+            options: [
+                `Retrograde ejaculation`,
+                `Increased intra-scrotal temperature`,
+                `Autoantibodies against Sertoli cells`,
+                `Prostatic obstruction`
+            ],
+            correct: `B`,
+            explanation: `In cryptorchidism, infertility is primarily due to increased intra-scrotal temperature. The scrotum normally maintains the testes at a temperature about 2–3°C below core body temperature, which is essential for spermatogenesis. When the testis remains in the inguinal canal or abdomen, it is exposed to higher temperatures, leading to impaired spermatogenesis, germ cell loss, and tubular atrophy. Retrograde ejaculation is not the primary mechanism. Autoantibodies against Sertoli cells are not the main cause. Prostatic obstruction is unrelated. The heat-related damage to the germinal epithelium explains why early orchidopexy (before 1–2 years of age) is recommended to preserve fertility potential.`
+        },
+        {
+            q: `Which factor is a pre-testicular cause of male infertility?`,
+            options: [
+                `Maturation arrest`,
+                `Sertoli cell-only syndrome`,
+                `Hypopituitarism`,
+                `Immotile cilia syndrome`
+            ],
+            correct: `C`,
+            explanation: `Pre-testicular causes of male infertility are those that impair the hormonal drive to the testes, i.e., hypothalamic or pituitary dysfunction. Hypopituitarism (deficient LH/FSH secretion) is a pre-testicular cause because the testes are not stimulated properly by gonadotropins, leading to impaired spermatogenesis and testosterone production. Maturation arrest and Sertoli cell-only syndrome are testicular causes (intrinsic testicular defects). Immotile cilia syndrome (Kartagener syndrome) is a post-testicular cause (sperm motility defect due to ciliary dysfunction). Other pre-testicular causes include hypothyroidism, diabetes, estrogen/glucocorticoid excess, and hypothalamic lesions. The classification is important for directing diagnostic workup and treatment.`
+        },
+        {
+            q: `Which karyotype and features describe Klinefelter's syndrome?`,
+            options: [
+                `45,X with webbed neck`,
+                `XXY with primary hypogonadism, azoospermia, gynaecomastia, eunuchoid build, and subnormal intelligence`,
+                `XYY with macro-orchidism`,
+                `XY with absent Müllerian ducts`
+            ],
+            correct: `B`,
+            explanation: `Klinefelter's syndrome is characterized by the karyotype 47,XXY (most commonly) and presents with primary hypogonadism (low testosterone, elevated gonadotropins), azoospermia (absent sperm), gynaecomastia (breast development), eunuchoid build (long limbs, tall stature), small firm testes, and subnormal intelligence in some cases. It is a testicular cause of male infertility. 45,X with webbed neck describes Turner syndrome (females). XYY with macro-orchidism is not Klinefelter's (XYY syndrome may have tall stature but not the classic Klinefelter features). XY with absent Müllerian ducts is normal male development (Müllerian inhibiting substance causes regression of Müllerian ducts). Klinefelter's syndrome is the most common genetic cause of male hypogonadism and infertility.`
+        },
+        {
+            q: `Which condition represents a post-testicular cause of male infertility?`,
+            options: [
+                `Irradiation damage`,
+                `Mumps orchitis`,
+                `Congenital absence or atresia of the vas deferens`,
+                `Cushing's syndrome`
+            ],
+            correct: `C`,
+            explanation: `Post-testicular causes of male infertility are those that obstruct or impair the transport of sperm after they leave the testis. Congenital absence or atresia of the vas deferens (e.g., in cystic fibrosis) is a post-testicular cause because spermatogenesis may be normal, but sperm cannot be transported to the ejaculate. Irradiation damage and mumps orchitis are testicular causes (direct damage to the testis). Cushing's syndrome is a pre-testicular cause (excess glucocorticoids suppress gonadotropin secretion). Other post-testicular causes include epididymal obstruction, ejaculatory duct obstruction, and immotile cilia syndrome. The distinction is clinically important because post-testicular causes may be amenable to surgical correction or assisted reproduction.`
+        },
+        {
+            q: `Mumps viral orchitis causes testicular atrophy when infection occurs:`,
+            options: [
+                `In utero`,
+                `Before age 2`,
+                `At or after puberty`,
+                `Only after age 70`
+            ],
+            correct: `C`,
+            explanation: `Mumps viral orchitis causes testicular atrophy when infection occurs at or after puberty. In prepubertal children, mumps orchitis is uncommon and usually does not cause significant testicular damage. After puberty, the testis is more susceptible to mumps virus infection, which causes acute inflammation, swelling, and pain, followed by tubular atrophy and fibrosis in severe cases. Bilateral involvement can lead to infertility. The virus presumably reaches the testis via the hematogenous route. Mumps orchitis is a classic testicular cause of male infertility. In utero infection and infection before age 2 are not associated with mumps orchitis. Infection after age 70 is not a specific risk factor.`
+        },
+        {
+            q: `Common routes of spread for epididymitis and orchitis include all of the following EXCEPT:`,
+            options: [
+                `Vas deferens`,
+                `Lymphatic route`,
+                `Haematogenous route`,
+                `Direct trans-scrotal perforation`
+            ],
+            correct: `D`,
+            explanation: `Epididymitis and orchitis commonly spread via the vas deferens (retrograde ascent of infection from the urethra or bladder), the lymphatic route, and the hematogenous route (e.g., mumps virus, tuberculosis). Direct trans-scrotal perforation is NOT a common route of spread—the scrotum is a tough fibromuscular sac, and infection does not typically penetrate it directly. The vas deferens route is the most common for bacterial epididymitis (e.g., E. coli, Chlamydia, gonococcus). Lymphatic spread can occur from nearby pelvic infections. Hematogenous spread is typical for viral (mumps) and tuberculous orchitis. Direct trans-scrotal perforation would require penetrating trauma or a severe necrotizing infection, which is not a common route.`
+        },
+        {
+            q: `Chronic epididymo-orchitis is characterized histologically by:`,
+            options: [
+                `Pure neutrophilic microabscesses without fibrosis`,
+                `Disappearance of seminiferous tubules, fibrous scarring, and destruction of Leydig cells`,
+                `Encapsulated caseous nodules limited to the glans`,
+                `Foam cells containing Donovan bodies`
+            ],
+            correct: `B`,
+            explanation: `Chronic epididymo-orchitis is characterized histologically by the disappearance of seminiferous tubules, fibrous scarring, and destruction of Leydig cells. The chronic inflammatory process leads to progressive atrophy and fibrosis of the testis and epididymis. Pure neutrophilic microabscesses without fibrosis describe acute inflammation, not chronic. Encapsulated caseous nodules limited to the glans would suggest tuberculosis or another granulomatous process, not typical chronic epididymo-orchitis. Foam cells containing Donovan bodies are seen in granuloma inguinale (donovanosis), a different condition. Chronic epididymo-orchitis results from repeated or persistent infection and can lead to infertility and testicular atrophy. The histological picture is one of end-stage fibrosis and tubular loss.`
+        },
+        {
+            q: `Granulomatous (autoimmune) orchitis features:`,
+            options: [
+                `Caseating granulomas with acid-fast bacilli`,
+                `Non-caseating granulomas partly due to products of disintegrated sperm`,
+                `Absent lymphocytic infiltrate`,
+                `Purely cystic degeneration`
+            ],
+            correct: `B`,
+            explanation: `Granulomatous (autoimmune) orchitis is characterized by non-caseating granulomas, partly due to an immune reaction to products of disintegrated sperm. It presents as solid nodular enlargement of the testis that can mimic a tumour. The granulomas are composed of epithelioid histiocytes, multinucleated giant cells, and lymphocytes, without caseation. Caseating granulomas with acid-fast bacilli would indicate tuberculous orchitis. An absent lymphocytic infiltrate is incorrect—lymphocytes are typically present. Purely cystic degeneration is not the characteristic feature. Granulomatous orchitis is thought to result from extravasation of sperm antigens into the interstitium, triggering an autoimmune granulomatous response. It is a benign condition but clinically important because it can mimic malignancy.`
+        },
+        {
+            q: `Tuberculous epididymo-orchitis usually begins in the:`,
+            options: [
+                `Glans penis`,
+                `Leydig cells`,
+                `Epididymis and spreads to the testis`,
+                `Pampiniform plexus`
+            ],
+            correct: `C`,
+            explanation: `Tuberculous epididymo-orchitis usually begins in the epididymis and spreads to the testis. Mycobacterium tuberculosis reaches the epididymis via hematogenous dissemination or retrograde spread from the urinary tract. The epididymis is the first site of infection, and from there the infection spreads contiguously to the testis. Histologically, caseating granulomas with Langhans giant cells and acid-fast bacilli are seen. The glans penis is not the typical starting point (that would be penile tuberculosis, which is rare). Leydig cells are not the primary site. The pampiniform plexus is a venous network, not a site of tuberculous infection. Tuberculous epididymo-orchitis is an important cause of chronic scrotal swelling and must be distinguished from tumour and bacterial epididymo-orchitis.`
+        },
+        {
+            q: `Viral orchitis due to mumps is typically:`,
+            options: [
+                `Bilateral and painless`,
+                `Unilateral with tender enlargement and a lymphocytic/plasma cell infiltrate`,
+                `Associated with purulent urethral discharge`,
+                `Restricted to the tunica albuginea`
+            ],
+            correct: `B`,
+            explanation: `Viral orchitis due to mumps is typically unilateral with tender enlargement of the testis and a lymphocytic/plasma cell infiltrate. Mumps orchitis occurs after puberty and presents with acute testicular pain, swelling, and fever. Histologically, there is interstitial edema, lymphocytic and plasma cell infiltration, and tubular degeneration. Bilateral involvement can occur (in about 10–30% of cases) and may lead to infertility, but the typical presentation is unilateral. It is not painless (it is tender). Purulent urethral discharge suggests bacterial urethritis, not mumps. The infection is not restricted to the tunica albuginea—it involves the testicular parenchyma. Mumps orchitis is a classic testicular cause of male infertility, and prevention is via mumps vaccination.`
+        },
+        {
+            q: `Which anatomical abnormality predisposes to testicular torsion?`,
+            options: [
+                `Bell-Clapper deformity`,
+                `Patent urachus`,
+                `Horseshoe kidney`,
+                `Chordee`
+            ],
+            correct: `A`,
+            explanation: `The Bell-Clapper deformity is an anatomical abnormality in which the tunica vaginalis invests the testis, epididymis, and distal spermatic cord too high, allowing the testis to rotate freely within the tunica vaginalis (like a bell clapper in a bell). This predisposes to testicular torsion (twisting of the spermatic cord), which is a urological emergency. Patent urachus is a congenital connection between the bladder and umbilicus, unrelated to testicular torsion. Horseshoe kidney is a renal fusion anomaly, not related to torsion. Chordee is ventral bending of the penis in hypospadias, not related to testicular torsion. The Bell-Clapper deformity is the classic anatomical predisposing factor for intravaginal testicular torsion, which is most common in adolescents.`
+        },
+        {
+            q: `Testicular torsion progresses to:`,
+            options: [
+                `Liquefactive necrosis of the epididymis`,
+                `Haemorrhagic testicular infarction with coagulative necrosis`,
+                `Amyloidosis of the rete testis`,
+                `Fibroadenomatous hyperplasia`
+            ],
+            correct: `B`,
+            explanation: `Testicular torsion progresses to haemorrhagic testicular infarction with coagulative necrosis. The twisting of the spermatic cord first obstructs venous outflow, causing congestion and hemorrhage, and then arterial inflow, leading to ischemia and infarction. The testis becomes swollen, dark, and hemorrhagic. Histologically, coagulative necrosis is seen (the architecture is preserved but cells are dead). Liquefactive necrosis of the epididymis is not the primary pathology. Amyloidosis of the rete testis is unrelated. Fibroadenomatous hyperplasia is a benign breast lesion, not a testicular condition. Testicular torsion is a surgical emergency—detorsion within 6 hours is critical to salvage the testis. The haemorrhagic infarction is the end-stage result of prolonged ischemia.`
+        },
+        {
+            q: `A hydrocele is defined as pathological accumulation of:`,
+            options: [
+                `Clotted blood in the pampiniform plexus`,
+                `Serous fluid in the cavity bounded by the tunica vaginalis`,
+                `Pus within the seminiferous tubules`,
+                `Urinous fluid in the corpus cavernosum`
+            ],
+            correct: `B`,
+            explanation: `A hydrocele is the pathological accumulation of serous fluid in the cavity bounded by the tunica vaginalis (the serous covering of the testis). It presents as a painless scrotal swelling that transilluminates. Causes include trauma, cardiac/renal edema, gonorrhea, syphilis, tuberculosis, and idiopathic. Clotted blood in the pampiniform plexus would be a varicocele with thrombosis, not a hydrocele. Pus within the seminiferous tubules would be orchitis/abscess, not a hydrocele. Urinous fluid in the corpus cavernosum is not a recognized condition. A hydrocele is a common cause of scrotal enlargement and must be distinguished from other scrotal masses (e.g., hernia, tumour, epididymal cyst). Transillumination is a key clinical test for hydrocele.`
+        },
+        {
+            q: `A haematocele may result from:`,
+            options: [
+                `Needle injury to a vein or direct trauma`,
+                `Excess inhibin secretion`,
+                `Transitional cell metaplasia`,
+                `Lymphatic obstruction of the glans`
+            ],
+            correct: `A`,
+            explanation: `A haematocele is the accumulation of blood in the cavity of the tunica vaginalis. It may result from needle injury to a vein (e.g., during hydrocele aspiration or scrotal surgery) or direct trauma to the scrotum. Other causes include haemorrhagic disorders and rupture of a varicocele. Excess inhibin secretion is related to Sertoli cell tumours, not haematocele. Transitional cell metaplasia is a histological change, not a cause of haematocele. Lymphatic obstruction of the glans would cause penile lymphedema, not a haematocele. A haematocele presents as a scrotal swelling that does not transilluminate (unlike a hydrocele). It is important to distinguish haematocele from hydrocele, tumour, and hernia.`
+        },
+        {
+            q: `Varicocele involves dilatation, elongation, and tortuosity of the:`,
+            options: [
+                `Dorsal penile artery`,
+                `Veins of the pampiniform plexus`,
+                `Efferent ductules`,
+                `Bulbospongiosus muscle`
+            ],
+            correct: `B`,
+            explanation: `A varicocele is the dilatation, elongation, and tortuosity of the veins of the pampiniform plexus, which drains the testis. It presents as a "bag of worms" sensation in the scrotum, typically on the left side (because the left testicular vein drains into the left renal vein at a right angle, which is less favorable for drainage). The dorsal penile artery is an arterial structure, not involved in varicocele. The efferent ductules connect the rete testis to the epididymis, not involved. The bulbospongiosus muscle is a muscle of the perineum, not involved. Varicoceles are a common cause of male infertility due to impaired venous drainage and elevated scrotal temperature. They are more common on the left side and in young, unmarried men (primary varicocele).`
+        },
+        {
+            q: `Secondary varicocele is commoner in middle-aged people due to:`,
+            options: [
+                `Congenital absence of the scrotal septum`,
+                `Pressure on the spermatic vein by an enlarged liver, spleen, or kidney`,
+                `Viral parotitis`,
+                `Phimosis`
+            ],
+            correct: `B`,
+            explanation: `Secondary varicocele is commoner in middle-aged people due to extrinsic pressure on the spermatic vein by an enlarged liver, spleen, or kidney (e.g., portal hypertension, renal cell carcinoma with renal vein thrombosis, retroperitoneal masses). This pressure impairs venous drainage and causes dilatation of the pampiniform plexus. Primary (idiopathic) varicocele is more common in young, unmarried men and is due to congenital venous valve incompetence or backflow. Congenital absence of the scrotal septum is not a recognized cause. Viral parotitis (mumps) causes orchitis, not varicocele. Phimosis is a foreskin condition, unrelated. The distinction between primary and secondary varicocele is clinically important: a new-onset varicocele in an older man warrants investigation for a retroperitoneal mass.`
+        },
+        {
+            q: `Which category accounts for the vast majority of testicular tumours in the histogenesis diagram?`,
+            options: [
+                `Sex cord-stromal tumours (5%)`,
+                `Germ cell tumours (95%)`,
+                `Malignant lymphoma (5%)`,
+                `Combined tumours`
+            ],
+            correct: `B`,
+            explanation: `Germ cell tumours account for the vast majority (approximately 95%) of testicular tumours. They arise from the germ cells of the seminiferous tubules and are divided into seminomas and non-seminomatous germ cell tumours (NSGCT). Sex cord-stromal tumours (Leydig and Sertoli cell tumours) account for about 5%. Malignant lymphoma of the testis is rare and more common in older men. Combined tumours are rare. The histogenesis diagram typically shows germ cell tumours as the dominant category (95%), reflecting the fact that most testicular neoplasms are germ cell in origin. This is important for understanding the epidemiology, tumour marker patterns, and treatment approaches for testicular tumours.`
+        },
+        {
+            q: `Seminomas are regarded as:`,
+            options: [
+                `Totipotent stem cell tumours`,
+                `End-point neoplasms incapable of differentiation in any direction`,
+                `Benign stromal hamartomas`,
+                `Metastatic adenocarcinomas`
+            ],
+            correct: `B`,
+            explanation: `Seminomas are regarded as end-point neoplasms incapable of differentiation in any direction. They are composed of uniform, undifferentiated germ cells that resemble primitive spermatogonia and do not differentiate into other cell types (unlike embryonal carcinoma, which is totipotent and can differentiate into various lineages). This is why seminomas are homogeneous and lack the variegated appearance of NSGCT. They are not benign stromal hamartomas (they are malignant). They are not metastatic adenocarcinomas (they are primary germ cell tumours). The "end-point" concept means that seminoma cells have lost the capacity for further differentiation, which explains their uniform morphology and predictable clinical behaviour. Seminomas are highly radiosensitive and have a good prognosis.`
+        },
+        {
+            q: `Which feature characterizes classic seminoma?`,
+            options: [
+                `Absence of glycogen and PLAP`,
+                `Uniform cells in nests separated by fibrous bands with lymphocytes, containing PLAP`,
+                `Frequent combination with NSGCT`,
+                `Soft gelatinous cut surface in infants`
+            ],
+            correct: `B`,
+            explanation: `Classic seminoma is characterized by uniform cells arranged in nests or sheets, separated by fibrous bands containing lymphocytes. The cells contain glycogen (which can be demonstrated with PAS stain) and express placental alkaline phosphatase (PLAP). The cut surface is typically solid, lobulated, and yellowish-white. Absence of glycogen and PLAP is incorrect—classic seminoma is PLAP-positive and glycogen-rich. Frequent combination with NSGCT is not typical—seminomas are usually pure. Soft gelatinous cut surface in infants describes yolk sac tumour or spermatocytic seminoma, not classic seminoma. The fibrous bands with lymphocytes are a hallmark of classic seminoma and reflect the host immune response. Classic seminoma is the most common testicular tumour in men aged 30–40 years.`
+        },
+        {
+            q: `Spermatocytic seminoma typically presents in:`,
+            options: [
+                `Infants under 3 years`,
+                `An older age group with a soft gelatinous appearance`,
+                `Men with elevated AFP`,
+                `Patients with widespread bone metastases`
+            ],
+            correct: `B`,
+            explanation: `Spermatocytic seminoma typically presents in an older age group (men over 50 years) and has a soft, gelatinous cut surface. It is a distinct entity from classic seminoma: it is not associated with cryptorchidism, is not combined with NSGCT, and has an excellent prognosis (virtually no metastasis). Histologically, it shows pleomorphic cells with three cell types (small, intermediate, and giant cells) and lacks glycogen, lymphocytes, and PLAP. It is not seen in infants under 3 years (that would be yolk sac tumour). It does not typically have elevated AFP (AFP is elevated in yolk sac tumour). Widespread bone metastases are not typical—spermatocytic seminoma is usually benign in behaviour. Simple orchiectomy is curative in most cases.`
+        },
+        {
+            q: `Compared with NSGCT, SGCT typically has:`,
+            options: [
+                `Earlier haematogenous spread`,
+                `Radioresistance`,
+                `Better prognosis and radiosensitivity`,
+                `High AFP levels`
+            ],
+            correct: `C`,
+            explanation: `Compared with non-seminomatous germ cell tumours (NSGCT), seminomatous germ cell tumours (SGCT) typically have a better prognosis and are radiosensitive. Seminomas spread primarily via lymphatics to retroperitoneal lymph nodes and are highly sensitive to radiotherapy and chemotherapy (cisplatin-based). NSGCTs tend to spread earlier via the hematogenous route (especially choriocarcinoma) and are relatively radioresistant (requiring chemotherapy and surgery). SGCTs do not typically have high AFP levels (AFP is elevated in yolk sac tumour, a type of NSGCT). The better prognosis and radiosensitivity of SGCT are key reasons for the different management strategies: seminomas are often treated with orchiectomy followed by radiotherapy or chemotherapy, while NSGCTs often require retroperitoneal lymph node dissection and chemotherapy.`
+        },
+        {
+            q: `Embryonal carcinoma is most effectively treated with:`,
+            options: [
+                `Observation alone`,
+                `Chemotherapy`,
+                `Topical antibiotics`,
+                `Hormone deprivation only`
+            ],
+            correct: `B`,
+            explanation: `Embryonal carcinoma is most effectively treated with chemotherapy (cisplatin-based regimens such as BEP: bleomycin, etoposide, cisplatin). It is an aggressive NSGCT with a high propensity for early metastasis (both lymphatic and hematogenous). Observation alone is inadequate for embryonal carcinoma (unlike some low-stage seminomas). Topical antibiotics are irrelevant (this is a malignant tumour, not an infection). Hormone deprivation is not effective for germ cell tumours. Embryonal carcinoma is composed of primitive, totipotent cells with variegated cut surface, hemorrhage, and necrosis. It often has elevated AFP and/or hCG. Chemotherapy is the mainstay of treatment for metastatic or high-risk embryonal carcinoma, often combined with surgery (orchiectomy and retroperitoneal lymph node dissection).`
+        },
+        {
+            q: `Which testicular tumour is the most common in infants around 3 years of age and shows elevated AFP in 100% of cases?`,
+            options: [
+                `Choriocarcinoma`,
+                `Yolk sac tumour`,
+                `Spermatocytic seminoma`,
+                `Leydig cell tumour`
+            ],
+            correct: `B`,
+            explanation: `Yolk sac tumour (endodermal sinus tumour) is the most common testicular tumour in infants and young children (around 3 years of age) and shows elevated AFP in 100% of cases. It is a NSGCT that recapitulates the yolk sac endoderm. Grossly, it is non-encapsulated, yellow-white, and mucinous. Histologically, it shows reticular, microcystic, or papillary patterns with Schiller-Duval bodies (glomeruloid structures). AFP is a reliable marker for diagnosis and monitoring. Choriocarcinoma is rare in infants and has elevated hCG. Spermatocytic seminoma occurs in older men. Leydig cell tumour is a sex cord-stromal tumour that may produce androgens or estrogens. Yolk sac tumour has an excellent prognosis with appropriate treatment (orchiectomy and chemotherapy).`
+        },
+        {
+            q: `Pure choriocarcinoma is characterized by:`,
+            options: [
+                `Massive testicular enlargement with abundant glycogen`,
+                `Small palpable nodules (<5 cm) with syncytiotrophoblastic and cytotrophoblastic cells`,
+                `Cartilaginous and cystic mature tissues`,
+                `Absent hCG`
+            ],
+            correct: `B`,
+            explanation: `Pure choriocarcinoma is characterized by small palpable nodules (often <5 cm) with syncytiotrophoblastic and cytotrophoblastic cells. It is a highly aggressive NSGCT that mimics placental tissue. The tumour is often hemorrhagic and necrotic. It produces high levels of hCG (human chorionic gonadotropin), which can cause gynecomastia. Massive testicular enlargement with abundant glycogen describes seminoma, not choriocarcinoma. Cartilaginous and cystic mature tissues describe teratoma. Absent hCG is incorrect—choriocarcinoma has markedly elevated hCG. Pure choriocarcinoma is rare; it more commonly occurs as a component of mixed germ cell tumours. It has a poor prognosis due to early hematogenous spread (especially to the lungs and brain).`
+        },
+        {
+            q: `Which combination is NOT listed as one of the most common mixed germ cell tumour combinations?`,
+            options: [
+                `Teratoma, embryonal carcinoma, yolk sac tumour, and syncytiotrophoblast`,
+                `Embryonal carcinoma and teratoma (teratocarcinoma)`,
+                `Seminoma and embryonal carcinoma`,
+                `Spermatocytic seminoma and choriocarcinoma`
+            ],
+            correct: `D`,
+            explanation: `The most common mixed germ cell tumour combinations include: teratoma + embryonal carcinoma + yolk sac tumour + syncytiotrophoblast; embryonal carcinoma + teratoma (teratocarcinoma); and seminoma + embryonal carcinoma. Spermatocytic seminoma and choriocarcinoma is NOT a listed common combination—spermatocytic seminoma is a distinct entity that rarely, if ever, combines with other germ cell tumour components, and choriocarcinoma is a rare component. Mixed germ cell tumours have altered (often worse) clinical behaviour because the most aggressive component determines the prognosis, and metastases may differ from the primary tumour. Recognizing the components is important for tumour marker interpretation and treatment planning.`
+        },
+        {
+            q: `Initial treatment of all testicular germ cell tumours is:`,
+            options: [
+                `Radiotherapy`,
+                `Orchiectomy`,
+                `Systemic chemotherapy`,
+                `Partial penectomy`
+            ],
+            correct: `B`,
+            explanation: `The initial treatment of all testicular germ cell tumours is orchiectomy (radical inguinal orchidectomy). This provides definitive histological diagnosis and local control. Radiotherapy, systemic chemotherapy, and partial penectomy are not initial treatments for testicular germ cell tumours. Radiotherapy is used for seminomas after orchiectomy (for staging and treatment of retroperitoneal disease). Systemic chemotherapy is used for advanced or high-risk disease (especially NSGCT). Partial penectomy is a treatment for penile carcinoma, not testicular tumours. The inguinal approach is used for orchiectomy (not transscrotal) to avoid seeding the scrotal skin and to allow proper lymphatic staging. After orchiectomy, further treatment (surveillance, radiotherapy, chemotherapy, or retroperitoneal lymph node dissection) depends on the tumour type and stage.`
+        },
+        {
+            q: `Which tumour marker is described as elevated nonspecifically and used to assess tumour burden?`,
+            options: [
+                `PLAP`,
+                `LDH`,
+                `Inhibin`,
+                `PSA`
+            ],
+            correct: `B`,
+            explanation: `Lactate dehydrogenase (LDH) is elevated nonspecifically in many testicular germ cell tumours and is used to assess tumour burden. It correlates with the extent of disease and is included in staging systems (e.g., IGCCCG classification). PLAP (placental alkaline phosphatase) is relatively specific for classic seminoma. Inhibin is a marker for sex cord-stromal tumours (Sertoli cell tumours). PSA (prostate-specific antigen) is a marker for prostate cancer, not testicular tumours. LDH is not specific for any particular germ cell tumour type but reflects overall tumour load and cellular turnover. It is useful for monitoring response to treatment and detecting recurrence. Other markers include AFP (yolk sac tumour) and hCG (choriocarcinoma).`
+        },
+        {
+            q: `Leydig cell tumours typically have a:`,
+            options: [
+                `Chalky-white calcified cut surface`,
+                `Golden brown, homogeneous, slightly greasy cut surface`,
+                `Diffuse caseous core`,
+                `Papillary exophytic stalk`
+            ],
+            correct: `B`,
+            explanation: `Leydig cell tumours typically have a golden brown, homogeneous, slightly greasy cut surface. This appearance reflects the lipid-rich cytoplasm of Leydig cells (which produce testosterone and other androgens). The tumours are usually small (<5 cm), well-circumscribed, and yellow-brown. Chalky-white calcified cut surface is not typical (that might suggest a different lesion). Diffuse caseous core suggests tuberculosis. Papillary exophytic stalk suggests a different tumour (e.g., papillary adenocarcinoma). Leydig cell tumours are sex cord-stromal tumours that may present with endocrine manifestations (precocious puberty in boys, gynecomastia in men) due to androgen or estrogen production. Most are benign, but a small percentage are malignant.`
+        },
+        {
+            q: `Feminization in Sertoli cell tumours is attributed to estrogen content or secretion of:`,
+            options: [
+                `AFP`,
+                `Inhibin`,
+                `PSA`,
+                `Creatinine`
+            ],
+            correct: `B`,
+            explanation: `Feminization in Sertoli cell tumours is attributed to estrogen content or secretion of inhibin. Sertoli cell tumours are sex cord-stromal tumours that can produce estrogens, leading to feminization (gynecomastia, loss of libido, etc.). Inhibin is a hormone normally produced by Sertoli cells that suppresses FSH secretion; elevated inhibin is a marker for Sertoli cell tumours. AFP is a marker for yolk sac tumour. PSA is a marker for prostate cancer. Creatinine is a renal function marker. Sertoli cell tumours are firm or hard on gross examination due to abundant stroma, and they may contain trabeculae or tubules. Feminization is a classic clinical clue to a Sertoli cell tumour in a male patient.`
+        },
+        {
+            q: `Why are Sertoli cell tumours firm or hard on gross examination?`,
+            options: [
+                `Extensive calcification`,
+                `Abundance of stroma`,
+                `Intracellular mucin pools`,
+                `Thickened tunica vaginalis`
+            ],
+            correct: `B`,
+            explanation: `Sertoli cell tumours are firm or hard on gross examination because of the abundance of stroma. These tumours are composed of Sertoli cells arranged in tubules or trabeculae, surrounded by a dense fibrous stroma. The stromal component gives the tumour its firm consistency. Extensive calcification is not the primary reason (though some calcification may occur). Intracellular mucin pools are not characteristic. Thickened tunica vaginalis is not the reason for the firmness of the tumour itself. Sertoli cell tumours are sex cord-stromal tumours that may produce inhibin and/or estrogens, leading to feminization. They are usually benign but can be malignant in a small percentage of cases. The firm, hard consistency contrasts with the soft, greasy appearance of Leydig cell tumours.`
+        },
+        {
+            q: `Acute prostatitis most commonly occurs via:`,
+            options: [
+                `Ascent of bacteria from the urethra`,
+                `Direct extension from the rectum`,
+                `Lymphatic spread from the testes`,
+                `Calcification of ejaculatory ducts`
+            ],
+            correct: `A`,
+            explanation: `Acute prostatitis most commonly occurs via the ascent of bacteria from the urethra (retrograde infection). The same organisms that cause urinary tract infections (e.g., E. coli, Klebsiella, Proteus, Pseudomonas) can ascend through the urethra and prostatic ducts to infect the prostate. Direct extension from the rectum is rare (the rectum is separated by Denonvilliers' fascia). Lymphatic spread from the testes is not a common route. Calcification of ejaculatory ducts is not a cause of acute prostatitis. Acute prostatitis presents with fever, chills, dysuria, perineal pain, and a swollen, tender prostate on examination. It is a common urological infection in men.`
+        },
+        {
+            q: `Chronic abacterial prostatitis is distinguished by:`,
+            options: [
+                `Positive prostatic secretion cultures`,
+                `No history of recurrent UTI and negative urine/prostatic secretion cultures`,
+                `Caseating necrosis`,
+                `High serum AFP`
+            ],
+            correct: `B`,
+            explanation: `Chronic abacterial prostatitis (also called chronic pelvic pain syndrome) is distinguished by no history of recurrent urinary tract infection and negative urine and prostatic secretion cultures. It presents with chronic pelvic pain, dysuria, and voiding symptoms, but no bacteria are isolated. Positive prostatic secretion cultures would indicate chronic bacterial prostatitis. Caseating necrosis suggests tuberculosis, not abacterial prostatitis. High serum AFP is a marker for yolk sac tumour, not prostatitis. Chronic abacterial prostatitis is a diagnosis of exclusion and is often managed symptomatically. It is the most common form of chronic prostatitis and can significantly affect quality of life.`
+        },
+        {
+            q: `Benign prostatic hyperplasia primarily involves hyperplasia of cells in the:`,
+            options: [
+                `Peripheral zone`,
+                `Transitional zone`,
+                `Anterior fibromuscular stroma`,
+                `Ejaculatory duct epithelium`
+            ],
+            correct: `B`,
+            explanation: `Benign prostatic hyperplasia (BPH) primarily involves hyperplasia of cells in the transitional zone (and periurethral glands) of the prostate. The transitional zone surrounds the prostatic urethra, so hyperplasia in this area causes urethral compression and obstructive symptoms (urinary hesitancy, frequency, nocturia, weak stream). The peripheral zone is the primary site of prostatic carcinoma (about 70–80% of cases). The anterior fibromuscular stroma is not the main site of BPH. The ejaculatory duct epithelium is not the primary site. BPH is a common condition in aging men and is driven by dihydrotestosterone (DHT) and estrogen sensitization of prostatic tissue. The location of BPH (transitional zone) explains why it causes urinary obstruction early, while peripheral zone carcinoma may be asymptomatic until advanced.`
+        },
+        {
+            q: `In the hormonal hypothesis for BEP, oestrogen acts to:`,
+            options: [
+                `Suppress all androgen receptors`,
+                `Sensitise prostatic tissue to dihydrotestosterone`,
+                `Destroy periurethral glands`,
+                `Convert testosterone into inhibin`
+            ],
+            correct: `B`,
+            explanation: `In the hormonal hypothesis for benign prostatic hyperplasia (BEP/BPH), estrogen acts to sensitise prostatic tissue to dihydrotestosterone (DHT). With aging, estrogen levels increase relative to testosterone, and estrogen upregulates androgen receptors in the prostate, making the tissue more responsive to DHT. DHT is the primary androgen driving prostatic growth. Estrogen does not suppress all androgen receptors (it sensitises them), does not destroy periurethral glands, and does not convert testosterone into inhibin. This hormonal interplay explains why BPH is common in older men and why 5α-reductase inhibitors (which block DHT production) are effective treatment. The estrogen-DHT interaction is a key concept in BPH pathogenesis.`
+        },
+        {
+            q: `Secondary effects of urethral obstruction in BPH include all of the following EXCEPT:`,
+            options: [
+                `Bladder hypertrophy`,
+                `Hydroureter`,
+                `Hydronephrosis`,
+                `Seminiferous tubule hyalinization`
+            ],
+            correct: `D`,
+            explanation: `Secondary effects of urethral obstruction in BPH include bladder hypertrophy (detrusor muscle thickening), hydroureter (dilatation of the ureters due to back-pressure), and hydronephrosis (dilatation of the renal pelvis and calyces). Seminiferous tubule hyalinization is NOT a secondary effect of urethral obstruction—it is a testicular change associated with cryptorchidism, aging, or other testicular pathology. The obstructive effects of BPH are on the urinary tract (bladder, ureters, kidneys), not the testes. Chronic obstruction can lead to bladder decompensation, urinary retention, and renal failure if untreated. The question tests the understanding of the downstream consequences of bladder outlet obstruction.`
+        },
+        {
+            q: `Prostatic carcinoma found unexpectedly as a small focus during autopsy is termed:`,
+            options: [
+                `Incidental carcinoma`,
+                `Latent carcinoma`,
+                `Occult carcinoma`,
+                `Clinical carcinoma`
+            ],
+            correct: `B`,
+            explanation: `Prostatic carcinoma found unexpectedly as a small focus during autopsy is termed latent carcinoma. Latent carcinoma is asymptomatic during life and is discovered only at autopsy. Incidental carcinoma is found unexpectedly during surgery for BPH (e.g., transurethral resection of the prostate) in about 15–20% of cases. Occult carcinoma presents with metastases (e.g., bone) without primary urinary symptoms. Clinical carcinoma is diagnosed during life by digital rectal examination, biopsy, or elevated PSA. The distinction between latent, incidental, occult, and clinical carcinoma is important for understanding the epidemiology and natural history of prostate cancer. Latent carcinomas are common in older men and often never become clinically significant.`
+        },
+        {
+            q: `About 15–20% of prostatectomies performed for BEP reveal:`,
+            options: [
+                `Latent carcinoma`,
+                `Incidental carcinoma`,
+                `Occult carcinoma`,
+                `Bowenoid papulosis`
+            ],
+            correct: `B`,
+            explanation: `About 15–20% of prostatectomies performed for benign prostatic hyperplasia (BEP/BPH) reveal incidental carcinoma. Incidental carcinoma is prostate cancer found unexpectedly during surgery for BPH (e.g., transurethral resection of the prostate or open prostatectomy). The tumour is often small and low-grade, but its discovery requires further evaluation and management. Latent carcinoma is found at autopsy, not during surgery. Occult carcinoma presents with metastases without urinary symptoms. Bowenoid papulosis is a penile lesion, not a prostate condition. The 15–20% incidence of incidental carcinoma in BPH surgery highlights the importance of histological examination of all prostatectomy specimens.`
+        },
+        {
+            q: `In 95% of cases, prostatic carcinoma is located in the:`,
+            options: [
+                `Transitional zone`,
+                `Central zone`,
+                `Peripheral zone (especially posterior lobe)`,
+                `Median commissure`
+            ],
+            correct: `C`,
+            explanation: `In 95% of cases, prostatic carcinoma is located in the peripheral zone, especially the posterior lobe. This is why digital rectal examination (DRE) can palpate posterior prostatic tumours. The peripheral zone is the largest zone of the prostate and is the site of origin for most prostate cancers. The transitional zone is the site of BPH (and only about 5% of carcinomas). The central zone is a smaller zone around the ejaculatory ducts and is rarely the site of carcinoma. The median commissure is not a recognized zone. The peripheral location of most prostate cancers explains why they may be asymptomatic until advanced (they do not compress the urethra early, unlike BPH) and why DRE is a useful screening tool.`
+        },
+        {
+            q: `The PSA reference value listed for prostate cancer diagnosis and management is:`,
+            options: [
+                `1 ng/mL`,
+                `4 ng/mL`,
+                `10 ng/mL`,
+                `25 ng/mL`
+            ],
+            correct: `B`,
+            explanation: `The PSA reference value listed for prostate cancer diagnosis and management is 4 ng/mL. PSA (prostate-specific antigen) is a serine protease produced by prostatic epithelial cells. A serum PSA level above 4 ng/mL is traditionally considered abnormal and warrants further evaluation (e.g., repeat PSA, free/total PSA ratio, biopsy). However, PSA is not cancer-specific—it can be elevated in BPH, prostatitis, and after instrumentation. The 4 ng/mL threshold is a widely used reference value, though age-specific ranges and other factors (e.g., PSA velocity, PSA density) are also used. PSA is used for screening, diagnosis, staging, and monitoring response to treatment. Levels above 10 ng/mL are more strongly associated with cancer, but the classic reference value is 4 ng/mL.`
+        }
+    ];
+
+    /* =====================================================================
+       FULL RESERVOIR — SECTION B (30 SAQs)
+       ===================================================================== */
+    const sectionBPool = [
+        {
+            question: `Describe the three masses of erectile tissue in the penis and the appearance of the urethral lumen on cross-section.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The penis contains three masses of erectile tissue:</p>
+            <ul>
+                <li><strong>Two corpora cavernosa</strong> — dorsally placed, forming the main erectile bodies. They are surrounded by a thick tunica albuginea and are attached proximally to the pubic arch as the crura.</li>
+                <li><strong>One corpus spongiosum</strong> — ventrally placed, containing the urethra. It expands distally to form the glans penis and proximally to form the bulb of the penis.</li>
+            </ul>
+            <p>On cross-section, the urethral lumen appears as an irregular cleft in the middle of the corpus spongiosum. The corpora cavernosa lie dorsal to the corpus spongiosum and are separated by the pectiniform septum. This arrangement is important for understanding the mechanics of erection and the path of the urethra.`
+        },
+        {
+            question: `Outline the epithelial lining variations along the male urethra.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The epithelial lining of the male urethra varies along its length:</p>
+            <ul>
+                <li><strong>Prostatic urethra:</strong> Transitional epithelium (urothelium), continuous with the bladder.</li>
+                <li><strong>Membranous urethra:</strong> Stratified or pseudostratified columnar epithelium.</li>
+                <li><strong>Spongy (penile) urethra:</strong> Mostly pseudostratified or stratified columnar epithelium.</li>
+                <li><strong>Distal urethra (near the external orifice):</strong> Stratified squamous epithelium.</li>
+            </ul>
+            <p>This variation reflects the different functions and environments along the urethra—from the urine-exposed prostatic urethra to the friction-prone distal urethra. The transitional epithelium is distensible and impermeable to urine, while the stratified squamous epithelium provides protection against mechanical trauma.`
+        },
+        {
+            question: `Contrast the two main cell types lining the adult seminiferous tubules and identify the role of Leydig cells.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The two main cell types lining the adult seminiferous tubules are:</p>
+            <ul>
+                <li><strong>Spermatogonia (germ cells):</strong> These are the stem cells that undergo spermatogenesis to form mature sperm. They progress through spermatogonia → primary spermatocytes → secondary spermatocytes → spermatids → spermatozoa.</li>
+                <li><strong>Sertoli cells (sustentacular cells):</strong> These are somatic support cells that form the blood–testis barrier, provide nutritional support to germ cells, phagocytose residual bodies, secrete inhibin, and produce androgen binding protein (ABP) to concentrate testosterone in the tubule lumen.</li>
+            </ul>
+            <p><strong>Leydig cells</strong> are located in the fibrovascular stroma between the seminiferous tubules. They are the main source of testosterone and other androgens in the male. They respond to LH from the anterior pituitary and are essential for spermatogenesis and male secondary sexual characteristics.`
+        },
+        {
+            question: `Classify hypospadias by anatomical location and state two urinary complications caused by the abnormal opening.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Hypospadias is classified by the anatomical location of the urethral opening:</p>
+            <ul>
+                <li><strong>Glanular:</strong> Opening on the glans (mildest).</li>
+                <li><strong>Coronal:</strong> Opening at the corona.</li>
+                <li><strong>Penile shaft:</strong> Opening along the shaft.</li>
+                <li><strong>Penoscrotal:</strong> Opening at the junction of the penis and scrotum.</li>
+                <li><strong>Perineal:</strong> Opening in the perineum (most severe).</li>
+            </ul>
+            <p><strong>Urinary complications:</strong></p>
+            <ul>
+                <li><strong>Urinary tract obstruction:</strong> The constricted opening can cause difficulty urinating and a weak or spraying stream.</li>
+                <li><strong>Ascending urinary tract infections (UTIs):</strong> The abnormal opening and associated urinary stasis predispose to ascending infections.</li>
+            </ul>
+            <p>Other complications include chordee (ventral bending), hooded prepuce, and difficulty directing the urinary stream.`
+        },
+        {
+            question: `List the main clinical presentations of hypospadias and explain why chordee affects sexual function.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Clinical presentations of hypospadias:</strong></p>
+            <ul>
+                <li>Stream spraying or difficulty directing the urinary stream.</li>
+                <li>Chordee (ventral bending of the penis).</li>
+                <li>Sitting urination (especially in penoscrotal/perineal types).</li>
+                <li>Hooded prepuce (the foreskin is deficient ventrally).</li>
+                <li>Concomitant anomalies (e.g., cryptorchidism, inguinal hernia).</li>
+                <li>Feminization (in severe perineal hypospadias with ambiguous genitalia).</li>
+            </ul>
+            <p><strong>Why chordee affects sexual function:</strong> Chordee is the ventral bending and bowing of the penile shaft caused by fibrous tissue on the ventral aspect. A straight erection is required for satisfactory intercourse; chordee causes painful or difficult penetration and may impair fertility because semen is not directed into the vagina. Surgical correction of chordee is therefore an important part of hypospadias repair.`
+        },
+        {
+            question: `Compare hypospadias and epispadias in terms of urethral opening site and associated complications.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Hypospadias:</strong></p>
+            <ul>
+                <li><strong>Urethral opening:</strong> Ventral surface of the penis (anywhere from glans to perineum).</li>
+                <li><strong>Associated complications:</strong> Chordee, hooded prepuce, urinary obstruction, ascending UTIs, difficulty directing the stream, sitting urination, and potential infertility due to impaired semen delivery.</li>
+            </ul>
+            <p><strong>Epispadias:</strong></p>
+            <ul>
+                <li><strong>Urethral opening:</strong> Dorsal surface of the penis.</li>
+                <li><strong>Associated complications:</strong> May be associated with cryptorchidism, urinary malformations (e.g., bladder exstrophy), and impaired ejaculation causing infertility. The dorsal opening can also cause urinary incontinence and difficulty with sexual function.</li>
+            </ul>
+            <p><strong>Key difference:</strong> Hypospadias opens ventrally; epispadias opens dorsally. Epispadias is more often associated with bladder exstrophy and cryptorchidism, while hypospadias is more common and often associated with chordee. Both can impair urinary and sexual function.`
+        },
+        {
+            question: `Define phimosis and list its congenital and acquired causes.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Definition:</strong> Phimosis is contraction of the foreskin (prepuce) such that it cannot be retracted over the glans penis.</p>
+            <p><strong>Congenital causes:</strong></p>
+            <ul>
+                <li>Physiological phimosis in infants (the foreskin is naturally adherent to the glans and gradually separates).</li>
+                <li>Congenital narrowing of the preputial opening.</li>
+            </ul>
+            <p><strong>Acquired causes:</strong></p>
+            <ul>
+                <li>Chronic infection or poor hygiene leading to scarring (balanoposthitis).</li>
+                <li>Forced retraction of the foreskin causing tears and scarring.</li>
+                <li>Lichen sclerosus (balanitis xerotica obliterans).</li>
+                <li>Diabetes mellitus (increased risk of infection and scarring).</li>
+            </ul>
+            <p>Phimosis is mostly seen in uncircumcised males. It can cause urinary obstruction, balanoposthitis, and an increased risk of penile carcinoma if chronic. Circumcision is the definitive treatment when indicated.`
+        },
+        {
+            question: `Explain the pathogenesis of paraphimosis from the initial retraction to glans enlargement.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Pathogenesis of paraphimosis:</strong></p>
+            <ol>
+                <li><strong>Initial retraction:</strong> The foreskin is retracted behind the corona of the glans (e.g., during cleaning, catheterization, or sexual activity) and is not returned to its normal position.</li>
+                <li><strong>Entrapment:</strong> The retracted foreskin forms a tight ring behind the corona/glans.</li>
+                <li><strong>Venous and lymphatic obstruction:</strong> The tight ring impairs venous and lymphatic drainage from the glans.</li>
+                <li><strong>Edema and enlargement:</strong> Venous congestion causes edema and progressive enlargement of the glans.</li>
+                <li><strong>Vicious cycle:</strong> The enlarging glans worsens the entrapment, leading to further congestion and edema.</li>
+                <li><strong>Ischemia and necrosis:</strong> If untreated, arterial flow may eventually be compromised, leading to ischemia and necrosis of the glans.</li>
+            </ol>
+            <p>Paraphimosis is a urological emergency requiring immediate manual reduction or surgical intervention (dorsal slit).`
+        },
+        {
+            question: `Differentiate gonococcal urethritis, non-gonococcal urethritis, and balanoposthitis.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Gonococcal urethritis:</strong></p>
+            <ul>
+                <li><strong>Cause:</strong> Neisseria gonorrhoeae.</li>
+                <li><strong>Presentation:</strong> Purulent urethral discharge, dysuria.</li>
+                <li><strong>Complications:</strong> Stricture/scarring of the urethra, epididymitis, disseminated gonococcal infection.</li>
+            </ul>
+            <p><strong>Non-gonococcal urethritis (NGU):</strong></p>
+            <ul>
+                <li><strong>Cause:</strong> Chlamydia trachomatis (most common), Mycoplasma genitalium, Ureaplasma urealyticum.</li>
+                <li><strong>Presentation:</strong> Purulent or mucoid urethral discharge, dysuria.</li>
+                <li><strong>Complications:</strong> Reiter's syndrome (reactive arthritis), epididymitis, infertility.</li>
+            </ul>
+            <p><strong>Balanoposthitis:</strong></p>
+            <ul>
+                <li><strong>Definition:</strong> Non-specific inflammation of both the inner prepuce (posthitis) and adjacent glans (balanitis).</li>
+                <li><strong>Cause:</strong> Poor hygiene, smegma accumulation, bacterial or fungal infection (e.g., Candida), irritation.</li>
+                <li><strong>Presentation:</strong> Redness, swelling, pain, and discharge of the glans and prepuce.</li>
+                <li><strong>Complications:</strong> Phimosis, scarring, increased risk of penile carcinoma if chronic.</li>
+            </ul>`
+        },
+        {
+            question: `Compare Bowen disease and bowenoid papulosis with respect to appearance, HPV association, histology, and malignant potential.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Bowen disease:</strong></p>
+            <ul>
+                <li><strong>Appearance:</strong> Solitary gray-white opaque or shiny red/velvety plaque.</li>
+                <li><strong>HPV association:</strong> Associated with HPV type 16 in some cases.</li>
+                <li><strong>Histology:</strong> Marked dysplasia with loss of orderly maturation, full-thickness atypia, frequent mitoses.</li>
+                <li><strong>Malignant potential:</strong> Approximately 10% risk of transformation into invasive squamous cell carcinoma.</li>
+            </ul>
+            <p><strong>Bowenoid papulosis:</strong></p>
+            <ul>
+                <li><strong>Appearance:</strong> Multiple reddish-brown papules.</li>
+                <li><strong>HPV association:</strong> Linked to HPV type 16.</li>
+                <li><strong>Histology:</strong> Orderly maturation, koilocytosis, mild-to-moderate atypia (resembles Bowen disease but with preserved maturation).</li>
+                <li><strong>Malignant potential:</strong> Rarely, if ever, progresses to invasive carcinoma.</li>
+            </ul>
+            <p><strong>Key difference:</strong> Bowen disease is a higher-risk premalignant lesion with ~10% progression to SCC, while bowenoid papulosis has orderly maturation and essentially no invasive potential. Both are associated with HPV 16 but have different clinical behaviour.`
+        },
+        {
+            question: `Describe the gross and histologic features of invasive squamous cell carcinoma of the penis.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Gross features:</strong></p>
+            <ul>
+                <li>Most commonly starts on the glans or coronal sulcus.</li>
+                <li>May be papillary/flat or ulcerated.</li>
+                <li>Fungating or ulcerating mass with varying degrees of induration.</li>
+                <li>Rarely metastasizes (but can spread to inguinal lymph nodes).</li>
+            </ul>
+            <p><strong>Histologic features:</strong></p>
+            <ul>
+                <li>Squamous cell carcinoma with varying differentiation (well, moderately, or poorly differentiated).</li>
+                <li>Nests and cords of malignant squamous cells invading the stroma.</li>
+                <li>Keratin pearls may be seen in well-differentiated tumours.</li>
+                <li>Associated with chronic inflammation (phimosis, poor hygiene), HPV infection (types 16, 18), and lichen sclerosus.</li>
+            </ul>
+            <p>Invasive squamous cell carcinoma of the penis is relatively rare in circumcised males. Early diagnosis and treatment (partial or total penectomy, with or without lymph node dissection) are important for good outcomes.`
+        },
+        {
+            question: `Explain the morphological changes seen in adult cryptorchid testes.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Adult cryptorchid testes typically show the following morphological changes:</p>
+            <ul>
+                <li><strong>Gross:</strong> Small, brown testes (due to atrophy and chronic changes).</li>
+                <li><strong>Microscopic:</strong>
+                    <ul>
+                        <li>Atrophic seminiferous tubules with thickened basement membranes.</li>
+                        <li>Germ cell arrest or loss (reduced or absent spermatogenesis).</li>
+                        <li>Hyalinization of tubules.</li>
+                        <li>Increased fibrovascular stroma.</li>
+                        <li>Conspicuous Leydig cells (relative prominence due to tubular atrophy).</li>
+                    </ul>
+                </li>
+            </ul>
+            <p>These changes reflect the chronic effects of elevated temperature on the undescended testis, which impairs spermatogenesis and causes progressive tubular damage. The risk of malignancy (especially seminoma and embryonal carcinoma) is also increased in cryptorchid testes. Early orchidopexy (before 1–2 years of age) is recommended to preserve fertility potential and allow surveillance for malignancy.`
+        },
+        {
+            question: `Summarize the three etiological categories of cryptorchidism with examples.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Etiological categories of cryptorchidism:</strong></p>
+            <ul>
+                <li><strong>Mechanical causes:</strong> Short spermatic cord, narrow inguinal canal, peritoneal adhesions, or other anatomical barriers that prevent descent.</li>
+                <li><strong>Genetic causes:</strong> Trisomy 13 (Patau syndrome), scrotal/cremaster maldevelopment, chromosomal abnormalities (e.g., Klinefelter syndrome).</li>
+                <li><strong>Hormonal causes:</strong> Deficient androgens (e.g., hypogonadotropic hypogonadism), androgen insensitivity, or other endocrine abnormalities that fail to drive testicular descent.</li>
+            </ul>
+            <p>Cryptorchidism is a multifactorial condition, and the exact cause may not be identifiable in many cases. The testis may be arrested anywhere along its normal descent path from the retroperitoneum to the scrotum, with the inguinal canal being the most common site. Complications include infertility, inguinal hernia, and an increased risk of malignancy.`
+        },
+        {
+            question: `List the complications associated with cryptorchidism.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Complications of cryptorchidism:</strong></p>
+            <ul>
+                <li><strong>Asymptomatic on examination:</strong> The undescended testis may be found incidentally.</li>
+                <li><strong>Sterility/infertility:</strong> Due to increased intra-scrotal temperature impairing spermatogenesis.</li>
+                <li><strong>Inguinal hernia:</strong> Frequently associated due to patent processus vaginalis.</li>
+                <li><strong>Increased risk of malignancy:</strong> About 40 times higher risk of testicular cancer (especially seminoma and embryonal carcinoma).</li>
+                <li><strong>Testicular torsion:</strong> Increased risk due to abnormal mobility and anatomy.</li>
+                <li><strong>Psychological effects:</strong> Body image concerns, especially in adolescents.</li>
+            </ul>
+            <p>Early orchidopexy (before 1–2 years of age) is recommended to preserve fertility potential and allow surveillance for malignancy. Even after orchidopexy, the risk of malignancy remains slightly elevated compared to the general population, so lifelong self-examination and surveillance are advised.`
+        },
+        {
+            question: `Categorize causes of male infertility into pre-testicular, testicular, and post-testicular groups with two examples each.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Pre-testicular causes</strong> (hypothalamic/pituitary dysfunction):</p>
+            <ul>
+                <li>Hypopituitarism (deficient LH/FSH).</li>
+                <li>Estrogen or glucocorticoid excess (e.g., Cushing's syndrome), hypothyroidism, diabetes.</li>
+            </ul>
+            <p><strong>Testicular causes</strong> (intrinsic testicular defects):</p>
+            <ul>
+                <li>Cryptorchidism, maturation arrest, Sertoli cell-only syndrome, hypospermatogenesis.</li>
+                <li>Klinefelter's syndrome (XXY), mumps orchitis, irradiation damage.</li>
+            </ul>
+            <p><strong>Post-testicular causes</strong> (obstruction or transport defects):</p>
+            <ul>
+                <li>Congenital absence or atresia of the vas deferens (e.g., cystic fibrosis).</li>
+                <li>Immotile cilia syndrome (Kartagener syndrome), epididymal obstruction.</li>
+            </ul>
+            <p>The classification is important for directing diagnostic workup and treatment. Pre-testicular causes may respond to hormonal therapy; testicular causes may require assisted reproduction; post-testicular causes may be amenable to surgical correction.`
+        },
+        {
+            question: `List causes of testicular atrophy.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Causes of testicular atrophy:</strong></p>
+            <ul>
+                <li><strong>Cryptorchidism:</strong> Undescended testis exposed to higher temperature.</li>
+                <li><strong>Post-pubertal mumps orchitis:</strong> Viral infection causing tubular damage.</li>
+                <li><strong>Cirrhosis:</strong> Associated with hormonal imbalance (estrogen excess).</li>
+                <li><strong>Oestrogens/GnRH analogues:</strong> Hormonal suppression of spermatogenesis.</li>
+                <li><strong>Radiation:</strong> Direct damage to germ cells.</li>
+                <li><strong>Chemotherapy/toxins:</strong> Cytotoxic drugs and environmental toxins.</li>
+                <li><strong>Testicular regression syndrome:</strong> Congenital absence or rudimentary testicular tissue.</li>
+                <li><strong>Chronic epididymo-orchitis:</strong> End-stage fibrosis and tubular loss.</li>
+                <li><strong>Testicular torsion:</strong> Prolonged ischemia leading to infarction and atrophy.</li>
+                <li><strong>Klinefelter's syndrome:</strong> Primary hypogonadism with small firm testes.</li>
+            </ul>
+            <p>Testicular atrophy results from loss of germ cells and tubular damage, leading to reduced spermatogenesis and, in severe cases, infertility. The cause should be identified and treated if possible.`
+        },
+        {
+            question: `Contrast the gross and microscopic findings of acute versus chronic epididymo-orchitis.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Acute epididymo-orchitis:</strong></p>
+            <ul>
+                <li><strong>Gross:</strong> Firm, tense, swollen, congested testis and epididymis.</li>
+                <li><strong>Microscopic:</strong> Congestion, edema, neutrophilic/lymphocytic/plasma cell/macrophage infiltrate; may form abscesses. Seminiferous tubules show acute inflammatory changes.</li>
+            </ul>
+            <p><strong>Chronic epididymo-orchitis:</strong></p>
+            <ul>
+                <li><strong>Gross:</strong> Atrophic, fibrotic testis and epididymis.</li>
+                <li><strong>Microscopic:</strong> Disappearance of seminiferous tubules, fibrous scarring, destruction of Leydig cells, chronic inflammatory infiltrate. End-stage fibrosis.</li>
+            </ul>
+            <p><strong>Key difference:</strong> Acute inflammation shows congestion, edema, and active inflammatory cells; chronic inflammation shows atrophy, fibrosis, and tubular loss. Acute epididymo-orchitis is often treatable with antibiotics; chronic changes are irreversible and can lead to infertility.`
+        },
+        {
+            question: `Differentiate granulomatous (autoimmune) orchitis from tuberculous epididymo-orchitis.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Granulomatous (autoimmune) orchitis:</strong></p>
+            <ul>
+                <li><strong>Cause:</strong> Autoimmune reaction to products of disintegrated sperm.</li>
+                <li><strong>Gross:</strong> Solid nodular enlargement mimicking a tumour.</li>
+                <li><strong>Microscopic:</strong> Non-caseating granulomas with epithelioid histiocytes, multinucleated giant cells, and lymphocytes. No caseation.</li>
+                <li><strong>Clinical:</strong> Benign condition but clinically important because it can mimic malignancy.</li>
+            </ul>
+            <p><strong>Tuberculous epididymo-orchitis:</strong></p>
+            <ul>
+                <li><strong>Cause:</strong> Mycobacterium tuberculosis (hematogenous or retrograde spread).</li>
+                <li><strong>Gross:</strong> Starts in the epididymis and spreads to the testis; caseating nodules.</li>
+                <li><strong>Microscopic:</strong> Caseating granulomas with Langhans giant cells and acid-fast bacilli.</li>
+                <li><strong>Clinical:</strong> Chronic scrotal swelling; requires anti-tuberculous therapy.</li>
+            </ul>
+            <p><strong>Key difference:</strong> Granulomatous orchitis has non-caseating granulomas due to sperm antigens; tuberculous epididymo-orchitis has caseating granulomas with acid-fast bacilli and starts in the epididymis. The distinction is important for treatment (antibiotics vs. anti-tuberculous therapy).`
+        },
+        {
+            question: `Describe the clinical course and microscopic infiltrate of mumps viral orchitis.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Clinical course:</strong></p>
+            <ul>
+                <li>Occurs after puberty (prepubertal children are less commonly affected).</li>
+                <li>Presents with acute testicular pain, swelling, and fever.</li>
+                <li>Typically unilateral, but bilateral involvement can occur (10–30% of cases).</li>
+                <li>May lead to testicular atrophy and infertility in severe cases.</li>
+            </ul>
+            <p><strong>Microscopic infiltrate:</strong></p>
+            <ul>
+                <li>Interstitial edema.</li>
+                <li>Lymphocytic and plasma cell infiltrate.</li>
+                <li>Tubular degeneration and necrosis.</li>
+                <li>Later, tubular atrophy and fibrosis.</li>
+            </ul>
+            <p>Mumps orchitis is a classic testicular cause of male infertility. Prevention is via mumps vaccination (MMR). Treatment is supportive (analgesics, bed rest, scrotal support).`
+        },
+        {
+            question: `Outline the pathophysiology of testicular torsion from vascular rotation to necrosis.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Pathophysiology of testicular torsion:</strong></p>
+            <ol>
+                <li><strong>Vascular rotation:</strong> The testis rotates on its vascular pedicle (spermatic cord), often predisposed by the Bell-Clapper deformity (abnormal tunica vaginalis investment allowing free rotation).</li>
+                <li><strong>Venous obstruction:</strong> The twisting first obstructs venous outflow, causing vascular engorgement and congestion.</li>
+                <li><strong>Arterial obstruction:</strong> As twisting continues, arterial inflow is compromised, leading to ischemia.</li>
+                <li><strong>Pain and swelling:</strong> The testis becomes swollen, tender, and painful.</li>
+                <li><strong>Congestion and hemorrhage:</strong> Continued ischemia leads to congestion and hemorrhage within the testis.</li>
+                <li><strong>Hemorrhagic infarction:</strong> Prolonged ischemia causes hemorrhagic infarction with coagulative necrosis.</li>
+                <li><strong>Necrosis:</strong> If untreated, the testis undergoes necrosis and must be removed (orchiectomy).</li>
+            </ol>
+            <p>Testicular torsion is a surgical emergency—detorsion within 6 hours is critical to salvage the testis. The Bell-Clapper deformity is the classic anatomical predisposing factor.`
+        },
+        {
+            question: `Define hydrocele and haematocele and give causes for each.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Hydrocele:</strong></p>
+            <ul>
+                <li><strong>Definition:</strong> Pathological accumulation of serous fluid in the cavity bounded by the tunica vaginalis.</li>
+                <li><strong>Causes:</strong> Trauma, cardiac/renal edema, gonorrhea, syphilis, tuberculosis, idiopathic.</li>
+                <li><strong>Clinical:</strong> Painless scrotal swelling that transilluminates.</li>
+            </ul>
+            <p><strong>Haematocele:</strong></p>
+            <ul>
+                <li><strong>Definition:</strong> Accumulation of blood in the cavity of the tunica vaginalis.</li>
+                <li><strong>Causes:</strong> Needle injury to a vein, direct trauma, haemorrhagic disorders, rupture of a varicocele.</li>
+                <li><strong>Clinical:</strong> Scrotal swelling that does not transilluminate (unlike hydrocele).</li>
+            </ul>
+            <p><strong>Key difference:</strong> Hydrocele contains serous fluid and transilluminates; haematocele contains blood and does not transilluminate. Both present as scrotal swellings and must be distinguished from other scrotal masses (e.g., hernia, tumour, epididymal cyst).`
+        },
+        {
+            question: `Distinguish primary (idiopathic) varicocele from secondary varicocele.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Primary (idiopathic) varicocele:</strong></p>
+            <ul>
+                <li>More common.</li>
+                <li>Young, unmarried men.</li>
+                <li>Idiopathic backflow due to congenital venous valve incompetence.</li>
+                <li>Typically left-sided (left testicular vein drains into left renal vein at a right angle).</li>
+            </ul>
+            <p><strong>Secondary varicocele:</strong></p>
+            <ul>
+                <li>Commoner in middle-aged people.</li>
+                <li>Extrinsic pressure on the spermatic vein by an enlarged liver, spleen, or kidney (e.g., portal hypertension, renal cell carcinoma with renal vein thrombosis, retroperitoneal masses).</li>
+                <li>New-onset varicocele in an older man warrants investigation for a retroperitoneal mass.</li>
+            </ul>
+            <p><strong>Key difference:</strong> Primary varicocele is idiopathic and common in young men; secondary varicocele is due to extrinsic compression and is more common in older adults. The distinction is clinically important because secondary varicocele may be a sign of serious underlying disease.`
+        },
+        {
+            question: `Compare classic seminoma and spermatocytic seminoma across age, morphology, markers, and prognosis.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Classic seminoma:</strong></p>
+            <ul>
+                <li><strong>Age:</strong> Peak around 40 years (30–40 years).</li>
+                <li><strong>Morphology:</strong> Solid, lobulated, yellowish-white cut surface; uniform cells in nests separated by fibrous bands with lymphocytes; glycogen-rich; PLAP-positive.</li>
+                <li><strong>Markers:</strong> PLAP positive; hCG may be mildly elevated in some cases; AFP normal.</li>
+                <li><strong>Prognosis:</strong> Good prognosis; highly radiosensitive and chemosensitive.</li>
+            </ul>
+            <p><strong>Spermatocytic seminoma:</strong></p>
+            <ul>
+                <li><strong>Age:</strong> Older age group (men over 50 years).</li>
+                <li><strong>Morphology:</strong> Soft gelatinous cut surface; pleomorphic cells with three cell types (small, intermediate, giant cells); no glycogen, no lymphocytes, PLAP-negative.</li>
+                <li><strong>Markers:</strong> No specific markers; AFP and hCG normal.</li>
+                <li><strong>Prognosis:</strong> Excellent prognosis; virtually no metastasis; simple orchiectomy is curative.</li>
+            </ul>
+            <p><strong>Key difference:</strong> Classic seminoma is a radiosensitive tumour in younger men with PLAP positivity and lymphocytes; spermatocytic seminoma is a distinct entity in older men with pleomorphic cells, no lymphocytes, and an excellent prognosis.`
+        },
+        {
+            question: `Summarize five distinguishing features between SGCT and NSGCT.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Five distinguishing features between seminomatous germ cell tumours (SGCT) and non-seminomatous germ cell tumours (NSGCT):</strong></p>
+            <ol>
+                <li><strong>Primary size/contour:</strong> SGCT are typically homogeneous, solid, and lobulated; NSGCT are variegated with hemorrhage and necrosis.</li>
+                <li><strong>Metastasis route:</strong> SGCT spread primarily via lymphatics to retroperitoneal lymph nodes; NSGCT tend to spread earlier via the hematogenous route (especially choriocarcinoma).</li>
+                <li><strong>Radiosensitivity:</strong> SGCT are radiosensitive; NSGCT are relatively radioresistant.</li>
+                <li><strong>Markers:</strong> SGCT have low or normal hCG and normal AFP (PLAP positive); NSGCT often have high hCG and/or AFP.</li>
+                <li><strong>Prognosis:</strong> SGCT have a better prognosis; NSGCT have a poorer prognosis (especially choriocarcinoma).</li>
+            </ol>
+            <p>These differences guide management: SGCT are often treated with orchiectomy followed by radiotherapy or chemotherapy; NSGCT often require retroperitoneal lymph node dissection and chemotherapy.`
+        },
+        {
+            question: `Describe the key morphological and biochemical features of embryonal carcinoma.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Morphological features:</strong></p>
+            <ul>
+                <li>Primitive cells with variegated, poorly demarcated cut surface.</li>
+                <li>Hemorrhage and necrosis are common.</li>
+                <li>Alveolar, tubular, or papillary patterns.</li>
+                <li>Cells are large, pleomorphic, with prominent nucleoli and frequent mitoses.</li>
+            </ul>
+            <p><strong>Biochemical features:</strong></p>
+            <ul>
+                <li>AFP and/or hCG elevated in about 90% of cases.</li>
+                <li>Chemotherapy is effective (cisplatin-based regimens).</li>
+            </ul>
+            <p>Embryonal carcinoma is an aggressive NSGCT with a high propensity for early metastasis. It is most effectively treated with chemotherapy (BEP regimen) combined with surgery (orchiectomy and retroperitoneal lymph node dissection). It is composed of totipotent cells that can differentiate into other germ cell tumour components (hence its presence in mixed germ cell tumours).`
+        },
+        {
+            question: `Compare yolk sac tumour and choriocarcinoma in terms of age group, morphology, cell types, and tumour markers.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Yolk sac tumour:</strong></p>
+            <ul>
+                <li><strong>Age group:</strong> Infants and young children (around 3 years of age).</li>
+                <li><strong>Morphology:</strong> Non-encapsulated, yellow-white, mucinous cut surface; reticular, microcystic, or papillary patterns with Schiller-Duval bodies.</li>
+                <li><strong>Cell types:</strong> Primitive yolk sac endoderm-like cells.</li>
+                <li><strong>Tumour markers:</strong> AFP elevated in 100% of cases.</li>
+            </ul>
+            <p><strong>Choriocarcinoma:</strong></p>
+            <ul>
+                <li><strong>Age group:</strong> Adults (rare in infants); often part of mixed germ cell tumours.</li>
+                <li><strong>Morphology:</strong> Small palpable nodules (<5 cm), hemorrhagic and necrotic.</li>
+                <li><strong>Cell types:</strong> Syncytiotrophoblasts and cytotrophoblasts.</li>
+                <li><strong>Tumour markers:</strong> hCG markedly elevated.</li>
+            </ul>
+            <p><strong>Key difference:</strong> Yolk sac tumour is the most common testicular tumour in infants and has elevated AFP; choriocarcinoma is rare, occurs in adults, has syncytiotrophoblastic and cytotrophoblastic cells, and has elevated hCG. Both are NSGCTs but have different age distributions, morphologies, and markers.`
+        },
+        {
+            question: `Explain why mixed germ cell tumours have altered clinical behaviour and list the three most common combinations.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Why mixed germ cell tumours have altered clinical behaviour:</strong></p>
+            <ul>
+                <li>Mixed germ cell tumours contain two or more germ cell tumour components (e.g., teratoma, embryonal carcinoma, yolk sac tumour, choriocarcinoma, seminoma).</li>
+                <li>The most aggressive component determines the clinical behaviour and prognosis.</li>
+                <li>Metastases may differ from the primary tumour (e.g., a mixed tumour may metastasize as only one component).</li>
+                <li>Tumour marker patterns reflect the components present (e.g., AFP from yolk sac, hCG from choriocarcinoma).</li>
+            </ul>
+            <p><strong>Three most common combinations:</strong></p>
+            <ol>
+                <li>Teratoma + embryonal carcinoma + yolk sac tumour + syncytiotrophoblast.</li>
+                <li>Embryonal carcinoma + teratoma (teratocarcinoma).</li>
+                <li>Seminoma + embryonal carcinoma.</li>
+            </ol>
+            <p>Recognizing the components is important for tumour marker interpretation, treatment planning, and prognosis. Mixed germ cell tumours are generally treated as NSGCTs (with chemotherapy and surgery).`
+        },
+        {
+            question: `Outline the roles of biologic tumour markers in germ cell tumours and name four markers with their associated tumours.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Roles of biologic tumour markers in germ cell tumours:</strong></p>
+            <ul>
+                <li><strong>Diagnosis:</strong> Help identify the tumour type (e.g., AFP for yolk sac tumour, hCG for choriocarcinoma).</li>
+                <li><strong>Staging:</strong> Marker levels correlate with tumour burden and extent of disease.</li>
+                <li><strong>Burden assessment:</strong> LDH is a nonspecific marker of tumour burden.</li>
+                <li><strong>Response monitoring:</strong> Marker levels decline with effective treatment and rise with recurrence.</li>
+            </ul>
+            <p><strong>Four markers and their associated tumours:</strong></p>
+            <ul>
+                <li><strong>LDH:</strong> Nonspecific marker of tumour burden (elevated in many germ cell tumours).</li>
+                <li><strong>AFP:</strong> Yolk sac tumour (elevated in 100% of cases); also elevated in embryonal carcinoma.</li>
+                <li><strong>hCG:</strong> Choriocarcinoma (markedly elevated); also elevated in embryonal carcinoma and some seminomas.</li>
+                <li><strong>PLAP:</strong> Classic seminoma (positive).</li>
+            </ul>
+            <p>Other markers include inhibin (Sertoli cell tumours) and PSA (prostate cancer, not germ cell tumours). Tumour markers are essential for diagnosis, staging, and monitoring of germ cell tumours.`
+        },
+        {
+            question: `Contrast the gross appearance and endocrine mechanisms of Leydig cell tumours and Sertoli cell tumours.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Leydig cell tumours:</strong></p>
+            <ul>
+                <li><strong>Gross appearance:</strong> Small (<5 cm), golden brown, homogeneous, slightly greasy cut surface; may have hemorrhage or cysts.</li>
+                <li><strong>Endocrine mechanisms:</strong> Produce androgens (testosterone) and/or estrogens. May cause precocious puberty in boys or gynecomastia in men.</li>
+            </ul>
+            <p><strong>Sertoli cell tumours:</strong></p>
+            <ul>
+                <li><strong>Gross appearance:</strong> Firm or hard (due to abundant stroma), with trabeculae or tubules; may be yellow-white.</li>
+                <li><strong>Endocrine mechanisms:</strong> Feminization via estrogen content or secretion of inhibin (which suppresses FSH/LH and testosterone). May cause gynecomastia and loss of libido.</li>
+            </ul>
+            <p><strong>Key difference:</strong> Leydig cell tumours are golden-brown and greasy (lipid-rich), often producing androgens or estrogens; Sertoli cell tumours are firm/hard (stroma-rich) and cause feminization via estrogen or inhibin. Both are sex cord-stromal tumours, usually benign, but a small percentage can be malignant.`
+        },
+        {
+            question: `Define the four clinical categories of prostatic carcinoma and describe its gross location and primary treatment modalities.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Four clinical categories of prostatic carcinoma:</strong></p>
+            <ul>
+                <li><strong>Latent carcinoma:</strong> Found unexpectedly as a small focus during autopsy; asymptomatic during life.</li>
+                <li><strong>Incidental carcinoma:</strong> Found unexpectedly during surgery for BPH (about 15–20% of prostatectomies).</li>
+                <li><strong>Occult carcinoma:</strong> Presents with metastases (e.g., bone) without primary urinary symptoms.</li>
+                <li><strong>Clinical carcinoma:</strong> Diagnosed during life by digital rectal examination, biopsy, or elevated PSA.</li>
+            </ul>
+            <p><strong>Gross location:</strong> In 95% of cases, prostatic carcinoma is located in the peripheral zone, especially the posterior lobe. This is why digital rectal examination can palpate posterior tumours.</p>
+            <p><strong>Primary treatment modalities:</strong></p>
+            <ul>
+                <li><strong>Surgery:</strong> Radical prostatectomy for localized disease.</li>
+                <li><strong>Radiotherapy:</strong> External beam or brachytherapy for localized disease.</li>
+                <li><strong>Hormonal therapy:</strong> Androgen deprivation therapy (e.g., GnRH agonists, antiandrogens) for advanced or metastatic disease.</li>
+                <li><strong>Chemotherapy:</strong> For castration-resistant prostate cancer.</li>
+            </ul>
+            <p>The choice of treatment depends on the stage, grade (Gleason score), PSA level, and patient factors. Early detection and treatment are important for good outcomes.`
+        }
+    ];
+
+    /* =====================================================================
+       RANDOM SELECTION UTILITIES
+       ===================================================================== */
+    function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function pickRandom(arr, n) {
+        return shuffleArray(arr).slice(0, Math.min(n, arr.length));
+    }
+
+    /* =====================================================================
+       RANDOMIZED SECTIONS
+       ===================================================================== */
+    const MCQS_TO_SHOW = 15;
+    const SAQS_TO_SHOW = 5;
+
+    const sectionA = pickRandom(sectionAPool, MCQS_TO_SHOW);
+    const sectionB = pickRandom(sectionBPool, SAQS_TO_SHOW);
+
+    /* =====================================================================
+       RENDERING FUNCTIONS
+       ===================================================================== */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        let html = '';
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            html += '<div class="question" id="q-' + qid + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span> ' + q.q + '</p>';
+            html += '<div class="options">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                html += '<label><input type="radio" name="' + qid + '" value="' + L + '"> <strong>' + L + ')</strong> ' + opt + '</label>';
+            });
+            html += '</div>';
+            html += '<div class="question-feedback" id="fb-' + qid + '"></div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-A').textContent = sectionA.length;
+    }
+
+    function submitSectionA() {
+        let score = 0;
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            const radios = document.getElementsByName(qid);
+            let selected = null;
+            for (let r = 0; r < radios.length; r++) {
+                if (radios[r].checked) { selected = radios[r]; break; }
+            }
+            const correct = q.correct.toUpperCase();
+            if (selected && selected.value === correct) score++;
+
+            let html = '<div class="answer-block"><div class="answer-list">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                let cls = 'answer-item';
+                if (L === correct) cls += ' answer-correct';
+                if (selected && selected.value === L) {
+                    cls += ' user-choice';
+                    if (L !== correct) cls += ' answer-wrong';
+                }
+                const mark = (selected && selected.value === L) ? ' ◀ your answer' : '';
+                html += '<div class="' + cls + '">' + L + ') ' + opt + mark + '</div>';
+            });
+            html += '</div>';
+
+            const correctIdx = correct.charCodeAt(0) - 65;
+            const correctText = (correctIdx >= 0 && correctIdx < q.options.length) ? q.options[correctIdx] : '';
+
+            if (!selected) {
+                html += '<div class="explanation wrong">No answer selected. Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            } else if (selected.value === correct) {
+                html += '<div class="explanation">✅ <strong>Correct.</strong><br><br>' + q.explanation + '</div>';
+            } else {
+                html += '<div class="explanation wrong">❌ <strong>Incorrect.</strong> Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            }
+
+            const fb = document.getElementById('fb-' + qid);
+            if (fb) fb.innerHTML = html;
+        });
+
+        const total = sectionA.length;
+        const pct = Math.round((score / total) * 100);
+        const box = document.getElementById('result-A');
+        box.style.display = 'block';
+        document.getElementById('score-A').innerText = score + ' / ' + total + '  (' + pct + '%)';
+
+        document.querySelectorAll('#panel-A input[type="radio"]').forEach(r => r.disabled = true);
+    }
+
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        let html = '';
+        sectionB.forEach((item, i) => {
+            const sqid = 'B-saq' + (i + 1);
+            html += '<div class="saq-block">';
+            html += '<div class="saq-title">Question ' + (i + 1) + '</div>';
+            html += '<div class="saq-text">' + item.question + '</div>';
+            html += '<button type="button" class="btn btn-sm" onclick="toggleAnswer(\'' + sqid + '\')"><i class="fas fa-eye"></i> Show Answer</button>';
+            html += '<div class="essay-answer" id="ans-' + sqid + '">' + item.answer + '</div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-B').textContent = sectionB.length;
+    }
+
+    function toggleAnswer(qid) {
+        const el = document.getElementById('ans-' + qid);
+        if (el) el.classList.toggle('show');
+    }
+
+    /* ─── INIT ─── */
+    renderSectionA();
+    renderSectionB();
+
+    /* ─── TAB SWITCHING ─── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.dataset.target;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + target).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+    </script>
+
+</body>
+</html>

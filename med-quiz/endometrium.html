@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uterine Pathology – ToToZ Quiz</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.2rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-microscope"></i>
+                <h1>Uterine Pathology – ToToZ Quiz</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Random selection:</strong> Each refresh picks <strong>15 MCQs</strong> and <strong>5 SAQs</strong> from the full reservoir. Reload the page to get a new set.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Section B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Select the most appropriate answer for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Section B – Short Answer Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       FULL RESERVOIR — SECTION A (40 MCQs, each with 4 options & detailed explanations)
+       ===================================================================== */
+    const sectionAPool = [
+        {
+            q: `Which layer is the mucosal lining of the uterine cavity?`,
+            options: [
+                `Myometrium`,
+                `Endometrium`,
+                `Serosa`,
+                `Basalis stroma`
+            ],
+            correct: `B`,
+            explanation: `The endometrium is the mucosal lining of the uterine cavity. It is the innermost layer of the uterine wall and is composed of endometrial glands and stroma. The myometrium is the middle layer of smooth muscle underlying the endometrium. The serosa (perimetrium) is the outer serous covering of the uterus. The basalis stroma is the deep layer of the endometrium (stratum basalis) that remains after shedding and serves as the regenerative layer; it is not the name of the mucosal lining as a whole. The endometrium is the layer that undergoes cyclic changes (proliferation, secretion, and shedding) under the influence of estrogen and progesterone.`
+        },
+        {
+            q: `Which layer consists of smooth muscle underlying the endometrium?`,
+            options: [
+                `Endometrium`,
+                `Myometrium`,
+                `Pouch of Douglas`,
+                `Endocervix`
+            ],
+            correct: `B`,
+            explanation: `The myometrium is the layer of smooth muscle underlying the endometrium. It is the thick middle layer of the uterine wall and is composed of interlacing bundles of smooth muscle fibers. The endometrium is the mucosal lining (not smooth muscle). The pouch of Douglas is the rectouterine pouch (the peritoneal space between the uterus and rectum), not a layer of the uterine wall. The endocervix is the inner lining of the cervix, not the smooth muscle layer of the uterine body. The myometrium is important clinically because it is the site of leiomyomas (fibroids) and adenomyosis, and it contracts during labor.`
+        },
+        {
+            q: `Growth of the endometrium is primarily driven by:`,
+            options: [
+                `Progesterone`,
+                `Estrogen`,
+                `Oxytocin`,
+                `Prolactin`
+            ],
+            correct: `B`,
+            explanation: `Growth of the endometrium is primarily driven by estrogen. During the proliferative phase of the menstrual cycle, estrogen (produced by the ovarian follicles) stimulates the proliferation of endometrial glands and stroma, causing the endometrium to thicken. Progesterone prepares the endometrium for implantation (secretory phase), rather than driving growth. Oxytocin is involved in uterine contraction during labor and milk ejection, not endometrial growth. Prolactin is involved in lactation, not endometrial proliferation. The estrogen-driven proliferative phase is followed by the progesterone-driven secretory phase; withdrawal of progesterone then triggers shedding.`
+        },
+        {
+            q: `Preparation of the endometrium for implantation is driven by:`,
+            options: [
+                `Estrogen`,
+                `Progesterone`,
+                `Androgens`,
+                `FSH`
+            ],
+            correct: `B`,
+            explanation: `Preparation of the endometrium for implantation is driven by progesterone. After ovulation, the corpus luteum secretes progesterone, which converts the estrogen-primed proliferative endometrium into a secretory endometrium. The glands become tortuous and secrete glycogen-rich fluid, and the stroma becomes edematous, creating a receptive environment for implantation of the blastocyst. Estrogen drives growth (proliferative phase) but does not prepare the endometrium for implantation. Androgens are male sex hormones and are not the primary driver of endometrial preparation. FSH (follicle-stimulating hormone) stimulates ovarian follicular development but does not directly prepare the endometrium. Progesterone is therefore the key hormone for implantation.`
+        },
+        {
+            q: `Shedding of the endometrium occurs with:`,
+            options: [
+                `Loss of progesterone support`,
+                `Surge of estrogen alone`,
+                `Development of psammoma bodies`,
+                `Smooth muscle necrosis`
+            ],
+            correct: `A`,
+            explanation: `Shedding of the endometrium occurs with the loss of progesterone support. If implantation does not occur, the corpus luteum regresses and progesterone levels fall. This withdrawal of progesterone causes constriction of the spiral arteries, ischemia, and shedding of the functional layer of the endometrium (menstruation). A surge of estrogen alone does not cause shedding—estrogen actually promotes endometrial growth. Psammoma bodies are calcified structures seen in some tumors (e.g., serous carcinoma, papillary thyroid carcinoma), not a cause of endometrial shedding. Smooth muscle necrosis is not the mechanism of menstrual shedding. The key concept is that progesterone withdrawal triggers menstruation.`
+        },
+        {
+            q: `Asherman syndrome causes secondary amenorrhea due to:`,
+            options: [
+                `Plasma cell infiltration`,
+                `Loss of the basalis layer and scarring`,
+                `Unopposed estrogen hyperplasia`,
+                `Serous papillary proliferation`
+            ],
+            correct: `B`,
+            explanation: `Asherman syndrome causes secondary amenorrhea due to loss of the basalis layer and scarring. The basalis layer (stratum basalis) is the regenerative layer of the endometrium that remains after shedding and gives rise to the new functional layer each cycle. If the basalis is destroyed (e.g., by overaggressive curettage), the endometrium cannot regenerate, and fibrous adhesions (synechiae) form within the uterine cavity, leading to amenorrhea, hypomenorrhea, infertility, and recurrent miscarriage. Plasma cell infiltration describes chronic endometritis, not Asherman syndrome. Unopposed estrogen hyperplasia describes endometrial hyperplasia, not Asherman syndrome. Serous papillary proliferation describes serous carcinoma, not Asherman syndrome. The key point is that destruction of the regenerative basalis layer leads to scarring and loss of endometrial function.`
+        },
+        {
+            q: `Asherman syndrome is a result of:`,
+            options: [
+                `Tamoxifen therapy`,
+                `Overaggressive dilation and curettage (D&C)`,
+                `p53 mutation`,
+                `Lymphatic dissemination`
+            ],
+            correct: `B`,
+            explanation: `Asherman syndrome is a result of overaggressive dilation and curettage (D&C). Vigorous curettage can destroy the basalis layer of the endometrium, leading to scarring and adhesion formation within the uterine cavity. Other causes include uterine surgery (e.g., myomectomy), cesarean section, and severe endometritis. Tamoxifen therapy is associated with endometrial polyps and endometrial carcinoma, not Asherman syndrome. p53 mutation is associated with serous endometrial carcinoma, not Asherman syndrome. Lymphatic dissemination is a mechanism of tumor spread, not a cause of Asherman syndrome. The key concept is that trauma to the regenerative basalis layer (especially from overaggressive D&C) leads to intrauterine adhesions and secondary amenorrhea.`
+        },
+        {
+            q: `An anovulatory cycle produces:`,
+            options: [
+                `Secretory phase without proliferative phase`,
+                `Estrogen-driven proliferative phase without progesterone-driven secretory phase`,
+                `Atrophic endometrium with psammoma bodies`,
+                `Multiple white whorled myometrial masses`
+            ],
+            correct: `B`,
+            explanation: `An anovulatory cycle produces an estrogen-driven proliferative phase without a progesterone-driven secretory phase. In an anovulatory cycle, no ovulation occurs, so no corpus luteum forms and no progesterone is produced. Estrogen continues to stimulate endometrial proliferation, but without progesterone, the endometrium does not undergo secretory change and does not shed normally. This leads to irregular, prolonged, and often heavy bleeding (dysfunctional uterine bleeding) because the endometrium is fragile and sheds irregularly. A secretory phase without a proliferative phase is not physiologically possible (secretory change requires prior estrogen priming). Atrophic endometrium with psammoma bodies is not the pattern of anovulation. Multiple white whorled myometrial masses describe leiomyomas, not anovulatory cycles. The key concept is that anovulation leads to unopposed estrogen and a proliferative endometrium without secretory conversion.`
+        },
+        {
+            q: `Anovulatory cycles are a common cause of dysfunctional uterine bleeding especially during:`,
+            options: [
+                `Pregnancy and lactation`,
+                `Menarche and menopause`,
+                `Childhood and adolescence only`,
+                `Post-hysterectomy recovery`
+            ],
+            correct: `B`,
+            explanation: `Anovulatory cycles are a common cause of dysfunctional uterine bleeding, especially during menarche and menopause. At menarche, the hypothalamic-pituitary-ovarian axis is not yet fully mature, so ovulatory cycles may be irregular for the first 1–2 years. At menopause, ovarian function declines and ovulation becomes irregular, leading to anovulatory cycles and unopposed estrogen. Pregnancy and lactation are associated with amenorrhea (not anovulatory bleeding). Childhood (before menarche) is not a time of cyclic bleeding. Post-hysterectomy recovery is not associated with anovulatory cycles (the uterus has been removed). The key concept is that the transitional periods of reproductive life (menarche and perimenopause) are when anovulatory cycles and dysfunctional uterine bleeding are most common.`
+        },
+        {
+            q: `Acute endometritis is most commonly due to:`,
+            options: [
+                `Retained products of conception`,
+                `Tamoxifen exposure`,
+                `p53 mutation`,
+                `IUD insertion alone`
+            ],
+            correct: `A`,
+            explanation: `Acute endometritis is most commonly due to retained products of conception. After delivery, miscarriage, or abortion, retained placental or fetal tissue can become infected, leading to acute inflammation of the endometrium. The infection is usually bacterial (polymicrobial) and presents with fever, abnormal uterine bleeding, and pelvic pain. Tamoxifen exposure is associated with endometrial polyps and carcinoma, not acute endometritis. p53 mutation is associated with serous endometrial carcinoma, not acute endometritis. IUD insertion alone is not the most common cause of acute endometritis (though IUDs can be associated with chronic endometritis). The key concept is that acute endometritis is typically a postpartum or post-abortal infection related to retained products of conception.`
+        },
+        {
+            q: `Which triad describes the presentation of acute endometritis?`,
+            options: [
+                `Amenorrhea, galactorrhea, weight gain`,
+                `Fever, abnormal uterine bleeding, and pelvic pain`,
+                `Pain with defecation, chocolate cyst, hydronephrosis`,
+                `Whorled mass, infertility, pruritus`
+            ],
+            correct: `B`,
+            explanation: `The triad that describes the presentation of acute endometritis is fever, abnormal uterine bleeding, and pelvic pain. Fever reflects the infectious/inflammatory process. Abnormal uterine bleeding (e.g., postpartum hemorrhage or lochia) is common because the inflamed endometrium sheds irregularly. Pelvic pain results from uterine inflammation and cramping. Amenorrhea, galactorrhea, and weight gain suggest hyperprolactinemia. Pain with defecation, chocolate cyst, and hydronephrosis suggest endometriosis (pouch of Douglas, ovary, and ureteral involvement). Whorled mass, infertility, and pruritus suggest leiomyoma with infertility (pruritus is not typical). The key concept is that acute endometritis presents with fever, bleeding, and pelvic pain, usually in the setting of retained products of conception.`
+        },
+        {
+            q: `Chronic endometritis is histologically characterized by:`,
+            options: [
+                `Psammoma bodies`,
+                `Plasma cells`,
+                `Clear cytoplasm glands`,
+                `Smooth muscle whorls`
+            ],
+            correct: `B`,
+            explanation: `Chronic endometritis is histologically characterized by plasma cells in the endometrial stroma. The presence of plasma cells is the hallmark of chronic endometritis, reflecting chronic inflammation. Other features may include lymphocytes, macrophages, and stromal edema, but plasma cells are the key diagnostic finding. Psammoma bodies are calcified structures seen in serous carcinoma and some other tumors, not chronic endometritis. Clear cytoplasm glands are seen in secretory endometrium or clear cell carcinoma, not chronic endometritis. Smooth muscle whorls describe leiomyoma, not chronic endometritis. The key concept is that plasma cells in the endometrium indicate chronic endometritis, which may be caused by retained products of conception, chronic PID, IUD, or tuberculosis.`
+        },
+        {
+            q: `Which of the following is listed as a common cause of chronic endometritis?`,
+            options: [
+                `Tuberculosis (TB)`,
+                `DES exposure`,
+                `Quadrivalent vaccination`,
+                `Reserve cell metaplasia`
+            ],
+            correct: `A`,
+            explanation: `Tuberculosis (TB) is listed as a common cause of chronic endometritis. Tuberculous endometritis is a form of chronic granulomatous inflammation caused by Mycobacterium tuberculosis, often secondary to tuberculous salpingitis. Other causes of chronic endometritis include retained products of conception, chronic pelvic inflammatory disease (PID), and intrauterine devices (IUDs). DES (diethylstilbestrol) exposure is associated with cervical and vaginal clear cell adenocarcinoma and reproductive tract anomalies, not chronic endometritis. Quadrivalent vaccination (e.g., HPV vaccine) is not a cause of endometritis. Reserve cell metaplasia is a histological change in the cervix, not a cause of chronic endometritis. The key concept is that TB is an important cause of chronic endometritis, especially in endemic areas.`
+        },
+        {
+            q: `Which symptom is included in chronic endometritis but not acute endometritis in these notes?`,
+            options: [
+                `Fever`,
+                `Infertility`,
+                `Hemorrhage`,
+                `Necrosis`
+            ],
+            correct: `B`,
+            explanation: `Infertility is included as a symptom of chronic endometritis but not acute endometritis in these notes. Chronic endometritis can impair implantation and cause infertility, recurrent miscarriage, and abnormal uterine bleeding. Acute endometritis typically presents with fever, abnormal uterine bleeding, and pelvic pain, but infertility is not a typical acute presentation (it is a long-term consequence of chronic inflammation). Hemorrhage can occur in both acute and chronic endometritis (abnormal uterine bleeding). Necrosis is more a feature of acute inflammation or malignancy, not specifically chronic endometritis. The key concept is that chronic endometritis is associated with infertility, whereas acute endometritis presents acutely with fever, bleeding, and pain.`
+        },
+        {
+            q: `An endometrial polyp is best defined as:`,
+            options: [
+                `Malignant mesenchymal proliferation`,
+                `Hyperplastic protrusion of the endometrium`,
+                `Loss of the basalis layer`,
+                `Endometrial glands inside the myometrium`
+            ],
+            correct: `B`,
+            explanation: `An endometrial polyp is best defined as a hyperplastic protrusion of the endometrium. It is a benign, localized overgrowth of endometrial glands and stroma that projects into the uterine cavity. Polyps may be single or multiple and can cause abnormal uterine bleeding, especially postmenopausal bleeding. Malignant mesenchymal proliferation describes a sarcoma, not a polyp. Loss of the basalis layer describes Asherman syndrome, not a polyp. Endometrial glands inside the myometrium describes adenomyosis, not a polyp. The key concept is that an endometrial polyp is a benign hyperplastic protrusion of the endometrium, often associated with tamoxifen use and presenting with abnormal uterine bleeding.`
+        },
+        {
+            q: `An endometrial polyp can arise as a side effect of:`,
+            options: [
+                `Tamoxifen`,
+                `Progesterone withdrawal`,
+                `D&C scarring`,
+                `Antibiotics`
+            ],
+            correct: `A`,
+            explanation: `An endometrial polyp can arise as a side effect of tamoxifen. Tamoxifen is a selective estrogen receptor modulator (SERM) used in the treatment of breast cancer. In the endometrium, tamoxifen acts as a partial estrogen agonist, stimulating endometrial proliferation and predisposing to endometrial polyps, hyperplasia, and carcinoma. Progesterone withdrawal causes endometrial shedding (menstruation), not polyp formation. D&C scarring causes Asherman syndrome, not polyps. Antibiotics are not associated with endometrial polyps. The key concept is that tamoxifen is associated with endometrial polyps (and hyperplasia/carcinoma), so patients on tamoxifen require endometrial surveillance if they have abnormal bleeding.`
+        },
+        {
+            q: `Endometriosis is defined as the presence of:`,
+            options: [
+                `Smooth muscle in the ovary`,
+                `Endometrial glands and stroma outside the uterine endometrial lining`,
+                `Plasma cells in the basalis layer`,
+                `Papillary structures in the fallopian tube`
+            ],
+            correct: `B`,
+            explanation: `Endometriosis is defined as the presence of endometrial glands and stroma outside the uterine endometrial lining. The ectopic endometrial tissue responds to hormonal changes and can cause inflammation, scarring, and pain. Common sites include the ovary, uterine ligaments, pouch of Douglas, bladder, bowel, and fallopian tubes. Smooth muscle in the ovary describes a leiomyoma or ovarian fibroma, not endometriosis. Plasma cells in the basalis layer describe chronic endometritis, not endometriosis. Papillary structures in the fallopian tube describe a papillary tumor or salpingitis, not endometriosis. The key concept is that endometriosis is ectopic endometrial tissue outside the uterus, which can cause chocolate cysts (ovary), pain with defecation (pouch of Douglas), and infertility.`
+        },
+        {
+            q: `Which theory of endometriosis is included in the notes?`,
+            options: [
+                `Viral integration theory`,
+                `Metaplastic theory`,
+                `Autoimmune destruction theory`,
+                `Reserve cell depletion theory`
+            ],
+            correct: `B`,
+            explanation: `The metaplastic theory is included in the notes as a theory of endometriosis. The metaplastic theory proposes that endometriosis arises from metaplasia of the peritoneal mesothelium (coelomic epithelium) into endometrial tissue. Another theory included is the lymphatic dissemination theory (see next question). The viral integration theory is not a recognized theory of endometriosis. The autoimmune destruction theory is not a recognized theory of endometriosis (though immune dysfunction may play a role in pathogenesis). The reserve cell depletion theory is not a recognized theory of endometriosis. The key concept is that endometriosis is thought to arise via retrograde menstruation, metaplasia, or lymphatic dissemination.`
+        },
+        {
+            q: `Which secondary theory of endometriosis is included in the notes?`,
+            options: [
+                `Hematogenous spread only`,
+                `Lymphatic dissemination theory`,
+                `Hormonal feedback theory`,
+                `Retrograde menstruation only`
+            ],
+            correct: `B`,
+            explanation: `The lymphatic dissemination theory is included in the notes as a secondary theory of endometriosis. This theory proposes that endometrial tissue can spread via lymphatic channels to distant sites. The metaplastic theory is the other theory included in the notes. Hematogenous spread only is not a recognized theory of endometriosis. Hormonal feedback theory is not a recognized theory of endometriosis. Retrograde menstruation is a well-known theory (Sampson's theory) but the question asks for the secondary theory included in the notes, which is lymphatic dissemination. The key concept is that endometriosis is thought to arise via retrograde menstruation, metaplasia, or lymphatic dissemination.`
+        },
+        {
+            q: `Endometriosis involving the ovary classically forms a:`,
+            options: [
+                `White whorled mass`,
+                `Chocolate cyst`,
+                `Polypoid protrusion`,
+                `Single necrotic nodule`
+            ],
+            correct: `B`,
+            explanation: `Endometriosis involving the ovary classically forms a chocolate cyst (endometrioma). The cyst contains old, degraded blood that looks like chocolate syrup, hence the name. The ovarian endometrioma is a common manifestation of endometriosis and can cause pelvic pain, infertility, and adnexal masses. A white whorled mass describes a leiomyoma, not an endometrioma. A polypoid protrusion describes an endometrial polyp, not an endometrioma. A single necrotic nodule describes a leiomyosarcoma or metastatic tumor, not an endometrioma. The key concept is that ovarian endometriosis forms chocolate cysts (endometriomas), which are a classic finding.`
+        },
+        {
+            q: `Involvement of the pouch of Douglas by endometriosis typically causes:`,
+            options: [
+                `Pain with defecation`,
+                `Pain with urination`,
+                `Secondary amenorrhea`,
+                `Fever`
+            ],
+            correct: `A`,
+            explanation: `Involvement of the pouch of Douglas (rectouterine pouch) by endometriosis typically causes pain with defecation (dyschezia). The pouch of Douglas is located between the uterus and rectum, so endometriotic implants there can cause pain during defecation, especially during menstruation. Pain with urination (dysuria) is typically caused by bladder wall involvement, not pouch of Douglas involvement. Secondary amenorrhea is not a typical symptom of endometriosis (it may cause abnormal uterine bleeding or infertility). Fever is not a symptom of endometriosis (it is not an infectious condition). The key concept is that the anatomical location of endometriosis determines the symptoms: pouch of Douglas involvement causes pain with defecation, bladder involvement causes pain with urination, and bowel serosa involvement causes abdominal pain and adhesions.`
+        },
+        {
+            q: `Involvement of the bladder wall by endometriosis typically causes:`,
+            options: [
+                `Pain with defecation`,
+                `Pain with urination`,
+                `Loss of the basalis layer`,
+                `Whorled myometrial nodules`
+            ],
+            correct: `B`,
+            explanation: `Involvement of the bladder wall by endometriosis typically causes pain with urination (dysuria). Endometriotic implants in the bladder wall can cause urinary symptoms such as dysuria, frequency, and urgency, especially during menstruation. Pain with defecation is caused by pouch of Douglas involvement, not bladder involvement. Loss of the basalis layer describes Asherman syndrome, not bladder endometriosis. Whorled myometrial nodules describe leiomyomas, not bladder endometriosis. The key concept is that the symptoms of endometriosis depend on the anatomical site: bladder wall involvement causes urinary symptoms (pain with urination), while pouch of Douglas involvement causes pain with defecation.`
+        },
+        {
+            q: `Involvement of the bowel serosa by endometriosis causes:`,
+            options: [
+                `Abdominal pain and adhesion`,
+                `Secondary amenorrhea`,
+                `Psammoma bodies`,
+                `Post-coital bleeding only`
+            ],
+            correct: `A`,
+            explanation: `Involvement of the bowel serosa by endometriosis causes abdominal pain and adhesion. Endometriotic implants on the bowel serosa can cause inflammation, fibrosis, and adhesions, leading to abdominal pain, bloating, and bowel symptoms (e.g., dyschezia, constipation). Secondary amenorrhea is not a typical symptom of bowel endometriosis. Psammoma bodies are calcified structures seen in serous carcinoma, not endometriosis. Post-coital bleeding is typically caused by cervical lesions (e.g., cervicitis, cervical cancer), not bowel endometriosis. The key concept is that bowel serosa involvement causes abdominal pain and adhesions, which can lead to bowel obstruction or chronic pelvic pain.`
+        },
+        {
+            q: `Involvement of the fallopian tube mucosa by endometriosis leads to:`,
+            options: [
+                `Scarring`,
+                `Calcification`,
+                `Decidualization`,
+                `Hyperplasia`
+            ],
+            correct: `A`,
+            explanation: `Involvement of the fallopian tube mucosa by endometriosis leads to scarring. Endometriotic implants in the fallopian tube can cause inflammation and fibrosis, leading to tubal scarring, distortion, and obstruction, which can cause infertility and increase the risk of ectopic pregnancy. Calcification is not the primary consequence of tubal endometriosis. Decidualization is a change of the endometrium during pregnancy, not a consequence of tubal endometriosis. Hyperplasia is not the primary consequence of tubal endometriosis (it causes scarring and obstruction). The key concept is that tubal endometriosis leads to scarring and infertility, which is why endometriosis is a common cause of infertility.`
+        },
+        {
+            q: `Adenomyosis is defined as:`,
+            options: [
+                `Endometrial glands and stroma within the myometrium`,
+                `Endometrial polyps in the cervix`,
+                `Fibrosis of the ovarian cortex`,
+                `Absence of ovulation`
+            ],
+            correct: `A`,
+            explanation: `Adenomyosis is defined as the presence of endometrial glands and stroma within the myometrium. It is a condition in which endometrial tissue grows into the muscular wall of the uterus, causing the uterus to enlarge and become globular and tender. Adenomyosis can cause heavy menstrual bleeding, dysmenorrhea, and pelvic pain. Endometrial polyps in the cervix describes cervical polyps, not adenomyosis. Fibrosis of the ovarian cortex describes ovarian fibrosis, not adenomyosis. Absence of ovulation describes anovulation, not adenomyosis. The key concept is that adenomyosis is endometrial tissue within the myometrium, whereas endometriosis is endometrial tissue outside the uterus.`
+        },
+        {
+            q: `Endometriosis carries an increased risk of carcinoma, especially in the:`,
+            options: [
+                `Cervix`,
+                `Ovary`,
+                `Vagina`,
+                `Vulva`
+            ],
+            correct: `B`,
+            explanation: `Endometriosis carries an increased risk of carcinoma, especially in the ovary. Ovarian endometriosis (endometrioma) is associated with an increased risk of ovarian clear cell carcinoma and endometrioid carcinoma. The risk is small but significant, and endometriosis is considered a precursor lesion for these types of ovarian cancer. Cervical carcinoma is primarily associated with HPV infection, not endometriosis. Vaginal carcinoma is rare and typically associated with HPV or DES exposure, not endometriosis. Vulvar carcinoma is associated with HPV, lichen sclerosus, and other factors, not endometriosis. The key concept is that endometriosis increases the risk of ovarian carcinoma (especially clear cell and endometrioid types).`
+        },
+        {
+            q: `Endometrial hyperplasia is defined as hyperplasia of:`,
+            options: [
+                `Myometrial smooth muscle relative to glands`,
+                `Endometrial glands relative to stroma`,
+                `Blood vessels within the serosa`,
+                `Lymphatics in the pouch of Douglas`
+            ],
+            correct: `B`,
+            explanation: `Endometrial hyperplasia is defined as hyperplasia of endometrial glands relative to stroma. The endometrium becomes thickened with an increased gland-to-stroma ratio, which is the histological hallmark of hyperplasia. Myometrial smooth muscle hyperplasia describes adenomyosis or leiomyoma, not endometrial hyperplasia. Blood vessels within the serosa is not a definition of endometrial hyperplasia. Lymphatics in the pouch of Douglas is not a definition of endometrial hyperplasia. The key concept is that endometrial hyperplasia is a proliferation of endometrial glands relative to stroma, usually due to unopposed estrogen, and it presents with abnormal uterine bleeding (especially postmenopausal bleeding).`
+        },
+        {
+            q: `Endometrial hyperplasia is a consequence of:`,
+            options: [
+                `Unopposed estrogen`,
+                `Progesterone excess`,
+                `Bacterial infection`,
+                `Overaggressive curettage`
+            ],
+            correct: `A`,
+            explanation: `Endometrial hyperplasia is a consequence of unopposed estrogen. When estrogen stimulates the endometrium without the opposing effect of progesterone, the endometrium proliferates excessively, leading to hyperplasia. This can occur in anovulatory cycles, polycystic ovary syndrome, obesity (peripheral conversion of androgens to estrogens), estrogen-secreting tumors, and exogenous estrogen therapy. Progesterone excess causes secretory change and atrophy, not hyperplasia. Bacterial infection causes endometritis, not hyperplasia. Overaggressive curettage causes Asherman syndrome, not hyperplasia. The key concept is that unopposed estrogen is the cause of endometrial hyperplasia, which is why progesterone (or progestin therapy) is used to treat it.`
+        },
+        {
+            q: `Endometrial hyperplasia typically presents as:`,
+            options: [
+                `Postmenopausal uterine bleeding`,
+                `Secondary amenorrhea`,
+                `Pain with defecation`,
+                `Fever and chills`
+            ],
+            correct: `A`,
+            explanation: `Endometrial hyperplasia typically presents as postmenopausal uterine bleeding. In postmenopausal women, any vaginal bleeding is abnormal and should be investigated to rule out endometrial hyperplasia or carcinoma. Endometrial hyperplasia can also cause abnormal uterine bleeding in perimenopausal women (menorrhagia, metrorrhagia). Secondary amenorrhea is not typical (hyperplasia causes bleeding, not amenorrhea). Pain with defecation suggests endometriosis (pouch of Douglas), not endometrial hyperplasia. Fever and chills suggest infection (endometritis), not hyperplasia. The key concept is that endometrial hyperplasia presents with abnormal uterine bleeding, especially postmenopausal bleeding, and requires endometrial sampling for diagnosis.`
+        },
+        {
+            q: `What is the most important predictor for progression of endometrial hyperplasia to carcinoma?`,
+            options: [
+                `Glandular lumen size`,
+                `Cellular atypia`,
+                `Presence of macrophages`,
+                `Uterine weight`
+            ],
+            correct: `B`,
+            explanation: `Cellular atypia is the most important predictor for progression of endometrial hyperplasia to carcinoma. Endometrial hyperplasia is classified as without atypia (simple or complex) or with atypia. Atypia (nuclear enlargement, pleomorphism, loss of polarity) is the key feature that predicts progression to carcinoma. Hyperplasia without atypia has a low risk of progression (<1–3%), whereas atypical hyperplasia (endometrial intraepithelial neoplasia) has a significant risk (up to 30–40%) of progression to carcinoma. Glandular lumen size is part of the architectural classification (simple vs. complex) but is less important than atypia. Presence of macrophages is not a predictor of progression. Uterine weight is not a predictor of progression. The key concept is that cellular atypia is the most important predictor of progression to carcinoma.`
+        },
+        {
+            q: `Endometrial carcinoma is a malignant proliferation of:`,
+            options: [
+                `Myometrial smooth muscle`,
+                `Endometrial glands`,
+                `Mesothelial cells`,
+                `Cervical reserve cells`
+            ],
+            correct: `B`,
+            explanation: `Endometrial carcinoma is a malignant proliferation of endometrial glands. It is the most common gynecologic malignancy in developed countries and typically presents with postmenopausal bleeding. The tumor arises from the glandular epithelium of the endometrium. Myometrial smooth muscle proliferation describes leiomyoma or leiomyosarcoma, not endometrial carcinoma. Mesothelial cell proliferation describes mesothelioma, not endometrial carcinoma. Cervical reserve cell proliferation describes cervical carcinoma (squamous or adenocarcinoma), not endometrial carcinoma. The key concept is that endometrial carcinoma is a malignant proliferation of endometrial glands, arising via two pathways (hyperplasia and sporadic) with different histology and molecular features.`
+        },
+        {
+            q: `How many distinct pathways of endometrial carcinoma are described?`,
+            options: [
+                `One`,
+                `Two`,
+                `Three`,
+                `Four`
+            ],
+            correct: `B`,
+            explanation: `Two distinct pathways of endometrial carcinoma are described: the hyperplasia pathway (Type I) and the sporadic pathway (Type II). The hyperplasia pathway is estrogen-related, arises from endometrial hyperplasia, occurs in younger women (average age 60), and has endometrioid histology. The sporadic pathway is estrogen-unrelated, arises from atrophic endometrium with no evident precursor, occurs in older women (average age 70), and has serous histology with p53 mutations. The key concept is that endometrial carcinoma has two main pathways with different risk factors, histology, and prognosis.`
+        },
+        {
+            q: `Endometrial carcinoma via the hyperplasia pathway typically has which histology?`,
+            options: [
+                `Serous`,
+                `Endometrioid`,
+                `Sarcomatoid`,
+                `Squamous`
+            ],
+            correct: `B`,
+            explanation: `Endometrial carcinoma via the hyperplasia pathway typically has endometrioid histology. Endometrioid carcinoma resembles the glands of the proliferative endometrium and is the most common type of endometrial carcinoma (about 80% of cases). It is associated with estrogen exposure, obesity, and endometrial hyperplasia. Serous histology is characteristic of the sporadic pathway (Type II), not the hyperplasia pathway. Sarcomatoid histology describes a carcinosarcoma (malignant mixed Müllerian tumor), not typical endometrioid carcinoma. Squamous histology describes squamous cell carcinoma, which is rare in the endometrium. The key concept is that the hyperplasia pathway gives rise to endometrioid carcinoma, which is estrogen-related and has a relatively good prognosis.`
+        },
+        {
+            q: `The hyperplasia pathway of endometrial carcinoma is associated with:`,
+            options: [
+                `Estrogen exposure`,
+                `Atrophic endometrium without precursor`,
+                `Absent glandular proliferation`,
+                `Childhood onset`
+            ],
+            correct: `A`,
+            explanation: `The hyperplasia pathway of endometrial carcinoma is associated with estrogen exposure. Unopposed estrogen stimulates endometrial proliferation, leading to hyperplasia and eventually carcinoma. Risk factors include obesity, anovulatory cycles, polycystic ovary syndrome, estrogen-secreting tumors, and exogenous estrogen therapy. Atrophic endometrium without precursor describes the sporadic pathway, not the hyperplasia pathway. Absent glandular proliferation is not a feature of the hyperplasia pathway (there is glandular proliferation). Childhood onset is not typical (endometrial carcinoma is a disease of older women, average age 60 in the hyperplasia pathway). The key concept is that the hyperplasia pathway is estrogen-related and arises from endometrial hyperplasia.`
+        },
+        {
+            q: `The sporadic pathway of endometrial carcinoma arises from:`,
+            options: [
+                `Hyperplastic polyps`,
+                `Atrophic endometrium with no evident precursor lesion`,
+                `Endometriotic cysts`,
+                `Retained products of conception`
+            ],
+            correct: `B`,
+            explanation: `The sporadic pathway of endometrial carcinoma arises from atrophic endometrium with no evident precursor lesion. Unlike the hyperplasia pathway, the sporadic pathway does not have a clear precursor lesion (such as hyperplasia); it arises from atrophic endometrium, often in older women (average age 70). The tumor is typically serous, high-grade, and associated with p53 mutations. Hyperplastic polyps describe endometrial polyps, not the sporadic pathway. Endometriotic cysts describe ovarian endometriosis, not the sporadic pathway. Retained products of conception describe acute endometritis, not the sporadic pathway. The key concept is that the sporadic pathway arises from atrophic endometrium without a precursor lesion and has a poorer prognosis.`
+        },
+        {
+            q: `Which molecular change is associated with the sporadic pathway?`,
+            options: [
+                `p53 mutations`,
+                `BRCA1 deletion`,
+                `RB amplification`,
+                `E6 overexpression`
+            ],
+            correct: `A`,
+            explanation: `p53 mutations are associated with the sporadic pathway of endometrial carcinoma. The sporadic pathway (Type II) is characterized by p53 mutations, which are associated with serous histology, high-grade tumors, and a poorer prognosis. BRCA1 deletion is associated with hereditary breast and ovarian cancer syndrome, not specifically the sporadic pathway of endometrial carcinoma. RB amplification is not a characteristic molecular change of the sporadic pathway. E6 overexpression is associated with HPV infection (HPV E6 protein inactivates p53), not the sporadic pathway of endometrial carcinoma. The key concept is that the sporadic pathway is characterized by p53 mutations, serous histology, and a poorer prognosis compared with the hyperplasia pathway.`
+        },
+        {
+            q: `Which microscopic structures are noted in the sporadic pathway?`,
+            options: [
+                `Koilocytes and reserve cells`,
+                `Papillary structures and psammoma bodies`,
+                `Desmin-positive rhabdomyoblasts`,
+                `Chocolate-colored macrophages`
+            ],
+            correct: `B`,
+            explanation: `Papillary structures and psammoma bodies are noted in the sporadic pathway of endometrial carcinoma. The sporadic pathway typically produces serous carcinoma, which is characterized by papillary structures and psammoma bodies (calcified concentric structures). These features help distinguish serous carcinoma from endometrioid carcinoma. Koilocytes and reserve cells are features of cervical HPV-related lesions, not endometrial carcinoma. Desmin-positive rhabdomyoblasts are features of rhabdomyosarcoma, not endometrial carcinoma. Chocolate-colored macrophages are features of endometriosis (endometrioma), not endometrial carcinoma. The key concept is that the sporadic pathway produces serous carcinoma with papillary structures and psammoma bodies.`
+        },
+        {
+            q: `A leiomyoma is a:`,
+            options: [
+                `Malignant proliferation of endometrial glands`,
+                `Benign proliferation of smooth muscle from the myometrium`,
+                `Cystic lesion of the ovary`,
+                `Bacterial infection of the uterine wall`
+            ],
+            correct: `B`,
+            explanation: `A leiomyoma is a benign proliferation of smooth muscle from the myometrium. It is the most common benign uterine tumor (fibroid) and is composed of whorled bundles of smooth muscle cells. Leiomyomas are estrogen-sensitive and typically occur during the reproductive years. Malignant proliferation of endometrial glands describes endometrial carcinoma, not leiomyoma. Cystic lesion of the ovary describes an ovarian cyst, not leiomyoma. Bacterial infection of the uterine wall describes endometritis, not leiomyoma. The key concept is that leiomyoma is a benign smooth muscle tumor of the myometrium, often multiple and well-defined, and may cause abnormal uterine bleeding, infertility, and pelvic mass symptoms.`
+        },
+        {
+            q: `Grossly, leiomyomas appear as:`,
+            options: [
+                `Single necrotic masses`,
+                `Multiple, well-defined white whorled masses`,
+                `Thin parchment-like plaques`,
+                `Grape-like protrusions`
+            ],
+            correct: `B`,
+            explanation: `Grossly, leiomyomas appear as multiple, well-defined white whorled masses. The whorled appearance is due to the interlacing bundles of smooth muscle fibers. Leiomyomas are typically firm, round, and well-circumscribed, and they may be multiple (uterine leiomyomatosis). Single necrotic masses describe leiomyosarcoma, not leiomyoma. Thin parchment-like plaques describe a different lesion (e.g., peritoneal plaques), not leiomyoma. Grape-like protrusions describe hydatidiform mole or endometrial polyps, not leiomyoma. The key concept is that leiomyomas are multiple, well-defined, white whorled masses, which is a classic gross appearance.`
+        },
+        {
+            q: `Which feature distinguishes leiomyosarcoma from leiomyoma?`,
+            options: [
+                `Estrogen dependence`,
+                `Origin in the myometrium`,
+                `De novo origin with necrosis, mitotic activity, and cellular atypia`,
+                `Association with pelvic mass symptoms`
+            ],
+            correct: `C`,
+            explanation: `The feature that distinguishes leiomyosarcoma from leiomyoma is its de novo origin with necrosis, mitotic activity, and cellular atypia. Leiomyosarcoma is a malignant smooth muscle tumor that typically arises de novo (not from a preexisting leiomyoma) and is characterized by necrosis, increased mitotic activity, and cellular atypia. Estrogen dependence is a feature of leiomyoma, not a distinguishing feature of leiomyosarcoma. Origin in the myometrium is shared by both leiomyoma and leiomyosarcoma, so it does not distinguish them. Association with pelvic mass symptoms is shared by both, so it does not distinguish them. The key concept is that leiomyosarcoma is distinguished from leiomyoma by necrosis, mitotic activity, and cellular atypia, and it typically arises de novo in postmenopausal women.`
+        }
+    ];
+
+    /* =====================================================================
+       FULL RESERVOIR — SECTION B (20 SAQs)
+       ===================================================================== */
+    const sectionBPool = [
+        {
+            question: `Contrast the endometrium and myometrium in terms of tissue type and location within the uterine wall.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Endometrium:</strong></p>
+            <ul>
+                <li><strong>Tissue type:</strong> Mucosal lining composed of endometrial glands and stroma.</li>
+                <li><strong>Location:</strong> Innermost layer of the uterine wall, lining the uterine cavity.</li>
+            </ul>
+            <p><strong>Myometrium:</strong></p>
+            <ul>
+                <li><strong>Tissue type:</strong> Smooth muscle.</li>
+                <li><strong>Location:</strong> Middle layer of the uterine wall, underlying the endometrium.</li>
+            </ul>
+            <p><strong>Key difference:</strong> The endometrium is the mucosal lining (glandular/stromal) that undergoes cyclic changes; the myometrium is the smooth muscle layer that provides structural support and contracts during labor.</p>`
+        },
+        {
+            question: `Summarize the hormonal roles of estrogen and progesterone in the normal endometrial cycle.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Estrogen:</strong> Drives growth of the endometrium during the proliferative phase, stimulating proliferation of endometrial glands and stroma.</p>
+            <p><strong>Progesterone:</strong> Prepares the endometrium for implantation during the secretory phase, causing glands to become tortuous and secrete glycogen-rich fluid and the stroma to become edematous.</p>
+            <p><strong>Shedding:</strong> Loss of progesterone support (withdrawal) triggers shedding of the functional layer of the endometrium (menstruation).</p>`
+        },
+        {
+            question: `Explain the pathogenesis and key consequence of Asherman syndrome.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Pathogenesis:</strong> Asherman syndrome results from loss of the basalis layer (the regenerative layer of the endometrium) and scarring, most commonly after overaggressive dilation and curettage (D&C). The destruction of the basalis prevents endometrial regeneration, and fibrous adhesions (synechiae) form within the uterine cavity.</p>
+            <p><strong>Key consequence:</strong> Secondary amenorrhea (and hypomenorrhea, infertility, recurrent miscarriage) due to the loss of functional endometrium and intrauterine adhesions.</p>`
+        },
+        {
+            question: `Describe an anovulatory cycle and explain why it causes dysfunctional uterine bleeding.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Anovulatory cycle:</strong> A cycle in which ovulation does not occur, so no corpus luteum forms and no progesterone is produced. Estrogen continues to stimulate endometrial proliferation, producing an estrogen-driven proliferative phase without a progesterone-driven secretory phase.</p>
+            <p><strong>Why it causes dysfunctional uterine bleeding:</strong> Without progesterone, the endometrium does not undergo normal secretory change and does not shed in a coordinated way. The estrogen-primed endometrium becomes fragile and sheds irregularly, causing prolonged, heavy, and irregular bleeding. Anovulatory cycles are common at menarche and menopause.</p>`
+        },
+        {
+            question: `Compare acute and chronic endometritis in terms of etiology, histology, and clinical presentation.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Acute endometritis:</strong></p>
+            <ul>
+                <li><strong>Etiology:</strong> Bacterial infection, usually due to retained products of conception (postpartum/post-abortal).</li>
+                <li><strong>Histology:</strong> Acute inflammatory infiltrate (neutrophils), congestion, edema.</li>
+                <li><strong>Clinical presentation:</strong> Fever, abnormal uterine bleeding, and pelvic pain.</li>
+            </ul>
+            <p><strong>Chronic endometritis:</strong></p>
+            <ul>
+                <li><strong>Etiology:</strong> Retained products of conception, chronic PID, IUD, tuberculosis (TB).</li>
+                <li><strong>Histology:</strong> Plasma cells (hallmark), lymphocytes, macrophages.</li>
+                <li><strong>Clinical presentation:</strong> Abnormal uterine bleeding, pelvic pain, and infertility.</li>
+            </ul>
+            <p><strong>Key difference:</strong> Acute endometritis is an acute bacterial infection with fever and neutrophils; chronic endometritis is a chronic inflammatory process with plasma cells and is associated with infertility.</p>`
+        },
+        {
+            question: `Define an endometrial polyp and note one medication associated with its development.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Definition:</strong> An endometrial polyp is a hyperplastic protrusion of the endometrium (a benign, localized overgrowth of endometrial glands and stroma projecting into the uterine cavity).</p>
+            <p><strong>Associated medication:</strong> Tamoxifen (a selective estrogen receptor modulator used in breast cancer treatment) is associated with the development of endometrial polyps (as well as hyperplasia and carcinoma).</p>
+            <p><strong>Clinical presentation:</strong> Abnormal uterine bleeding, especially postmenopausal bleeding.</p>`
+        },
+        {
+            question: `Define endometriosis and name two proposed theories for its causes.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Definition:</strong> Endometriosis is the presence of endometrial glands and stroma outside the uterine endometrial lining (ectopic endometrial tissue).</p>
+            <p><strong>Two proposed theories:</strong></p>
+            <ul>
+                <li><strong>Metaplastic theory:</strong> Metaplasia of the peritoneal mesothelium (coelomic epithelium) into endometrial tissue.</li>
+                <li><strong>Lymphatic dissemination theory:</strong> Spread of endometrial tissue via lymphatic channels to distant sites.</li>
+            </ul>
+            <p>(Retrograde menstruation is another well-known theory.)</p>`
+        },
+        {
+            question: `Match four anatomical sites of endometriosis involvement with their corresponding clinical effects.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Ovary:</strong> Chocolate cyst (endometrioma).</li>
+                <li><strong>Uterine ligaments:</strong> Pelvic pain.</li>
+                <li><strong>Pouch of Douglas:</strong> Pain with defecation (dyschezia).</li>
+                <li><strong>Bladder wall:</strong> Pain with urination (dysuria).</li>
+                <li><strong>Bowel serosa:</strong> Abdominal pain and adhesion.</li>
+                <li><strong>Fallopian tube mucosa:</strong> Scarring (leading to infertility).</li>
+            </ul>
+            <p>(Any four matches are acceptable.)</p>`
+        },
+        {
+            question: `Define adenomyosis and state its relationship to endometriosis.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Definition:</strong> Adenomyosis is the presence of endometrial glands and stroma within the myometrium (the smooth muscle wall of the uterus).</p>
+            <p><strong>Relationship to endometriosis:</strong> Adenomyosis is sometimes considered a form of endometriosis in which endometrial tissue is located within the myometrium (rather than outside the uterus). Both conditions involve ectopic endometrial tissue and can cause abnormal uterine bleeding, dysmenorrhea, and pelvic pain. However, adenomyosis is confined to the myometrium, whereas endometriosis is outside the uterus.</p>`
+        },
+        {
+            question: `State where carcinoma risk is especially increased in association with endometriosis.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Carcinoma risk is especially increased in the ovary.</strong> Ovarian endometriosis (endometrioma) is associated with an increased risk of ovarian clear cell carcinoma and endometrioid carcinoma. Endometriosis is considered a precursor lesion for these types of ovarian cancer.</p>`
+        },
+        {
+            question: `Define endometrial hyperplasia and identify its hormonal cause and typical presentation.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Definition:</strong> Endometrial hyperplasia is hyperplasia of endometrial glands relative to stroma (an increased gland-to-stroma ratio).</p>
+            <p><strong>Hormonal cause:</strong> Unopposed estrogen (estrogen stimulation without the opposing effect of progesterone).</p>
+            <p><strong>Typical presentation:</strong> Postmenopausal uterine bleeding (or abnormal uterine bleeding in perimenopausal women).</p>`
+        },
+        {
+            question: `State the two histological classification criteria for endometrial hyperplasia and which is the most important predictor of carcinoma.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Two histological classification criteria:</strong></p>
+            <ul>
+                <li>Architectural growth (simple vs. complex, based on glandular crowding and complexity).</li>
+                <li>Cellular atypia (presence or absence of nuclear atypia).</li>
+            </ul>
+            <p><strong>Most important predictor of carcinoma:</strong> Cellular atypia. Atypical hyperplasia (endometrial intraepithelial neoplasia) has a significant risk of progression to carcinoma (up to 30–40%), whereas hyperplasia without atypia has a low risk (<1–3%).</p>`
+        },
+        {
+            question: `Name the two pathways of endometrial carcinoma and state the typical presenting complaint.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Two pathways:</strong></p>
+            <ul>
+                <li>Hyperplasia pathway (Type I)</li>
+                <li>Sporadic pathway (Type II)</li>
+            </ul>
+            <p><strong>Typical presenting complaint:</strong> Postmenopausal uterine bleeding (abnormal uterine bleeding).</p>`
+        },
+        {
+            question: `Outline the characteristics of the hyperplasia pathway of endometrial carcinoma.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Hyperplasia pathway characteristics:</strong></p>
+            <ul>
+                <li>Arises from endometrial hyperplasia.</li>
+                <li>Linked to estrogen exposure (unopposed estrogen).</li>
+                <li>Average age: 60 years.</li>
+                <li>Histology: endometrioid carcinoma.</li>
+                <li>Relatively good prognosis.</li>
+            </ul>`
+        },
+        {
+            question: `Outline the characteristics of the sporadic pathway of endometrial carcinoma, including histology and molecular features.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Sporadic pathway characteristics:</strong></p>
+            <ul>
+                <li>Arises from atrophic endometrium with no evident precursor lesion.</li>
+                <li>Average age: 70 years.</li>
+                <li>Histology: serous carcinoma (papillary structures and psammoma bodies).</li>
+                <li>Molecular features: p53 mutations.</li>
+                <li>Poorer prognosis compared with the hyperplasia pathway.</li>
+            </ul>`
+        },
+        {
+            question: `Describe the gross appearance and clinical presentation of leiomyoma.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Gross appearance:</strong> Multiple, well-defined white whorled masses (firm, round, well-circumscribed) within the myometrium.</p>
+            <p><strong>Clinical presentation:</strong> Usually asymptomatic, or may present with abnormal uterine bleeding, infertility, and pelvic mass symptoms (pelvic pressure, pain, urinary frequency).</p>`
+        },
+        {
+            question: `Contrast the number and gross appearance of leiomyoma versus leiomyosarcoma.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Leiomyoma:</strong></p>
+            <ul>
+                <li><strong>Number:</strong> Multiple.</li>
+                <li><strong>Gross appearance:</strong> Well-defined white whorled masses.</li>
+            </ul>
+            <p><strong>Leiomyosarcoma:</strong></p>
+            <ul>
+                <li><strong>Number:</strong> Single lesion.</li>
+                <li><strong>Gross appearance:</strong> Necrosis and hemorrhage (single lesion with necrosis and hemorrhage).</li>
+            </ul>
+            <p><strong>Key difference:</strong> Leiomyoma is multiple and well-defined with a whorled appearance; leiomyosarcoma is a single lesion with necrosis and hemorrhage.</p>`
+        },
+        {
+            question: `List the microscopic features associated with leiomyosarcoma.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Microscopic features of leiomyosarcoma:</strong></p>
+            <ul>
+                <li>Necrosis</li>
+                <li>Mitotic activity</li>
+                <li>Cellular atypia</li>
+            </ul>
+            <p>These features distinguish leiomyosarcoma from benign leiomyoma.</p>`
+        },
+        {
+            question: `Identify the hormonal relationship of leiomyoma versus the origin of leiomyosarcoma.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Leiomyoma:</strong> Related to estrogen exposure (estrogen-sensitive benign smooth muscle tumor, typically occurring during reproductive years).</p>
+            <p><strong>Leiomyosarcoma:</strong> Arises de novo (not from a preexisting leiomyoma), usually in postmenopausal women, and is not estrogen-dependent.</p>`
+        },
+        {
+            question: `Summarize the overlapping symptoms that can occur in endometrial/myometrial mass lesions (polyps, hyperplasia/carcinoma, leiomyoma).`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Overlapping symptoms:</strong></p>
+            <ul>
+                <li>Abnormal uterine bleeding (including postmenopausal bleeding).</li>
+                <li>Pelvic pain/mass.</li>
+                <li>Infertility (depending on the lesion).</li>
+            </ul>
+            <p>Because these symptoms overlap, endometrial sampling and imaging (e.g., ultrasound, hysteroscopy) are often needed to distinguish among polyps, hyperplasia/carcinoma, and leiomyoma.</p>`
+        }
+    ];
+
+    /* =====================================================================
+       RANDOM SELECTION UTILITIES
+       ===================================================================== */
+    function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function pickRandom(arr, n) {
+        return shuffleArray(arr).slice(0, Math.min(n, arr.length));
+    }
+
+    /* =====================================================================
+       RANDOMIZED SECTIONS
+       ===================================================================== */
+    const MCQS_TO_SHOW = 15;
+    const SAQS_TO_SHOW = 5;
+
+    const sectionA = pickRandom(sectionAPool, MCQS_TO_SHOW);
+    const sectionB = pickRandom(sectionBPool, SAQS_TO_SHOW);
+
+    /* =====================================================================
+       RENDERING FUNCTIONS
+       ===================================================================== */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        let html = '';
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            html += '<div class="question" id="q-' + qid + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span> ' + q.q + '</p>';
+            html += '<div class="options">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                html += '<label><input type="radio" name="' + qid + '" value="' + L + '"> <strong>' + L + ')</strong> ' + opt + '</label>';
+            });
+            html += '</div>';
+            html += '<div class="question-feedback" id="fb-' + qid + '"></div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-A').textContent = sectionA.length;
+    }
+
+    function submitSectionA() {
+        let score = 0;
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            const radios = document.getElementsByName(qid);
+            let selected = null;
+            for (let r = 0; r < radios.length; r++) {
+                if (radios[r].checked) { selected = radios[r]; break; }
+            }
+            const correct = q.correct.toUpperCase();
+            if (selected && selected.value === correct) score++;
+
+            let html = '<div class="answer-block"><div class="answer-list">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                let cls = 'answer-item';
+                if (L === correct) cls += ' answer-correct';
+                if (selected && selected.value === L) {
+                    cls += ' user-choice';
+                    if (L !== correct) cls += ' answer-wrong';
+                }
+                const mark = (selected && selected.value === L) ? ' ◀ your answer' : '';
+                html += '<div class="' + cls + '">' + L + ') ' + opt + mark + '</div>';
+            });
+            html += '</div>';
+
+            const correctIdx = correct.charCodeAt(0) - 65;
+            const correctText = (correctIdx >= 0 && correctIdx < q.options.length) ? q.options[correctIdx] : '';
+
+            if (!selected) {
+                html += '<div class="explanation wrong">No answer selected. Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            } else if (selected.value === correct) {
+                html += '<div class="explanation">✅ <strong>Correct.</strong><br><br>' + q.explanation + '</div>';
+            } else {
+                html += '<div class="explanation wrong">❌ <strong>Incorrect.</strong> Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            }
+
+            const fb = document.getElementById('fb-' + qid);
+            if (fb) fb.innerHTML = html;
+        });
+
+        const total = sectionA.length;
+        const pct = Math.round((score / total) * 100);
+        const box = document.getElementById('result-A');
+        box.style.display = 'block';
+        document.getElementById('score-A').innerText = score + ' / ' + total + '  (' + pct + '%)';
+
+        document.querySelectorAll('#panel-A input[type="radio"]').forEach(r => r.disabled = true);
+    }
+
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        let html = '';
+        sectionB.forEach((item, i) => {
+            const sqid = 'B-saq' + (i + 1);
+            html += '<div class="saq-block">';
+            html += '<div class="saq-title">Question ' + (i + 1) + '</div>';
+            html += '<div class="saq-text">' + item.question + '</div>';
+            html += '<button type="button" class="btn btn-sm" onclick="toggleAnswer(\'' + sqid + '\')"><i class="fas fa-eye"></i> Show Answer</button>';
+            html += '<div class="essay-answer" id="ans-' + sqid + '">' + item.answer + '</div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-B').textContent = sectionB.length;
+    }
+
+    function toggleAnswer(qid) {
+        const el = document.getElementById('ans-' + qid);
+        if (el) el.classList.toggle('show');
+    }
+
+    /* ─── INIT ─── */
+    renderSectionA();
+    renderSectionB();
+
+    /* ─── TAB SWITCHING ─── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.dataset.target;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + target).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+    </script>
+
+</body>
+</html>

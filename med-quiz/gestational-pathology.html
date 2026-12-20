@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Female Reproductive Pathology – ToToZ Quiz</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.2rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-microscope"></i>
+                <h1>Female Reproductive Pathology – ToToZ Quiz</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Random selection:</strong> Each refresh picks <strong>15 MCQs</strong> and <strong>5 SAQs</strong> from the full reservoir. Reload the page to get a new set.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Section B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Select the most appropriate answer for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Section B – Short Answer Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       FULL RESERVOIR — SECTION A (40 MCQs, each with 4 options & detailed explanations)
+       ===================================================================== */
+    const sectionAPool = [
+        {
+            q: `How is ectopic pregnancy defined?`,
+            options: [
+                `Implantation of a fertilized ovum at a site other than the uterine wall`,
+                `Retention of placental fragments after vaginal delivery`,
+                `Premature separation of the placenta from the decidua`,
+                `Proliferation of trophoblastic tissue inside the endometrial cavity`
+            ],
+            correct: `A`,
+            explanation: `Ectopic pregnancy is defined as the implantation of a fertilized ovum at a site other than the uterine wall (endometrium). The fertilized ovum normally implants in the endometrium of the uterine cavity; when it implants outside this site, the pregnancy is ectopic. The most common site is the lumen of the fallopian tube (tubal pregnancy), but implantation can also occur in the ovary, cervix, abdominal cavity, or elsewhere. Option B describes retained placental fragments (a cause of postpartum hemorrhage), option C describes placental abruption (premature separation of a normally implanted placenta), and option D describes a trophoblastic lesion within the uterine cavity (e.g., hydatidiform mole or choriocarcinoma). Only option A correctly defines ectopic pregnancy.`
+        },
+        {
+            q: `What is the most common anatomical site of ectopic pregnancy?`,
+            options: [
+                `Ovarian stroma`,
+                `Lumen of the fallopian tube`,
+                `Lower uterine segment`,
+                `Cervical canal`
+            ],
+            correct: `B`,
+            explanation: `The most common anatomical site of ectopic pregnancy is the lumen of the fallopian tube (tubal pregnancy), accounting for approximately 90–95% of all ectopic pregnancies. Within the tube, the ampulla is the most frequent site, followed by the isthmus. The ovarian stroma (ovarian pregnancy) is a rare site, the lower uterine segment would be an intrauterine location (placenta previa), and the cervical canal (cervical pregnancy) is a rare and dangerous form of ectopic pregnancy. Because the fallopian tube lacks the distensibility and decidual support of the uterus, a tubal pregnancy is prone to rupture, causing life-threatening hemoperitoneum. This is why ectopic pregnancy is a surgical emergency.`
+        },
+        {
+            q: `Which key risk factor is highlighted for ectopic pregnancy?`,
+            options: [
+                `Maternal hyperglycemia`,
+                `Scarring`,
+                `Multiple gestation`,
+                `Rh alloimmunization`
+            ],
+            correct: `B`,
+            explanation: `Scarring (tubal scarring) is the key risk factor highlighted for ectopic pregnancy. Scarring of the fallopian tube—most often due to pelvic inflammatory disease (PID), previous tubal surgery, endometriosis, or previous ectopic pregnancy—impairs the normal transport of the fertilized ovum through the tube, causing it to implant in the tube rather than reaching the uterus. Maternal hyperglycemia (diabetes) is not a classic risk factor for ectopic pregnancy. Multiple gestation increases the risk of preterm labor and other complications but is not a key risk factor for ectopic pregnancy. Rh alloimmunization is related to hemolytic disease of the newborn, not ectopic pregnancy. Other risk factors include smoking, assisted reproduction, and prior tubal ligation.`
+        },
+        {
+            q: `Which presentation is classic for ectopic pregnancy?`,
+            options: [
+                `Painless bright-red bleeding in the first trimester`,
+                `Lower quadrant abdominal pain weeks after a missed period`,
+                `Generalized pruritus and jaundice`,
+                `Passage of grape-like tissue in the third trimester`
+            ],
+            correct: `B`,
+            explanation: `The classic presentation of ectopic pregnancy is lower quadrant abdominal pain occurring weeks after a missed period, often accompanied by vaginal bleeding and a positive pregnancy test. The pain results from tubal distension by the growing conceptus and, if rupture occurs, from hemoperitoneum and peritoneal irritation. Painless bright-red bleeding in the first trimester is more characteristic of placenta previa (though previa typically presents in the third trimester) or other causes of first-trimester bleeding, not the classic ectopic presentation. Generalized pruritus and jaundice suggest cholestasis of pregnancy or liver disease. Passage of grape-like tissue in the third trimester is not typical of ectopic pregnancy—grape-like masses are seen in hydatidiform mole (usually second trimester). Ectopic pregnancy is a surgical emergency because of the risk of tubal rupture and massive hemorrhage.`
+        },
+        {
+            q: `How is ectopic pregnancy classified in terms of urgency?`,
+            options: [
+                `Elective outpatient condition`,
+                `Surgical emergency`,
+                `Self-limiting medical condition`,
+                `Chronic surveillance disorder`
+            ],
+            correct: `B`,
+            explanation: `Ectopic pregnancy is classified as a surgical emergency because of the risk of tubal rupture, which can cause life-threatening intra-abdominal hemorrhage (hemoperitoneum) and shock. The fallopian tube cannot accommodate a growing pregnancy, and rupture can occur at any time, making prompt diagnosis and intervention essential. It is not an elective outpatient condition, a self-limiting medical condition, or a chronic surveillance disorder. Management depends on the clinical picture: in stable patients with early diagnosis, medical treatment with methotrexate may be considered, but surgical management (laparoscopic salpingostomy or salpingectomy) is often required, especially if rupture has occurred or the patient is unstable. The key point is that ectopic pregnancy must be treated urgently to prevent maternal morbidity and mortality.`
+        },
+        {
+            q: `Which gestational age threshold defines spontaneous abortion?`,
+            options: [
+                `Miscarriage of a fetus before 10 weeks of gestation`,
+                `Miscarriage of a fetus before 20 weeks of gestation`,
+                `Delivery of a nonviable fetus after 28 weeks`,
+                `Fetal demise occurring during active labor`
+            ],
+            correct: `B`,
+            explanation: `Spontaneous abortion (miscarriage) is defined as the miscarriage of a fetus before 20 weeks of gestation. This threshold is widely used because fetuses born before 20 weeks are generally considered nonviable. The term "spontaneous" distinguishes it from induced abortion. Option A (before 10 weeks) is too restrictive—spontaneous abortion can occur up to 20 weeks. Option C (after 28 weeks) describes stillbirth or preterm delivery, not spontaneous abortion. Option D (fetal demise during active labor) describes intrapartum fetal death, not spontaneous abortion. Spontaneous abortion is the most common complication of early pregnancy, and chromosomal anomalies are the most common cause.`
+        },
+        {
+            q: `What are the three classic presenting features of spontaneous abortion?`,
+            options: [
+                `Fever, dysuria, and flank pain`,
+                `Vaginal bleeding, cramp-like pain, and passage of fetal tissue`,
+                `Hypertension, proteinuria, and pedal edema`,
+                `Seizures, epigastric pain, and thrombocytopenia`
+            ],
+            correct: `B`,
+            explanation: `The three classic presenting features of spontaneous abortion are vaginal bleeding, cramp-like pain, and passage of fetal tissue. Vaginal bleeding is the most common symptom and may range from spotting to heavy bleeding. Cramp-like pain results from uterine contractions as the uterus attempts to expel the conceptus. Passage of fetal tissue (or products of conception) confirms the diagnosis in many cases. Option A (fever, dysuria, flank pain) suggests urinary tract infection or pyelonephritis. Option C (hypertension, proteinuria, pedal edema) is the classic triad of pre-eclampsia. Option D (seizures, epigastric pain, thrombocytopenia) suggests eclampsia or HELLP syndrome. The three features in option B are the hallmark clinical presentation of spontaneous abortion.`
+        },
+        {
+            q: `Which cause is most often responsible for spontaneous abortion?`,
+            options: [
+                `Placental fibrinoid necrosis`,
+                `Chromosomal anomalies`,
+                `Scarring of the fallopian tube`,
+                `Germ cell transformation`
+            ],
+            correct: `B`,
+            explanation: `Chromosomal anomalies are the most common cause of spontaneous abortion, accounting for approximately 50–60% of early miscarriages. These include numerical abnormalities (e.g., trisomies, monosomy X) and structural abnormalities. The chromosomal anomaly is usually a random event and is often incompatible with normal development, leading to early pregnancy loss. Placental fibrinoid necrosis is a feature of pre-eclampsia, not the most common cause of spontaneous abortion. Scarring of the fallopian tube is a risk factor for ectopic pregnancy, not spontaneous abortion. Germ cell transformation is related to germ cell tumors, not miscarriage. Other causes of spontaneous abortion include maternal infections, hormonal abnormalities, uterine anomalies, and teratogen exposure, but chromosomal anomalies remain the most common.`
+        },
+        {
+            q: `Which group of secondary causes is listed for spontaneous abortion?`,
+            options: [
+                `Hypercoagulable states, congenital infections, and teratogen exposure`,
+                `Chronic hypertension, uterine rupture, and vasa previa`,
+                `Oligohydramnios, macrosomia, and cord prolapse`,
+                `Endometritis, cervical insufficiency, and fibroids`
+            ],
+            correct: `A`,
+            explanation: `The group of secondary causes listed for spontaneous abortion includes hypercoagulable states (e.g., antiphospholipid syndrome), congenital infections (e.g., TORCH infections), and teratogen exposure (e.g., drugs, radiation, toxins). These are "secondary" because they are less common than chromosomal anomalies, which are the primary cause. Option B lists conditions related to late pregnancy complications (chronic hypertension, uterine rupture, vasa previa), not early miscarriage. Option C lists conditions of late pregnancy (oligohydramnios, macrosomia, cord prolapse). Option D lists uterine factors (endometritis, cervical insufficiency, fibroids) that can contribute to miscarriage, but the specific grouping in option A is the one listed as the secondary causes. Hypercoagulable states can cause placental thrombosis and infarction, congenital infections can damage the conceptus, and teratogens can disrupt development.`
+        },
+        {
+            q: `Where does implantation occur in placenta previa?`,
+            options: [
+                `Fundus of the uterus`,
+                `Lower uterine segment`,
+                `Myometrial wall without decidua`,
+                `Ampulla of the fallopian tube`
+            ],
+            correct: `B`,
+            explanation: `In placenta previa, implantation occurs in the lower uterine segment, with the placenta overlying or approaching the cervical os. This is abnormal because the normal implantation site is the fundus or upper uterine segment. The lower uterine segment is thin and poorly suited to placental attachment, and as the cervix dilates during labor, the placenta can separate and cause severe bleeding. Option A (fundus) is the normal implantation site. Option C (myometrial wall without decidua) describes placenta accreta, where the placenta invades the myometrium due to absent or deficient decidua. Option D (ampulla of the fallopian tube) describes tubal ectopic pregnancy. Placenta previa typically presents with painless third-trimester bleeding and often requires cesarean delivery.`
+        },
+        {
+            q: `Which anatomical relationship defines placenta previa?`,
+            options: [
+                `Placenta invades the serosa`,
+                `Placenta overlies the cervical os`,
+                `Placenta detaches before rupture of membranes`,
+                `Placenta implants on the ovary`
+            ],
+            correct: `B`,
+            explanation: `Placenta previa is defined by the anatomical relationship in which the placenta overlies the cervical os (or is in close proximity to it). This is the key defining feature. Option A (placenta invades the serosa) describes placenta percreta, the most severe form of placenta accreta spectrum. Option C (placenta detaches before rupture of membranes) describes placental abruption, not previa. Option D (placenta implants on the ovary) describes ovarian ectopic pregnancy. Placenta previa is classified as complete (placenta completely covers the os), partial, or marginal (placenta reaches the edge of the os). The clinical importance is that cervical dilation and effacement can cause placental separation and hemorrhage, so vaginal delivery is usually contraindicated.`
+        },
+        {
+            q: `How does placenta previa typically present?`,
+            options: [
+                `First-trimester syncope`,
+                `Third-trimester bleeding`,
+                `Postpartum fever`,
+                `Painless cervical dilation in labor`
+            ],
+            correct: `B`,
+            explanation: `Placenta previa typically presents with third-trimester bleeding, which is classically painless and bright red. The bleeding occurs because the lower uterine segment thins and the cervix begins to efface and dilate in the third trimester, causing separation of the placenta from the uterine wall. The bleeding may be provoked by intercourse, vaginal examination, or labor. Option A (first-trimester syncope) is not typical—first-trimester bleeding is more often related to spontaneous abortion or ectopic pregnancy. Option C (postpartum fever) suggests endometritis. Option D (painless cervical dilation in labor) describes normal labor or cervical insufficiency, not placenta previa. The classic presentation of painless third-trimester bleeding should always raise suspicion of placenta previa, and vaginal examination should be avoided until the diagnosis is excluded by ultrasound.`
+        },
+        {
+            q: `Which mode of delivery is often required for placenta previa?`,
+            options: [
+                `Vacuum-assisted vaginal delivery`,
+                `C-section`,
+                `Forceps extraction`,
+                `Induced labor at 34 weeks`
+            ],
+            correct: `B`,
+            explanation: `Cesarean section (C-section) is often required for placenta previa because vaginal delivery risks catastrophic hemorrhage as the cervix dilates and the placenta separates. The route of delivery depends on the type of previa and the clinical situation, but in most cases of complete or significant previa, cesarean delivery is performed, often before the onset of labor (e.g., at 36–37 weeks) to avoid emergency hemorrhage. Vacuum-assisted vaginal delivery and forceps extraction are contraindicated in placenta previa because they require cervical dilation and could provoke severe bleeding. Induced labor at 34 weeks is not the standard approach—preterm delivery may be considered in some cases, but the mode is usually cesarean. The key point is that placenta previa is a major cause of obstetric hemorrhage and requires careful management, usually by cesarean delivery.`
+        },
+        {
+            q: `What defines placenta abruption?`,
+            options: [
+                `Separation of the placenta from the decidua prior to delivery of the fetus`,
+                `Overgrowth of chorionic villi into the cervix`,
+                `Absence of intervening myometrium`,
+                `Retention of a succenturiate lobe`
+            ],
+            correct: `A`,
+            explanation: `Placenta abruption is defined as the separation of the placenta from the decidua prior to delivery of the fetus. Normally, the placenta remains attached to the uterine wall until after the fetus is delivered; in abruption, it separates prematurely, causing bleeding and compromised fetal oxygenation. Option B (overgrowth of chorionic villi into the cervix) describes placenta previa or cervical pregnancy, not abruption. Option C (absence of intervening myometrium) describes placenta accreta, where the placenta invades the myometrium. Option D (retention of a succenturiate lobe) is a retained placental lobe, a cause of postpartum hemorrhage, not abruption. Placental abruption is a serious obstetric emergency associated with maternal and fetal morbidity and mortality.`
+        },
+        {
+            q: `Which outcome is listed as a common consequence of placenta abruption?`,
+            options: [
+                `Hydatidiform degeneration`,
+                `Stillbirth`,
+                `Ectopic implantation`,
+                `Choriocarcinoma`
+            ],
+            correct: `B`,
+            explanation: `Stillbirth is listed as a common consequence of placenta abruption. When the placenta separates prematurely, the fetus loses its oxygen and nutrient supply, which can lead to fetal distress, hypoxia, and death (stillbirth) if the separation is extensive. Other consequences include preterm delivery, maternal hemorrhage, and coagulopathy (disseminated intravascular coagulation). Hydatidiform degeneration is a feature of hydatidiform mole, not abruption. Ectopic implantation is unrelated. Choriocarcinoma is a malignant trophoblastic tumor, not a consequence of abruption. Placental abruption is a leading cause of perinatal mortality, and the risk of stillbirth increases with the severity of the abruption.`
+        },
+        {
+            q: `Which clinical findings accompany placenta abruption?`,
+            options: [
+                `Third-trimester bleeding and fetal insufficiency`,
+                `Seizures and hepatic infarction`,
+                `Passage of grape-like vesicles and absent hCG`,
+                `Fever and foul-smelling lochia`
+            ],
+            correct: `A`,
+            explanation: `Placenta abruption is accompanied by third-trimester bleeding and fetal insufficiency. The bleeding may be vaginal (revealed hemorrhage) or concealed behind the placenta (concealed hemorrhage), and the fetal insufficiency results from compromised placental perfusion, leading to fetal distress, hypoxia, and potentially stillbirth. Option B (seizures and hepatic infarction) suggests eclampsia or HELLP syndrome. Option C (passage of grape-like vesicles and absent hCG) describes hydatidiform mole (though hCG is usually elevated, not absent). Option D (fever and foul-smelling lochia) suggests postpartum endometritis. The classic clinical picture of abruption includes painful third-trimester bleeding, uterine tenderness, and fetal distress, distinguishing it from the painless bleeding of placenta previa.`
+        },
+        {
+            q: `What characterizes placenta accreta?`,
+            options: [
+                `Implantation of the placenta into the myometrium with little or no intervening decidua`,
+                `Detachment of a normally sited placenta before birth`,
+                `Cystic swelling of all chorionic villi`,
+                `Thrombosis of spiral arteries in the first trimester`
+            ],
+            correct: `A`,
+            explanation: `Placenta accreta is characterized by implantation of the placenta into the myometrium with little or no intervening decidua. Normally, the decidua basalis separates the placenta from the myometrium, allowing the placenta to be delivered cleanly after birth. In placenta accreta, the decidua is deficient or absent, so the chorionic villi attach directly to the myometrium (accreta), invade into it (increta), or penetrate through it (percreta). Option B (detachment of a normally sited placenta before birth) describes placental abruption. Option C (cystic swelling of all chorionic villi) describes hydatidiform mole. Option D (thrombosis of spiral arteries in the first trimester) is a feature of pre-eclampsia, not placenta accreta. Placenta accreta is associated with prior cesarean section and placenta previa.`
+        },
+        {
+            q: `Which complications are associated with placenta accreta?`,
+            options: [
+                `Difficult placental delivery and postpartum bleeding`,
+                `Spontaneous expulsion and oligohydramnios`,
+                `Ectopic rupture and hemoperitoneum`,
+                `Fetal hydrops and macrosomia`
+            ],
+            correct: `A`,
+            explanation: `Placenta accreta is associated with difficult placental delivery and postpartum bleeding. Because the placenta is abnormally adherent to or invasive into the myometrium, it cannot separate normally after delivery, leading to retained placenta and severe postpartum hemorrhage. Attempts to manually remove the placenta can cause further bleeding and uterine damage. Option B (spontaneous expulsion and oligohydramnios) is not characteristic—spontaneous expulsion would be the opposite of the retained placenta seen in accreta, and oligohydramnios is unrelated. Option C (ectopic rupture and hemoperitoneum) describes ectopic pregnancy. Option D (fetal hydrops and macrosomia) is unrelated to placenta accreta. The management of placenta accreta often requires hysterectomy, especially in severe cases.`
+        },
+        {
+            q: `Which definitive procedure is often required in placenta accreta?`,
+            options: [
+                `Dilatation and curettage`,
+                `Hysterectomy`,
+                `Salpingectomy`,
+                `Cerclage placement`
+            ],
+            correct: `B`,
+            explanation: `Hysterectomy is often required as a definitive procedure in placenta accreta, especially in severe cases (increta or percreta) or when life-threatening hemorrhage occurs. Because the placenta is abnormally adherent to the myometrium, attempts to remove it can cause massive bleeding; hysterectomy removes the uterus and the adherent placenta together, controlling the hemorrhage. Dilatation and curettage is used for retained products of conception or hydatidiform mole, not for placenta accreta (it would cause severe bleeding). Salpingectomy is removal of a fallopian tube (for ectopic pregnancy). Cerclage placement is a stitch placed around the cervix to prevent preterm birth (cervical insufficiency), not for placenta accreta. In some cases, conservative management (e.g., leaving the placenta in place with methotrexate) may be attempted, but hysterectomy is often the definitive treatment.`
+        },
+        {
+            q: `Which triad defines pre-eclampsia?`,
+            options: [
+                `Hypotension, hematuria, and ascites`,
+                `Pregnancy-induced hypertension, proteinuria, and edema`,
+                `Tachycardia, glycosuria, and rash`,
+                `Fever, leukocytosis, and ketonuria`
+            ],
+            correct: `B`,
+            explanation: `Pre-eclampsia is defined by the triad of pregnancy-induced hypertension, proteinuria, and edema. Hypertension is the cardinal feature (usually defined as blood pressure ≥140/90 mmHg on two occasions), proteinuria reflects renal involvement (endothelial dysfunction and glomerular damage), and edema (especially of the face and hands) is a common but not always present feature. Option A (hypotension, hematuria, ascites) is not the pre-eclampsia triad. Option C (tachycardia, glycosuria, rash) is nonspecific. Option D (fever, leukocytosis, ketonuria) suggests infection or diabetic ketoacidosis. Pre-eclampsia typically arises in the third trimester and is a major cause of maternal and fetal morbidity. The underlying pathology involves abnormal placentation and maternal endothelial dysfunction.`
+        },
+        {
+            q: `During which trimester does pre-eclampsia arise?`,
+            options: [
+                `First trimester`,
+                `Second trimester`,
+                `Third trimester`,
+                `Postpartum period only`
+            ],
+            correct: `C`,
+            explanation: `Pre-eclampsia typically arises during the third trimester (after 20 weeks of gestation), most commonly in the late second or third trimester. It is rare before 20 weeks; when it occurs earlier, it may be associated with molar pregnancy or other conditions. The third trimester is when the placental and maternal vascular changes become most pronounced. Option A (first trimester) is too early for typical pre-eclampsia. Option B (second trimester) is possible but less common; the classic timing is third trimester. Option D (postpartum period only) is incorrect—pre-eclampsia can occur postpartum, but it usually arises during the third trimester. The timing is important because pre-eclampsia is a major cause of preterm delivery and maternal morbidity.`
+        },
+        {
+            q: `What vascular change occurs in the placental vessels of patients with pre-eclampsia?`,
+            options: [
+                `Calcific atherosclerosis`,
+                `Fibrin necrosis`,
+                `Arteriovenous malformation`,
+                `Hyaline arteriolosclerosis`
+            ],
+            correct: `B`,
+            explanation: `Fibrin necrosis is the vascular change that occurs in the placental vessels of patients with pre-eclampsia. The underlying pathology involves abnormal trophoblastic invasion of the spiral arteries, leading to inadequate remodeling and placental ischemia. This ischemia triggers endothelial dysfunction, vasospasm, and fibrinoid necrosis of the placental vessels (and systemic vessels). Calcific atherosclerosis is not the characteristic change of pre-eclampsia (it may be seen in other conditions). Arteriovenous malformation is a congenital vascular anomaly, not related to pre-eclampsia. Hyaline arteriolosclerosis is associated with hypertension and diabetes, but the specific lesion in pre-eclampsia is fibrinoid necrosis. The placental vascular changes contribute to fetal growth restriction and maternal hypertension.`
+        },
+        {
+            q: `Which intervention resolves pre-eclampsia?`,
+            options: [
+                `Antibiotic therapy`,
+                `Removal of the placenta`,
+                `Bed rest and magnesium alone`,
+                `Anticoagulation`
+            ],
+            correct: `B`,
+            explanation: `Removal of the placenta (delivery) is the only definitive intervention that resolves pre-eclampsia. Because the placenta is the source of the abnormal factors causing the maternal endothelial dysfunction and hypertension, delivery stops the process. However, delivery must be timed to balance maternal and fetal risks, and magnesium sulfate is used for seizure prophylaxis (eclampsia). Antibiotic therapy is for infection, not pre-eclampsia. Bed rest and magnesium alone are supportive measures but do not resolve the underlying condition. Anticoagulation is not the treatment for pre-eclampsia (though it may be used in some thrombotic disorders). The key concept is that pre-eclampsia resolves only after delivery of the placenta, which is why timing of delivery is a central management decision.`
+        },
+        {
+            q: `What denotes the progression from pre-eclampsia to eclampsia?`,
+            options: [
+                `Oliguria`,
+                `Seizures`,
+                `Jaundice`,
+                `Thrombocytopenia`
+            ],
+            correct: `B`,
+            explanation: `Seizures denote the progression from pre-eclampsia to eclampsia. Eclampsia is defined as the occurrence of seizures (grand mal convulsions) in a patient with pre-eclampsia, in the absence of other causes of seizures. The seizures are a manifestation of cerebral edema and hypertensive encephalopathy. Oliguria, jaundice, and thrombocytopenia are features that may be seen in severe pre-eclampsia or HELLP syndrome, but they do not define the progression to eclampsia. Eclampsia is a life-threatening obstetric emergency requiring immediate treatment with magnesium sulfate and delivery of the fetus. The distinction between pre-eclampsia and eclampsia is clinically important because eclampsia carries a higher risk of maternal and fetal mortality.`
+        },
+        {
+            q: `Which syndrome represents pre-eclampsia with thrombotic microangiopathy involving the liver?`,
+            options: [
+                `DIC`,
+                `HELLP`,
+                `Sheehan syndrome`,
+                `TORCH`
+            ],
+            correct: `B`,
+            explanation: `HELLP syndrome represents pre-eclampsia with thrombotic microangiopathy involving the liver. HELLP stands for Hemolysis, Elevated Liver enzymes, and Low Platelets. It is a severe variant of pre-eclampsia characterized by microangiopathic hemolytic anemia, hepatic dysfunction (due to fibrin deposition in hepatic sinusoids), and thrombocytopenia. DIC (disseminated intravascular coagulation) can occur in severe pre-eclampsia but is a separate coagulopathy. Sheehan syndrome is postpartum pituitary necrosis due to severe hemorrhage, not pre-eclampsia. TORCH is an acronym for congenital infections (Toxoplasmosis, Other, Rubella, Cytomegalovirus, Herpes), not a pre-eclampsia variant. HELLP syndrome is a medical emergency requiring prompt delivery and supportive care.`
+        },
+        {
+            q: `What do the letters of HELLP stand for?`,
+            options: [
+                `Hemolysis, elevated liver enzymes, and low platelets`,
+                `Hypertension, edema, liver failure, and leukopenia`,
+                `Hepatic encephalopathy, low fibrinogen, and proteinuria`,
+                `Hemorrhage, emboli, lactate acidosis, and platelets`
+            ],
+            correct: `A`,
+            explanation: `The letters of HELLP stand for Hemolysis, Elevated Liver enzymes, and Low Platelets. Hemolysis is microangiopathic (red cell fragmentation due to endothelial damage), elevated liver enzymes reflect hepatic involvement (periportal necrosis and fibrin deposition), and low platelets result from platelet consumption and aggregation. Option B is incorrect—HELLP does not stand for hypertension, edema, liver failure, and leukopenia. Option C is incorrect. Option D is incorrect. HELLP syndrome is a severe complication of pre-eclampsia and is associated with significant maternal morbidity and mortality. Recognition of the HELLP acronym is important for early diagnosis and management, which typically involves delivery of the fetus and supportive care.`
+        },
+        {
+            q: `Which age range defines sudden infant death syndrome (SIDS)?`,
+            options: [
+                `Birth to 28 days`,
+                `1 month to 1 year`,
+                `1 year to 3 years`,
+                `6 months to 5 years`
+            ],
+            correct: `B`,
+            explanation: `Sudden infant death syndrome (SIDS) is defined as the sudden, unexpected death of an infant between 1 month and 1 year of age, which remains unexplained after a thorough case investigation, including autopsy, examination of the death scene, and review of the clinical history. The peak incidence is between 2 and 4 months of age. Option A (birth to 28 days) is the neonatal period; SIDS is rare in the first month of life. Options C (1–3 years) and D (6 months–5 years) extend beyond the typical age range for SIDS. The 1 month to 1 year definition is the standard used in most classifications. SIDS is a diagnosis of exclusion, and the risk is reduced by placing infants on their backs to sleep and avoiding smoking in the household.`
+        },
+        {
+            q: `When do infants with SIDS usually expire?`,
+            options: [
+                `During feeding`,
+                `During sleep`,
+                `During bathing`,
+                `During vaccination`
+            ],
+            correct: `B`,
+            explanation: `Infants with SIDS usually expire during sleep. The death typically occurs during sleep, often at night or during naps, and the infant is found dead in the crib. This is why SIDS is sometimes called "crib death." The exact mechanism is not fully understood, but it is thought to involve a combination of factors, including an inability to arouse from sleep in response to hypoxia or hypercapnia, abnormal brainstem function, and environmental stressors (e.g., prone sleeping position, soft bedding). Option A (during feeding) is not typical. Option C (during bathing) is not typical. Option D (during vaccination) is not a recognized association—vaccination is not a cause of SIDS. The sleep-related nature of SIDS has led to public health campaigns promoting supine sleeping, which have significantly reduced SIDS rates.`
+        },
+        {
+            q: `Which risk factors are listed for SIDS?`,
+            options: [
+                `Sleeping on the stomach, household smoking, and prematurity`,
+                `Breech presentation, jaundice, and macrosomia`,
+                `Co-sleeping on the back, breastfeeding, and term birth`,
+                `Phototherapy, anemia, and colic`
+            ],
+            correct: `A`,
+            explanation: `The risk factors listed for SIDS include sleeping on the stomach (prone sleeping position), household smoking (both prenatal and postnatal exposure), and prematurity (preterm birth). Sleeping on the stomach increases the risk because it may impair arousal and increase rebreathing of exhaled air. Household smoking exposes the infant to toxins that impair brainstem development and arousal responses. Prematurity is associated with immature brainstem function and an increased risk of SIDS. Option B (breech presentation, jaundice, macrosomia) is not associated with SIDS. Option C (co-sleeping on the back, breastfeeding, term birth) is largely protective, not a risk factor—breastfeeding and supine sleeping are associated with reduced risk. Option D (phototherapy, anemia, colic) is not specifically associated with SIDS. The "Back to Sleep" campaign, which promotes supine sleeping, has been highly effective in reducing SIDS.`
+        },
+        {
+            q: `What are the hallmark features of a hydatidiform mole?`,
+            options: [
+                `Fibrotic villi and absent trophoblasts`,
+                `Swollen, edematous villi with trophoblastic proliferation`,
+                `Calcified decidua and fetal hydrops`,
+                `Necrotic myometrium and endometrial polyps`
+            ],
+            correct: `B`,
+            explanation: `The hallmark features of a hydatidiform mole are swollen, edematous villi with trophoblastic proliferation. Grossly, the villi appear as grape-like vesicles. Microscopically, the chorionic villi are enlarged and hydropic (edematous) with central cisterns, and there is proliferation of the trophoblastic epithelium (cytotrophoblast and syncytiotrophoblast). This combination of hydropic villi and trophoblastic hyperplasia is the defining histological feature of a molar pregnancy. Option A (fibrotic villi and absent trophoblasts) is incorrect—the villi are edematous, not fibrotic, and trophoblasts are proliferated, not absent. Option C (calcified decidua and fetal hydrops) is not characteristic. Option D (necrotic myometrium and endometrial polyps) is unrelated. Hydatidiform mole is a gestational trophoblastic disease that can be complete or partial, with different genetic origins and risks of choriocarcinoma.`
+        },
+        {
+            q: `Which classic finding is passed through the vaginal canal in a hydatidiform mole?`,
+            options: [
+                `Calcified clots`,
+                `Grape-like masses`,
+                `Meconium plugs`,
+                `Decidual casts`
+            ],
+            correct: `B`,
+            explanation: `The classic finding passed through the vaginal canal in a hydatidiform mole is grape-like masses. These are the swollen, edematous chorionic villi that form the molar tissue. The passage of grape-like vesicles is a classic clinical sign of a hydatidiform mole, often accompanied by vaginal bleeding and uterine enlargement. Option A (calcified clots) is not typical. Option C (meconium plugs) is related to fetal distress, not molar pregnancy. Option D (decidual casts) can be passed in ectopic pregnancy or decidual shedding, but the grape-like masses are specific to hydatidiform mole. The passage of these vesicles is an important diagnostic clue and often prompts further evaluation with ultrasound and beta-hCG measurement.`
+        },
+        {
+            q: `In which trimester does a hydatidiform mole classically present?`,
+            options: [
+                `First trimester`,
+                `Second trimester`,
+                `Third trimester`,
+                `Puerperium`
+            ],
+            correct: `B`,
+            explanation: `A hydatidiform mole classically presents in the second trimester, typically between 11 and 25 weeks of gestation. The presentation includes vaginal bleeding, uterine enlargement greater than expected for gestational age, and sometimes passage of grape-like vesicles. The second trimester is the classic timing because the molar tissue grows and produces symptoms during this period. Option A (first trimester) is possible for early detection, but the classic presentation is second trimester. Option C (third trimester) is less common because most moles are diagnosed and treated before the third trimester. Option D (puerperium) is the postpartum period, which is not when a mole presents. The timing is important because early diagnosis by ultrasound and beta-hCG can prevent complications such as hemorrhage, pre-eclampsia, and hyperthyroidism.`
+        },
+        {
+            q: `Which ultrasound finding describes a hydatidiform mole?`,
+            options: [
+                `Target sign`,
+                `Snow-storm appearance`,
+                `Double-decidual-sac sign`,
+                `Coffee-bean sign`
+            ],
+            correct: `B`,
+            explanation: `The ultrasound finding that describes a hydatidiform mole is the "snow-storm" appearance (also called "bunch of grapes" or "swiss cheese" appearance). This is caused by the multiple hydropic villi and vesicles, which create a complex, echogenic, cystic pattern on ultrasound. The snow-storm appearance is highly suggestive of a complete hydatidiform mole. Option A (target sign) is seen in ectopic pregnancy (tubal ring sign). Option C (double-decidual-sac sign) is an early sign of intrauterine pregnancy. Option D (coffee-bean sign) is seen in ectopic pregnancy (tubal ring) or other conditions. The snow-storm appearance, combined with elevated beta-hCG, is a classic diagnostic finding for hydatidiform mole.`
+        },
+        {
+            q: `Which karyotype characterizes a partial hydatidiform mole?`,
+            options: [
+                `46 chromosomes`,
+                `69 chromosomes`,
+                `92 chromosomes`,
+                `45 chromosomes`
+            ],
+            correct: `B`,
+            explanation: `A partial hydatidiform mole is characterized by a karyotype of 69 chromosomes (triploidy). This usually results from dispermy—fertilization of a normal haploid ovum (23 chromosomes) by two sperm (each 23 chromosomes), or fertilization by a diploid sperm (46 chromosomes). The resulting triploid karyotype (69 chromosomes) leads to a partial mole, which typically has some fetal tissue present. Option A (46 chromosomes) is the normal diploid karyotype; a complete mole is usually 46,XX (androgenetic, from duplication of a single sperm in an empty ovum). Option C (92 chromosomes) is tetraploidy, which is not characteristic of partial mole. Option D (45 chromosomes) is monosomy, not associated with partial mole. The distinction between partial (triploid, 69) and complete (diploid, 46) moles is important for prognosis and risk of choriocarcinoma.`
+        },
+        {
+            q: `How does a partial mole differ from a complete mole in fetal tissue?`,
+            options: [
+                `Fetal tissue is present in a partial mole and absent in a complete mole`,
+                `Fetal tissue is absent in both`,
+                `Fetal tissue is present in a complete mole only`,
+                `Both always contain a viable fetus`
+            ],
+            correct: `A`,
+            explanation: `The key difference is that fetal tissue is present in a partial mole and absent in a complete mole. A partial mole results from triploidy (69 chromosomes) and often contains some fetal tissue (e.g., fetal red blood cells, amnion, or a fetus that is usually nonviable). A complete mole is androgenetic (46 chromosomes, usually 46,XX) and lacks fetal tissue entirely—only placental tissue (hydropic villi and trophoblasts) is present. Option B (fetal tissue absent in both) is incorrect because partial moles can have fetal tissue. Option C (fetal tissue present in a complete mole only) is the opposite of the truth. Option D (both always contain a viable fetus) is incorrect—complete moles have no fetus, and partial moles usually have a nonviable fetus. The presence or absence of fetal tissue is a key diagnostic feature distinguishing the two types.`
+        },
+        {
+            q: `How does trophoblastic proliferation differ between partial and complete moles?`,
+            options: [
+                `Partial shows diffuse circumferential proliferation; complete shows focal`,
+                `Partial shows focal proliferation around hydropic villi; complete shows diffuse, circumferential proliferation`,
+                `Neither shows trophoblastic proliferation`,
+                `Both are restricted to the myometrium`
+            ],
+            correct: `B`,
+            explanation: `In a partial mole, trophoblastic proliferation is focal, typically around only some of the hydropic villi, and is often mild. In a complete mole, trophoblastic proliferation is diffuse and circumferential, involving most of the villi and often marked. This difference in the extent of trophoblastic proliferation reflects the different genetic origins and biological behavior of the two types. Option A is the reverse of the correct answer. Option C is incorrect—both types show trophoblastic proliferation. Option D is incorrect—trophoblastic proliferation is within the villi, not restricted to the myometrium (invasion into the myometrium would suggest invasive mole or choriocarcinoma). The diffuse, circumferential proliferation in complete mole is associated with a higher risk of persistent gestational trophoblastic disease and choriocarcinoma.`
+        },
+        {
+            q: `What is the risk of choriocarcinoma in a complete mole compared with a partial mole?`,
+            options: [
+                `Minimal in complete; 2–3% in partial`,
+                `2–3% in complete; minimal in partial`,
+                `Equal at 50% in both`,
+                `Zero in complete; 10–15% in partial`
+            ],
+            correct: `B`,
+            explanation: `The risk of choriocarcinoma is 2–3% in a complete mole and minimal in a partial mole. Complete moles have a higher risk of persistent gestational trophoblastic disease and malignant transformation (choriocarcinoma) because of the diffuse trophoblastic proliferation and androgenetic origin. Partial moles have a much lower risk, often quoted as minimal or <1%. Option A is the reverse. Option C (equal at 50%) is incorrect—the risks are not equal and not that high. Option D (zero in complete; 10–15% in partial) is incorrect. The 2–3% risk in complete mole is why beta-hCG monitoring after evacuation is essential to detect persistent disease and choriocarcinoma early.`
+        },
+        {
+            q: `Which procedure is used to treat a hydatidiform mole?`,
+            options: [
+                `Tubal ligation`,
+                `Dilatation and curettage`,
+                `Cesarean hysterectomy`,
+                `External cephalic version`
+            ],
+            correct: `B`,
+            explanation: `Dilatation and curettage (D&C) is the procedure used to treat a hydatidiform mole. The molar tissue is removed by suction curettage (or sharp curettage), which evacuates the uterus and controls bleeding. This is the standard treatment for a hydatidiform mole, especially in a patient who desires future fertility. Option A (tubal ligation) is a sterilization procedure, not a treatment for mole. Option C (cesarean hysterectomy) is not the primary treatment—hysterectomy may be considered in older patients who have completed childbearing or in cases of severe hemorrhage, but D&C is the usual initial treatment. Option D (external cephalic version) is used to turn a breech fetus, not to treat a mole. After D&C, beta-hCG levels are monitored to ensure complete removal and to screen for persistent trophoblastic disease or choriocarcinoma.`
+        },
+        {
+            q: `Why is beta-hCG monitored after treating a hydatidiform mole?`,
+            options: [
+                `To measure fetal lung maturity`,
+                `To ensure adequate mole removal and screen for choriocarcinoma`,
+                `To predict onset of labor`,
+                `To assess maternal iron stores`
+            ],
+            correct: `B`,
+            explanation: `Beta-hCG is monitored after treating a hydatidiform mole to ensure adequate mole removal and to screen for choriocarcinoma (and other persistent gestational trophoblastic disease). Beta-hCG is produced by the trophoblastic tissue; if levels fail to decline or rise after evacuation, it suggests persistent molar tissue or malignant transformation (choriocarcinoma). Regular monitoring (usually weekly until normal, then monthly for a period) is essential because early detection of persistent disease allows timely treatment with chemotherapy and improves outcomes. Option A (fetal lung maturity) is assessed by amniocentesis, not beta-hCG. Option C (predict onset of labor) is not the purpose of beta-hCG monitoring. Option D (maternal iron stores) is assessed by ferritin, not beta-hCG. The beta-hCG surveillance is a cornerstone of follow-up after molar pregnancy.`
+        },
+        {
+            q: `How do gestational and germ-cell choriocarcinomas differ in chemotherapy response?`,
+            options: [
+                `Neither responds to chemotherapy`,
+                `Gestational responds well to chemotherapy; germ-cell does not`,
+                `Germ-cell responds well to chemotherapy; gestational does not`,
+                `Both require radiation instead of chemotherapy`
+            ],
+            correct: `B`,
+            explanation: `Gestational choriocarcinoma responds well to chemotherapy, whereas germ-cell choriocarcinoma does not respond as well. Gestational choriocarcinoma arises from placental trophoblastic tissue (either after a molar pregnancy, abortion, or normal delivery) and is highly sensitive to chemotherapy (e.g., methotrexate, actinomycin D), with high cure rates. Germ-cell choriocarcinoma, which arises from a germ cell tumor (usually in the testis or ovary), is part of a non-seminomatous germ cell tumor and is treated with cisplatin-based chemotherapy, but it is less responsive than gestational choriocarcinoma and has a poorer prognosis. Option A is incorrect—both can respond to chemotherapy, but the response differs. Option C is the reverse. Option D is incorrect—chemotherapy is the mainstay for both, not radiation. The distinction is important because gestational choriocarcinoma has an excellent prognosis with chemotherapy, while germ-cell choriocarcinoma is more aggressive.`
+        }
+    ];
+
+    /* =====================================================================
+       FULL RESERVOIR — SECTION B (20 SAQs)
+       ===================================================================== */
+    const sectionBPool = [
+        {
+            question: `Define ectopic pregnancy and state its most common site and key risk factor.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Definition:</strong> Ectopic pregnancy is the implantation of a fertilized ovum at a site other than the uterine wall (endometrium).</p>
+            <p><strong>Most common site:</strong> The lumen of the fallopian tube (tubal pregnancy), accounting for about 90–95% of cases; the ampulla is the most frequent tubal site.</p>
+            <p><strong>Key risk factor:</strong> Scarring of the fallopian tube (e.g., from pelvic inflammatory disease, previous tubal surgery, or endometriosis), which impairs ovum transport and predisposes to tubal implantation.</p>`
+        },
+        {
+            question: `Describe the classic presentation and urgency classification of ectopic pregnancy.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Classic presentation:</strong> Lower quadrant abdominal pain occurring weeks after a missed period, often with vaginal bleeding and a positive pregnancy test. Pain may be sudden and severe if tubal rupture occurs, with signs of hemoperitoneum and shock.</p>
+            <p><strong>Urgency classification:</strong> Ectopic pregnancy is a surgical emergency because of the risk of tubal rupture and life-threatening intra-abdominal hemorrhage. Prompt diagnosis and treatment (medical or surgical) are essential.</p>`
+        },
+        {
+            question: `Define spontaneous abortion and list its three classic presenting features.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Definition:</strong> Spontaneous abortion (miscarriage) is the miscarriage of a fetus before 20 weeks of gestation.</p>
+            <p><strong>Three classic presenting features:</strong></p>
+            <ul>
+                <li>Vaginal bleeding</li>
+                <li>Cramp-like pain</li>
+                <li>Passage of fetal tissue</li>
+            </ul>`
+        },
+        {
+            question: `Identify the most common cause and three additional causes of spontaneous abortion.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Most common cause:</strong> Chromosomal anomalies (accounting for about 50–60% of early miscarriages).</p>
+            <p><strong>Three additional (secondary) causes:</strong></p>
+            <ul>
+                <li>Hypercoagulable states</li>
+                <li>Congenital infections</li>
+                <li>Teratogen exposure</li>
+            </ul>
+            <p>Other causes include maternal hormonal abnormalities, uterine anomalies, and cervical insufficiency.</p>`
+        },
+        {
+            question: `Define placenta previa, its typical presentation, and its usual mode of delivery.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Definition:</strong> Placenta previa is implantation of the placenta in the lower uterine segment, with the placenta overlying or approaching the cervical os.</p>
+            <p><strong>Typical presentation:</strong> Painless bright-red vaginal bleeding in the third trimester.</p>
+            <p><strong>Usual mode of delivery:</strong> Cesarean section (C-section) is often required because vaginal delivery risks catastrophic hemorrhage as the cervix dilates and the placenta separates.</p>`
+        },
+        {
+            question: `Contrast placenta previa with placenta abruption in terms of mechanism and main outcomes.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Placenta previa:</strong></p>
+            <ul>
+                <li><strong>Mechanism:</strong> Abnormal implantation of the placenta in the lower uterine segment, overlying the cervical os.</li>
+                <li><strong>Main outcomes:</strong> Painless third-trimester bleeding; often requires cesarean delivery.</li>
+            </ul>
+            <p><strong>Placenta abruption:</strong></p>
+            <ul>
+                <li><strong>Mechanism:</strong> Premature separation of a normally implanted placenta from the decidua before delivery of the fetus.</li>
+                <li><strong>Main outcomes:</strong> Painful third-trimester bleeding, fetal insufficiency, and stillbirth; maternal hemorrhage and coagulopathy may occur.</li>
+            </ul>
+            <p><strong>Key difference:</strong> Previa is an implantation abnormality with painless bleeding; abruption is a separation of a normally sited placenta with painful bleeding and fetal compromise.</p>`
+        },
+        {
+            question: `Define placenta accreta, its presenting complications, and its typical surgical management.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Definition:</strong> Placenta accreta is implantation of the placenta into the myometrium with little or no intervening decidua, so the placenta is abnormally adherent to the uterine wall.</p>
+            <p><strong>Presenting complications:</strong> Difficult placental delivery and severe postpartum bleeding (postpartum hemorrhage) because the placenta cannot separate normally.</p>
+            <p><strong>Typical surgical management:</strong> Hysterectomy is often required as a definitive procedure, especially in severe cases (increta or percreta) or when life-threatening hemorrhage occurs.</p>`
+        },
+        {
+            question: `List the diagnostic features, timing, and vascular pathology of pre-eclampsia.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Diagnostic features:</strong> Pregnancy-induced hypertension, proteinuria, and edema (the classic triad).</p>
+            <p><strong>Timing:</strong> Typically arises in the third trimester (after 20 weeks of gestation).</p>
+            <p><strong>Vascular pathology:</strong> Abnormal placentation with inadequate remodeling of spiral arteries, leading to placental ischemia, endothelial dysfunction, and fibrin necrosis of placental vessels.</p>`
+        },
+        {
+            question: `Explain what resolves pre-eclampsia and how eclampsia is denoted.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>What resolves pre-eclampsia:</strong> Removal of the placenta (delivery) is the only definitive intervention that resolves pre-eclampsia, because the placenta is the source of the abnormal factors causing the condition.</p>
+            <p><strong>How eclampsia is denoted:</strong> Eclampsia is denoted by the occurrence of seizures (convulsions) in a patient with pre-eclampsia, in the absence of other causes. It represents progression to a life-threatening obstetric emergency.</p>`
+        },
+        {
+            question: `Expand HELLP and state its underlying pathological relationship to pre-eclampsia.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>HELLP stands for:</strong> Hemolysis, Elevated Liver enzymes, and Low Platelets.</p>
+            <p><strong>Pathological relationship to pre-eclampsia:</strong> HELLP syndrome is a severe variant of pre-eclampsia characterized by thrombotic microangiopathy involving the liver. It is part of the pre-eclampsia spectrum and reflects widespread endothelial dysfunction, microangiopathic hemolysis, hepatic fibrin deposition, and platelet consumption.</p>`
+        },
+        {
+            question: `Define sudden infant death syndrome (SIDS) and state when infants usually expire.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Definition:</strong> Sudden infant death syndrome (SIDS) is the sudden, unexpected death of an infant between 1 month and 1 year of age that remains unexplained after a thorough case investigation, including autopsy, death scene examination, and review of clinical history.</p>
+            <p><strong>When infants usually expire:</strong> Infants with SIDS usually expire during sleep (hence "crib death").</p>`
+        },
+        {
+            question: `List three risk factors for SIDS.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Three risk factors for SIDS:</strong></p>
+            <ul>
+                <li>Sleeping on the stomach (prone sleeping position)</li>
+                <li>Household smoking (prenatal and postnatal exposure)</li>
+                <li>Prematurity (preterm birth)</li>
+            </ul>
+            <p>Other risk factors include male sex, young maternal age, and soft bedding. Supine sleeping and breastfeeding are protective.</p>`
+        },
+        {
+            question: `Describe the pathological and clinical features of a hydatidiform mole.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Pathological features:</strong> Swollen, edematous (hydropic) chorionic villi with trophoblastic proliferation. Grossly, the villi appear as grape-like vesicles.</p>
+            <p><strong>Clinical features:</strong></p>
+            <ul>
+                <li>Uterine enlargement greater than expected for gestational age</li>
+                <li>Vaginal bleeding</li>
+                <li>Passage of grape-like masses</li>
+                <li>Elevated beta-hCG</li>
+                <li>Classically presents in the second trimester</li>
+                <li>Snow-storm appearance on ultrasound</li>
+            </ul>`
+        },
+        {
+            question: `State the early ultrasound findings of a hydatidiform mole with prenatal care.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Early ultrasound findings:</strong></p>
+            <ul>
+                <li>Absent fetal heart sounds (in a complete mole)</li>
+                <li>Snow-storm appearance (also called bunch of grapes or Swiss cheese appearance) due to multiple hydropic villi and vesicles</li>
+                <li>No normal gestational sac or fetus (in a complete mole)</li>
+                <li>Enlarged uterus with complex echogenic cystic tissue</li>
+            </ul>
+            <p>These findings, combined with elevated beta-hCG, are highly suggestive of a hydatidiform mole and prompt further evaluation and treatment.</p>`
+        },
+        {
+            question: `Compare the genetics and fetal tissue presence of partial versus complete hydatidiform moles.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Partial hydatidiform mole:</strong></p>
+            <ul>
+                <li><strong>Genetics:</strong> Triploid (69 chromosomes), usually from a normal ovum fertilized by two sperm (dispermy) or a diploid sperm.</li>
+                <li><strong>Fetal tissue:</strong> Present (some fetal tissue, often a nonviable fetus).</li>
+            </ul>
+            <p><strong>Complete hydatidiform mole:</strong></p>
+            <ul>
+                <li><strong>Genetics:</strong> Diploid (46 chromosomes, usually 46,XX), androgenetic—from an empty ovum fertilized by a single sperm that duplicates, or two sperm.</li>
+                <li><strong>Fetal tissue:</strong> Absent (no fetus or fetal tissue; only placental tissue).</li>
+            </ul>
+            <p><strong>Key difference:</strong> Partial mole is triploid with fetal tissue present; complete mole is diploid (androgenetic) with fetal tissue absent.</p>`
+        },
+        {
+            question: `Contrast villous edema and trophoblastic proliferation between partial and complete moles.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Partial mole:</strong></p>
+            <ul>
+                <li><strong>Villous edema:</strong> Some villi are hydropic, but not all.</li>
+                <li><strong>Trophoblastic proliferation:</strong> Focal, mild, around some of the hydropic villi.</li>
+            </ul>
+            <p><strong>Complete mole:</strong></p>
+            <ul>
+                <li><strong>Villous edema:</strong> Most or all villi are hydropic (diffuse).</li>
+                <li><strong>Trophoblastic proliferation:</strong> Diffuse, circumferential, and often marked.</li>
+            </ul>
+            <p><strong>Key difference:</strong> Partial mole shows focal changes with some normal villi; complete mole shows diffuse hydropic change and diffuse trophoblastic proliferation.</p>`
+        },
+        {
+            question: `Compare the risk of choriocarcinoma in partial versus complete hydatidiform moles.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Partial hydatidiform mole:</strong> Minimal risk of choriocarcinoma (often quoted as <1% or negligible).</p>
+            <p><strong>Complete hydatidiform mole:</strong> 2–3% risk of choriocarcinoma (and a higher risk of persistent gestational trophoblastic disease).</p>
+            <p><strong>Key difference:</strong> Complete mole has a significantly higher risk of malignant transformation than partial mole, which is why beta-hCG monitoring after evacuation is essential, especially for complete moles.</p>`
+        },
+        {
+            question: `State the treatment for a hydatidiform mole and the purpose of beta-hCG monitoring.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Treatment:</strong> Dilatation and curettage (D&C) is the standard treatment to evacuate the molar tissue. Hysterectomy may be considered in older patients who have completed childbearing or in cases of severe hemorrhage.</p>
+            <p><strong>Purpose of beta-hCG monitoring:</strong></p>
+            <ul>
+                <li>To ensure adequate removal of the mole (levels should decline to normal)</li>
+                <li>To screen for persistent gestational trophoblastic disease and choriocarcinoma (rising or plateauing levels suggest persistent disease)</li>
+            </ul>
+            <p>Regular monitoring allows early detection and treatment of persistent disease, improving outcomes.</p>`
+        },
+        {
+            question: `Identify the two pathways from which choriocarcinoma can arise.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Two pathways:</strong></p>
+            <ol>
+                <li><strong>Gestational pathway:</strong> As a complication of gestation (e.g., after a hydatidiform mole, abortion, or normal delivery), arising from placental trophoblastic tissue.</li>
+                <li><strong>Germ-cell pathway:</strong> As a spontaneous germ-cell tumor (usually in the testis or ovary), arising from germ cells.</li>
+            </ol>
+            <p>The gestational type is more responsive to chemotherapy and has a better prognosis than the germ-cell type.</p>`
+        },
+        {
+            question: `Contrast the chemotherapy responsiveness of gestational versus germ-cell choriocarcinoma.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Gestational choriocarcinoma:</strong> Responds well to chemotherapy (e.g., methotrexate, actinomycin D), with high cure rates. It is highly sensitive because it arises from placental trophoblastic tissue.</p>
+            <p><strong>Germ-cell choriocarcinoma:</strong> Does not respond as well to chemotherapy. It is part of a non-seminomatous germ cell tumor and is treated with cisplatin-based chemotherapy, but it is less responsive and has a poorer prognosis than gestational choriocarcinoma.</p>
+            <p><strong>Key difference:</strong> Gestational choriocarcinoma is highly chemosensitive with an excellent prognosis; germ-cell choriocarcinoma is less responsive and more aggressive.</p>`
+        }
+    ];
+
+    /* =====================================================================
+       RANDOM SELECTION UTILITIES
+       ===================================================================== */
+    function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function pickRandom(arr, n) {
+        return shuffleArray(arr).slice(0, Math.min(n, arr.length));
+    }
+
+    /* =====================================================================
+       RANDOMIZED SECTIONS
+       ===================================================================== */
+    const MCQS_TO_SHOW = 15;
+    const SAQS_TO_SHOW = 5;
+
+    const sectionA = pickRandom(sectionAPool, MCQS_TO_SHOW);
+    const sectionB = pickRandom(sectionBPool, SAQS_TO_SHOW);
+
+    /* =====================================================================
+       RENDERING FUNCTIONS
+       ===================================================================== */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        let html = '';
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            html += '<div class="question" id="q-' + qid + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span> ' + q.q + '</p>';
+            html += '<div class="options">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                html += '<label><input type="radio" name="' + qid + '" value="' + L + '"> <strong>' + L + ')</strong> ' + opt + '</label>';
+            });
+            html += '</div>';
+            html += '<div class="question-feedback" id="fb-' + qid + '"></div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-A').textContent = sectionA.length;
+    }
+
+    function submitSectionA() {
+        let score = 0;
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            const radios = document.getElementsByName(qid);
+            let selected = null;
+            for (let r = 0; r < radios.length; r++) {
+                if (radios[r].checked) { selected = radios[r]; break; }
+            }
+            const correct = q.correct.toUpperCase();
+            if (selected && selected.value === correct) score++;
+
+            let html = '<div class="answer-block"><div class="answer-list">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                let cls = 'answer-item';
+                if (L === correct) cls += ' answer-correct';
+                if (selected && selected.value === L) {
+                    cls += ' user-choice';
+                    if (L !== correct) cls += ' answer-wrong';
+                }
+                const mark = (selected && selected.value === L) ? ' ◀ your answer' : '';
+                html += '<div class="' + cls + '">' + L + ') ' + opt + mark + '</div>';
+            });
+            html += '</div>';
+
+            const correctIdx = correct.charCodeAt(0) - 65;
+            const correctText = (correctIdx >= 0 && correctIdx < q.options.length) ? q.options[correctIdx] : '';
+
+            if (!selected) {
+                html += '<div class="explanation wrong">No answer selected. Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            } else if (selected.value === correct) {
+                html += '<div class="explanation">✅ <strong>Correct.</strong><br><br>' + q.explanation + '</div>';
+            } else {
+                html += '<div class="explanation wrong">❌ <strong>Incorrect.</strong> Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            }
+
+            const fb = document.getElementById('fb-' + qid);
+            if (fb) fb.innerHTML = html;
+        });
+
+        const total = sectionA.length;
+        const pct = Math.round((score / total) * 100);
+        const box = document.getElementById('result-A');
+        box.style.display = 'block';
+        document.getElementById('score-A').innerText = score + ' / ' + total + '  (' + pct + '%)';
+
+        document.querySelectorAll('#panel-A input[type="radio"]').forEach(r => r.disabled = true);
+    }
+
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        let html = '';
+        sectionB.forEach((item, i) => {
+            const sqid = 'B-saq' + (i + 1);
+            html += '<div class="saq-block">';
+            html += '<div class="saq-title">Question ' + (i + 1) + '</div>';
+            html += '<div class="saq-text">' + item.question + '</div>';
+            html += '<button type="button" class="btn btn-sm" onclick="toggleAnswer(\'' + sqid + '\')"><i class="fas fa-eye"></i> Show Answer</button>';
+            html += '<div class="essay-answer" id="ans-' + sqid + '">' + item.answer + '</div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-B').textContent = sectionB.length;
+    }
+
+    function toggleAnswer(qid) {
+        const el = document.getElementById('ans-' + qid);
+        if (el) el.classList.toggle('show');
+    }
+
+    /* ─── INIT ─── */
+    renderSectionA();
+    renderSectionB();
+
+    /* ─── TAB SWITCHING ─── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.dataset.target;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + target).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ovarian Pathology – ToToZ Quiz</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.2rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-microscope"></i>
+                <h1>Ovarian Pathology – ToToZ Quiz</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Random selection:</strong> Each refresh picks <strong>15 MCQs</strong> and <strong>5 SAQs</strong> from the full reservoir. Reload the page to get a new set.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Section B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Select the most appropriate answer for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Section B – Short Answer Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       FULL RESERVOIR — SECTION A (40 MCQs, each with 4 options & detailed explanations)
+       ===================================================================== */
+    const sectionAPool = [
+        {
+            q: `Which three components form the functional unit of an ovarian follicle?`,
+            options: [
+                `Oocyte, granulosa cells, and theca cells`,
+                `Oocyte, Sertoli cells, and interstitial cells`,
+                `Granulosa cells, endometrial glands, and theca cells`,
+                `Oocyte, stromal fibroblasts, and corpus albicans`
+            ],
+            correct: `A`,
+            explanation: `The functional unit of an ovarian follicle consists of three components: the oocyte (the germ cell), the granulosa cells (which surround the oocyte and produce estrogen), and the theca cells (which are stimulated by LH to produce androgens that are converted to estrogens by granulosa cells). Sertoli cells and interstitial cells are found in the testis, not the ovary. Endometrial glands are part of the uterus. Stromal fibroblasts and corpus albicans are not part of the functional follicular unit. This three-part unit is essential for normal follicular physiology and hormone production.`
+        },
+        {
+            q: `Which hormone acts directly on theca cells during normal follicular physiology?`,
+            options: [
+                `FSH`,
+                `LH`,
+                `Progesterone`,
+                `Estrone`
+            ],
+            correct: `B`,
+            explanation: `Luteinizing hormone (LH) acts directly on theca cells, stimulating them to produce androgens (such as androstenedione). These androgens are then converted to estrogens by granulosa cells under the influence of FSH. FSH acts primarily on granulosa cells, not theca cells. Progesterone and estrone are steroid hormones produced downstream, not the direct stimulator of theca cells. This LH-theca cell interaction is a key step in follicular estrogen synthesis.`
+        },
+        {
+            q: `Which cellular layers surround the oocyte in the functional unit of a follicle?`,
+            options: [
+                `Endometrial and myometrial layers`,
+                `Granulosa and theca cells`,
+                `Luteal and germinal epithelium`,
+                `Mesothelial and decidual cells`
+            ],
+            correct: `B`,
+            explanation: `In the functional unit of an ovarian follicle, the oocyte is surrounded by granulosa cells (which are directly adjacent to the oocyte) and theca cells (which are outside the granulosa layer, separated by a basement membrane). Endometrial and myometrial layers are uterine, not ovarian. Luteal cells are derived from the corpus luteum, not the follicle. Mesothelial and decidual cells are not part of the follicular unit. The granulosa and theca layers are the two key cellular layers that support the oocyte and produce hormones.`
+        },
+        {
+            q: `What does the residual follicle become after ovulation?`,
+            options: [
+                `Follicular cyst`,
+                `Corpus albicans`,
+                `Corpus luteum`,
+                `Graafian atresia`
+            ],
+            correct: `C`,
+            explanation: `After ovulation, the residual follicle (the ruptured follicle) transforms into the corpus luteum. The corpus luteum is a transient endocrine structure that secretes progesterone to prepare the endometrium for a possible pregnancy. A follicular cyst results from degeneration of an unovulated follicle, not from the post-ovulatory residual follicle. The corpus albicans is the scar left after the corpus luteum degenerates (luteolysis). Graafian atresia is not a standard term; atresia refers to follicular degeneration. The correct sequence is ovulation → corpus luteum → (if no pregnancy) corpus albicans.`
+        },
+        {
+            q: `What is the plural form of corpus luteum?`,
+            options: [
+                `Corpus luteums`,
+                `Corpora lutea`,
+                `Corpora luteum`,
+                `Corpus luteae`
+            ],
+            correct: `B`,
+            explanation: `The plural of corpus luteum is corpora lutea. "Corpus" is a Latin neuter noun (plural: corpora), and "luteum" is a Latin neuter adjective (plural: lutea). Therefore, the correct plural is corpora lutea. The other options are incorrect Latin forms. This is a classic anatomical terminology question.`
+        },
+        {
+            q: `Which hormone is primarily secreted by the corpus luteum?`,
+            options: [
+                `Estrone`,
+                `FSH`,
+                `Progesterone`,
+                `LH`
+            ],
+            correct: `C`,
+            explanation: `The corpus luteum primarily secretes progesterone, which prepares the endometrium for implantation and maintains a possible pregnancy. It also secretes some estrogen, but progesterone is the dominant hormone. FSH and LH are pituitary gonadotropins, not secreted by the corpus luteum. Estrone is an estrogen, but it is not the primary hormone of the corpus luteum. Progesterone is the key luteal hormone.`
+        },
+        {
+            q: `Which tissue is prepared by the corpus luteum to maintain a possible pregnancy?`,
+            options: [
+                `Myometrium`,
+                `Endometrium`,
+                `Cervix`,
+                `Fallopian tube epithelium`
+            ],
+            correct: `B`,
+            explanation: `The corpus luteum secretes progesterone, which prepares the endometrium (the lining of the uterus) for implantation and maintenance of a possible pregnancy. Progesterone causes the endometrium to become secretory, rich in glycogen, and receptive to the embryo. The myometrium is the muscular layer of the uterus and is not the primary target of luteal progesterone in this context. The cervix and fallopian tube epithelium are not the main tissues prepared by the corpus luteum. The endometrium is the correct answer.`
+        },
+        {
+            q: `How is the corpus luteum best described as an endocrine structure?`,
+            options: [
+                `Permanent`,
+                `Transient`,
+                `Ectopic`,
+                `Calcified`
+            ],
+            correct: `B`,
+            explanation: `The corpus luteum is a transient endocrine structure. It forms after ovulation and secretes progesterone for about 14 days (if no pregnancy occurs), after which it degenerates into the corpus albicans. It is not permanent (it is temporary), not ectopic (it is in the normal ovary), and not calcified (though it can occasionally calcify, that is not its best description). "Transient" accurately reflects its temporary nature and function.`
+        },
+        {
+            q: `What lesion can develop from hemorrhage into the corpus luteum?`,
+            options: [
+                `Follicular cyst`,
+                `Dermoid cyst`,
+                `Haemorrhagic luteal cyst`,
+                `Endometrioma`
+            ],
+            correct: `C`,
+            explanation: `Hemorrhage into the corpus luteum can produce a haemorrhagic luteal cyst. This is a cystic lesion containing blood, arising from the corpus luteum. A follicular cyst arises from degeneration of a follicle, not hemorrhage into the corpus luteum. A dermoid cyst is a teratoma, unrelated to luteal hemorrhage. An endometrioma is a cyst containing endometrial tissue and blood, typically arising from endometriosis, not from the corpus luteum. The correct lesion is a haemorrhagic luteal cyst.`
+        },
+        {
+            q: `What directly results from degeneration of an ovarian follicle?`,
+            options: [
+                `Corpus luteum`,
+                `Follicular cyst`,
+                `Endometrial carcinoma`,
+                `Haemorrhagic luteal cyst`
+            ],
+            correct: `B`,
+            explanation: `Degeneration of an ovarian follicle (atresia) directly results in a follicular cyst. When a follicle fails to ovulate and degenerates, it can become cystic. The corpus luteum forms after ovulation, not from follicle degeneration. Endometrial carcinoma is a malignancy of the endometrium, not a direct result of follicle degeneration (though it can be associated with hormonal imbalances like those in PCOD). A haemorrhagic luteal cyst results from hemorrhage into the corpus luteum, not from follicle degeneration. The correct answer is follicular cyst.`
+        },
+        {
+            q: `What does the acronym PCOD stand for?`,
+            options: [
+                `Polycystic ovarian dysfunction`,
+                `Polycystic ovarian disease`,
+                `Primary cortical ovarian disorder`,
+                `Proliferative cystic ovary disease`
+            ],
+            correct: `B`,
+            explanation: `PCOD stands for Polycystic Ovarian Disease. It is a condition characterized by multiple follicular cysts in the ovary, driven by hormonal imbalance (especially increased LH and low FSH). The other options are not the standard expansion of the acronym. PCOD is also known as polycystic ovary syndrome (PCOS), but the question specifically asks for the expansion of PCOD, which is Polycystic Ovarian Disease.`
+        },
+        {
+            q: `What drives the formation of multiple follicular cysts in PCOD?`,
+            options: [
+                `Bacterial salpingitis`,
+                `Hormone imbalance`,
+                `Torsion of the pedicle`,
+                `Oocyte rupture`
+            ],
+            correct: `B`,
+            explanation: `The formation of multiple follicular cysts in PCOD is driven by hormone imbalance, specifically an increased LH and low FSH profile, along with insulin resistance and other metabolic factors. Bacterial salpingitis is an infection of the fallopian tubes, not a cause of PCOD. Torsion of the pedicle is a mechanical complication (ovarian torsion), not a cause of cyst formation. Oocyte rupture is part of ovulation, not the cause of PCOD. Hormone imbalance is the correct answer.`
+        },
+        {
+            q: `Which gonadotropin profile characterizes PCOD?`,
+            options: [
+                `Low LH and high FSH`,
+                `Increased LH and low FSH`,
+                `Increased LH and increased FSH`,
+                `Low LH and low FSH`
+            ],
+            correct: `B`,
+            explanation: `PCOD is characterized by an increased LH (luteinizing hormone) and low FSH (follicle-stimulating hormone) profile. This imbalance leads to increased androgen production by theca cells and impaired follicular maturation, resulting in multiple follicular cysts. Low LH and high FSH is the opposite pattern (seen in some other conditions). Increased LH and increased FSH is not typical of PCOD. Low LH and low FSH would suggest hypogonadotropic hypogonadism. The correct profile is increased LH and low FSH.`
+        },
+        {
+            q: `Which clinical feature is part of the classic PCOD presentation alongside infertility and hirsutism?`,
+            options: [
+                `Menorrhagia`,
+                `Oligomenorrhea`,
+                `Dyspareunia`,
+                `Amenorrhea totalis`
+            ],
+            correct: `B`,
+            explanation: `The classic PCOD presentation includes obesity, infertility, oligomenorrhea (decreased menstrual frequency), and hirsutism (excess body/facial hair). Menorrhagia (heavy menstrual bleeding) is not typical of PCOD; oligomenorrhea is more common due to anovulation. Dyspareunia (painful intercourse) is not a classic feature. Amenorrhea totalis (complete absence of menstruation) is not the typical presentation; oligomenorrhea is more characteristic. The correct answer is oligomenorrhea.`
+        },
+        {
+            q: `Which finding describes excess body or facial hair in the classic PCOD presentation?`,
+            options: [
+                `Alopecia`,
+                `Hirsutism`,
+                `Hyperhidrosis`,
+                `Erythema nodosum`
+            ],
+            correct: `B`,
+            explanation: `Hirsutism is the term for excess body or facial hair, which is a classic feature of PCOD due to increased androgen levels. Alopecia is hair loss, not excess hair. Hyperhidrosis is excessive sweating. Erythema nodosum is a skin condition characterized by painful nodules, not related to PCOD. Hirsutism is the correct answer.`
+        },
+        {
+            q: `Which metabolic abnormality is noted in some patients with PCOD?`,
+            options: [
+                `Hypoglycemia`,
+                `Insulin resistance`,
+                `Hyperthyroidism`,
+                `Ketonuria`
+            ],
+            correct: `B`,
+            explanation: `Insulin resistance is noted in some patients with PCOD. It contributes to the hormonal imbalance and metabolic features of the condition. Hypoglycemia is not a typical feature (insulin resistance can lead to hyperglycemia). Hyperthyroidism is not specifically associated with PCOD. Ketonuria is not a typical finding. Insulin resistance is the correct answer and is present in some, but not all, patients with PCOD.`
+        },
+        {
+            q: `Which elevated circulating estrogen in PCOD is linked to malignancy risk?`,
+            options: [
+                `Estradiol`,
+                `Estriol`,
+                `Estrone`,
+                `Ethinyl estradiol`
+            ],
+            correct: `C`,
+            explanation: `Estrone is the elevated circulating estrogen in PCOD that is linked to malignancy risk, specifically endometrial carcinoma. In PCOD, chronic anovulation leads to unopposed estrogen (especially estrone, derived from peripheral conversion of androgens) and low progesterone, which predisposes the endometrium to hyperplasia and carcinoma. Estradiol is the main estrogen in premenopausal women but is not the one specifically linked to malignancy risk in PCOD. Estriol is the main estrogen of pregnancy. Ethinyl estradiol is a synthetic estrogen used in contraceptives, not endogenous. Estrone is the correct answer.`
+        },
+        {
+            q: `High circulating estrone levels in PCOD increase the risk for which cancer?`,
+            options: [
+                `Ovarian serous cystadenocarcinoma`,
+                `Cervical squamous cell carcinoma`,
+                `Endometrial carcinoma`,
+                `Choriocarcinoma`
+            ],
+            correct: `C`,
+            explanation: `High circulating estrone levels in PCOD increase the risk for endometrial carcinoma. Chronic unopposed estrogen (without progesterone) causes endometrial hyperplasia, which can progress to carcinoma. Ovarian serous cystadenocarcinoma is not specifically linked to PCOD. Cervical squamous cell carcinoma is primarily associated with HPV infection, not PCOD. Choriocarcinoma is a gestational trophoblastic tumor, not associated with PCOD. Endometrial carcinoma is the correct answer.`
+        },
+        {
+            q: `Which event immediately precedes formation of the corpus luteum?`,
+            options: [
+                `Atresia`,
+                `Ovulation`,
+                `Luteolysis`,
+                `Fertilization`
+            ],
+            correct: `B`,
+            explanation: `Ovulation immediately precedes the formation of the corpus luteum. After the mature follicle ruptures and releases the oocyte (ovulation), the residual follicle transforms into the corpus luteum. Atresia is follicular degeneration, which does not lead to corpus luteum formation. Luteolysis is the degeneration of the corpus luteum, which occurs after it has formed. Fertilization may occur after ovulation, but it is not the immediate precursor to corpus luteum formation; the corpus luteum forms regardless of fertilization. Ovulation is the correct answer.`
+        },
+        {
+            q: `A patient has multiple follicular cysts in the ovary with elevated LH and low FSH. Which diagnosis fits best?`,
+            options: [
+                `Haemorrhagic luteal cyst`,
+                `PCOD`,
+                `Normal post-ovulatory ovary`,
+                `Single follicular cyst`
+            ],
+            correct: `B`,
+            explanation: `The combination of multiple follicular cysts in the ovary with elevated LH and low FSH is classic for PCOD (Polycystic Ovarian Disease). A haemorrhagic luteal cyst is a single cyst with hemorrhage, not multiple follicular cysts with this hormonal profile. A normal post-ovulatory ovary would have a corpus luteum, not multiple follicular cysts. A single follicular cyst would not present with multiple cysts or the characteristic LH/FSH imbalance. PCOD is the best diagnosis.`
+        },
+        {
+            q: `Which pairing correctly matches a lesion with its mechanism?`,
+            options: [
+                `Follicular cyst — hemorrhage into corpus luteum`,
+                `Haemorrhagic luteal cyst — degeneration of a follicle`,
+                `Haemorrhagic luteal cyst — hemorrhage into the corpus luteum`,
+                `PCOD — absence of granulosa cells`
+            ],
+            correct: `C`,
+            explanation: `The correct pairing is: Haemorrhagic luteal cyst — hemorrhage into the corpus luteum. A follicular cyst results from degeneration of a follicle, not hemorrhage into the corpus luteum. A haemorrhagic luteal cyst results from hemorrhage into the corpus luteum, not degeneration of a follicle. PCOD is characterized by multiple follicular cysts due to hormonal imbalance, not absence of granulosa cells. The correct mechanism-lesion pairing is C.`
+        },
+        {
+            q: `Which contrast between a follicular cyst and a haemorrhagic luteal cyst is accurate?`,
+            options: [
+                `Both arise from unruptured theca cells after fertilization`,
+                `A follicular cyst reflects follicle degeneration; a haemorrhagic luteal cyst reflects luteal hemorrhage`,
+                `A follicular cyst contains clotted blood; a haemorrhagic luteal cyst is always malignant`,
+                `There is no structural difference between them`
+            ],
+            correct: `B`,
+            explanation: `The accurate contrast is: A follicular cyst reflects follicle degeneration (a follicle that fails to ovulate and becomes cystic), whereas a haemorrhagic luteal cyst reflects luteal hemorrhage (bleeding into the corpus luteum). They do not both arise from unruptured theca cells after fertilization. A follicular cyst does not typically contain clotted blood (that would be a haemorrhagic cyst), and a haemorrhagic luteal cyst is not always malignant (it is usually benign). There is a structural difference between them. Option B is the correct contrast.`
+        },
+        {
+            q: `Which structure is NOT part of the three-part functional unit of a follicle?`,
+            options: [
+                `Oocyte`,
+                `Granulosa cells`,
+                `Theca cells`,
+                `Endometrial stroma`
+            ],
+            correct: `D`,
+            explanation: `Endometrial stroma is NOT part of the three-part functional unit of an ovarian follicle. The functional unit consists of the oocyte, granulosa cells, and theca cells. Endometrial stroma is part of the uterine lining (endometrium), not the ovary. The other three options are all components of the follicular functional unit.`
+        },
+        {
+            q: `Which set lists only features included in the classic PCOD presentation?`,
+            options: [
+                `Obesity, infertility, oligomenorrhea, hirsutism`,
+                `Fever, infertility, oligomenorrhea, hirsutism`,
+                `Obesity, menorrhagia, galactorrhea, hirsutism`,
+                `Obesity, infertility, amenorrhea, vitiligo`
+            ],
+            correct: `A`,
+            explanation: `The classic PCOD presentation includes obesity, infertility, oligomenorrhea, and hirsutism. Fever is not a feature of PCOD. Menorrhagia (heavy bleeding) is not typical (oligomenorrhea is more common), and galactorrhea (breast milk discharge) is not a classic feature. Amenorrhea (complete absence of menses) is not the typical presentation (oligomenorrhea is more characteristic), and vitiligo (skin depigmentation) is not associated with PCOD. Option A is the correct set.`
+        },
+        {
+            q: `Which statement accurately describes insulin resistance in PCOD?`,
+            options: [
+                `It is present in all patients`,
+                `It is present in some patients`,
+                `It causes low LH levels`,
+                `It prevents cyst formation`
+            ],
+            correct: `B`,
+            explanation: `Insulin resistance is present in some patients with PCOD, not all. It contributes to the metabolic and hormonal abnormalities but is not universal. It does not cause low LH levels (LH is typically elevated in PCOD). It does not prevent cyst formation; in fact, it contributes to the pathophysiology. The accurate statement is that insulin resistance is present in some patients.`
+        },
+        {
+            q: `What is the main physiological role of progesterone from the corpus luteum?`,
+            options: [
+                `Triggering LH surge`,
+                `Preparing the endometrium to maintain a possible pregnancy`,
+                `Inducing follicle degeneration`,
+                `Lowering circulating estrone`
+            ],
+            correct: `B`,
+            explanation: `The main physiological role of progesterone from the corpus luteum is to prepare the endometrium to maintain a possible pregnancy. Progesterone causes the endometrium to become secretory and receptive to implantation. It does not trigger the LH surge (that is caused by estrogen positive feedback). It does not induce follicle degeneration (that is due to atresia or luteolysis). It does not lower circulating estrone. The correct answer is preparing the endometrium.`
+        },
+        {
+            q: `In the follicular physiology diagram, which two cell types sit around the oocyte?`,
+            options: [
+                `Granulosa and theca cells`,
+                `Sertoli and Leydig cells`,
+                `Decidual and trophoblast cells`,
+                `Basal and parabasal cells`
+            ],
+            correct: `A`,
+            explanation: `In the follicular physiology diagram, granulosa and theca cells sit around the oocyte. Granulosa cells are directly adjacent to the oocyte, and theca cells are outside the granulosa layer. Sertoli and Leydig cells are testicular, not ovarian. Decidual and trophoblast cells are related to pregnancy (decidua) and placenta (trophoblast), not the ovarian follicle. Basal and parabasal cells are epithelial cells of the cervix/vagina. The correct answer is granulosa and theca cells.`
+        },
+        {
+            q: `Which hormone pattern is the opposite of the gonadotropin profile in PCOD?`,
+            options: [
+                `High LH and low FSH`,
+                `Low LH and high FSH`,
+                `Elevated estrone and low progesterone`,
+                `Normal LH and normal FSH`
+            ],
+            correct: `B`,
+            explanation: `The gonadotropin profile in PCOD is increased LH and low FSH. The opposite pattern is low LH and high FSH. This pattern is not typical of PCOD but can be seen in other conditions (e.g., some stages of the normal menstrual cycle or other endocrine disorders). Elevated estrone and low progesterone is a hormonal pattern associated with PCOD, not the opposite of the gonadotropin profile. Normal LH and normal FSH is not the opposite of the PCOD profile. The correct opposite is low LH and high FSH.`
+        },
+        {
+            q: `Which term refers to decreased menstrual frequency in PCOD?`,
+            options: [
+                `Polymenorrhea`,
+                `Metrorrhagia`,
+                `Oligomenorrhea`,
+                `Cryptomenorrhea`
+            ],
+            correct: `C`,
+            explanation: `Oligomenorrhea refers to decreased menstrual frequency (infrequent periods), which is a classic feature of PCOD. Polymenorrhea is increased menstrual frequency (frequent periods). Metrorrhagia is irregular bleeding between periods. Cryptomenorrhea is hidden menstruation (e.g., due to an imperforate hymen). Oligomenorrhea is the correct term.`
+        },
+        {
+            q: `Which hormone abnormality is specifically linked to endometrial carcinoma risk in PCOD?`,
+            options: [
+                `Low progesterone alone`,
+                `High circulating estrone levels`,
+                `Low theca cell mass`,
+                `Absent LH`
+            ],
+            correct: `B`,
+            explanation: `High circulating estrone levels are specifically linked to endometrial carcinoma risk in PCOD. Chronic unopposed estrogen (estrone) without adequate progesterone leads to endometrial hyperplasia and carcinoma. Low progesterone alone is not the specific abnormality linked to carcinoma risk (though it contributes to the unopposed estrogen state). Low theca cell mass is not a feature of PCOD. Absent LH is not correct (LH is typically elevated in PCOD). High circulating estrone is the correct answer.`
+        },
+        {
+            q: `What happens to the residual follicle after ovulation?`,
+            options: [
+                `It undergoes immediate necrosis`,
+                `It transforms into the corpus luteum`,
+                `It fuses with the endometrium`,
+                `It becomes a follicular cyst`
+            ],
+            correct: `B`,
+            explanation: `After ovulation, the residual follicle transforms into the corpus luteum. This is a normal physiological process. It does not undergo immediate necrosis. It does not fuse with the endometrium (the endometrium is in the uterus). It does not become a follicular cyst (a follicular cyst results from degeneration of an unovulated follicle). The correct answer is that it transforms into the corpus luteum.`
+        },
+        {
+            q: `Which cell inside the ovarian follicle is the germ cell?`,
+            options: [
+                `Granulosa cell`,
+                `Theca cell`,
+                `Oocyte`,
+                `Luteal cell`
+            ],
+            correct: `C`,
+            explanation: `The oocyte is the germ cell inside the ovarian follicle. Granulosa cells and theca cells are somatic support cells. Luteal cells are derived from the corpus luteum after ovulation, not the germ cell. The oocyte is the correct answer.`
+        },
+        {
+            q: `Which condition is defined by multiple ovarian follicular cysts caused by hormonal imbalance?`,
+            options: [
+                `Haemorrhagic luteal cyst`,
+                `PCOD`,
+                `Corpus luteum of pregnancy`,
+                `Granulosa cell tumor`
+            ],
+            correct: `B`,
+            explanation: `PCOD (Polycystic Ovarian Disease) is defined by multiple ovarian follicular cysts caused by hormonal imbalance. A haemorrhagic luteal cyst is a single cyst with hemorrhage, not multiple follicular cysts. Corpus luteum of pregnancy is a normal structure that supports early pregnancy, not a condition of multiple follicular cysts. Granulosa cell tumor is a neoplasm, not a condition of multiple follicular cysts. PCOD is the correct answer.`
+        },
+        {
+            q: `Which abbreviation denotes the corpus luteum?`,
+            options: [
+                `FC`,
+                `CL`,
+                `PC`,
+                `LH`
+            ],
+            correct: `B`,
+            explanation: `The abbreviation for corpus luteum is CL. FC typically stands for follicular cyst. PC could stand for polycystic, but not corpus luteum. LH is luteinizing hormone, not corpus luteum. The correct abbreviation is CL.`
+        },
+        {
+            q: `Which hormone is the primary output of the corpus luteum?`,
+            options: [
+                `FSH`,
+                `Estrone`,
+                `Progesterone`,
+                `Inhibin B`
+            ],
+            correct: `C`,
+            explanation: `The primary output of the corpus luteum is progesterone. FSH is a pituitary hormone, not from the corpus luteum. Estrone is an estrogen, but progesterone is the primary hormone. Inhibin B is produced by granulosa cells, not primarily by the corpus luteum. Progesterone is the correct answer.`
+        },
+        {
+            q: `Which statement about the corpus luteum is true?`,
+            options: [
+                `It forms before ovulation`,
+                `It is a transient endocrine structure`,
+                `It secretes primarily FSH`,
+                `It is synonymous with a follicular cyst`
+            ],
+            correct: `B`,
+            explanation: `The corpus luteum is a transient endocrine structure. It forms after ovulation, not before. It secretes primarily progesterone, not FSH. It is not synonymous with a follicular cyst (a follicular cyst is a different lesion). The true statement is that it is a transient endocrine structure.`
+        },
+        {
+            q: `Which malignancy is specifically associated with the hormonal environment of PCOD?`,
+            options: [
+                `Endometrial carcinoma`,
+                `Dysgerminoma`,
+                `Krukenberg tumor`,
+                `Vaginal adenocarcinoma`
+            ],
+            correct: `A`,
+            explanation: `Endometrial carcinoma is specifically associated with the hormonal environment of PCOD, due to chronic unopposed estrogen (high estrone) and low progesterone. Dysgerminoma is an ovarian germ cell tumor, not specifically associated with PCOD. Krukenberg tumor is a metastatic ovarian tumor (often from GI tract), not associated with PCOD. Vaginal adenocarcinoma is associated with in utero DES exposure, not PCOD. Endometrial carcinoma is the correct answer.`
+        },
+        {
+            q: `Which gonadotropin is low in PCOD?`,
+            options: [
+                `LH`,
+                `FSH`,
+                `Progesterone`,
+                `Estrone`
+            ],
+            correct: `B`,
+            explanation: `FSH is low in PCOD. The characteristic gonadotropin profile is increased LH and low FSH. LH is elevated, not low. Progesterone and estrone are not gonadotropins (they are steroid hormones). FSH is the correct answer.`
+        },
+        {
+            q: `Which gonadotropin is elevated in PCOD?`,
+            options: [
+                `FSH`,
+                `LH`,
+                `Progesterone`,
+                `Inhibin`
+            ],
+            correct: `B`,
+            explanation: `LH (luteinizing hormone) is elevated in PCOD. The characteristic profile is increased LH and low FSH. FSH is low, not elevated. Progesterone and inhibin are not gonadotropins (progesterone is a steroid hormone, inhibin is a peptide hormone from granulosa cells). LH is the correct answer.`
+        },
+        {
+            q: `Which three entities are linked in the normal follicular physiology pathway?`,
+            options: [
+                `LH, theca cells, granulosa cells, and oocyte`,
+                `FSH, endometrium, placenta, and oocyte`,
+                `Estrone, corpus albicans, myometrium, and theca cells`,
+                `Progesterone, cervix, stroma, and granulosa cells`
+            ],
+            correct: `A`,
+            explanation: `The normal follicular physiology pathway links LH, theca cells, granulosa cells, and oocyte. LH acts on theca cells to produce androgens, which are converted to estrogens by granulosa cells under FSH influence, supporting the oocyte. FSH, endometrium, placenta, and oocyte is not a correct pathway (placenta is not part of follicular physiology). Estrone, corpus albicans, myometrium, and theca cells is not a correct pathway (corpus albicans is post-luteal, myometrium is uterine). Progesterone, cervix, stroma, and granulosa cells is not a correct pathway. The correct answer is A.`
+        }
+    ];
+
+    /* =====================================================================
+       FULL RESERVOIR — SECTION B (20 SAQs)
+       ===================================================================== */
+    const sectionBPool = [
+        {
+            question: `Name the three components of the functional unit of an ovarian follicle.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The three components of the functional unit of an ovarian follicle are:</p>
+            <ul>
+                <li><strong>Oocyte</strong> – the germ cell.</li>
+                <li><strong>Granulosa cells</strong> – somatic cells surrounding the oocyte, producing estrogen.</li>
+                <li><strong>Theca cells</strong> – outer layer of cells, stimulated by LH to produce androgens.</li>
+            </ul>
+            <p>These three components work together to support oocyte development and hormone production.</p>`
+        },
+        {
+            question: `Describe the role of LH in the normal physiology of the ovarian follicle.`,
+            answer: `<h4>Model Answer</h4>
+            <p>LH (luteinizing hormone) acts directly on theca cells in the ovarian follicle. It stimulates theca cells to produce androgens (such as androstenedione). These androgens are then converted to estrogens by granulosa cells under the influence of FSH. This LH-theca cell interaction is a key step in follicular estrogen synthesis. LH also triggers ovulation and the subsequent formation of the corpus luteum.</p>`
+        },
+        {
+            question: `Explain what happens to the residual follicle after ovulation.`,
+            answer: `<h4>Model Answer</h4>
+            <p>After ovulation, the residual follicle transforms into the corpus luteum. The corpus luteum is a transient endocrine structure that secretes progesterone to prepare the endometrium for a possible pregnancy. If pregnancy does not occur, the corpus luteum degenerates into the corpus albicans.</p>`
+        },
+        {
+            question: `State the singular and plural terms for the post-ovulatory structure of the ovary.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Singular:</strong> corpus luteum (abbreviated CL).<br><strong>Plural:</strong> corpora lutea.</p>
+            <p>These are Latin terms: "corpus" (body) and "luteum" (yellow), referring to the yellow appearance of the structure.</p>`
+        },
+        {
+            question: `Identify the primary hormone secreted by the corpus luteum and its main effect on the uterus.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The primary hormone secreted by the corpus luteum is <strong>progesterone</strong>. Its main effect on the uterus is to prepare the endometrium to maintain a possible pregnancy. Progesterone causes the endometrium to become secretory, rich in glycogen, and receptive to implantation.</p>`
+        },
+        {
+            question: `Explain how a haemorrhagic luteal cyst forms.`,
+            answer: `<h4>Model Answer</h4>
+            <p>A haemorrhagic luteal cyst forms when there is hemorrhage into the corpus luteum. The corpus luteum is a highly vascular structure, and bleeding into it can produce a cystic lesion containing blood. This is a haemorrhagic luteal cyst.</p>`
+        },
+        {
+            question: `Why is the corpus luteum described as a transient endocrine structure?`,
+            answer: `<h4>Model Answer</h4>
+            <p>The corpus luteum is described as a transient endocrine structure because it forms temporarily after ovulation to produce progesterone, rather than persisting permanently. If pregnancy does not occur, it degenerates into the corpus albicans after about 14 days.</p>`
+        },
+        {
+            question: `State the direct consequence of ovarian follicle degeneration.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Degeneration of an ovarian follicle directly results in a <strong>follicular cyst</strong>. When a follicle fails to ovulate and degenerates, it can become cystic.</p>`
+        },
+        {
+            question: `Expand the acronym PCOD and summarize its ovarian pathology.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>PCOD</strong> stands for <strong>Polycystic Ovarian Disease</strong>. Its ovarian pathology is characterized by multiple follicular cysts in the ovary, driven by hormonal imbalance (especially increased LH and low FSH). This imbalance leads to increased androgen production and impaired follicular maturation.</p>`
+        },
+        {
+            question: `Describe the gonadotropin imbalance characteristic of PCOD.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The gonadotropin imbalance characteristic of PCOD is <strong>increased LH (luteinizing hormone) and low FSH (follicle-stimulating hormone)</strong>. This profile leads to increased androgen production by theca cells and impaired follicular maturation.</p>`
+        },
+        {
+            question: `List the four components of the classic PCOD presentation.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The four components of the classic PCOD presentation are:</p>
+            <ul>
+                <li><strong>Obesity</strong> (in a young woman).</li>
+                <li><strong>Infertility</strong>.</li>
+                <li><strong>Oligomenorrhea</strong> (decreased menstrual frequency).</li>
+                <li><strong>Hirsutism</strong> (excess body/facial hair).</li>
+            </ul>`
+        },
+        {
+            question: `Define oligomenorrhea and hirsutism in the context of PCOD.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Oligomenorrhea:</strong> Decreased menstrual frequency (infrequent periods), which is a classic feature of PCOD due to anovulation.</p>
+            <p><strong>Hirsutism:</strong> Excess body or facial hair, which is a classic feature of PCOD due to increased androgen levels.</p>`
+        },
+        {
+            question: `Explain the relationship between insulin resistance and PCOD as presented.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Insulin resistance is present in some patients with PCOD. It contributes to the metabolic and hormonal abnormalities of the condition. It is not present in all patients, but it is a recognized metabolic abnormality in a subset of patients with PCOD.</p>`
+        },
+        {
+            question: `Identify the estrogen elevated in circulation in PCOD and the malignancy risk it increases.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The estrogen elevated in circulation in PCOD is <strong>estrone</strong>. High circulating estrone levels increase the risk for <strong>endometrial carcinoma</strong>, due to chronic unopposed estrogen stimulation of the endometrium.</p>`
+        },
+        {
+            question: `Contrast a follicular cyst with a haemorrhagic luteal cyst.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Follicular cyst:</strong> Results from degeneration of an ovarian follicle (a follicle that fails to ovulate and becomes cystic).</p>
+            <p><strong>Haemorrhagic luteal cyst:</strong> Results from hemorrhage into the corpus luteum.</p>
+            <p>They have different origins: follicular cyst from follicle degeneration, haemorrhagic luteal cyst from luteal hemorrhage.</p>`
+        },
+        {
+            question: `Explain how granulosa and theca cells relate spatially to the oocyte.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Granulosa cells are directly adjacent to the oocyte, surrounding it. Theca cells are outside the granulosa layer, separated by a basement membrane. Together, granulosa and theca cells surround the oocyte and form the functional unit of the follicle.</p>`
+        },
+        {
+            question: `Summarize the sequence from ovulation to endometrial preparation.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Ovulation leads to the formation of the corpus luteum. The corpus luteum secretes progesterone, which prepares the endometrium for maintaining a possible pregnancy. If pregnancy does not occur, the corpus luteum degenerates into the corpus albicans.</p>`
+        },
+        {
+            question: `State which hormone profile is opposite to that seen in PCOD.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The hormone profile opposite to that seen in PCOD is <strong>low LH and high FSH</strong>. PCOD is characterized by increased LH and low FSH.</p>`
+        },
+        {
+            question: `Identify the hormone abnormality linked to endometrial carcinoma in PCOD.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The hormone abnormality linked to endometrial carcinoma in PCOD is <strong>high circulating estrone levels</strong>. This chronic unopposed estrogen stimulation of the endometrium increases the risk of endometrial carcinoma.</p>`
+        },
+        {
+            question: `Summarize the two main cystic/hormonal ovarian abnormalities covered.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The two main cystic/hormonal ovarian abnormalities covered are:</p>
+            <ol>
+                <li><strong>Follicular cysts</strong> – from follicle degeneration (including PCOD with multiple cysts and LH/FSH imbalance).</li>
+                <li><strong>Haemorrhagic luteal cysts</strong> – from luteal hemorrhage (hemorrhage into the corpus luteum).</li>
+            </ol>`
+        }
+    ];
+
+    /* =====================================================================
+       RANDOM SELECTION UTILITIES
+       ===================================================================== */
+    function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function pickRandom(arr, n) {
+        return shuffleArray(arr).slice(0, Math.min(n, arr.length));
+    }
+
+    /* =====================================================================
+       RANDOMIZED SECTIONS
+       ===================================================================== */
+    const MCQS_TO_SHOW = 15;
+    const SAQS_TO_SHOW = 5;
+
+    const sectionA = pickRandom(sectionAPool, MCQS_TO_SHOW);
+    const sectionB = pickRandom(sectionBPool, SAQS_TO_SHOW);
+
+    /* =====================================================================
+       RENDERING FUNCTIONS
+       ===================================================================== */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        let html = '';
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            html += '<div class="question" id="q-' + qid + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span> ' + q.q + '</p>';
+            html += '<div class="options">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                html += '<label><input type="radio" name="' + qid + '" value="' + L + '"> <strong>' + L + ')</strong> ' + opt + '</label>';
+            });
+            html += '</div>';
+            html += '<div class="question-feedback" id="fb-' + qid + '"></div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-A').textContent = sectionA.length;
+    }
+
+    function submitSectionA() {
+        let score = 0;
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            const radios = document.getElementsByName(qid);
+            let selected = null;
+            for (let r = 0; r < radios.length; r++) {
+                if (radios[r].checked) { selected = radios[r]; break; }
+            }
+            const correct = q.correct.toUpperCase();
+            if (selected && selected.value === correct) score++;
+
+            let html = '<div class="answer-block"><div class="answer-list">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                let cls = 'answer-item';
+                if (L === correct) cls += ' answer-correct';
+                if (selected && selected.value === L) {
+                    cls += ' user-choice';
+                    if (L !== correct) cls += ' answer-wrong';
+                }
+                const mark = (selected && selected.value === L) ? ' ◀ your answer' : '';
+                html += '<div class="' + cls + '">' + L + ') ' + opt + mark + '</div>';
+            });
+            html += '</div>';
+
+            const correctIdx = correct.charCodeAt(0) - 65;
+            const correctText = (correctIdx >= 0 && correctIdx < q.options.length) ? q.options[correctIdx] : '';
+
+            if (!selected) {
+                html += '<div class="explanation wrong">No answer selected. Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            } else if (selected.value === correct) {
+                html += '<div class="explanation">✅ <strong>Correct.</strong><br><br>' + q.explanation + '</div>';
+            } else {
+                html += '<div class="explanation wrong">❌ <strong>Incorrect.</strong> Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            }
+
+            const fb = document.getElementById('fb-' + qid);
+            if (fb) fb.innerHTML = html;
+        });
+
+        const total = sectionA.length;
+        const pct = Math.round((score / total) * 100);
+        const box = document.getElementById('result-A');
+        box.style.display = 'block';
+        document.getElementById('score-A').innerText = score + ' / ' + total + '  (' + pct + '%)';
+
+        document.querySelectorAll('#panel-A input[type="radio"]').forEach(r => r.disabled = true);
+    }
+
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        let html = '';
+        sectionB.forEach((item, i) => {
+            const sqid = 'B-saq' + (i + 1);
+            html += '<div class="saq-block">';
+            html += '<div class="saq-title">Question ' + (i + 1) + '</div>';
+            html += '<div class="saq-text">' + item.question + '</div>';
+            html += '<button type="button" class="btn btn-sm" onclick="toggleAnswer(\'' + sqid + '\')"><i class="fas fa-eye"></i> Show Answer</button>';
+            html += '<div class="essay-answer" id="ans-' + sqid + '">' + item.answer + '</div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-B').textContent = sectionB.length;
+    }
+
+    function toggleAnswer(qid) {
+        const el = document.getElementById('ans-' + qid);
+        if (el) el.classList.toggle('show');
+    }
+
+    /* ─── INIT ─── */
+    renderSectionA();
+    renderSectionB();
+
+    /* ─── TAB SWITCHING ─── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.dataset.target;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + target).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+    </script>
+
+</body>
+</html>
