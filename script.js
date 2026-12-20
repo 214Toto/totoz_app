@@ -1595,6 +1595,30 @@
         // ---- AUDIO DATA: maps topic names to an array of audio objects ----
         const audioData = {
             'Peptides': [
+                { title: 'Peptides Audio Notes', url: 'https://drive.google.com/file/d/1a1sW4oYfs-ADBb_o9MviOkoT5_ulupa_/view?usp=drive_link' },
+            ],
+            'Overview of metabolism (metabolic pathways)': [
+                { title: 'Intro to Metabolism Audio Lesson', url: 'https://drive.google.com/file/d/1EiMqw3CYl49qeTzQay7b9ZYsnRefRAVl/view?usp=drive_link' },
+            ],
+            'Peptides': [
+                { title: 'Amino Acid Derivatives Audio Notes', url: 'https://drive.google.com/file/d/1a1sW4oYfs-ADBb_o9MviOkoT5_ulupa_/view?usp=drive_link' },
+            ],
+            'Female Reproductive System Pathology': [
+                { title: 'Amino Acid Derivatives Audio Notes', url: 'https://drive.google.com/file/d/1a1sW4oYfs-ADBb_o9MviOkoT5_ulupa_/view?usp=drive_link' },
+            ],
+            'Peptides': [
+                { title: 'Amino Acid Derivatives Audio Notes', url: 'https://drive.google.com/file/d/1a1sW4oYfs-ADBb_o9MviOkoT5_ulupa_/view?usp=drive_link' },
+            ],
+            'Peptides': [
+                { title: 'Amino Acid Derivatives Audio Notes', url: 'https://drive.google.com/file/d/1a1sW4oYfs-ADBb_o9MviOkoT5_ulupa_/view?usp=drive_link' },
+            ],
+            'Peptides': [
+                { title: 'Amino Acid Derivatives Audio Notes', url: 'https://drive.google.com/file/d/1a1sW4oYfs-ADBb_o9MviOkoT5_ulupa_/view?usp=drive_link' },
+            ],
+            'Peptides': [
+                { title: 'Amino Acid Derivatives Audio Notes', url: 'https://drive.google.com/file/d/1a1sW4oYfs-ADBb_o9MviOkoT5_ulupa_/view?usp=drive_link' },
+            ],
+            'Peptides': [
                 { title: 'Amino Acid Derivatives Audio Notes', url: 'https://drive.google.com/file/d/1a1sW4oYfs-ADBb_o9MviOkoT5_ulupa_/view?usp=drive_link' },
             ],
 

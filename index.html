@@ -24,17 +24,37 @@
             <h2><i class="fas fa-user-graduate" style="color:#2d7b9e;"></i> ToToZ</h2>
             
             <!-- LOGIN FORM -->
+            <!-- LOGIN FORM (3-step option flow) -->
             <div id="loginForm">
-                <p>Enter your credentials to access your courses</p>
-                <div class="form-group">
-                    <label for="usernameInput">Username</label>
-                    <input type="text" id="usernameInput" placeholder="Enter username" />
+                <p>Select your details to access your courses</p>
+
+                <!-- Step 1: Year -->
+                <div class="auth-step" id="stepYear">
+                    <label class="auth-label"><i class="fas fa-calendar-alt"></i> What Year Are You?</label>
+                    <div class="auth-options" id="yearOptions"></div>
                 </div>
-                <div class="form-group">
-                    <label for="passwordInput">Password</label>
-                    <input type="password" id="passwordInput" placeholder="Enter password" />
+
+                <!-- Step 2: Username -->
+                <div class="auth-step hidden" id="stepUser">
+                    <label class="auth-label"><i class="fas fa-user"></i> Select Your Username</label>
+                    <div class="auth-options" id="userOptions"></div>
+                    <button class="auth-back" data-back="year"><i class="fas fa-arrow-left"></i> Back</button>
                 </div>
-                <button class="btn-primary" id="signinBtn"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+
+               <!-- Step 3: Serial Number -->
+                <div class="auth-step hidden" id="stepSerial">
+                    <label class="auth-label"><i class="fas fa-hashtag"></i> What Is Your Serial Number?</label>
+                    <p class="auth-hint">Select your 4-digit serial number in the correct order.</p>
+                    <div class="pin-display" id="pinDisplay">
+                        <span class="pin-box"></span>
+                        <span class="pin-box"></span>
+                        <span class="pin-box"></span>
+                        <span class="pin-box"></span>
+                    </div>
+                    <div class="pin-keypad" id="pinKeypad"></div>
+                    <button class="auth-back" data-back="user"><i class="fas fa-arrow-left"></i> Back</button>
+                </div>
+
                 <div class="error-msg" id="errorMsg"></div>
                 <p style="margin-top:0.8rem; font-size:0.9rem;">
                     New user? <a href="#" id="showSignUpLink" style="color:#2d7b9e; font-weight:600;">Sign Up</a>
@@ -1715,104 +1735,71 @@ function applyYearTheme(year) {
         const drillContainer = document.getElementById('drillContainer');
         const drillContent = document.getElementById('drillContent');
 
-        // ---- USER DATA with year access ----
-        const users = {
-            
-            '6': { name: 'Doc Toto', password: 'p6', year: 6 },
-            
-            
-            'ezron': { name: 'Dr. Malambo🩺', password: '7115', year: 2 },
-            'edson': { name: 'Dr. Matoka ⚕️', password: '0295', year: 2 },
-            'mercy': { name: 'Dr. Mercy 🦋', password: '9534', year: 2 },
-            'i-love': { name: 'Dr. Champie 🤍', password: 'toto', year: 2 },
-            'bristol': { name: 'Dr. Mweemba 💉', password: '3160', year: 2 },
-            '2': { name: 'Doc Toto', password: 'p22', year: 2 },
-            // 'Ruth': { name: 'Dr. Ndabala', password: '6778', year: 2, courses: ['biochemistry'] },
-            // 'Christabel': { name: 'Dr. Lombi', password: 'p1', year: 2 },
-            // 'Luckson': { name: 'DR MVULA', password: 'p2', year: 2 },
-            // 'Khekhe': { name: 'Dr. Kheke', password: 'p3', year: 2 },
-            // 'myasa': { name: 'Dr. Amyasa', password: 'p4', year: 2 },
-            // 'Sails': { name: 'Dr. Sails', password: 'p5', year: 2 },
-            // 'Goma': { name: 'Dr. Mazyo', password: 'p6', year: 2 },
-            // 'Kondwanii': { name: 'Dr. Banda', password: 'p7', year: 2 },
-            // 'Kondwaniii': { name: 'Dr.Sakala', password: 'p8', year: 2 },
-            // 'Mary': { name: 'Mary', password: 'p9', year: 2 },
-            // 'namwinga': { name: 'Dr. Namwinga', password: '10', year: 2 },
-            // 'Theresa': { name: 'Theresa', password: '11', year: 2 },
-            // 'Vee': { name: 'Ms Vee', password: '12', year: 2 },
-            // 'Tee': { name: 'Ms Tee', password: '13', year: 2 },
-            // 'Cheelo': { name: 'Ms. Cheelo', password: 'p14', year: 2 },
-            // 'Teresa': { name: 'Theresa', password: 'p16', year: 2 },
-            // 'Michelle': { name: 'Dr. Michelle 🦋', password: 'p6', year: 2, courses: ['embryology2', 'gross2', 'histology2', 'public_health2' ] },
-
-            // 3rd year 
-            '3': { name: 'Doc Toto', password: 'pp7', year: 3 },
-            // 'Ben': { name: 'Benny', password: '2801', year: 3 },
-            // 'Ndaya': { name: 'Dr. Ndaya 🤍', password: '1234', year: 3 },
-            // 'Hazel': { name: 'Dr. Mumba', password: '7850', year: 3 },
-            // 'Micheal': { name: 'Dr. Zulu', password: '1223', year: 3 },
-            // 'Nimo': { name: 'Dr. Nimo', password: '8745', year: 3 },
-            // 'Peter': { name: 'Peter', password: 'pass3', year: 3 },
-            // 'Kunda': { name: 'Dr. Kunda', password: 'pass3', year: 3 },
-            // 'Yvonne': { name: 'Dr. Yvonne', password: '4280', year: 3 },
-            // 'Chewe': { name: 'Dr. Coco 🦋', password: '9001', year: 3 },
-            // 'Jeff': { name: 'Dr. Mweemba', password: '0060', year: 3 },
-            // 'Susan': { name: 'Dr Susan', password: 'Su1', year: 3 },
-            // 'Kabubi': { name: 'Dr. Kabubi', password: '0101', year: 3 },
-            // 'Aggie': { name: 'Dr. Kaponda', password: '3664', year: 3, courses: ['pathology3', 'therap3', 'biochemistry_3', 'physiology_3', 'anatomy3'] },
-            // 'Felistus': { name: 'Dr. Phiri', password: '3773', year: 3, courses: ['pathology3', 'therap3', 'biochemistry_3', 'physiology_3', 'anatomy3'] },
-            // 'Lisa': { name: 'Dr. Lisa V.M', password: '1090', year: 3, courses: ['pathology3', 'therap3', 'biochemistry_3', 'physiology_3', 'anatomy3'] },
-            // 'John': { name: 'Dr Jay~Jay 🩺⚕️', password: '3212', year: 3, courses: ['pathology3', 'therap3', 'biochemistry_3', 'physiology_3', 'anatomy3'] },
-            // 'FB': { name: 'Dr. Faith Bwanga', password: '58', year: 3, courses: ['pathology3', 'therap3', 'biochemistry_3', 'physiology_3', 'anatomy3'] },
-            // 'Pride': { name: 'Dr. Pride', password: '9999', year: 3, courses: ['pathology3', 'therap3', 'biochemistry_3', 'physiology_3', 'anatomy3'] },
-            // 'Nancy': { name: 'Dr. Nancy', password: '1111', year: 3, courses: ['pathology3', 'therap3', 'biochemistry_3', 'physiology_3', 'anatomy3'] },
-            // 'Amina': { name: 'Dr. AJ 🤾‍♀️', password: '0070', year: 3, courses: ['pathology3', 'therap3', 'biochemistry_3', 'physiology_3', 'anatomy3'] },
-            // 'Lilly': { name: 'Dr. Sikasiye', password: '0010', year: 3, courses: ['pathology3', 'therap3', 'biochemistry_3', 'physiology_3', 'anatomy3'] },
-            // 'Khalessi': { name: 'Dr. Khalessi', password: '003', year: 3, courses: ['pathology3', 'therap3', 'biochemistry_3', 'lab_science', 'anatomy3'] },
-            // 'Mwangala': { name: 'Dr. Mwangala', password: '001', year: 3, courses: ['pathology3', 'therap3', 'biochemistry_3', 'physiology_3', 'anatomy3'] },
-            // 'Lydia': { name: 'Dr. Funda', password: '321', year: 3, courses: ['pathology3', 'anatomy3'] },
-            // 'Natasha': { name: 'Dr. Natty 🩺', password: '200', year: 3, courses: ['anatomy3'] },
-            // 'Melissa': { name: 'Dr. Chilufya 🩺', password: '99', year: 3, courses: ['anatomy3'] },
-            // 'Misheck': { name: 'Dr. Nyirenda 🩺', password: '040', year: 3, courses: ['anatomy3'] },
-            // 'DG': { name: 'Dr. DG 🩺', password: '268', year: 3, courses: ['anatomy3'] },
-            // 'Kondwa': { name: 'Dr. Hamweemba', password: '01', year: 3, courses: ['physiology_3', 'anatomy3'] },  
-
-            // Biomed 2nd Year
-            'B2': { name: 'Doc Toto Biomed', password: 'b2', year: 'B2' },
-            'biomed2': { name: 'Biomed Student', password: 'b2', year: 'B2' },
-
-            // Biomed 3rd Year
-            'B3': { name: 'Doc Toto Biomed', password: 'b3', year: 'B3' },
-            'biomed3': { name: 'Biomed Student', password: 'b3', year: 'B3' },
-
-            // 4th year
-            '4': { name: 'Doc Toto', password: 'p4', year: 4 },
-            'Gift': { name: 'Gift Nakaona📚🤍', password: '11', year: 4 },
-            'Amos': { name: 'Dr. Amos', password: 'kalu', year: 4 },
-            'Chisanga': { name: 'Dr. Chisanga', password: '33', year: 4 },
-            'Emmanuel': { name: 'Dr. Mushanga', password: '22', year: 4 },
-            'Prince': { name: 'Dr. Fwalanga', password: 'Zm', year: 4 },
-            'Luyando': { name: 'Dr. Siamitaba', password: 'luton', year: 4 },
-            'Vusumzi': { name: 'Dr. Lihusha', password: '44', year: 4 },
-            'Dr Ruth': { name: 'Dr. Siakuba', password: '55', year: 4 },
-            'Bokang': { name: 'Dr. Bokang 🩺', password: '66', year: 4 },
-            'Danny': { name: 'Super Doc 🚀', password: '77', year: 4 },
-            'Faith': { name: 'Dr. Mwila', password: '88', year: 4 },
-            'Benson': { name: 'Dr. Chenjelani', password: '99', year: 4 },
-            'Nchindo': { name: 'Dr. Nalishebo', password: '01', year: 4 },
-            'Mate': { name: 'Dr. Silishebo', password: '02', year: 4 },
-            'Charles': { name: 'Dr. Chikashi', password: '03', year: 4 },
-            'Samakayi': { name: 'Doc Ck Samakayi', password: '04', year: 4 },
-            'Rabbeca': { name: 'Dr. Rabbeca', password: '05', year: 4 },
-            'Stainley': { name: 'Dr. SÏCHÄMBÄ 🩸', password: '06', year: 4 },
-            'Gillien': { name: 'Dr. Gïlliẽn', password: '07', year: 4 },
-            'Betty': { name: 'Dr. Betty 🩺', password: '08', year: 4 },
-            'Mumba': { name: 'Dr. Mumba', password: '11', year: 4 },
-            'e4': { name: 'Emma', password: 'pass4', year: 4 },
-            '6': { name: 'Doc Toto', password: '6', year: 6 },
-            'd6': { name: 'David', password: 'pass6', year: 6 }
+        const STUDENT_REGISTRY = {
+            2: {
+                display: '2nd Year',
+                users: {
+                    'ezron':    { name: 'Dr. Malambo🩺',   serial: '7115' },
+                    'edson':    { name: 'Dr. Matoka ⚕️',   serial: '0295' },
+                    'mercy':    { name: 'Dr. Mercy 🦋',    serial: '9534' },
+                    'i-love':   { name: 'Dr. Champie 🤍',  serial: '0404' },
+                    'bristol':  { name: 'Dr. Mweemba 💉',  serial: '3160' },
+                    'doc-toto': { name: 'Doc Toto',        serial: '0022'  }
+                }
+            },
+            3: {
+                display: '3rd Year',
+                users: {
+                    'doc-toto3': { name: 'Doc Toto', serial: 'pp7' }
+                }
+            },
+            4: {
+                display: '4th Year',
+                users: {
+                    'gift':      { name: 'Gift Nakaona📚🤍', serial: '1100'   },
+                    'amos':      { name: 'Dr. Amos',        serial: '' },
+                    'chisanga':  { name: 'Dr. Chisanga',    serial: '33'   },
+                    'emmanuel':  { name: 'Dr. Mushanga',    serial: '22'   },
+                    'prince':    { name: 'Dr. Fwalanga',    serial: 'Zm'   },
+                    'luyando':   { name: 'Dr. Siamitaba',   serial: 'luton'},
+                    'vusumzi':   { name: 'Dr. Lihusha',     serial: '44'   },
+                    'dr-ruth':   { name: 'Dr. Siakuba',     serial: '55'   },
+                    'bokang':    { name: 'Dr. Bokang 🩺',   serial: '66'   },
+                    'danny':     { name: 'Super Doc 🚀',    serial: '77'   },
+                    'faith':     { name: 'Dr. Mwila',       serial: '88'   },
+                    'benson':    { name: 'Dr. Chenjelani',  serial: '99'   },
+                    'nchindo':   { name: 'Dr. Nalishebo',   serial: '01'   },
+                    'mate':      { name: 'Dr. Silishebo',   serial: '02'   },
+                    'charles':   { name: 'Dr. Chikashi',    serial: '03'   },
+                    'samakayi':  { name: 'Doc Ck Samakayi', serial: '04'   },
+                    'rabbeca':   { name: 'Dr. Rabbeca',     serial: '05'   },
+                    'stainley':  { name: 'Dr. SÏCHÄMBÄ 🩸', serial: '06'   },
+                    'gillien':   { name: 'Dr. Gïlliẽn',     serial: '07'   },
+                    'betty':     { name: 'Dr. Betty 🩺',    serial: '08'   },
+                    'mumba':     { name: 'Dr. Mumba',       serial: '11'   },
+                    'e4':        { name: 'Emma',            serial: 'pass4'}
+                }
+            },
+            6: {
+                display: '6th Year',
+                users: {
+                    'doc-toto6': { name: 'Doc Toto', serial: 'p6'   },
+                    'd6':        { name: 'David',    serial: 'pass6'}
+                }
+            },
+            'B2': {
+                display: 'Biomed 2nd Year',
+                users: {
+                    'biomed2': { name: 'Biomed Student', serial: 'b2' }
+                }
+            },
+            'B3': {
+                display: 'Biomed 3rd Year',
+                users: {
+                    'biomed3': { name: 'Biomed Student', serial: 'b3' }
+                }
+            }
         };
-
         // Site-specific FULL course data for clinical years (4th and 6th)
         const siteCourses = {
             'NTH': {
@@ -2857,60 +2844,204 @@ function applyYearTheme(year) {
             buildSearchIndex();
         }
 
-        document.getElementById('signinBtn').addEventListener('click', function() {
-            const username = document.getElementById('usernameInput').value.trim();
-            const password = document.getElementById('passwordInput').value.trim();
-            const errorMsg = document.getElementById('errorMsg');
 
-            if (!username || !password) {
-                errorMsg.textContent = 'Please enter both username and password.';
-                return;
-            }
+        /* ============================================================
+   MULTI-STEP AUTH FLOW (Year → Username → Serial)
+   ============================================================ */
+let authState = { year: null, username: null, serial: null };
 
-            const user = users[username];
-            if (user && user.password === password) {
-                errorMsg.textContent = '';
-                currentUser = user.name;
-                currentUserYear = user.year;
-                currentUserCourses = user.courses || null;
-                
-                applyYearTheme(user.year);
+const stepYear   = document.getElementById('stepYear');
+const stepUser   = document.getElementById('stepUser');
+const stepSerial = document.getElementById('stepSerial');
+const yearOptions   = document.getElementById('yearOptions');
+const userOptions   = document.getElementById('userOptions');
+const serialOptions = document.getElementById('serialOptions');
+const authError     = document.getElementById('errorMsg');
 
-                document.getElementById('signupOverlay').classList.add('hidden');
+function showAuthStep(step) {
+    [stepYear, stepUser, stepSerial].forEach(el => el.classList.add('hidden'));
+    step.classList.remove('hidden');
+    authError.textContent = '';
+}
 
-                if (user.year === 4 || user.year === 6) {
-                    document.getElementById('siteUserInfo').textContent =
-                        `Welcome ${user.name}! Please select the site you are rotating at:`;
-                    document.getElementById('siteOverlay').classList.add('active');
-                } else {
-                    currentSite = null;
-                    personalizeUI(currentUser, currentUserYear);
-                    enableCourses();
-                }
-            } else {
-                errorMsg.textContent = 'Invalid username or password. Please try again.';
-            }
+function renderYearOptions() {
+    yearOptions.innerHTML = '';
+    Object.keys(STUDENT_REGISTRY).forEach(yearKey => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'auth-option';
+        btn.textContent = STUDENT_REGISTRY[yearKey].display;
+        btn.dataset.year = yearKey;
+        btn.addEventListener('click', () => {
+            authState = { year: yearKey, username: null, serial: null };
+            renderUserOptions(yearKey);
+            showAuthStep(stepUser);
         });
+        yearOptions.appendChild(btn);
+    });
+}
 
-        // --- Sign Up / Payment Flow ---
-        const loginForm = document.getElementById('loginForm');
-        const signupFlow = document.getElementById('signupFlow');
-        const showSignUpLink = document.getElementById('showSignUpLink');
-        const backToLoginLink = document.getElementById('backToLoginLink');
-
-        showSignUpLink.addEventListener('click', function(e) {
-            e.preventDefault();
-            loginForm.classList.add('hidden');
-            signupFlow.classList.add('visible');
-            signupFlow.classList.remove('hidden');
+function renderUserOptions(yearKey) {
+    userOptions.innerHTML = '';
+    const entry = STUDENT_REGISTRY[yearKey];
+    if (!entry) return;
+    Object.keys(entry.users).forEach(usernameKey => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'auth-option';
+        btn.textContent = entry.users[usernameKey].name;
+        btn.dataset.username = usernameKey;
+        btn.addEventListener('click', () => {
+            authState.username = usernameKey;
+            renderSerialOptions(yearKey, usernameKey);
+            showAuthStep(stepSerial);
         });
+        userOptions.appendChild(btn);
+    });
+}
 
-        backToLoginLink.addEventListener('click', function(e) {
-            e.preventDefault();
-            loginForm.classList.remove('hidden');
-            signupFlow.classList.remove('visible');
-            signupFlow.classList.add('hidden');
-        });
+/* ============================================================
+   4-DIGIT PIN ENTRY (select 4 digits in the correct order)
+   ============================================================ */
+let pinBuffer = [];
+
+function renderSerialOptions(yearKey, usernameKey) {
+    pinBuffer = [];
+    updatePinDisplay();
+
+    const keypad = document.getElementById('pinKeypad');
+    keypad.innerHTML = '';
+
+    // Digits 0–9
+    for (let i = 0; i <= 9; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pin-key';
+        btn.textContent = i;
+        btn.dataset.digit = i;
+        btn.addEventListener('click', () => handlePinDigit(String(i)));
+        keypad.appendChild(btn);
+    }
+
+    // Clear + Backspace
+    const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.className = 'pin-key pin-key-clear';
+    clearBtn.textContent = 'Clear';
+    clearBtn.addEventListener('click', () => { pinBuffer = []; updatePinDisplay(); });
+    keypad.appendChild(clearBtn);
+
+    const backBtn = document.createElement('button');
+    backBtn.type = 'button';
+    backBtn.className = 'pin-key pin-key-back';
+    backBtn.textContent = '⌫';
+    backBtn.addEventListener('click', () => {
+        pinBuffer.pop();
+        updatePinDisplay();
+    });
+    keypad.appendChild(backBtn);
+}
+
+function handlePinDigit(digit) {
+    if (pinBuffer.length >= 4) return;
+    pinBuffer.push(digit);
+    updatePinDisplay();
+
+    // Auto-check once 4 digits are entered
+    if (pinBuffer.length === 4) {
+        checkPin();
+    }
+}
+
+function updatePinDisplay() {
+    const boxes = document.querySelectorAll('#pinDisplay .pin-box');
+    boxes.forEach((box, i) => {
+        box.textContent = pinBuffer[i] !== undefined ? pinBuffer[i] : '';
+        box.classList.toggle('filled', pinBuffer[i] !== undefined);
+    });
+}
+
+function checkPin() {
+    const entered = pinBuffer.join('');
+    const entry = STUDENT_REGISTRY[authState.year];
+    const user = entry && entry.users[authState.username];
+
+    if (user && user.serial === entered) {
+        authState.serial = entered;
+        completeSignIn();
+    } else {
+        authError.textContent = 'Incorrect serial number. Please try again.';
+        pinBuffer = [];
+        updatePinDisplay();
+    }
+}
+
+function completeSignIn() {
+    const entry = STUDENT_REGISTRY[authState.year];
+    const user = entry && entry.users[authState.username];
+    if (!user || user.serial !== authState.serial) {
+        authError.textContent = 'Serial number does not match. Please try again.';
+        showAuthStep(stepSerial);
+        return;
+    }
+
+    currentUser = user.name;
+    currentUserYear = isNaN(authState.year) ? authState.year : Number(authState.year);
+    currentUserCourses = user.courses || null;
+
+    applyYearTheme(currentUserYear);
+    document.getElementById('signupOverlay').classList.add('hidden');
+
+    if (currentUserYear === 4 || currentUserYear === 6) {
+        document.getElementById('siteUserInfo').textContent =
+            `Welcome ${user.name}! Please select the site you are rotating at:`;
+        document.getElementById('siteOverlay').classList.add('active');
+    } else {
+        currentSite = null;
+        personalizeUI(currentUser, currentUserYear);
+        enableCourses();
+    }
+}
+
+// Back buttons
+document.querySelectorAll('.auth-back').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const target = btn.dataset.back;
+        if (target === 'year') {
+            authState = { year: null, username: null, serial: null };
+            showAuthStep(stepYear);
+        } else if (target === 'user') {
+            authState.username = null;
+            authState.serial = null;
+            if (authState.year) renderUserOptions(authState.year);
+            showAuthStep(stepUser);
+        }
+    });
+});
+
+// Boot the first step
+renderYearOptions();
+showAuthStep(stepYear);
+
+// --- Sign Up / Payment Flow ---
+const loginForm = document.getElementById('loginForm');
+const signupFlow = document.getElementById('signupFlow');
+const showSignUpLink = document.getElementById('showSignUpLink');
+const backToLoginLink = document.getElementById('backToLoginLink');
+
+showSignUpLink.addEventListener('click', function(e) {
+    e.preventDefault();
+    loginForm.classList.add('hidden');
+    signupFlow.classList.add('visible');
+    signupFlow.classList.remove('hidden');
+});
+
+backToLoginLink.addEventListener('click', function(e) {
+    e.preventDefault();
+    loginForm.classList.remove('hidden');
+    signupFlow.classList.remove('visible');
+    signupFlow.classList.add('hidden');
+});
 
         document.querySelectorAll('.site-btn').forEach(btn => {
             btn.addEventListener('click', function() {
@@ -2947,12 +3078,6 @@ function applyYearTheme(year) {
             drillContainer.classList.add('visible');
         }
 
-        document.getElementById('passwordInput').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') document.getElementById('signupBtn').click();
-        });
-        document.getElementById('usernameInput').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') document.getElementById('signupBtn').click();
-        });
 
         document.getElementById('signupNavBtn').addEventListener('click', function() {
             if (!currentUser) {

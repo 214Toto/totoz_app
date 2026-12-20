@@ -2234,4 +2234,118 @@ body, #particles-canvas, .hero h1,
             .search-results { padding: 0.6rem 0.6rem 1rem; }
             .btn-search { width: 38px; height: 38px; font-size: 0.9rem; }
         }
+
+        /* Auth multi-step options */
+.auth-step { position: relative; }
+.auth-step::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 24px;
+    background: linear-gradient(to bottom, transparent, #ffffff);
+    pointer-events: none;
+    opacity: 0.9;
+}
+.auth-label {
+    display: block;
+    font-weight: 600;
+    color: #0a2b4a;
+    margin-bottom: 0.6rem;
+    font-size: 0.95rem;
+}
+/* Make option lists scrollable */
+.auth-options {
+    display: grid;
+    gap: 0.5rem;
+    max-height: 260px;      /* adjust as needed */
+    overflow-y: auto;
+    padding-right: 4px;     /* room for the scrollbar */
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Optional: nicer scrollbar */
+.auth-options::-webkit-scrollbar { width: 6px; }
+.auth-options::-webkit-scrollbar-track { background: transparent; }
+.auth-options::-webkit-scrollbar-thumb {
+    background: #c7d8e8;
+    border-radius: 3px;
+}
+.auth-options::-webkit-scrollbar-thumb:hover { background: #2d7b9e; }
+.auth-option {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    border: 1.5px solid #d7e3ee;
+    background: #f7fbff;
+    color: #0a2b4a;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+}
+.auth-option:hover {
+    background: #e9f4fc;
+    border-color: #2d7b9e;
+}
+.auth-back {
+    margin-top: 0.7rem;
+    background: none;
+    border: none;
+    color: #2d7b9e;
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 0.2rem 0;
+}
+.auth-back:hover { text-decoration: underline; }
+/* 4-digit PIN entry */
+.auth-hint {
+    font-size: 0.85rem;
+    color: #5a6e87;
+    margin: 0 0 0.8rem 0;
+}
+.pin-display {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+.pin-box {
+    width: 48px;
+    height: 56px;
+    border: 1.5px solid #d7e3ee;
+    border-radius: 10px;
+    background: #f7fbff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #0a2b4a;
+    transition: all 0.15s ease;
+}
+.pin-box.filled {
+    border-color: #2d7b9e;
+    background: #e9f4fc;
+}
+.pin-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    max-width: 260px;
+    margin: 0 auto 0.8rem auto;
+}
+.pin-key {
+    padding: 0.9rem 0;
+    border-radius: 10px;
+    border: 1.5px solid #d7e3ee;
+    background: #f7fbff;
+    color: #0a2b4a;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.pin-key:hover { background: #e9f4fc; border-color: #2d7b9e; }
+.pin-key-clear, .pin-key-back { font-size: 0.9rem; }
     
