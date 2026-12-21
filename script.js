@@ -16,6 +16,27 @@
 
         // ---- NEW: MULTIPLE QUIZZES PER TOPIC ----
         const quizData = {
+            'Carbohydrate metabolism: Glycolysis': [
+                { title: 'ToToZ Quiz', url: 'med-quiz/glycolysis.html' },
+            ],
+            'Pentose phosphate pathway': [
+                { title: 'ToToZ Quiz', url: 'med-quiz/hmp.html' },
+            ],
+            'Lower Limb Osteology': [
+                { title: 'ToToZ Quiz', url: 'med-quiz/lower-limb-bones.html' },
+            ],
+            'Thigh': [
+                { title: 'ToToZ Quiz', url: 'med-quiz/thigh.html' },
+            ],
+            'Leg': [
+                { title: 'ToToZ Quiz', url: 'med-quiz/leg-quiz.html' },
+            ],
+            'Foot': [
+                { title: 'ToToZ Quiz', url: 'med-quiz/foot-quiz.html' },
+            ],
+            'Lower Limb Neurovasculature': [
+                { title: 'ToToZ Quiz', url: 'med-quiz/lower-limb-neuro.html' },
+            ],
             'drugs used in epilepsy': [
                 { title: 'Past Paper Collections Quiz', url: 'med-quiz/sedetive-epilepsy.html' },
             ],
@@ -59,7 +80,10 @@
             ], 
             'Histological Techniques': [
                 { title: 'ToToZ MCQ & SAQ', url: 'medquiz/intro-hist-quiz.html' },
-            ], 
+            ],
+            'Epithelial Tissue': [
+                { title: 'ToToZ MCQ & SAQ', url: 'medquiz/epithelial-quiz.html' },
+            ],
             'Synapse': [
                 { title: 'Synapse Quiz', url: 'synapse.html' },
             ],
@@ -1575,7 +1599,7 @@
                 { title: 'Anterior-Lateral Leg', url: 'video.html?topic=anterior_lateral_leg' },
                 { title: 'Posterior Leg', url: 'video.html?topic=posterior_leg' },
             ],
-            'Thigh': [
+            'Thigh': [ 
                 { title: 'Adductor Canal', url: 'video.html?topic=adductor_canal' },
                 { title: 'Anterior Thigh', url: 'video.html?topic=anterior_thigh' },
                 { title: 'Medial Thigh', url: 'video.html?topic=medial_thigh' },
@@ -2174,127 +2198,127 @@ const docData = {
             'Reticuloendothelial System and Parasitic Infections Laboratory': [
                 { title: 'Class Notes', url: 'https://drive.google.com/file/d/1fg9WBojhFBGx6WV6H4xWIWJnVpSVZ_8Z/view?usp=drive_link' },
             ],
-               'Pelvic Osteology': [
-                { title: 'Class Notes Part 1', url: 'https://drive.google.com/file/d/1qVeEa3yJUI--Kku8JJ7Sw-KPlznMV5Mk/view?usp=drivesdk' },
-                 { title: 'Class Notes Part 2', url: 'https://drive.google.com/file/d/1AJmsqXWNbYYoGpGwO75MgBCcBYakk_Hd/view?usp=drivesdk' }
-            ],
-            'Pelvic Musculature': [
-                { title: 'Class Notes 1', url: 'https://drive.google.com/file/d/11cjU0rJGOVH2j4zlxqfruN9kHhcBJO_D/view?usp=drivesdk' },
-                 { title: 'Class Notes 2', url: 'https://drive.google.com/file/d/1dqAh8vYacOBh1HezUz2KSmxm-4AuHEcD/view?usp=drivesdk' },
-                  { title: 'Class Notes 3', url: 'https://drive.google.com/file/d/1F4DfNZgw5FX61Tqw9DGu9B7J3aTjgNCq/view?usp=drivesdk' },
-                  { title: 'Gluteal Muscles', url: 'https://drive.google.com/file/d/1dSWVeu5K0klbT8ZyjmmBjGHlYTdN1ZUJ/view?usp=drivesdk' }
-            ],
-            'Pelvic Neurovasculature': [
-                { title: 'Class Notes 1', url: 'https://drive.google.com/file/d/16nBbxpUgXSDqACEkJvYYc-OU09gGbU_U/view?usp=drivesdk' },
-                 { title: 'Class Notes 2', url: 'https://drive.google.com/file/d/1RzdgsbVv7WEV9ZOQay49IlpeYzrznQyp/view?usp=drivesdk' },
-                  { title: 'Class Notes 3', url: 'https://drive.google.com/file/d/1naacsCMgneX4YvC5Txb8yNjRzd8w5xWS/view?usp=drivesdk' }
-            ],
-            'Male Gross': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1zrz24a6Kq96VzBJYTIpL4ZxPI3xeGG-J/view?usp=drivesdk' }
-            ],
-            'Male Histology': [
-                { title: 'Class Notes 1', url: 'https://drive.google.com/file/d/1SGEVprdXx_fMHMMI6sH-FvS2xI3eyBi2/view?usp=drivesdk' },
-                 { title: 'Class Notes 2', url: 'https://drive.google.com/file/d/1VWFOO9NgwWXnD6YLyObFphXDDQ_sTrzb/view?usp=drivesdk' }
-            ],
-            'Female Gross': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/10VELxiGVVHHgWb8ZXrD4E0Sij9xWZrDk/view?usp=drivesdk' }
-            ],
-            'Female Histology': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1M9LhXef30pbjSas4neCHPCv8cX09f4k-/view?usp=drivesdk' }
-            ],
-            'Lower Limb Osteology': [
-                { title: 'Joints of the lower limb', url: 'https://drive.google.com/file/d/1emrYEwZuwtg4zcp3AG2A1cO4z8XXcIVp/view?usp=drivesdk' },
-                 { title: 'Radiological View', url: 'https://drive.google.com/file/d/19FDpzkgSRxESnQJhfvC9KEycncf_1U-E/view?usp=drivesdk' }
-            ],
-            'Thigh': [
-                { title: 'Anterior and Medial Thigh', url: 'https://drive.google.com/file/d/1rRWauYgS4bOnKiIjc3tNV1ArYeP8CdHa/view?usp=drivesdk' },
-                 { title: 'Post Thigh', url: 'https://drive.google.com/file/d/1MPcoXqaNv1ncbTaxdIzXMBUui7k61Jg-/view?usp=drivesdk' }
-            ],
-            'Leg': [
-                { title: 'Anterior and lateral Leg',  url: 'https://drive.google.com/file/d/1pZ4_sK04R2_GK7ZWC3fiyekUWntcMgM5/view?usp=drivesdk' },
-                 { title: 'Posterior Leg', url: 'https://drive.google.com/file/d/13Eda9BQl0YQG6SZNvVGJrMXWZlznfqdC/view?usp=drivesdk' }
-            ],
-            'Lower Limb Neurovasculature': [
-                { title: 'Arteries and Veins of the lower limb', url: 'https://drive.google.com/file/d/1nOHQGvqlv9tzliNCnTIOO7yoZKVdi7rQ/view?usp=drivesdk' },
-                 { title: 'Sciatic Nerve', url: 'https://drive.google.com/file/d/1jg9BNlmcobSQ5zbuI6csy8u4DQX4woMq/view?usp=drivesdk' },
-                 { title: 'Nerves of the Lower Limb', url: 'https://drive.google.com/file/d/1xiJ0terIWAcyGJelwWVxxKMs_QpElDsY/view?usp=drive_link' }
-            ],
-            'Upper limb Osteology': [
-                { title: 'Upper LImb Bones', url: 'https://drive.google.com/file/d/1DMWVBcQRsz5IjWIcrOCQSLMLUmT0RP9m/view?usp=drive_link' },
-                { title: 'Upper Limb Radiology', url: 'https://drive.google.com/file/d/1VU1zeW6rgzoKabuqJ84zS9fn0bspuVbi/view?usp=drive_link' },
-                { title: 'Surface Anatomy', url: 'https://drive.google.com/file/d/1ZcrMtAZSSvZeitUkzqFlGU0HpLUN3wES/view?usp=drive_link' },
-            ],
-            'Arm and Shoulder': [
-                { title: 'Class Notes 1', url: 'https://drive.google.com/file/d/1papPfHlSIYsw_024a1834dXsPOaqUM8l/view?usp=drivesdk' },
-                 { title: 'Axila', url: 'https://drive.google.com/file/d/1yhh6oW_DfxmeAXvHof-Kke16ix836JoM/view?usp=drivesdk' },
-                 { title: 'Shoulder', url: 'https://drive.google.com/file/d/1jjwuByop_dq6xvtTs5upYrbRlWiR1RmP/view?usp=drive_link' },
-            ],
-            'Forearm': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1fMuE-ZAshLeflnvPIQV_Gs28VLSMa-lE/view?usp=drivesdk' }
-            ],
-            'Hand': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1RBkaWvm-7WTOP1P_8t4XJ2yscXCHElR2/view?usp=drivesdk' }
-            ],
-            'Upper limb Neurovasculature': [
-                { title: 'Axillary And Median Nerves', url: 'https://drive.google.com/file/d/1MzvOQBshmiqI6W9cxV-thcXmxF8rN9qL/view?usp=drivesdk' },
-                 { title: 'Radio and Ulna Nerve', url: 'https://drive.google.com/file/d/1WNsuPxJnmuoSPI7Oz--D6oliT2OIQJU0/view?usp=drivesdk' },
-                  { title: 'Brachial Plexus', url: 'https://drive.google.com/file/d/1qmODWtubbNk6-SijdUDvbPIRrqkdar9Q/view?usp=drivesdk' }
-            ],
-            'Head Osteology': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1vrzTMTngSYh5YrsuJkSm-IVqACduHESw/view?usp=drive_link' },
-                { title: 'ToToZ Notes Part 1',
-                    url: 'https://drive.google.com/file/d/1YZPSuDXzlYTCCcrEWgk1gdTT_EwgHPFy/view?usp=drive_link' },
-                { title: 'ToToZ Notes Part 2',
-                    url: 'https://drive.google.com/file/d/1oLKtaBj7ewQpaNjrqvAPBwBJyuUXzxHm/view?usp=drive_link' }
-            ],
-            'Head Musculature': [
-                { title: 'ToToZ Notes',
-                    url: 'https://drive.google.com/file/d/18AzrcR9qnCfy04a08GSYM_gNxjC5rszq/view?usp=drive_link' }
-            ],
-            'Head Neurovasculature': [
-                { title: 'ToToZ Notes', url: 'https://drive.google.com/file/d/17WHLMvyKcIzN6c0t1EneFc6lUiQ6I1Ha/view?usp=drive_link' }
-            ],
-            'Brain': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1n1kxlbLLvCLgabFKg9mTh4YnF_E-nxk4/view?usp=drive_link' },
-                { title: 'Cerebral Cortex-ToToZ Collection', url: 'https://drive.google.com/file/d/1427KbGcaPJ1cHbK7nH3FizQFG9ZJVbAJ/view?usp=drive_link' },
-                { title: 'Diencephalon-ToToZ Collection', url: 'https://drive.google.com/file/d/18FWLvxwEWr2MsamL9Nm9bf5JiUWYjh4N/view?usp=drive_link' },
-            ],
-            'Central Nervous System': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1qKiK3D_McRBlyV1kaEIKxj4z45PeSApj/view?usp=drive_link' },
-                { title: 'Embryology of the Nervous System', url: 'https://drive.google.com/file/d/1rHREdW7NTxCvVIuuZAmAEv73GSzV7SCJ/view?usp=drive_link' },
-                { title: 'Cerebral Spinal Fluid Flow', url: 'https://drive.google.com/file/d/1mBrepOBoTz5RkYFouY-eYSUcTiNJkulS/view?usp=drive_link' },
-            ],
+            //    'Pelvic Osteology': [
+            //     { title: 'Class Notes Part 1', url: 'https://drive.google.com/file/d/1qVeEa3yJUI--Kku8JJ7Sw-KPlznMV5Mk/view?usp=drivesdk' },
+            //      { title: 'Class Notes Part 2', url: 'https://drive.google.com/file/d/1AJmsqXWNbYYoGpGwO75MgBCcBYakk_Hd/view?usp=drivesdk' }
+            // ],
+            // 'Pelvic Musculature': [
+            //     { title: 'Class Notes 1', url: 'https://drive.google.com/file/d/11cjU0rJGOVH2j4zlxqfruN9kHhcBJO_D/view?usp=drivesdk' },
+            //      { title: 'Class Notes 2', url: 'https://drive.google.com/file/d/1dqAh8vYacOBh1HezUz2KSmxm-4AuHEcD/view?usp=drivesdk' },
+            //       { title: 'Class Notes 3', url: 'https://drive.google.com/file/d/1F4DfNZgw5FX61Tqw9DGu9B7J3aTjgNCq/view?usp=drivesdk' },
+            //       { title: 'Gluteal Muscles', url: 'https://drive.google.com/file/d/1dSWVeu5K0klbT8ZyjmmBjGHlYTdN1ZUJ/view?usp=drivesdk' }
+            // ],
+            // 'Pelvic Neurovasculature': [
+            //     { title: 'Class Notes 1', url: 'https://drive.google.com/file/d/16nBbxpUgXSDqACEkJvYYc-OU09gGbU_U/view?usp=drivesdk' },
+            //      { title: 'Class Notes 2', url: 'https://drive.google.com/file/d/1RzdgsbVv7WEV9ZOQay49IlpeYzrznQyp/view?usp=drivesdk' },
+            //       { title: 'Class Notes 3', url: 'https://drive.google.com/file/d/1naacsCMgneX4YvC5Txb8yNjRzd8w5xWS/view?usp=drivesdk' }
+            // ],
+            // 'Male Gross': [
+            //     { title: 'Class Notes', url: 'https://drive.google.com/file/d/1zrz24a6Kq96VzBJYTIpL4ZxPI3xeGG-J/view?usp=drivesdk' }
+            // ],
+            // 'Male Histology': [
+            //     { title: 'Class Notes 1', url: 'https://drive.google.com/file/d/1SGEVprdXx_fMHMMI6sH-FvS2xI3eyBi2/view?usp=drivesdk' },
+            //      { title: 'Class Notes 2', url: 'https://drive.google.com/file/d/1VWFOO9NgwWXnD6YLyObFphXDDQ_sTrzb/view?usp=drivesdk' }
+            // ],
+            // 'Female Gross': [
+            //     { title: 'Class Notes', url: 'https://drive.google.com/file/d/10VELxiGVVHHgWb8ZXrD4E0Sij9xWZrDk/view?usp=drivesdk' }
+            // ],
+            // 'Female Histology': [
+            //     { title: 'Class Notes', url: 'https://drive.google.com/file/d/1M9LhXef30pbjSas4neCHPCv8cX09f4k-/view?usp=drivesdk' }
+            // ],
+            // 'Lower Limb Osteology': [
+            //     { title: 'Joints of the lower limb', url: 'https://drive.google.com/file/d/1emrYEwZuwtg4zcp3AG2A1cO4z8XXcIVp/view?usp=drivesdk' },
+            //      { title: 'Radiological View', url: 'https://drive.google.com/file/d/19FDpzkgSRxESnQJhfvC9KEycncf_1U-E/view?usp=drivesdk' }
+            // ],
+            // 'Thigh': [
+            //     { title: 'Anterior and Medial Thigh', url: 'https://drive.google.com/file/d/1rRWauYgS4bOnKiIjc3tNV1ArYeP8CdHa/view?usp=drivesdk' },
+            //      { title: 'Post Thigh', url: 'https://drive.google.com/file/d/1MPcoXqaNv1ncbTaxdIzXMBUui7k61Jg-/view?usp=drivesdk' }
+            // ],
+            // 'Leg': [
+            //     { title: 'Anterior and lateral Leg',  url: 'https://drive.google.com/file/d/1pZ4_sK04R2_GK7ZWC3fiyekUWntcMgM5/view?usp=drivesdk' },
+            //      { title: 'Posterior Leg', url: 'https://drive.google.com/file/d/13Eda9BQl0YQG6SZNvVGJrMXWZlznfqdC/view?usp=drivesdk' }
+            // ],
+            // 'Lower Limb Neurovasculature': [
+            //     { title: 'Arteries and Veins of the lower limb', url: 'https://drive.google.com/file/d/1nOHQGvqlv9tzliNCnTIOO7yoZKVdi7rQ/view?usp=drivesdk' },
+            //      { title: 'Sciatic Nerve', url: 'https://drive.google.com/file/d/1jg9BNlmcobSQ5zbuI6csy8u4DQX4woMq/view?usp=drivesdk' },
+            //      { title: 'Nerves of the Lower Limb', url: 'https://drive.google.com/file/d/1xiJ0terIWAcyGJelwWVxxKMs_QpElDsY/view?usp=drive_link' }
+            // ],
+            // 'Upper limb Osteology': [
+            //     { title: 'Upper LImb Bones', url: 'https://drive.google.com/file/d/1DMWVBcQRsz5IjWIcrOCQSLMLUmT0RP9m/view?usp=drive_link' },
+            //     { title: 'Upper Limb Radiology', url: 'https://drive.google.com/file/d/1VU1zeW6rgzoKabuqJ84zS9fn0bspuVbi/view?usp=drive_link' },
+            //     { title: 'Surface Anatomy', url: 'https://drive.google.com/file/d/1ZcrMtAZSSvZeitUkzqFlGU0HpLUN3wES/view?usp=drive_link' },
+            // ],
+            // 'Arm and Shoulder': [
+            //     { title: 'Class Notes 1', url: 'https://drive.google.com/file/d/1papPfHlSIYsw_024a1834dXsPOaqUM8l/view?usp=drivesdk' },
+            //      { title: 'Axila', url: 'https://drive.google.com/file/d/1yhh6oW_DfxmeAXvHof-Kke16ix836JoM/view?usp=drivesdk' },
+            //      { title: 'Shoulder', url: 'https://drive.google.com/file/d/1jjwuByop_dq6xvtTs5upYrbRlWiR1RmP/view?usp=drive_link' },
+            // ],
+            // 'Forearm': [
+            //     { title: 'Class Notes', url: 'https://drive.google.com/file/d/1fMuE-ZAshLeflnvPIQV_Gs28VLSMa-lE/view?usp=drivesdk' }
+            // ],
+            // 'Hand': [
+            //     { title: 'Class Notes', url: 'https://drive.google.com/file/d/1RBkaWvm-7WTOP1P_8t4XJ2yscXCHElR2/view?usp=drivesdk' }
+            // ],
+            // 'Upper limb Neurovasculature': [
+            //     { title: 'Axillary And Median Nerves', url: 'https://drive.google.com/file/d/1MzvOQBshmiqI6W9cxV-thcXmxF8rN9qL/view?usp=drivesdk' },
+            //      { title: 'Radio and Ulna Nerve', url: 'https://drive.google.com/file/d/1WNsuPxJnmuoSPI7Oz--D6oliT2OIQJU0/view?usp=drivesdk' },
+            //       { title: 'Brachial Plexus', url: 'https://drive.google.com/file/d/1qmODWtubbNk6-SijdUDvbPIRrqkdar9Q/view?usp=drivesdk' }
+            // ],
+            // 'Head Osteology': [
+            //     { title: 'Class Notes', url: 'https://drive.google.com/file/d/1vrzTMTngSYh5YrsuJkSm-IVqACduHESw/view?usp=drive_link' },
+            //     { title: 'ToToZ Notes Part 1',
+            //         url: 'https://drive.google.com/file/d/1YZPSuDXzlYTCCcrEWgk1gdTT_EwgHPFy/view?usp=drive_link' },
+            //     { title: 'ToToZ Notes Part 2',
+            //         url: 'https://drive.google.com/file/d/1oLKtaBj7ewQpaNjrqvAPBwBJyuUXzxHm/view?usp=drive_link' }
+            // ],
+            // 'Head Musculature': [
+            //     { title: 'ToToZ Notes',
+            //         url: 'https://drive.google.com/file/d/18AzrcR9qnCfy04a08GSYM_gNxjC5rszq/view?usp=drive_link' }
+            // ],
+            // 'Head Neurovasculature': [
+            //     { title: 'ToToZ Notes', url: 'https://drive.google.com/file/d/17WHLMvyKcIzN6c0t1EneFc6lUiQ6I1Ha/view?usp=drive_link' }
+            // ],
+            // 'Brain': [
+            //     { title: 'Class Notes', url: 'https://drive.google.com/file/d/1n1kxlbLLvCLgabFKg9mTh4YnF_E-nxk4/view?usp=drive_link' },
+            //     { title: 'Cerebral Cortex-ToToZ Collection', url: 'https://drive.google.com/file/d/1427KbGcaPJ1cHbK7nH3FizQFG9ZJVbAJ/view?usp=drive_link' },
+            //     { title: 'Diencephalon-ToToZ Collection', url: 'https://drive.google.com/file/d/18FWLvxwEWr2MsamL9Nm9bf5JiUWYjh4N/view?usp=drive_link' },
+            // ],
+            // 'Central Nervous System': [
+            //     { title: 'Class Notes', url: 'https://drive.google.com/file/d/1qKiK3D_McRBlyV1kaEIKxj4z45PeSApj/view?usp=drive_link' },
+            //     { title: 'Embryology of the Nervous System', url: 'https://drive.google.com/file/d/1rHREdW7NTxCvVIuuZAmAEv73GSzV7SCJ/view?usp=drive_link' },
+            //     { title: 'Cerebral Spinal Fluid Flow', url: 'https://drive.google.com/file/d/1mBrepOBoTz5RkYFouY-eYSUcTiNJkulS/view?usp=drive_link' },
+            // ],
             // 'Peripheral Nervous System': [
             //     { title: 'Class Notes', url: 'https://drive.google.com/file/d/1wqq77Ql7B3RsX4_JhoXhINJON2ZrxEBT/view?usp=drive_link' },
             //     { title: 'Cranial Nerves - ToToZ Collection', url: 'https://drive.google.com/file/d/17G2zQ1GG7w8Q8ENnU7WXWXWh4GLr5Wjn/view?usp=drive_link' },
             // ],
-            'The Ear': [
-                { title: 'Class Notes', url: '' }
-            ],
-            'Ventricles & CSF Flow': [
-                { title: 'Class Notes', url: '' }
-            ],
-            'Neck Osteology': [
-                { title: 'Class Notes', url: '' }
-            ],
-            'Neck Musculature': [
-                { title: 'Anterior Triangle 1', url: 'https://drive.google.com/file/d/1yqm5SH_2tGaoxK-es3O9MRdODDIKOkwE/view?usp=drivesdk' },
-                { title: 'Anterior Triangle 2', url: 'https://drive.google.com/file/d/1DqdiWHpFjcQoAPt6usNaMWmmNyYEtbrQ/view?usp=drivesdk' },
-                 { title: 'Posterior Triangle', url: 'https://drive.google.com/file/d/1cSzE2vV3na_F65XrgQCnCnZr_YGxbl62/view?usp=drivesdk' }, 
+            // 'The Ear': [
+            //     { title: 'Class Notes', url: '' }
+            // ],
+            // 'Ventricles & CSF Flow': [
+            //     { title: 'Class Notes', url: '' }
+            // ],
+            // 'Neck Osteology': [
+            //     { title: 'Class Notes', url: '' }
+            // ],
+            // 'Neck Musculature': [
+            //     { title: 'Anterior Triangle 1', url: 'https://drive.google.com/file/d/1yqm5SH_2tGaoxK-es3O9MRdODDIKOkwE/view?usp=drivesdk' },
+            //     { title: 'Anterior Triangle 2', url: 'https://drive.google.com/file/d/1DqdiWHpFjcQoAPt6usNaMWmmNyYEtbrQ/view?usp=drivesdk' },
+            //      { title: 'Posterior Triangle', url: 'https://drive.google.com/file/d/1cSzE2vV3na_F65XrgQCnCnZr_YGxbl62/view?usp=drivesdk' }, 
                 
-            ],
-            'Neck Blood Supply': [
-                { title: 'Class Notes', url: '' }
-            ],
-            'Neck Nerve Supply': [
-                { title: 'Class Notes', url: '' }
-            ],
-            'Blood Supply': [
-                { title: 'Class Notes', url: '' }
-            ],
-            'Nerve Supply': [
-                { title: 'Class Notes', url: '' }
-            ],
+            // ],
+            // 'Neck Blood Supply': [
+            //     { title: 'Class Notes', url: '' }
+            // ],
+            // 'Neck Nerve Supply': [
+            //     { title: 'Class Notes', url: '' }
+            // ],
+            // 'Blood Supply': [
+            //     { title: 'Class Notes', url: '' }
+            // ],
+            // 'Nerve Supply': [
+            //     { title: 'Class Notes', url: '' }
+            // ],
             'Drugs affecting fertility and reproduction': [
                 { title: 'Class Notes',
                     url: 'https://drive.google.com/file/d/1bBv75VlNogLTszs-qP0E2PIs_ZAxE3v_/view?usp=drive_link' }
@@ -3058,70 +3082,70 @@ const docData = {
                 { title: 'Class Notes',
                     url: 'https://drive.google.com/file/d/1Usw4T_sYulovjFUObY4Uiw38sGAyCe0O/view?usp=drive_link' },
             ],
-            'Overview of metabolism (metabolic pathways)': [
-                { title: 'Metabolic Pathways – An Overview',
-                    url: 'https://drive.google.com/file/d/1d77_Metabolism_Overview.pdf/view?usp=drive_link' },
-                { title: 'Integration of Metabolic Pathways',
-                    url: 'https://drive.google.com/file/d/1d78_Metabolism_Integration.pdf/view?usp=drive_link' },
-            ],
-            'Biological Oxidation: ETC & oxidative phosphorylation': [
-                { title: 'Electron Transport Chain – Detailed',
-                    url: 'https://drive.google.com/file/d/1d79_ETC.pdf/view?usp=drive_link' },
-                { title: 'Oxidative Phosphorylation and ATP Synthesis',
-                    url: 'https://drive.google.com/file/d/1d80_Oxidative_Phosphorylation.pdf/view?usp=drive_link' },
-            ],
-            'Carbohydrate metabolism: Glycolysis': [
-                { title: 'Glycolysis – Steps and Regulation',
-                    url: 'https://drive.google.com/file/d/1d81_Glycolysis_Steps.pdf/view?usp=drive_link' },
-                { title: 'Clinical Correlates of Glycolysis',
-                    url: 'https://drive.google.com/file/d/1d82_Glycolysis_Clinical.pdf/view?usp=drive_link' },
-            ],
-            'Pentose phosphate pathway': [
-                { title: 'Pentose Phosphate Pathway – NADPH and Ribose',
-                    url: 'https://drive.google.com/file/d/1d83_Pentose_Phosphate.pdf/view?usp=drive_link' },
-                { title: 'Clinical Significance of the Pentose Phosphate Pathway',
-                    url: 'https://drive.google.com/file/d/1d84_Pentose_Clinical.pdf/view?usp=drive_link' },
-            ],
-            'TCA cycle (krebs cycle)': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1d85_TCA_Cycle.pdf/view?usp=drive_link' },
-                { title: 'ToToZ Notes',
-                    url: 'https://drive.google.com/file/d/1d86_TCA_Anaplerosis.pdf/view?usp=drive_link' },
-            ],
-            'Carbohydrate metabolism: Galactose and Fructose': [
-                { title: 'Galactose and Fructose Metabolism',
-                    url: 'https://drive.google.com/file/d/1d87_Galactose_Fructose.pdf/view?usp=drive_link' },
-                { title: 'Inborn Errors of Galactose and Fructose Metabolism',
-                    url: 'https://drive.google.com/file/d/1d88_Inborn_Errors.pdf/view?usp=drive_link' },
-            ],
-            'Gluconeogenesis': [
-                { title: 'Gluconeogenesis – Pathway and Regulation',
-                    url: 'https://drive.google.com/file/d/1d89_Gluconeogenesis.pdf/view?usp=drive_link' },
-                { title: 'Substrates and Hormonal Control of Gluconeogenesis',
-                    url: 'https://drive.google.com/file/d/1d90_Gluconeogenesis_Control.pdf/view?usp=drive_link' },
-            ],
-            'Blood glucose homeostasis': [
-                { title: 'Blood Glucose Homeostasis – Insulin and Glucagon',
-                    url: 'https://drive.google.com/file/d/1d91_Glucose_Homeostasis.pdf/view?usp=drive_link' },
-                { title: 'Diabetes Mellitus – Pathophysiology and Management',
-                    url: 'https://drive.google.com/file/d/1d92_Diabetes_Mellitus.pdf/view?usp=drive_link' },
-            ],
-            'Alcohol metabolism': [
-                { title: 'Alcohol Metabolism – Ethanol to Acetate',
-                    url: 'https://drive.google.com/file/d/1d93_Alcohol_Metabolism.pdf/view?usp=drive_link' },
-                { title: 'Clinical Consequences of Alcohol Metabolism',
-                    url: 'https://drive.google.com/file/d/1d94_Alcohol_Clinical.pdf/view?usp=drive_link' },
-            ],
-            'Uronic acid pathway': [
-                { title: 'Uronic Acid Pathway – Glucuronic Acid Synthesis',
-                    url: 'https://drive.google.com/file/d/1d95_Uronic_Acid.pdf/view?usp=drive_link' },
-                { title: 'Role of Glucuronic Acid in Detoxification',
-                    url: 'https://drive.google.com/file/d/1d96_Glucuronic_Detox.pdf/view?usp=drive_link' },
-            ],
-            'Glycogen metabolism': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1d97_Glycogen_Metabolism.pdf/view?usp=drive_link' },
-            ],
+            // 'Overview of metabolism (metabolic pathways)': [
+            //     { title: 'Metabolic Pathways – An Overview',
+            //         url: 'https://drive.google.com/file/d/1d77_Metabolism_Overview.pdf/view?usp=drive_link' },
+            //     { title: 'Integration of Metabolic Pathways',
+            //         url: 'https://drive.google.com/file/d/1d78_Metabolism_Integration.pdf/view?usp=drive_link' },
+            // ],
+            // 'Biological Oxidation: ETC & oxidative phosphorylation': [
+            //     { title: 'Electron Transport Chain – Detailed',
+            //         url: 'https://drive.google.com/file/d/1d79_ETC.pdf/view?usp=drive_link' },
+            //     { title: 'Oxidative Phosphorylation and ATP Synthesis',
+            //         url: 'https://drive.google.com/file/d/1d80_Oxidative_Phosphorylation.pdf/view?usp=drive_link' },
+            // ],
+            // 'Carbohydrate metabolism: Glycolysis': [
+            //     { title: 'Glycolysis – Steps and Regulation',
+            //         url: 'https://drive.google.com/file/d/1d81_Glycolysis_Steps.pdf/view?usp=drive_link' },
+            //     { title: 'Clinical Correlates of Glycolysis',
+            //         url: 'https://drive.google.com/file/d/1d82_Glycolysis_Clinical.pdf/view?usp=drive_link' },
+            // ],
+            // 'Pentose phosphate pathway': [
+            //     { title: 'Pentose Phosphate Pathway – NADPH and Ribose',
+            //         url: 'https://drive.google.com/file/d/1d83_Pentose_Phosphate.pdf/view?usp=drive_link' },
+            //     { title: 'Clinical Significance of the Pentose Phosphate Pathway',
+            //         url: 'https://drive.google.com/file/d/1d84_Pentose_Clinical.pdf/view?usp=drive_link' },
+            // ],
+            // 'TCA cycle (krebs cycle)': [
+            //     { title: 'Class Notes',
+            //         url: 'https://drive.google.com/file/d/1d85_TCA_Cycle.pdf/view?usp=drive_link' },
+            //     { title: 'ToToZ Notes',
+            //         url: 'https://drive.google.com/file/d/1d86_TCA_Anaplerosis.pdf/view?usp=drive_link' },
+            // ],
+            // 'Carbohydrate metabolism: Galactose and Fructose': [
+            //     { title: 'Galactose and Fructose Metabolism',
+            //         url: 'https://drive.google.com/file/d/1d87_Galactose_Fructose.pdf/view?usp=drive_link' },
+            //     { title: 'Inborn Errors of Galactose and Fructose Metabolism',
+            //         url: 'https://drive.google.com/file/d/1d88_Inborn_Errors.pdf/view?usp=drive_link' },
+            // ],
+            // 'Gluconeogenesis': [
+            //     { title: 'Gluconeogenesis – Pathway and Regulation',
+            //         url: 'https://drive.google.com/file/d/1d89_Gluconeogenesis.pdf/view?usp=drive_link' },
+            //     { title: 'Substrates and Hormonal Control of Gluconeogenesis',
+            //         url: 'https://drive.google.com/file/d/1d90_Gluconeogenesis_Control.pdf/view?usp=drive_link' },
+            // ],
+            // 'Blood glucose homeostasis': [
+            //     { title: 'Blood Glucose Homeostasis – Insulin and Glucagon',
+            //         url: 'https://drive.google.com/file/d/1d91_Glucose_Homeostasis.pdf/view?usp=drive_link' },
+            //     { title: 'Diabetes Mellitus – Pathophysiology and Management',
+            //         url: 'https://drive.google.com/file/d/1d92_Diabetes_Mellitus.pdf/view?usp=drive_link' },
+            // ],
+            // 'Alcohol metabolism': [
+            //     { title: 'Alcohol Metabolism – Ethanol to Acetate',
+            //         url: 'https://drive.google.com/file/d/1d93_Alcohol_Metabolism.pdf/view?usp=drive_link' },
+            //     { title: 'Clinical Consequences of Alcohol Metabolism',
+            //         url: 'https://drive.google.com/file/d/1d94_Alcohol_Clinical.pdf/view?usp=drive_link' },
+            // ],
+            // 'Uronic acid pathway': [
+            //     { title: 'Uronic Acid Pathway – Glucuronic Acid Synthesis',
+            //         url: 'https://drive.google.com/file/d/1d95_Uronic_Acid.pdf/view?usp=drive_link' },
+            //     { title: 'Role of Glucuronic Acid in Detoxification',
+            //         url: 'https://drive.google.com/file/d/1d96_Glucuronic_Detox.pdf/view?usp=drive_link' },
+            // ],
+            // 'Glycogen metabolism': [
+            //     { title: 'Class Notes',
+            //         url: 'https://drive.google.com/file/d/1d97_Glycogen_Metabolism.pdf/view?usp=drive_link' },
+            // ],
             'Introduction and types of variables': [
                 { title: 'Variables in Public Health Research',
                     url: 'https://drive.google.com/file/d/1d99_Variables.pdf/view?usp=drive_link' },
