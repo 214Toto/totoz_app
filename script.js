@@ -555,7 +555,15 @@
         // ---- VIDEO DATA: maps topic names to an array of video objects with YouTube URLs ----
         const videoData = {
             
-                        'Microscopy and Cell': [
+            'Epithelial Tissue': [
+                { title: 'ToToZ Epithelial Lesson', url: 'https://drive.google.com/drive/folders/1HKQMqWWSZFxZVTbF6AJZnQVGczFYH9HH?usp=drive_link' },
+                { title: 'Histology Epithelial Slides', url: 'https://drive.google.com/file/d/11xst_hi_PMxGHXNe4oFJBXCPTgB8q5S8/view?usp=drive_link' },
+            ],
+            'Histological Techniques': [
+                { title: 'Introduction to Hist Lesson 1', url: 'https://youtu.be/KxeVvs11gZ8?si=2pS_uT-bE9vLZh-X' },
+                { title: 'Introduction to Hist Lesson 2', url: 'https://youtu.be/Ne81-Imfcig?si=RqrkBS5VY71Qkumc' },
+            ],
+            'Microscopy and Cell': [
                 { title: 'Microscopy and Cell Lesson', url: 'https://drive.google.com/file/d/1OOCGc-sxacV48CXmb67tV-wNbUl4Q9gL/view?usp=drivesdk' },
             ],
 
@@ -1604,10 +1612,17 @@
                 { title: 'Amino Acid Derivatives Audio Notes', url: 'https://drive.google.com/file/d/1a1sW4oYfs-ADBb_o9MviOkoT5_ulupa_/view?usp=drive_link' },
             ],
             'Female Reproductive System Pathology': [
-                { title: 'Amino Acid Derivatives Audio Notes', url: 'https://drive.google.com/file/d/1a1sW4oYfs-ADBb_o9MviOkoT5_ulupa_/view?usp=drive_link' },
+                { title: 'Female Reproductive System', url: 'https://drive.google.com/file/d/1O9oOuBCW7qKzp4Rkl5LD3602CzLzDCFg/view?usp=drive_link' },
+                { title: 'Ovary', url: 'https://drive.google.com/file/d/1e59tayeXDbXDvBTFFuabfLDdA9YpaiA-/view?usp=drive_link' },
+                { title: 'Endometrium', url: 'https://drive.google.com/file/d/1W5KkOv23WTxuHdYpkSDhpEkGF-n9bKC_/view?usp=drive_link' },
+                { title: 'Ovary', url: 'https://drive.google.com/file/d/1e59tayeXDbXDvBTFFuabfLDdA9YpaiA-/view?usp=drive_link' },
+                { title: 'Ovarian Tumors', url: 'https://drive.google.com/file/d/1jiHr388GvYT2xaDCP_l_b8rvl2okJBky/view?usp=drive_link' },
+                { title: 'Breast Pathology', url: 'https://drive.google.com/file/d/1qbdYMBmkZtTokMt3Sybep1DgUv5ioKY-/view?usp=drive_link' },
+                { title: 'Breast Lesions', url: 'https://drive.google.com/file/d/1Gt-27A4-fn0sgUqKL8eXTFxKH2Sm0Dq9/view?usp=drive_link' },
+                { title: 'Gestational Pathology', url: 'https://drive.google.com/file/d/1CW-igmqPoVzLH7sw-uccCaL8jmgvbbiK/view?usp=drive_link' },
             ],
-            'Peptides': [
-                { title: 'Amino Acid Derivatives Audio Notes', url: 'https://drive.google.com/file/d/1a1sW4oYfs-ADBb_o9MviOkoT5_ulupa_/view?usp=drive_link' },
+            'Disorders of the Male Reproductive System': [
+                { title: 'Male Reproductive Syst Audio Notes', url: 'https://drive.google.com/file/d/1mT1RMSmoMw7rrIgM6BgtSjXntdyhkAWM/view?usp=drive_link' },
             ],
             'Peptides': [
                 { title: 'Amino Acid Derivatives Audio Notes', url: 'https://drive.google.com/file/d/1a1sW4oYfs-ADBb_o9MviOkoT5_ulupa_/view?usp=drive_link' },
@@ -2071,15 +2086,15 @@ const docData = {
             'Disorders of the Male Reproductive System': [
                 { title: 'Class Notes', url: 'https://drive.google.com/file/d/1AkjMrMD1Am36MJrV1nfa79b40E_aIQ7Z/view?usp=drive_link' },
             ],
-            'Female Reproductive System Pathology': [
-                { title: 'FEMALE REPRODUCTIVE SYSTEM', url: 'https://drive.google.com/file/d/116TwuhLlKkOkLfFgNYEOcfJdyv1mHJIk/view?usp=drive_link' },
-                { title: 'OVARY', url: 'https://drive.google.com/file/d/1p5HHa39z_L_ehyXNHI5cqOvhW_kxAKKS/view?usp=drive_link' },
-                { title: 'OVARIAN TUMORS', url: 'https://drive.google.com/file/d/16ihYiXxqMlbKjgKBVndo4L7fsA9eb7_K/view?usp=drive_link' },
-                { title: 'ENDOMETRIUM AND MYOMETRIUM', url: 'https://drive.google.com/file/d/1iJbXvcIP0DRG9IAfUWX6U9j3zMAYIxfG/view?usp=drive_link' },
-                { title: 'GESTATIONAL PATHOLOGY', url: 'https://drive.google.com/file/d/1AZE3qVG85rahbZzSFz0LqtCIt5a_4LQs/view?usp=drive_link' },
-                { title: 'BREAST PATHOLOGY', url: 'https://drive.google.com/file/d/1-eDfXPs9R8YKxmumnGqN5yp1bDoR1MWY/view?usp=drive_link' },
-                { title: 'Benign breast lesions', url: 'https://drive.google.com/file/d/1Gt-27A4-fn0sgUqKL8eXTFxKH2Sm0Dq9/view?usp=drive_link' },
-            ],
+            // 'Female Reproductive System Pathology': [
+            //     { title: 'FEMALE REPRODUCTIVE SYSTEM', url: 'https://drive.google.com/file/d/116TwuhLlKkOkLfFgNYEOcfJdyv1mHJIk/view?usp=drive_link' },
+            //     { title: 'OVARY', url: 'https://drive.google.com/file/d/1p5HHa39z_L_ehyXNHI5cqOvhW_kxAKKS/view?usp=drive_link' },
+            //     { title: 'OVARIAN TUMORS', url: 'https://drive.google.com/file/d/16ihYiXxqMlbKjgKBVndo4L7fsA9eb7_K/view?usp=drive_link' },
+            //     { title: 'ENDOMETRIUM AND MYOMETRIUM', url: 'https://drive.google.com/file/d/1iJbXvcIP0DRG9IAfUWX6U9j3zMAYIxfG/view?usp=drive_link' },
+            //     { title: 'GESTATIONAL PATHOLOGY', url: 'https://drive.google.com/file/d/1AZE3qVG85rahbZzSFz0LqtCIt5a_4LQs/view?usp=drive_link' },
+            //     { title: 'BREAST PATHOLOGY', url: 'https://drive.google.com/file/d/1-eDfXPs9R8YKxmumnGqN5yp1bDoR1MWY/view?usp=drive_link' },
+            //     { title: 'Benign breast lesions', url: 'https://drive.google.com/file/d/1Gt-27A4-fn0sgUqKL8eXTFxKH2Sm0Dq9/view?usp=drive_link' },
+            // ],
             'Liver Pathology': [
                 { title: 'Class Notes Part 1', url: 'https://drive.google.com/file/d/1u3Sgl-NI_cNTrzg30yB1BE9SF-CZxbY7/view?usp=drive_link' },
                 { title: 'Class Notes Part 2', url: 'https://drive.google.com/file/d/163omy6E9o6UmroW4E1YnDR6ovp7RAgw6/view?usp=drive_link' },
