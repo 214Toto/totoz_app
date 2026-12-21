@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToToZ · Glycolysis Question Bank</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --theme-primary: #2d7b9e;
+            --theme-primary-dark: #1f5f7a;
+            --theme-primary-deep: #0a2b4a;
+            --theme-primary-light: rgba(45, 123, 158, 0.12);
+            --theme-primary-glow: rgba(45, 123, 158, 0.3);
+            --theme-primary-soft: rgba(45, 123, 158, 0.08);
+            --theme-gradient-start: #0a2b4a;
+            --theme-gradient-end: #2d7b9e;
+            --theme-card-border: #b4d2e8;
+            --theme-chip-bg: #eef4fa;
+            --theme-chip-border: #dce6ef;
+            --theme-btn-bg: #2d7b9e;
+            --theme-btn-hover: #1f5f7a;
+            --theme-btn-shadow: rgba(45, 123, 158, 0.3);
+            --theme-bg-gradient-start: #e4edf5;
+            --theme-bg-gradient-end: #d2e1f0;
+        }
+
+        body {
+            background: linear-gradient(145deg, var(--theme-bg-gradient-start) 0%, var(--theme-bg-gradient-end) 100%);
+            font-family: 'Inter', sans-serif;
+            color: #1a3b4e;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 2rem 1.5rem;
+            background-attachment: fixed;
+        }
+
+        .app-container {
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+        }
+
+        .gold-accent {
+            color: var(--theme-primary);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            background: var(--theme-primary-soft);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid var(--theme-card-border);
+            display: inline-block;
+            margin-bottom: 1.2rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--theme-gradient-start) 0%, var(--theme-gradient-end) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(45, 123, 158, 0.15);
+            margin-bottom: 0.8rem;
+        }
+
+        .header p {
+            color: #3a5a70;
+            max-width: 600px;
+            font-weight: 400;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--theme-card-border);
+            padding-bottom: 1.5rem;
+        }
+
+        .topic-section {
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s 0.1s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: var(--theme-primary-dark);
+            margin-bottom: 1.2rem;
+        }
+
+        .section-label i {
+            font-size: 1rem;
+            color: var(--theme-primary);
+        }
+
+        .topic-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+
+        .topic-btn {
+            background: white;
+            border: 1px solid var(--theme-chip-border);
+            color: var(--theme-primary-deep);
+            padding: 0.75rem 1.8rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 2px 8px rgba(10, 43, 74, 0.04);
+        }
+
+        .topic-btn i {
+            color: var(--theme-primary);
+            font-size: 0.9rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .topic-btn:hover {
+            background: var(--theme-primary-light);
+            border-color: var(--theme-primary);
+            color: var(--theme-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -6px var(--theme-btn-shadow);
+        }
+
+        .topic-btn.active {
+            background: linear-gradient(145deg, var(--theme-primary), var(--theme-primary-dark));
+            border-color: var(--theme-primary-dark);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 20px var(--theme-primary-glow);
+        }
+
+        .topic-btn.active i {
+            color: white;
+            opacity: 1;
+        }
+
+        .questions-panel {
+            animation: fadeInUp 0.9s 0.2s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .year-group {
+            margin-bottom: 2.5rem;
+            border-left: 3px solid var(--theme-primary-light);
+            padding-left: 1.5rem;
+        }
+
+        .year-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .year-badge {
+            background: var(--theme-primary-soft);
+            border: 1px solid var(--theme-card-border);
+            color: var(--theme-primary-dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.3rem 1rem;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .year-badge i {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            color: var(--theme-primary);
+        }
+
+        .year-header .line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--theme-card-border), transparent);
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--theme-card-border);
+            border-radius: 18px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 1.2rem;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+            box-shadow: 0 10px 25px -12px rgba(10, 43, 74, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--theme-primary), var(--theme-primary-dark));
+            opacity: 0;
+            transition: opacity 0.35s;
+        }
+
+        .question-card:hover {
+            border-color: var(--theme-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -15px rgba(10, 43, 74, 0.15), 0 0 20px var(--theme-primary-soft);
+        }
+
+        .question-card:hover::before {
+            opacity: 1;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #1a3b4e;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 0.75rem;
+            line-height: 1.6;
+        }
+
+        .question-number {
+            color: var(--theme-primary);
+            font-weight: 600;
+            font-size: 1rem;
+            opacity: 0.9;
+            min-width: 2rem;
+            font-feature-settings: "tnum";
+        }
+
+        .case-banner {
+            background: var(--theme-primary-soft);
+            border-left: 3px solid var(--theme-primary);
+            border-radius: 8px;
+            padding: 0.85rem 1.1rem;
+            margin-bottom: 0.9rem;
+            font-size: 0.95rem;
+            color: #1f445c;
+            line-height: 1.55;
+        }
+
+        .case-banner strong {
+            color: var(--theme-primary-dark);
+        }
+
+        .sub-questions {
+            margin: 0.5rem 0 0.75rem 2rem;
+            color: #2a4a60;
+            font-size: 0.96rem;
+        }
+
+        .sub-questions div {
+            margin-bottom: 0.45rem;
+            line-height: 1.55;
+        }
+
+        .sub-questions span.sub-label {
+            color: var(--theme-primary);
+            font-weight: 600;
+            margin-right: 6px;
+        }
+
+        .explanation-btn {
+            background: transparent;
+            border: 1px solid var(--theme-primary);
+            color: var(--theme-primary-dark);
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.5px;
+            font-family: 'Inter', sans-serif;
+            margin-top: 0.25rem;
+        }
+
+        .explanation-btn i {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .explanation-btn:hover {
+            background: var(--theme-primary);
+            color: white;
+            border-color: var(--theme-primary);
+            box-shadow: 0 0 18px var(--theme-primary-glow);
+        }
+
+        .explanation-btn:hover i {
+            transform: rotate(90deg);
+        }
+
+        .explanation-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.55s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.4s ease, margin 0.3s ease;
+            margin-top: 0;
+            background: var(--theme-chip-bg);
+            border-radius: 12px;
+            border-left: 2px solid var(--theme-primary);
+            padding: 0 1.5rem;
+        }
+
+        .explanation-content.show {
+            max-height: 2500px;
+            opacity: 1;
+            margin-top: 1.2rem;
+            padding: 1.2rem 1.5rem;
+        }
+
+        .explanation-content p {
+            color: #2a4a60;
+            font-size: 0.98rem;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .explanation-content p strong {
+            color: var(--theme-primary-dark);
+            font-weight: 600;
+        }
+
+        .empty-state {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px dashed var(--theme-card-border);
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            text-align: center;
+            color: #3a5a70;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--theme-primary);
+            opacity: 0.4;
+        }
+
+        .empty-state h3 {
+            color: #3a5a70;
+            font-weight: 400;
+            font-size: 1.4rem;
+        }
+
+        .footer-note {
+            margin-top: 3rem;
+            text-align: center;
+            color: #5a7a90;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            border-top: 1px solid var(--theme-card-border);
+            padding-top: 1.5rem;
+            animation: fadeIn 1.5s 0.6s forwards;
+            opacity: 0;
+        }
+
+        .footer-note i {
+            color: var(--theme-primary);
+            opacity: 0.7;
+            margin: 0 4px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 1.5rem 1rem;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+            .header p {
+                font-size: 0.95rem;
+            }
+            .topic-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.85rem;
+            }
+            .question-card {
+                padding: 1.3rem 1.2rem;
+            }
+            .question-text {
+                font-size: 1.05rem;
+            }
+            .year-group {
+                padding-left: 1rem;
+            }
+            .sub-questions {
+                margin-left: 1rem;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--theme-bg-gradient-start);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--theme-primary);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--theme-primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <div class="gold-accent"><i class="fas fa-flask"></i> MBS330 · Biochemistry II</div>
+            <h1>Glycolysis Question Bank</h1>
+            <p>Enzymes · Regulation · Energetics · Clinical Defects · Special Topics</p>
+        </div>
+
+        <section class="topic-section">
+            <div class="section-label">
+                <i class="fas fa-layer-group"></i> Filter by topic
+            </div>
+            <div class="topic-pills" id="topicPills">
+                <!-- Topics injected via JS -->
+            </div>
+        </section>
+
+        <section class="questions-panel" id="questionsPanel">
+            <!-- Content rendered here -->
+        </section>
+
+        <div class="footer-note">
+            <i class="fas fa-crown"></i> ToToZ Collection · Glycolysis · 2022–2026 <i class="fas fa-crown"></i>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ------------------------------------------------------------
+            // 1. DATA – Glycolysis topics
+            // ------------------------------------------------------------
+            const topics = [
+                { id: 'all', name: 'All Questions', icon: 'fa-layer-group' },
+                { id: 'glycolysis', name: 'Glycolysis', icon: 'fa-flask' },
+                { id: 'enzymes', name: 'Enzymes & Regulation', icon: 'fa-cogs' },
+                { id: 'clinical', name: 'Clinical & Hemolytic', icon: 'fa-heartbeat' },
+                { id: 'cancer', name: 'Cancer & Special', icon: 'fa-dna' }
+            ];
+
+            // All glycolysis questions from 2022–2026 MBS330 Test 1 papers
+            const questionBank = {
+                2026: [
+                    {
+                        id: 'gly2026_4',
+                        category: 'glycolysis',
+                        text: 'Streptococcus mutans, found in dental plaque, produces acids from the metabolism of carbohydrates. Topical fluoride treatment in the dental office can slow the production of acids, resulting in the accumulation of which metabolite?',
+                        options: [
+                            'Glucose-6-phosphate',
+                            'Fructose-1,6-bisphosphate',
+                            'Glyceraldehyde-3-phosphate',
+                            '2-phosphoglycerate',
+                            'Phosphoenolpyruvate'
+                        ],
+                        explanation: 'Correct answer: <strong>D. 2-phosphoglycerate</strong>.<br><br>Fluoride inhibits <strong>enolase</strong>, the enzyme that converts 2-phosphoglycerate to phosphoenolpyruvate (PEP) in glycolysis. This block causes 2-phosphoglycerate (and upstream intermediates) to accumulate, slowing acid production by cariogenic bacteria.'
+                    },
+                    {
+                        id: 'gly2026_28',
+                        category: 'glycolysis',
+                        caseText: '<strong>Case (Questions 26–30):</strong> A patient with type 2 diabetes mellitus and insulin resistance.',
+                        text: 'What happens to glycolysis in hepatocytes?',
+                        options: [
+                            'Increased',
+                            'Unchanged',
+                            'Decreased',
+                            'Activated two-fold',
+                            'Stopped completely'
+                        ],
+                        explanation: 'Correct answer: <strong>C. Decreased</strong>.<br><br>In insulin resistance/low insulin and high glucagon, hepatic glycolytic flux falls (e.g., lower fructose-2,6-bisphosphate, less PFK-1 activation) while gluconeogenesis is favored, so glycolysis in hepatocytes is decreased.'
+                    },
+                    {
+                        id: 'gly2026_secB_2',
+                        category: 'clinical',
+                        text: 'A 6-year-old child presents with chronic fatigue, pallor, intermittent jaundice, and splenomegaly since early childhood, with occasional worsening during infections. There is no history of drug exposure or dietary triggers. On examination, the child is pale with mild scleral icterus and an enlarged spleen. Laboratory findings reveal hemoglobin of 8.5 g/dL, elevated reticulocyte count, increased indirect bilirubin, elevated lactate dehydrogenase (LDH), and reduced haptoglobin. Peripheral smear shows echinocytes (burr cells) without Heinz bodies. Direct Coombs test is negative.',
+                        options: null,
+                        subQuestions: [
+                            { label: 'a)', text: 'What is the most likely diagnosis? (1 mark)' },
+                            { label: 'b)', text: 'Which metabolic pathway is primarily affected and which step of the pathway is impaired? (1 mark)' },
+                            { label: 'c)', text: 'What type of hemolysis predominates in this condition and what is the basis of hemolysis? (1 mark)' },
+                            { label: 'd)', text: 'Why are red blood cells particularly affected and what explains the presence of echinocytes (burr cells)? (1 mark)' },
+                            { label: 'e)', text: 'What explains diagnostically the presence of echinocytes (burr cells) without Heinz bodies? (1 mark)' },
+                            { label: 'f)', text: 'Which metabolite increases and affects oxygen affinity to hemoglobin and how does it affect the oxygen delivery to tissues? (1 mark)' },
+                            { label: 'g)', text: 'Outline the shunt reactions that lead to formation of the metabolite mentioned above. (1 mark)' },
+                            { label: 'h)', text: 'What explains the elevated reticulocyte count and elevated lactate dehydrogenase (LDH)? (1 mark)' },
+                            { label: 'i)', text: 'What causes the intermittent jaundice and splenomegaly in this case? (1 mark)' },
+                            { label: 'j)', text: 'Why is lactate production reduced and indirect bilirubin increased in this case? (1 mark)' }
+                        ],
+                        explanation: '<strong>Answers:</strong><br><br>' +
+                            '<strong>a) Most likely diagnosis:</strong> Pyruvate kinase (PK) deficiency (hereditary non-spherocytic hemolytic anemia).<br><br>' +
+                            '<strong>b) Pathway & impaired step:</strong> Glycolysis; the final step—conversion of phosphoenolpyruvate (PEP) to pyruvate (substrate-level phosphorylation generating ATP).<br><br>' +
+                            '<strong>c) Type & basis of hemolysis:</strong> Extravascular hemolysis predominates (primarily in the spleen). ATP depletion impairs Na⁺/K⁺-ATPase, causing cellular dehydration/ion imbalance, membrane rigidity, and splenic sequestration/destruction.<br><br>' +
+                            '<strong>d) Why RBCs affected & echinocytes:</strong> Mature RBCs lack mitochondria and depend exclusively on glycolysis for ATP. Low ATP compromises ion pumps and membrane deformability, producing echinocytes (burr/crenated cells).<br><br>' +
+                            '<strong>e) Echinocytes without Heinz bodies:</strong> Indicates a glycolytic/ATP-depletion defect rather than an oxidative/G6PD defect (which precipitates denatured hemoglobin as Heinz bodies).<br><br>' +
+                            '<strong>f) 2,3-BPG:</strong> 2,3-Bisphosphoglycerate increases upstream of the block. It stabilizes the T (deoxygenated) state of hemoglobin, decreasing O₂ affinity (right shift of the oxyhemoglobin dissociation curve) and facilitating O₂ unloading to tissues.<br><br>' +
+                            '<strong>g) Rapoport–Luebering shunt:</strong> 1,3-Bisphosphoglycerate → (bisphosphoglycerate mutase) → 2,3-Bisphosphoglycerate → (2,3-BPG phosphatase) → 3-Phosphoglycerate + Pᵢ (bypasses phosphoglycerate kinase, forfeiting 1 ATP).<br><br>' +
+                            '<strong>h) Reticulocytes & LDH:</strong> LDH rises due to release from lysed RBCs; reticulocytes rise as a compensatory bone marrow erythropoietic response to anemia.<br><br>' +
+                            '<strong>i) Jaundice & splenomegaly:</strong> Splenic macrophage clearance of damaged RBCs causes splenomegaly; breakdown of released hemoglobin\'s heme to unconjugated (indirect) bilirubin causes intermittent jaundice.<br><br>' +
+                            '<strong>j) Low lactate & high indirect bilirubin:</strong> Reduced glycolytic flux lowers pyruvate availability for lactate dehydrogenase, decreasing lactate production; increased RBC destruction elevates indirect bilirubin.'
+                    }
+                ],
+                2025: [
+                    {
+                        id: 'gly2025_11',
+                        category: 'glycolysis',
+                        text: 'Streptococcus mutans, found in dental plaque, produces acids from the metabolism of carbohydrates. Topical fluoride treatment in the dental office can slow the production of acids, resulting in the accumulation of which metabolite?',
+                        options: [
+                            'Glucose-6-phosphate',
+                            'Fructose-1,6-bisphosphate',
+                            'Glyceraldehyde-3-phosphate',
+                            '2-phosphoglycerate',
+                            'Phosphoenolpyruvate'
+                        ],
+                        explanation: 'Correct answer: <strong>D. 2-phosphoglycerate</strong>.<br><br>Fluoride inhibits <strong>enolase</strong>, causing 2-phosphoglycerate to accumulate and slowing acid production by cariogenic bacteria.'
+                    },
+                    {
+                        id: 'gly2025_pfk',
+                        category: 'enzymes',
+                        text: 'A 20-year-old male athlete is treated with a medication that inhibits the enzyme phosphofructokinase. Which of the following effects on glycolysis would you expect?',
+                        options: [
+                            'Increased glucose uptake',
+                            'Increased fructose-1,6-bisphosphate production',
+                            'Decreased lactate production',
+                            'Increased ATP production',
+                            'Increased gluconeogenesis'
+                        ],
+                        explanation: 'Correct answer: <strong>C. Decreased lactate production</strong>.<br><br>Inhibiting PFK-1 slows glycolytic flux downstream, reducing pyruvate and therefore lactate formation (and lowering ATP generation).'
+                    }
+                ],
+                2024: [
+                    {
+                        id: 'gly2024_2',
+                        category: 'glycolysis',
+                        text: 'Which of the following steps is inhibited during arsenate poisoning?',
+                        options: [
+                            'Phosphoglycerate mutase',
+                            '1,3-Bisphosphoglycerate Kinase',
+                            'Enolase',
+                            'Pyruvate kinase',
+                            'Hexokinase'
+                        ],
+                        explanation: 'Correct answer: <strong>b) 1,3-Bisphosphoglycerate kinase</strong>.<br><br>Biochemically, arsenate competes with Pᵢ at glyceraldehyde-3-phosphate dehydrogenase to form unstable 1-arseno-3-phosphoglycerate, which spontaneously hydrolyzes to 3-phosphoglycerate and uncouples/bypasses the ATP-generating 1,3-bisphosphoglycerate kinase step—yielding net 0 ATP from that pair of reactions.'
+                    },
+                    {
+                        id: 'gly2024_28',
+                        category: 'enzymes',
+                        text: 'Whenever the cell\'s ATP supply is depleted, which enzyme\'s activity is increased?',
+                        options: [
+                            'Hexokinase',
+                            'Pyruvate kinase',
+                            'Glucokinase',
+                            'Phosphofructokinase-1',
+                            'Glyceraldehyde 3 phosphate dehydrogenase'
+                        ],
+                        explanation: 'Correct answer: <strong>d) Phosphofructokinase-1</strong>.<br><br>PFK-1 is activated by rising AMP/ADP and falling ATP, increasing glycolytic flux to restore ATP levels.'
+                    },
+                    {
+                        id: 'gly2024_29',
+                        category: 'enzymes',
+                        text: 'Which of the following statements is false concerning glycolysis?',
+                        options: [
+                            'The conversion of glucose to lactate do not require the presence of oxygen.',
+                            'Hexokinase is important in hepatic glucose metabolism only in the absorptive period following consumption of a carbohydrate-containing meal.',
+                            'Fructose 2,6-bisphosphate is a potent stimulator of phosphofructokinase.',
+                            'The regulated reactions are also the irreversible reactions.',
+                            'The conversion of glucose to lactate yields two ATP.'
+                        ],
+                        explanation: 'Correct answer: <strong>b)</strong>.<br><br>In the liver, <strong>glucokinase</strong>—not hexokinase—is the primary high-Km, inducible enzyme responsible for phosphorylating glucose after a meal. The other statements are true: glycolysis does not require O₂, fructose-2,6-bisphosphate potently stimulates PFK-1, regulated reactions are irreversible, and glucose → lactate yields 2 ATP.'
+                    },
+                    {
+                        id: 'gly2024_37',
+                        category: 'clinical',
+                        text: 'Erythrocytes undergo glycolysis for the production of ATP. The deficiency of which enzyme leads to hemolytic anemia?',
+                        options: [
+                            'Glucokinase',
+                            'Phosphofructokinase',
+                            'Phosphoglucomutase',
+                            'Pyruvate Kinase',
+                            'Phosphofructokinase II'
+                        ],
+                        explanation: 'Correct answer: <strong>d) Pyruvate Kinase</strong>.<br><br>PK deficiency impairs the final ATP-generating step of glycolysis in RBCs, leading to ATP depletion, membrane instability, and hemolytic anemia.'
+                    },
+                    {
+                        id: 'gly2024_secB_2',
+                        category: 'clinical',
+                        text: 'Emily, a 25-year-old woman of northern European descent, presents with fatigue, weakness, shortness of breath, and palpitations. Her family history reveals an older brother was having similar presentations. Laboratory analysis revealed increased bilirubin levels, abnormally low lactate production and decreased hemoglobin levels (anemic). Iron chelation therapy and regular follow-ups are part of her management plan.',
+                        options: null,
+                        subQuestions: [
+                            { label: 'a)', text: 'What is the most likely enzyme deficiency in this case and what is its genetic basis? (1 mark)' },
+                            { label: 'b)', text: 'What is the normal catalysis of this enzyme and how important is this reaction in RBCs? (2 marks)' },
+                            { label: 'c)', text: 'Which metabolic pathway is disturbed due to this deficiency and what is the primary function of this pathway? (1 mark)' },
+                            { label: 'd)', text: 'How is this enzyme regulated under normal physiological condition? (1 mark)' },
+                            { label: 'e)', text: 'What type of anemia does Emily have and what is the cause of anemia in this case? (2 marks)' },
+                            { label: 'f)', text: 'Explain biochemically why is the level of lactate production abnormally low in this patient. (1 mark)' }
+                        ],
+                        explanation: '<strong>Answers:</strong><br><br>' +
+                            '<strong>a) Enzyme deficiency & genetics:</strong> Pyruvate kinase deficiency; autosomal recessive inheritance.<br><br>' +
+                            '<strong>b) Catalysis & importance in RBCs:</strong> Catalyzes PEP + ADP → pyruvate + ATP. In RBCs (which lack mitochondria), it supplies ATP needed to maintain ion gradients (Na⁺/K⁺-ATPase), cell shape, and membrane integrity.<br><br>' +
+                            '<strong>c) Pathway & function:</strong> Glycolysis; primary function is glucose breakdown to generate ATP (and metabolic intermediates).<br><br>' +
+                            '<strong>d) Regulation:</strong> Feed-forward activation by fructose-1,6-bisphosphate; inhibition by ATP, alanine (in liver), and phosphorylation via glucagon/PKA (hepatic isoform).<br><br>' +
+                            '<strong>e) Anemia type & cause:</strong> Hemolytic anemia (hereditary non-spherocytic); ATP depletion impairs membrane ion pumps, causing rigid/damaged RBCs to be destroyed prematurely.<br><br>' +
+                            '<strong>f) Low lactate:</strong> Impaired conversion of PEP to pyruvate reduces the pyruvate pool available for lactate dehydrogenase, lowering lactate production.'
+                    }
+                ],
+                2023: [
+                    {
+                        id: 'gly2023_3',
+                        category: 'enzymes',
+                        text: 'Mutation in which of the following enzymes leads to a glycogen storage disease known as Tarui\'s disease?',
+                        options: [
+                            'Pyruvate Kinase',
+                            'Hexokinase',
+                            'Glucokinase',
+                            'Phosphofructokinase',
+                            'Phosphoglucomutase'
+                        ],
+                        explanation: 'Correct answer: <strong>d) Phosphofructokinase</strong> (muscle PFK-1 deficiency, GSD VII / Tarui\'s disease).'
+                    },
+                    {
+                        id: 'gly2023_4',
+                        category: 'cancer',
+                        text: 'Cancer cells have high-energy demands for replication and division. Increased flux of glucose into glycolysis replenishes the energy demand. Which of the following enzyme plays an important role in tumor metabolism?',
+                        options: [
+                            'Pyruvate Kinase M2',
+                            'Hexokinase',
+                            'Glucokinase',
+                            'Phosphofructokinase',
+                            'Phosphoglucomutase'
+                        ],
+                        explanation: 'Correct answer: <strong>a) Pyruvate Kinase M2 (PKM2)</strong>.<br><br>PKM2 is the embryonic/pyruvate kinase isoform re-expressed in cancer cells (Warburg effect), promoting aerobic glycolysis and anabolic precursor accumulation for tumor growth.'
+                    },
+                    {
+                        id: 'gly2023_6',
+                        category: 'enzymes',
+                        text: 'Which of the following metabolite negatively regulates pyruvate kinase?',
+                        options: [
+                            'Alanine',
+                            'Glucose-6-phosphate',
+                            'Fructose-1,6-Bisphosphate',
+                            'Citrate',
+                            'Acetyl CoA'
+                        ],
+                        explanation: 'Correct answer: <strong>a) Alanine</strong> (allosteric inhibitor of liver pyruvate kinase; ATP is also an inhibitor).'
+                    },
+                    {
+                        id: 'gly2023_7',
+                        category: 'enzymes',
+                        text: 'Which of the following statement about Phosphofructokinase-2 (PFK-2) is false?',
+                        options: [
+                            'PFK-2 catalyzes the conversion of fructose-6-phosphate to fructose 2-6 bisphosphate',
+                            'PFK-2 phosphatase activity is activated by the insulin-signaling pathway.',
+                            'PFK-2 is a bifunctional enzyme having a kinase domain, phosphatase domain, and a regulatory domain',
+                            'Activated protein kinase A phosphorylates PFK-2 and activates the phosphatase domain',
+                            'None of these'
+                        ],
+                        explanation: 'Correct answer: <strong>b)</strong>.<br><br>Insulin activates the <strong>phosphatase</strong> (via protein phosphatase-1), which <strong>dephosphorylates</strong> PFK-2, activating its <strong>kinase</strong> domain and inhibiting the fructose-2,6-bisphosphatase domain, thereby raising fructose-2,6-bisphosphate. Statement b is false because it claims insulin activates the phosphatase activity (which would lower F-2,6-BP).'
+                    }
+                ],
+                2022: [
+                    {
+                        id: 'gly2022_2',
+                        category: 'glycolysis',
+                        text: 'Which of the following best explains why fructose was formerly recommended for patients with diabetes mellitus?',
+                        options: [
+                            'Fructose is a better substrate for hexokinase.',
+                            'Fructose stimulates residual insulin release.',
+                            'Fructose has a specific kinase in liver that allows bypass of phosphofructokinase.',
+                            'Fructose is phosphorylated and cleaved to triose phosphates, which cannot be used for gluconeogenesis.',
+                            'Hexokinase phosphorylates fructose in extrahepatic tissues, and its activity will not be affected by high glucose concentrations in diabetes.'
+                        ],
+                        explanation: 'Correct answer: <strong>c) Fructose has a specific kinase in liver that allows bypass of phosphofructokinase</strong>.<br><br>In liver, fructokinase converts fructose → fructose-1-phosphate → (aldolase B) → triose phosphates, bypassing the PFK-1 regulatory step. This allows fructose metabolism even when PFK-1 is inhibited by high ATP/glucose, though it can promote lipogenesis.'
+                    },
+                    {
+                        id: 'gly2022_6',
+                        category: 'enzymes',
+                        text: 'Blood glucose is generally maintained at concentrations of 4.5 to 5.5 mmol/L but may rise to 6.5 to 7.2 mmol/L after feeding or decrease to 3.3 to 3.9 mmol/L in the fasting state. Which of the following enzymes plays an important role in regulating blood glucose levels after feeding?',
+                        options: [
+                            'Glucokinase',
+                            'Glucose-6-phosphatase',
+                            'Phosphofructokinase',
+                            'Pyruvate kinase',
+                            'Glucose-6-phosphate dehydrogenase'
+                        ],
+                        explanation: 'Correct answer: <strong>a) Glucokinase</strong>.<br><br>Glucokinase (hexokinase IV) in liver has a high Km and is induced by insulin; it captures excess portal glucose after a meal into hepatic glycolysis/glycogen synthesis, limiting postprandial hyperglycemia.'
+                    },
+                    {
+                        id: 'gly2022_8',
+                        category: 'cancer',
+                        text: 'Cancer cells derive nutrition from:',
+                        options: [
+                            'Glycolysis',
+                            'Oxidative phosphorylation',
+                            'Increase in mitochondria',
+                            'From a fast food joint',
+                            'Increased absorption in the small intestine'
+                        ],
+                        explanation: 'Correct answer: <strong>a) Glycolysis</strong>.<br><br>Cancer cells exhibit the <strong>Warburg effect</strong>—elevated aerobic glycolysis even in the presence of oxygen—to generate ATP and anabolic precursors for rapid proliferation.'
+                    },
+                    {
+                        id: 'gly2022_secB_1',
+                        category: 'glycolysis',
+                        text: 'The figure below depicts the preparatory phase of glycolysis without the names of enzymes labeled as A and E, and metabolites labeled as B, C, and D. (Glucose → A → Glucose 6-P → Phosphohexose isomerase → B → Phosphofructokinase → C → Aldolase → D and Dihydroxyacetone P, with E interconverting D ↔ Dihydroxyacetone P).',
+                        options: null,
+                        subQuestions: [
+                            { label: 'a)', text: 'Name the enzymes that are labeled as A and E in the above figure. (1 mark)' },
+                            { label: 'b)', text: 'Name the metabolites that are labeled as B, C and D in the above figure. (1 mark)' },
+                            { label: 'c)', text: 'What are different names for enzyme A in different tissues? State three major differences between the enzymes. (2 marks)' },
+                            { label: 'd)', text: 'What is the role of O₂ in glycolysis? How would its presence or absence influence the glycolysis pathway? (2 marks)' },
+                            { label: 'e)', text: 'What is the major biochemical importance of glycolysis in cancer cells? (1 mark)' },
+                            { label: 'f)', text: 'Explain how inherited hexokinase and pyruvate kinase deficiencies produce hemolytic anemia. (1 mark)' },
+                            { label: 'g)', text: 'Write the biochemical steps (with structures) of payoff phase of glycolysis in which ATP is formed at substrate level without participation of ETC. (2 marks)' }
+                        ],
+                        explanation: '<strong>Answers:</strong><br><br>' +
+                            '<strong>a) A & E:</strong> A: Hexokinase (or glucokinase in liver); E: Triose phosphate isomerase.<br><br>' +
+                            '<strong>b) B, C, D:</strong> B: Fructose-6-phosphate; C: Fructose-1,6-bisphosphate; D: Glyceraldehyde-3-phosphate.<br><br>' +
+                            '<strong>c) Hexokinase vs. Glucokinase:</strong><br>' +
+                            '• Affinity (Km): Hexokinase has low Km (high affinity); glucokinase has high Km (low affinity, active after meals).<br>' +
+                            '• Vmax & inducibility: Hexokinase has lower Vmax (constitutive); glucokinase has high Vmax (induced by insulin).<br>' +
+                            '• Regulation: Hexokinase is product-inhibited by glucose-6-phosphate; glucokinase is not inhibited by G6P (regulated by glucokinase regulatory protein, GKRP).<br><br>' +
+                            '<strong>d) Role of O₂:</strong> Glycolysis itself does not directly consume O₂. With O₂ present, pyruvate enters mitochondria for oxidative metabolism (PDH + TCA + OxPhos). Without O₂ (anaerobic), pyruvate is reduced to lactate by LDH to regenerate NAD⁺ so glycolysis can continue.<br><br>' +
+                            '<strong>e) Glycolysis in cancer:</strong> Rapid ATP production under hypoxic/variable conditions plus anabolic intermediates (G6P for PPP/nucleotides, DHAP/G3P for lipids, 3-PG for serine/amino acids) to support proliferation.<br><br>' +
+                            '<strong>f) Hexokinase & PK deficiency hemolysis:</strong> Both impair RBC ATP generation needed for ion pumps and membrane stability, causing premature lysis/hemolytic anemia (note: pyruvate kinase deficiency does not cause lactate accumulation—lactate is typically reduced/low).<br><br>' +
+                            '<strong>g) Substrate-level phosphorylation steps:</strong><br>' +
+                            '• Phosphoglycerate kinase: 1,3-Bisphosphoglycerate + ADP ⇌ 3-Phosphoglycerate + ATP<br>' +
+                            '• Pyruvate kinase: Phosphoenolpyruvate (PEP) + ADP → Pyruvate + ATP'
+                    }
+                ]
+            };
+
+            // ------------------------------------------------------------
+            // 2. STATE
+            // ------------------------------------------------------------
+            let activeTopic = 'all';
+
+            // ------------------------------------------------------------
+            // 3. DOM ELEMENTS
+            // ------------------------------------------------------------
+            const topicPills = document.getElementById('topicPills');
+            const questionsPanel = document.getElementById('questionsPanel');
+
+            // ------------------------------------------------------------
+            // 4. RENDER TOPICS
+            // ------------------------------------------------------------
+            function renderTopics() {
+                topicPills.innerHTML = topics.map(topic => `
+                    <button class="topic-btn ${topic.id === activeTopic ? 'active' : ''}" data-topic="${topic.id}">
+                        <i class="fas ${topic.icon}"></i> ${topic.name}
+                    </button>
+                `).join('');
+
+                document.querySelectorAll('.topic-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const topicId = btn.dataset.topic;
+                        if (topicId === activeTopic) return;
+                        activeTopic = topicId;
+                        document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        renderQuestions();
+                    });
+                });
+            }
+
+            // ------------------------------------------------------------
+            // 5. RENDER QUESTIONS
+            // ------------------------------------------------------------
+            function renderQuestions() {
+                const years = Object.keys(questionBank).sort();
+                let html = '';
+                let totalShown = 0;
+
+                years.forEach(year => {
+                    const allYearQuestions = questionBank[year] || [];
+                    const filteredQuestions = activeTopic === 'all'
+                        ? allYearQuestions
+                        : allYearQuestions.filter(q => q.category === activeTopic);
+
+                    if (filteredQuestions.length === 0) return;
+                    totalShown += filteredQuestions.length;
+
+                    html += `
+                        <div class="year-group">
+                            <div class="year-header">
+                                <span class="year-badge"><i class="fas fa-calendar-alt"></i> ${year} Test 1</span>
+                                <span class="line"></span>
+                            </div>
+                            ${filteredQuestions.map((q, idx) => `
+                                <div class="question-card" data-question-id="${q.id}">
+                                    ${q.caseText ? `<div class="case-banner">${q.caseText}</div>` : ''}
+                                    <div class="question-text">
+                                        <span class="question-number">${idx + 1}.</span>
+                                        <span>${q.text}</span>
+                                    </div>
+                                    ${q.options ? `<div class="options-list" style="margin: 0.5rem 0 0.75rem 2rem; color: #2a4a60; font-size: 0.95rem;">
+                                        ${q.options.map((opt, oi) => `<div style="margin-bottom: 0.25rem;"><span style="color: var(--theme-primary); font-weight: 600; margin-right: 6px;">${String.fromCharCode(97 + oi)}.</span> ${opt}</div>`).join('')}
+                                    </div>` : ''}
+                                    ${q.subQuestions ? `<div class="sub-questions">
+                                        ${q.subQuestions.map(sq => `<div><span class="sub-label">${sq.label}</span> ${sq.text}</div>`).join('')}
+                                    </div>` : ''}
+                                    <button class="explanation-btn" data-target="exp-${q.id}">
+                                        <i class="fas fa-chevron-right"></i> See explanation
+                                    </button>
+                                    <div class="explanation-content" id="exp-${q.id}">
+                                        <p>${q.explanation}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                });
+
+                if (totalShown === 0) {
+                    html = `<div class="empty-state"><i class="fas fa-question-circle"></i><h3>No questions found for this topic.</h3></div>`;
+                }
+
+                questionsPanel.style.opacity = '0';
+                questionsPanel.style.transform = 'translateY(10px)';
+                setTimeout(() => {
+                    questionsPanel.innerHTML = html;
+                    questionsPanel.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                    questionsPanel.style.opacity = '1';
+                    questionsPanel.style.transform = 'translateY(0)';
+                    attachExplanationListeners();
+                }, 80);
+            }
+
+            // ------------------------------------------------------------
+            // 6. EXPLANATION TOGGLE
+            // ------------------------------------------------------------
+            function attachExplanationListeners() {
+                document.querySelectorAll('.explanation-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const targetId = this.dataset.target;
+                        const content = document.getElementById(targetId);
+                        if (!content) return;
+
+                        const isOpen = content.classList.contains('show');
+                        document.querySelectorAll('.explanation-content.show').forEach(openContent => {
+                            if (openContent.id !== targetId) {
+                                openContent.classList.remove('show');
+                                const otherBtn = document.querySelector(`.explanation-btn[data-target="${openContent.id}"]`);
+                                if (otherBtn) {
+                                    otherBtn.innerHTML = '<i class="fas fa-chevron-right"></i> See explanation';
+                                }
+                            }
+                        });
+
+                        if (isOpen) {
+                            content.classList.remove('show');
+                            this.innerHTML = '<i class="fas fa-chevron-right"></i> See explanation';
+                        } else {
+                            content.classList.add('show');
+                            this.innerHTML = '<i class="fas fa-chevron-down"></i> Hide explanation';
+                        }
+                    });
+                });
+            }
+
+            // ------------------------------------------------------------
+            // 7. INITIALISE
+            // ------------------------------------------------------------
+            function init() {
+                renderTopics();
+                renderQuestions();
+            }
+
+            init();
+        })();
+    </script>
+</body>
+</html>
