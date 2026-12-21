@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thigh Anatomy – ToToZ Quiz</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.2rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-microscope"></i>
+                <h1>Thigh Anatomy – ToToZ Quiz</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Random selection:</strong> Each refresh picks <strong>15 MCQs</strong> and <strong>5 SAQs</strong> from the full reservoir. Reload the page to get a new set.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Section B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Circle the most appropriate answer. Select an option for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Section B – Short Answer Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       FULL RESERVOIR — SECTION A (50 MCQs)
+       ===================================================================== */
+    const sectionAPool = [
+        {
+            q: `How many fascial compartments divide the thigh, and by what structures are they separated?`,
+            options: [
+                `Two; separated by anterior and posterior septa`,
+                `Three; separated by three intermuscular septa extending from deep fascia to the femur`,
+                `Four; separated by the fascia lata and linea aspera`,
+                `Three; separated by the iliotibial tract and pectineal line`,
+                `Two; separated by the fascia lata and interosseous membrane`
+            ],
+            correct: `B`,
+            explanation: `The thigh is divided into three fascial compartments: anterior, medial, and posterior. These compartments are separated by three intermuscular septa (anterior, medial, and posterior) that extend from the deep fascia (fascia lata) to the femur. The anterior compartment contains the quadriceps femoris and hip flexors; the medial compartment contains the adductors; and the posterior compartment contains the hamstrings. The intermuscular septa attach to the linea aspera on the posterior aspect of the femur, which serves as a central anchor. This compartmental organization is clinically important because the rigid fascial boundaries can lead to compartment syndrome after trauma. The septa and the femur together create three distinct, unyielding compartments.`
+        },
+        {
+            q: `Which muscle group primarily occupies the anterior compartment of the thigh?`,
+            options: [
+                `Adductors of the hip`,
+                `Flexors of the knee`,
+                `Quadriceps femoris (knee extensors) and hip flexors`,
+                `Lateral rotators of the hip`,
+                `Plantarflexors of the ankle`
+            ],
+            correct: `C`,
+            explanation: `The anterior compartment of the thigh is primarily occupied by the quadriceps femoris (the knee extensors) and the hip flexors. The quadriceps femoris consists of four muscles: rectus femoris, vastus medialis, vastus lateralis, and vastus intermedius. The hip flexors include the sartorius, pectineus, and iliopsoas (psoas major and iliacus). The anterior compartment muscles are innervated by the femoral nerve. The adductors of the hip are in the medial compartment; the flexors of the knee (hamstrings) are in the posterior compartment; the lateral rotators of the hip are in the gluteal region; and the plantarflexors of the ankle are in the posterior compartment of the leg. The anterior compartment is the largest of the three thigh compartments.`
+        },
+        {
+            q: `Which of the following muscles is NOT part of the anterior compartment of the thigh?`,
+            options: [
+                `Sartorius`,
+                `Pectineus`,
+                `Gracilis`,
+                `Iliacus`,
+                `Rectus femoris`
+            ],
+            correct: `C`,
+            explanation: `The gracilis is NOT part of the anterior compartment of the thigh; it is part of the medial (adductor) compartment. The gracilis is a thin, strap-like muscle that adducts the thigh and flexes the knee. The anterior compartment contains the sartorius, pectineus, iliacus, rectus femoris, vastus medialis, vastus lateralis, and vastus intermedius. The pectineus is a transitional muscle that is often considered part of the anterior compartment but can also be considered part of the medial compartment due to its adductor action; however, it is innervated by the femoral nerve and is usually grouped with the anterior compartment. The iliacus is a hip flexor in the anterior compartment. The rectus femoris is a quadriceps muscle in the anterior compartment. The gracilis is clearly in the medial compartment, innervated by the obturator nerve.`
+        },
+        {
+            q: `What is the proximal attachment (origin) of sartorius?`,
+            options: [
+                `Anterior inferior iliac spine`,
+                `Anterior superior iliac spine`,
+                `Pubic tubercle`,
+                `Iliac crest`,
+                `Ischial tuberosity`
+            ],
+            correct: `B`,
+            explanation: `The sartorius originates from the anterior superior iliac spine (ASIS). It is the longest muscle in the body and runs obliquely across the anterior thigh from lateral to medial. Its origin from the ASIS is a key anatomical landmark. The anterior inferior iliac spine (AIIS) is the origin of the straight head of the rectus femoris. The pubic tubercle is a landmark for the inguinal ligament and femoral hernia. The iliac crest is an origin for muscles of the abdominal wall and gluteal region. The ischial tuberosity is the origin of the hamstrings. The sartorius is innervated by the femoral nerve and is a hip flexor, abductor, and lateral rotator, as well as a knee flexor.`
+        },
+        {
+            q: `Where does sartorius insert distally?`,
+            options: [
+                `Lateral condyle of the tibia`,
+                `Upper part of the medial surface of the tibia`,
+                `Head of the fibula`,
+                `Linea aspera of the femur`,
+                `Adductor tubercle`
+            ],
+            correct: `B`,
+            explanation: `The sartorius inserts distally into the upper part of the medial surface of the tibia. This insertion is part of the pes anserinus, along with the tendons of the gracilis and semitendinosus. The pes anserinus is a three-pronged tendinous expansion on the medial aspect of the upper tibia. The sartorius tendon is the most anterior and superficial of the three tendons. The lateral condyle of the tibia is an insertion site for the biceps femoris and iliotibial tract. The head of the fibula is an insertion site for the biceps femoris. The linea aspera is on the posterior femur and is an insertion site for the adductors and vastus muscles. The adductor tubercle is the insertion site for the hamstring part of the adductor magnus.`
+        },
+        {
+            q: `Which combined movements at the hip and knee are characteristic of sartorius ("tailor's position")?`,
+            options: [
+                `Extension, adduction, and medial rotation of hip; extension of knee`,
+                `Flexion, abduction, and lateral rotation of hip; flexion of knee`,
+                `Abduction and medial rotation of hip; flexion of knee`,
+                `Flexion and adduction of hip; extension of knee`,
+                `Extension, abduction, and lateral rotation of hip; flexion of knee`
+            ],
+            correct: `B`,
+            explanation: `The sartorius produces a combined movement at the hip and knee that is characteristic of the "tailor's position"—the cross-legged position used by tailors. At the hip, it produces flexion, abduction, and lateral rotation. At the knee, it produces flexion. This combined action allows the leg to be crossed over the opposite leg. The sartorius is innervated by the femoral nerve. It does not produce extension, adduction, or medial rotation of the hip, nor does it extend the knee. The "tailor's position" is a classic clinical test for the sartorius muscle. The other options describe actions of other muscles or incorrect combinations.`
+        },
+        {
+            q: `Where does pectineus attach proximally?`,
+            options: [
+                `Body of the pubis`,
+                `Superior pubic ramus`,
+                `Ischial ramus`,
+                `Anterior superior iliac spine`,
+                `Ischial tuberosity`
+            ],
+            correct: `B`,
+            explanation: `The pectineus originates from the superior pubic ramus. It is a flat, quadrangular muscle that forms part of the floor of the femoral triangle. Its origin from the pectineal line of the superior pubic ramus is a key anatomical feature. The body of the pubis is the origin of the adductor longus and adductor brevis. The ischial ramus is the origin of the gracilis and part of the adductor magnus. The anterior superior iliac spine is the origin of the sartorius. The ischial tuberosity is the origin of the hamstrings. The pectineus is innervated by the femoral nerve (with occasional contribution from the obturator nerve) and is a hip flexor and adductor.`
+        },
+        {
+            q: `Where does pectineus insert distally?`,
+            options: [
+                `Lesser trochanter of the femur`,
+                `Back of the femur below the lesser trochanter (pectineal line)`,
+                `Medial surface of the tibial shaft`,
+                `Gluteal tuberosity`,
+                `Linea aspera`
+            ],
+            correct: `B`,
+            explanation: `The pectineus inserts distally into the back of the femur below the lesser trochanter, along the pectineal line. This insertion is on the posterior aspect of the femur, just inferior to the lesser trochanter. The pectineal line is a continuation of the linea aspera. The lesser trochanter is the insertion of the iliopsoas. The medial surface of the tibial shaft is the insertion of the sartorius, gracilis, and semitendinosus (pes anserinus). The gluteal tuberosity is the insertion of the gluteus maximus. The linea aspera is the insertion of the adductors and vastus muscles. The pectineus is a hip flexor and adductor.`
+        },
+        {
+            q: `What are the primary actions of pectineus?`,
+            options: [
+                `Flexion and adduction of the hip joint`,
+                `Extension and abduction of the hip joint`,
+                `Flexion of the knee and medial rotation of the hip`,
+                `Abduction and lateral rotation of the hip joint`,
+                `Extension of the knee and adduction of the hip`
+            ],
+            correct: `A`,
+            explanation: `The primary actions of the pectineus are flexion and adduction of the hip joint. It is a transitional muscle between the anterior and medial compartments of the thigh. It flexes the hip and adducts the thigh. It is innervated by the femoral nerve (with occasional contribution from the obturator nerve). It does not extend or abduct the hip, flex the knee, or laterally rotate the hip. The pectineus is an important muscle for hip flexion and adduction, and it helps stabilize the hip during gait. It forms part of the floor of the femoral triangle.`
+        },
+        {
+            q: `Iliopsoas is formed by psoas major and iliacus. Where do both insert?`,
+            options: [
+                `Greater trochanter of the femur`,
+                `Lesser trochanter of the femur`,
+                `Linea aspera of the femur`,
+                `Anterior inferior iliac spine`,
+                `Ischial tuberosity`
+            ],
+            correct: `B`,
+            explanation: `The iliopsoas is formed by the psoas major and iliacus muscles, and both insert into the lesser trochanter of the femur. The psoas major arises from the lumbar vertebrae and intervertebral discs, and the iliacus arises from the iliac fossa. Their tendons unite to form the iliopsoas tendon, which inserts into the lesser trochanter. The iliopsoas is the most powerful flexor of the hip joint. It is innervated by the femoral nerve (iliacus) and the lumbar plexus (psoas major). The greater trochanter is the insertion of the gluteus medius and minimus. The linea aspera is the insertion of the adductors and vastus muscles. The anterior inferior iliac spine is the origin of the rectus femoris. The ischial tuberosity is the origin of the hamstrings.`
+        },
+        {
+            q: `What is the primary action of iliopsoas?`,
+            options: [
+                `Extension of the hip joint`,
+                `Flexion of the hip joint`,
+                `Adduction of the hip joint`,
+                `Extension of the knee joint`,
+                `Abduction of the hip joint`
+            ],
+            correct: `B`,
+            explanation: `The primary action of the iliopsoas is flexion of the hip joint. It is the most powerful hip flexor and is essential for walking, running, and rising from a seated position. It also assists in lateral rotation of the thigh. The iliopsoas is innervated by the femoral nerve (iliacus) and the lumbar plexus (psoas major). It does not extend, adduct, or abduct the hip, nor does it extend the knee. Weakness of the iliopsoas can lead to difficulty with hip flexion and gait abnormalities. The iliopsoas is an important muscle for posture and for stabilizing the hip during movement.`
+        },
+        {
+            q: `Which head of rectus femoris arises from the anterior inferior iliac spine?`,
+            options: [
+                `Reflected head`,
+                `Straight head`,
+                `Lateral head`,
+                `Medial head`,
+                `Deep head`
+            ],
+            correct: `B`,
+            explanation: `The straight head of the rectus femoris arises from the anterior inferior iliac spine (AIIS). The rectus femoris has two heads: the straight head and the reflected head. The straight head arises from the AIIS, and the reflected head arises from the ilium above the acetabulum. The two heads unite to form the muscle belly. The rectus femoris is the only biarticular muscle of the quadriceps femoris, crossing both the hip and knee joints. It flexes the hip and extends the knee. It is innervated by the femoral nerve. The reflected head arises from the ilium above the acetabulum. The lateral and medial heads are not heads of the rectus femoris; they are the vastus lateralis and vastus medialis. The deep head is not a standard term for the rectus femoris.`
+        },
+        {
+            q: `Where does the reflected head of rectus femoris attach?`,
+            options: [
+                `Above the acetabulum on the ilium`,
+                `Lesser trochanter`,
+                `Ischial tuberosity`,
+                `Medial epicondyle of the femur`,
+                `Anterior superior iliac spine`
+            ],
+            correct: `A`,
+            explanation: `The reflected head of the rectus femoris attaches above the acetabulum on the ilium. It arises from the ilium just above the acetabulum and joins the straight head, which arises from the anterior inferior iliac spine. The two heads unite to form the rectus femoris muscle. The reflected head is an important anatomical feature of the rectus femoris. The lesser trochanter is the insertion of the iliopsoas. The ischial tuberosity is the origin of the hamstrings. The medial epicondyle of the femur is a landmark for the adductor tubercle. The anterior superior iliac spine is the origin of the sartorius. The rectus femoris is a hip flexor and knee extensor.`
+        },
+        {
+            q: `Which component of quadriceps femoris arises from the front of the femoral shaft (anterior and lateral surfaces)?`,
+            options: [
+                `Vastus medialis`,
+                `Vastus lateralis`,
+                `Vastus intermedius`,
+                `Rectus femoris`,
+                `Vastus intermedius and vastus lateralis`
+            ],
+            correct: `C`,
+            explanation: `The vastus intermedius arises from the front of the femoral shaft, specifically the anterior and lateral surfaces of the upper two-thirds of the femur. It lies deep to the rectus femoris and is the deepest component of the quadriceps femoris. It is innervated by the femoral nerve and extends the knee. The vastus medialis arises from the medial surface of the femur and the intermuscular septum. The vastus lateralis arises from the lateral surface of the femur and the intermuscular septum. The rectus femoris arises from the anterior inferior iliac spine and the ilium above the acetabulum. The vastus intermedius is the only component that arises from the anterior and lateral surfaces of the femoral shaft.`
+        },
+        {
+            q: `How do the four heads of quadriceps femoris insert distally?`,
+            options: [
+                `Directly into the head of the fibula`,
+                `Into the patella, and from the patella to the tibial tuberosity via the ligamentum patellae`,
+                `Into the medial surface of the tibia via pes anserinus`,
+                `Into the adductor tubercle`,
+                `Into the lateral condyle of the tibia`
+            ],
+            correct: `B`,
+            explanation: `The four heads of the quadriceps femoris (rectus femoris, vastus medialis, vastus lateralis, and vastus intermedius) insert into the patella. The patella is a sesamoid bone embedded in the quadriceps tendon. From the patella, the tendon continues as the ligamentum patellae (patellar ligament) to insert into the tibial tuberosity. This arrangement allows the quadriceps to extend the knee with increased mechanical advantage. The quadriceps femoris is innervated by the femoral nerve. It does not insert directly into the head of the fibula, the medial surface of the tibia via pes anserinus, the adductor tubercle, or the lateral condyle of the tibia. The patella and ligamentum patellae are key components of the knee extensor mechanism.`
+        },
+        {
+            q: `What is the main action of the quadriceps femoris muscle group?`,
+            options: [
+                `Flexion of the knee joint`,
+                `Extension of the knee joint`,
+                `Adduction of the hip joint`,
+                `Medial rotation of the thigh`,
+                `Plantarflexion of the ankle`
+            ],
+            correct: `B`,
+            explanation: `The main action of the quadriceps femoris muscle group is extension of the knee joint. It is the most powerful extensor of the knee and is essential for standing, walking, running, and climbing stairs. The quadriceps femoris consists of four muscles: rectus femoris, vastus medialis, vastus lateralis, and vastus intermedius. The rectus femoris also flexes the hip joint. The quadriceps is innervated by the femoral nerve. It does not flex the knee (that is the hamstrings), adduct the hip (that is the adductors), medially rotate the thigh, or plantarflex the ankle. Weakness of the quadriceps can lead to difficulty with knee extension and gait abnormalities.`
+        },
+        {
+            q: `Which muscle forms the roof of the adductor (subsartorial) canal?`,
+            options: [
+                `Gracilis`,
+                `Sartorius`,
+                `Adductor longus`,
+                `Rectus femoris`,
+                `Vastus medialis`
+            ],
+            correct: `B`,
+            explanation: `The sartorius forms the roof of the adductor (subsartorial) canal. The adductor canal is a tunnel in the middle third of the thigh that extends from the apex of the femoral triangle to the adductor hiatus. The roof is formed by the sartorius muscle, and the floor is formed by the adductor longus and adductor magnus. The canal contains the femoral artery, femoral vein, saphenous nerve, and nerve to vastus medialis. The gracilis is in the medial compartment. The adductor longus forms part of the floor, not the roof. The rectus femoris and vastus medialis are in the anterior compartment. The adductor canal is an important anatomical passage for the femoral vessels as they travel from the thigh to the popliteal fossa.`
+        },
+        {
+            q: `Which muscles form the floor of the adductor canal?`,
+            options: [
+                `Pectineus and iliacus`,
+                `Adductor longus and adductor magnus`,
+                `Gracilis and adductor brevis`,
+                `Vastus lateralis and biceps femoris`,
+                `Sartorius and gracilis`
+            ],
+            correct: `B`,
+            explanation: `The floor of the adductor canal is formed by the adductor longus and adductor magnus. The adductor canal is a tunnel in the middle third of the thigh, bounded anteriorly by the sartorius (roof) and posteriorly by the adductor longus and adductor magnus (floor). The canal contains the femoral artery, femoral vein, saphenous nerve, and nerve to vastus medialis. The pectineus and iliacus are in the anterior compartment and form part of the floor of the femoral triangle. The gracilis and adductor brevis are in the medial compartment but do not form the floor of the adductor canal. The vastus lateralis and biceps femoris are in the anterior and posterior compartments, respectively. The sartorius forms the roof, not the floor.`
+        },
+        {
+            q: `What are the anatomical limits (extent) of the adductor canal?`,
+            options: [
+                `From the inguinal ligament to the patella`,
+                `From the apex of the femoral triangle to the adductor hiatus`,
+                `From the ischial tuberosity to the popliteal fossa`,
+                `From the lesser trochanter to the tibial tuberosity`,
+                `From the anterior superior iliac spine to the adductor tubercle`
+            ],
+            correct: `B`,
+            explanation: `The adductor canal extends from the apex of the femoral triangle to the adductor hiatus. The apex of the femoral triangle is where the sartorius crosses the adductor longus. The adductor hiatus is an opening in the adductor magnus tendon through which the femoral artery and vein pass into the popliteal fossa. The canal is about 15 cm long and is located in the middle third of the thigh. The inguinal ligament to the patella is too broad. The ischial tuberosity to the popliteal fossa is not the adductor canal. The lesser trochanter to the tibial tuberosity is too broad. The anterior superior iliac spine to the adductor tubercle is not the adductor canal. The adductor canal is an important anatomical landmark for vascular surgery and nerve blocks.`
+        },
+        {
+            q: `Which muscles form the floor of the femoral triangle from medial to lateral?`,
+            options: [
+                `Iliacus, psoas major, pectineus, adductor longus`,
+                `Adductor longus, pectineus, psoas major, iliacus`,
+                `Pectineus, adductor longus, sartorius, gracilis`,
+                `Adductor brevis, adductor longus, iliacus, pectineus`,
+                `Sartorius, pectineus, iliacus, adductor longus`
+            ],
+            correct: `B`,
+            explanation: `The floor of the femoral triangle is formed, from medial to lateral, by the adductor longus, pectineus, psoas major, and iliacus. These muscles form a gutter-like floor. The femoral triangle is bounded superiorly by the inguinal ligament (base), laterally by the medial border of the sartorius, and medially by the medial border of the adductor longus. The femoral triangle contains the femoral nerve, artery, vein, and lymphatics. The floor muscles are arranged from medial to lateral as adductor longus, pectineus, psoas major, and iliacus. This arrangement is important for understanding the anatomy of the femoral triangle and for surgical approaches to the femoral vessels.`
+        },
+        {
+            q: `What forms the lateral and medial borders of the femoral triangle, respectively?`,
+            options: [
+                `Adductor longus (lateral); sartorius (medial)`,
+                `Medial border of sartorius (lateral); medial border of adductor longus (medial)`,
+                `Gracilis (lateral); pectineus (medial)`,
+                `Tensor fasciae latae (lateral); adductor magnus (medial)`,
+                `Rectus femoris (lateral); gracilis (medial)`
+            ],
+            correct: `B`,
+            explanation: `The lateral border of the femoral triangle is formed by the medial border of the sartorius, and the medial border is formed by the medial border of the adductor longus. The base is formed by the inguinal ligament. The apex is where the sartorius crosses the adductor longus. The femoral triangle contains the femoral nerve, artery, vein, and lymphatics. The arrangement of the borders is important for understanding the anatomy of the femoral triangle and for clinical procedures such as femoral artery catheterization and femoral nerve blocks. The other options have incorrect borders or muscles.`
+        },
+        {
+            q: `What forms the base of the femoral triangle?`,
+            options: [
+                `Inguinal ligament`,
+                `Pectineal line`,
+                `Sartorius muscle`,
+                `Adductor hiatus`,
+                `Linea aspera`
+            ],
+            correct: `A`,
+            explanation: `The base of the femoral triangle is formed by the inguinal ligament. The inguinal ligament runs from the anterior superior iliac spine to the pubic tubercle and forms the superior boundary of the femoral triangle. The femoral triangle is bounded by the inguinal ligament (base), the medial border of the sartorius (lateral border), and the medial border of the adductor longus (medial border). The apex is where the sartorius crosses the adductor longus. The pectineal line is part of the floor. The sartorius forms the lateral border. The adductor hiatus is at the apex of the adductor canal. The linea aspera is on the posterior femur. The femoral triangle is an important anatomical region for vascular access and nerve blocks.`
+        },
+        {
+            q: `Which four muscles are listed in the medial compartment of the thigh?`,
+            options: [
+                `Adductor longus, adductor brevis, adductor magnus (adductor part), gracilis`,
+                `Pectineus, adductor longus, gracilis, sartorius`,
+                `Adductor longus, adductor brevis, obturator internus, gracilis`,
+                `Gracilis, semitendinosus, semimembranosus, adductor magnus`,
+                `Adductor longus, adductor brevis, adductor magnus (hamstring part), pectineus`
+            ],
+            correct: `A`,
+            explanation: `The medial compartment of the thigh contains four muscles: the adductor longus, adductor brevis, adductor magnus (adductor part), and gracilis. These muscles are primarily responsible for adduction of the hip. They are innervated by the obturator nerve, except for the hamstring part of the adductor magnus, which is innervated by the tibial nerve. The pectineus is often considered part of the anterior compartment (innervated by the femoral nerve) but has adductor action. The sartorius is in the anterior compartment. The obturator internus is a lateral rotator of the hip in the gluteal region. The semitendinosus and semimembranosus are hamstrings in the posterior compartment. The hamstring part of the adductor magnus is in the posterior compartment.`
+        },
+        {
+            q: `What is the shared primary hip action of the medial thigh compartment muscles?`,
+            options: [
+                `Abduction`,
+                `Adduction`,
+                `Extension`,
+                `Lateral rotation`,
+                `Flexion`
+            ],
+            correct: `B`,
+            explanation: `The shared primary hip action of the medial thigh compartment muscles is adduction. The medial compartment muscles (adductor longus, adductor brevis, adductor magnus, and gracilis) adduct the thigh at the hip joint. They are innervated by the obturator nerve, except for the hamstring part of the adductor magnus. In addition to adduction, some of these muscles also assist in flexion or extension of the hip and flexion of the knee. They do not abduct the hip (that is the gluteus medius and minimus), extend the hip (that is the hamstrings and gluteus maximus), laterally rotate the hip (that is the gluteal muscles), or flex the hip (that is the iliopsoas). Adduction is the defining action of the medial compartment.`
+        },
+        {
+            q: `Which medial thigh muscle also flexes the knee joint in addition to adducting the thigh?`,
+            options: [
+                `Adductor longus`,
+                `Adductor brevis`,
+                `Gracilis`,
+                `Adductor magnus (adductor part)`,
+                `Pectineus`
+            ],
+            correct: `C`,
+            explanation: `The gracilis is the medial thigh muscle that also flexes the knee joint in addition to adducting the thigh. It is a thin, strap-like muscle that crosses both the hip and knee joints. It originates from the ischial ramus and inserts into the upper part of the medial surface of the tibia as part of the pes anserinus. It adducts the thigh at the hip and flexes the knee. It is innervated by the obturator nerve. The adductor longus and adductor brevis do not flex the knee. The adductor magnus (adductor part) does not flex the knee. The pectineus is primarily a hip flexor and adductor, not a knee flexor. The gracilis is the only medial compartment muscle that crosses the knee joint.`
+        },
+        {
+            q: `Where does gracilis insert distally?`,
+            options: [
+                `Linea aspera of the femur`,
+                `Upper part of the medial surface of the tibia (behind sartorius)`,
+                `Adductor tubercle`,
+                `Head of the fibula`,
+                `Lateral condyle of the tibia`
+            ],
+            correct: `B`,
+            explanation: `The gracilis inserts distally into the upper part of the medial surface of the tibia, behind the sartorius. This insertion is part of the pes anserinus, along with the tendons of the sartorius and semitendinosus. The pes anserinus is a three-pronged tendinous expansion on the medial aspect of the upper tibia. The gracilis tendon is the most posterior and deep of the three tendons. The linea aspera is on the posterior femur. The adductor tubercle is the insertion of the hamstring part of the adductor magnus. The head of the fibula is the insertion of the biceps femoris. The lateral condyle of the tibia is an insertion site for the biceps femoris and iliotibial tract. The gracilis is a hip adductor and knee flexor.`
+        },
+        {
+            q: `Which tendons form the pes anserinus on the medial aspect of the upper tibia?`,
+            options: [
+                `Gracilis, sartorius, and semitendinosus`,
+                `Gracilis, semimembranosus, and biceps femoris`,
+                `Sartorius, rectus femoris, and gracilis`,
+                `Semitendinosus, semimembranosus, and adductor magnus`,
+                `Sartorius, gracilis, and semimembranosus`
+            ],
+            correct: `A`,
+            explanation: `The pes anserinus is formed by the tendons of the gracilis, sartorius, and semitendinosus. These three tendons insert into the upper part of the medial surface of the tibia. The pes anserinus is a three-pronged tendinous expansion that resembles a goose's foot. The sartorius tendon is the most anterior and superficial, the gracilis tendon is in the middle, and the semitendinosus tendon is the most posterior and deep. The pes anserinus is an important anatomical landmark and a site of bursitis (pes anserine bursitis). The other options have incorrect combinations of tendons. The semimembranosus inserts on the posterior surface of the medial condyle of the tibia, not the pes anserinus. The biceps femoris inserts on the head of the fibula. The rectus femoris inserts on the patella. The adductor magnus inserts on the linea aspera and adductor tubercle.`
+        },
+        {
+            q: `Where do adductor longus, adductor brevis, and the adductor part of adductor magnus insert along the femur?`,
+            options: [
+                `Lesser trochanter`,
+                `Posterior border of the femur (linea aspera)`,
+                `Greater trochanter`,
+                `Anterior inferior iliac spine`,
+                `Medial epicondyle`
+            ],
+            correct: `B`,
+            explanation: `The adductor longus, adductor brevis, and the adductor part of the adductor magnus insert along the posterior border of the femur, specifically the linea aspera. The linea aspera is a prominent ridge on the posterior aspect of the femur that serves as an attachment site for many muscles, including the adductors and vastus muscles. The adductor longus inserts into the middle third of the linea aspera. The adductor brevis inserts into the upper part of the linea aspera. The adductor magnus inserts into the entire length of the linea aspera and the adductor tubercle. The lesser trochanter is the insertion of the iliopsoas. The greater trochanter is the insertion of the gluteus medius and minimus. The anterior inferior iliac spine is the origin of the rectus femoris. The medial epicondyle is a landmark for the adductor tubercle.`
+        },
+        {
+            q: `Where does the hamstring (ischial) part of adductor magnus attach proximally and distally?`,
+            options: [
+                `Origin: anterior inferior iliac spine; Insertion: tibial tuberosity`,
+                `Origin: ischial ramus and ischial tuberosity; Insertion: adductor tubercle of medial condyle of femur`,
+                `Origin: body of pubis; Insertion: head of fibula`,
+                `Origin: linea aspera; Insertion: medial surface of tibia`,
+                `Origin: ischial tuberosity; Insertion: medial surface of tibia`
+            ],
+            correct: `B`,
+            explanation: `The hamstring (ischial) part of the adductor magnus originates from the ischial ramus and the ischial tuberosity. It inserts into the adductor tubercle of the medial condyle of the femur. This part of the adductor magnus is considered a hamstring muscle because it originates from the ischial tuberosity and is innervated by the tibial nerve. It extends the thigh at the hip joint. The adductor part of the adductor magnus originates from the ischiopubic ramus and inserts into the linea aspera and adductor tubercle. The hamstring part is anatomically and functionally distinct from the adductor part. The other options have incorrect origins or insertions. The adductor magnus is a composite muscle with two parts: the adductor part (obturator nerve) and the hamstring part (tibial nerve).`
+        },
+        {
+            q: `What is the primary action of the hamstring part of adductor magnus?`,
+            options: [
+                `Flexion of the knee`,
+                `Extension of the thigh at the hip joint`,
+                `Abduction of the hip joint`,
+                `Dorsiflexion of the ankle`,
+                `Flexion of the hip joint`
+            ],
+            correct: `B`,
+            explanation: `The primary action of the hamstring part of the adductor magnus is extension of the thigh at the hip joint. It is considered a hamstring muscle because it originates from the ischial tuberosity and is innervated by the tibial nerve. It extends the hip and also assists in adduction. It does not flex the knee (that is the true hamstrings: biceps femoris, semitendinosus, and semimembranosus), abduct the hip (that is the gluteus medius and minimus), dorsiflex the ankle (that is the anterior compartment muscles), or flex the hip (that is the iliopsoas). The hamstring part of the adductor magnus is an important extensor of the hip and is active during walking and running.`
+        },
+        {
+            q: `Which muscles constitute the posterior compartment (hamstrings and associated muscles) of the thigh?`,
+            options: [
+                `Biceps femoris, semitendinosus, semimembranosus, and hamstring part of adductor magnus`,
+                `Biceps femoris, gracilis, sartorius, and popliteus`,
+                `Semitendinosus, semimembranosus, gastrocnemius, and plantaris`,
+                `Biceps femoris, pectineus, adductor magnus, and gracilis`,
+                `Biceps femoris, semitendinosus, semimembranosus, and adductor longus`
+            ],
+            correct: `A`,
+            explanation: `The posterior compartment of the thigh contains the hamstring muscles: biceps femoris, semitendinosus, and semimembranosus, as well as the hamstring part of the adductor magnus. These muscles are innervated by the tibial nerve (except the short head of biceps femoris, which is innervated by the common fibular nerve). The hamstrings are biarticular muscles that extend the hip and flex the knee. The hamstring part of the adductor magnus is considered a hamstring muscle because it originates from the ischial tuberosity and is innervated by the tibial nerve. The gracilis, sartorius, and popliteus are not in the posterior compartment. The gastrocnemius and plantaris are in the posterior compartment of the leg. The pectineus and adductor longus are in the anterior and medial compartments, respectively.`
+        },
+        {
+            q: `Where does the long head of biceps femoris originate?`,
+            options: [
+                `Linea aspera of the femur`,
+                `Tuberosity of the ischium (ischial tuberosity)`,
+                `Anterior superior iliac spine`,
+                `Lateral condyle of the tibia`,
+                `Head of the fibula`
+            ],
+            correct: `B`,
+            explanation: `The long head of the biceps femoris originates from the tuberosity of the ischium (ischial tuberosity). It is a true hamstring muscle because it originates from the ischial tuberosity and is innervated by the tibial nerve. It crosses both the hip and knee joints, extending the hip and flexing the knee. It also laterally rotates the flexed leg. The short head of the biceps femoris originates from the linea aspera of the femur and is innervated by the common fibular nerve. The anterior superior iliac spine is the origin of the sartorius. The lateral condyle of the tibia is an insertion site for the biceps femoris and iliotibial tract. The head of the fibula is the insertion site for the biceps femoris.`
+        },
+        {
+            q: `Where does the short head of biceps femoris originate?`,
+            options: [
+                `Ischial tuberosity`,
+                `Linea aspera of the femur`,
+                `Posterior surface of the sacrum`,
+                `Lesser trochanter`,
+                `Adductor tubercle`
+            ],
+            correct: `B`,
+            explanation: `The short head of the biceps femoris originates from the linea aspera of the femur. It is a monoarticular muscle that acts only on the knee joint. It is innervated by the common fibular nerve, unlike the long head, which is innervated by the tibial nerve. The short head flexes the knee and laterally rotates the flexed leg. It does not extend the hip because it does not cross the hip joint. The ischial tuberosity is the origin of the long head of the biceps femoris and the other hamstrings. The posterior surface of the sacrum is an origin for muscles of the pelvic floor. The lesser trochanter is the insertion of the iliopsoas. The adductor tubercle is the insertion of the hamstring part of the adductor magnus.`
+        },
+        {
+            q: `Where does biceps femoris insert mainly?`,
+            options: [
+                `Medial surface of the tibia`,
+                `Head of the fibula (and lateral condyle of tibia)`,
+                `Patella`,
+                `Adductor tubercle`,
+                `Medial condyle of the tibia`
+            ],
+            correct: `B`,
+            explanation: `The biceps femoris inserts mainly into the head of the fibula, with a small slip to the lateral condyle of the tibia. The tendon of the biceps femoris is a prominent landmark on the lateral side of the knee. It forms the superolateral boundary of the popliteal fossa. The biceps femoris is innervated by the tibial nerve (long head) and the common fibular nerve (short head). It extends the hip (long head) and flexes the knee, and it laterally rotates the flexed leg. The medial surface of the tibia is the insertion of the sartorius, gracilis, and semitendinosus (pes anserinus). The patella is the insertion of the quadriceps femoris. The adductor tubercle is the insertion of the hamstring part of the adductor magnus. The medial condyle of the tibia is the insertion of the semimembranosus.`
+        },
+        {
+            q: `What rotation of the flexed leg at the knee does biceps femoris perform?`,
+            options: [
+                `Medial rotation`,
+                `Lateral rotation`,
+                `No rotation`,
+                `Circumduction`,
+                `Adduction`
+            ],
+            correct: `B`,
+            explanation: `The biceps femoris performs lateral rotation of the flexed leg at the knee. When the knee is flexed, the biceps femoris can rotate the leg laterally. This action is important for unlocking the knee and for adjusting the position of the leg. The semitendinosus and semimembranosus, by contrast, perform medial rotation of the flexed leg. The biceps femoris is the only hamstring that laterally rotates the leg. It does not medially rotate, have no rotation, circumduct, or adduct the leg. The rotational actions of the hamstrings are important for the biomechanics of the knee and for activities such as crossing the legs.`
+        },
+        {
+            q: `Which head of biceps femoris extends the hip joint?`,
+            options: [
+                `Short head only`,
+                `Long head`,
+                `Both heads equally`,
+                `Neither head extends the hip`,
+                `Short head and long head equally`
+            ],
+            correct: `B`,
+            explanation: `The long head of the biceps femoris extends the hip joint. It originates from the ischial tuberosity and crosses both the hip and knee joints. The short head originates from the linea aspera of the femur and crosses only the knee joint, so it does not extend the hip. The long head is innervated by the tibial nerve, while the short head is innervated by the common fibular nerve. The long head also flexes the knee and laterally rotates the flexed leg. The short head only flexes the knee and laterally rotates the flexed leg. The long head is the only head that extends the hip. Both heads equally is incorrect because the short head does not cross the hip. Neither head extends the hip is incorrect because the long head does.`
+        },
+        {
+            q: `Where does semitendinosus originate and insert?`,
+            options: [
+                `Origin: ischial tuberosity; Insertion: upper part of medial surface of tibial shaft`,
+                `Origin: linea aspera; Insertion: head of fibula`,
+                `Origin: ischial tuberosity; Insertion: posterior medial tibial condyle`,
+                `Origin: iliac crest; Insertion: lateral tibial condyle`,
+                `Origin: ischial tuberosity; Insertion: head of fibula`
+            ],
+            correct: `A`,
+            explanation: `The semitendinosus originates from the ischial tuberosity and inserts into the upper part of the medial surface of the tibial shaft. Its insertion is part of the pes anserinus, along with the tendons of the sartorius and gracilis. The semitendinosus is a true hamstring muscle, innervated by the tibial nerve. It extends the hip and flexes the knee, and it medially rotates the flexed leg. It is called "semitendinosus" because its muscle belly is interrupted by a tendinous intersection, giving it a semi-tendinous appearance. The linea aspera is the origin of the short head of the biceps femoris. The head of the fibula is the insertion of the biceps femoris. The posterior medial tibial condyle is the insertion of the semimembranosus. The iliac crest is an origin for muscles of the abdominal wall and gluteal region.`
+        },
+        {
+            q: `What are the actions of semitendinosus?`,
+            options: [
+                `Flexes and medially rotates the leg at the knee; extends the thigh at the hip`,
+                `Extends and laterally rotates the leg at the knee; flexes the thigh at the hip`,
+                `Flexes and laterally rotates the leg at the knee; abducts the thigh`,
+                `Extends the knee and adducts the hip`,
+                `Flexes the knee and abducts the hip`
+            ],
+            correct: `A`,
+            explanation: `The semitendinosus flexes and medially rotates the leg at the knee, and extends the thigh at the hip. It is a true hamstring muscle, innervated by the tibial nerve. It originates from the ischial tuberosity and inserts into the upper part of the medial surface of the tibia as part of the pes anserinus. It is a biarticular muscle that crosses both the hip and knee joints. It does not extend and laterally rotate the leg (that is the biceps femoris), flex the thigh (that is the iliopsoas), abduct the thigh (that is the gluteus medius and minimus), extend the knee (that is the quadriceps), or adduct the hip (that is the adductors). The semitendinosus is an important muscle for hip extension and knee flexion, and it medially rotates the flexed leg.`
+        },
+        {
+            q: `Which ligament on the back of the knee joint is formed by an expansion of the semimembranosus tendon?`,
+            options: [
+                `Patellar ligament`,
+                `Oblique popliteal ligament`,
+                `Inguinal ligament`,
+                `Sacrotuberous ligament`,
+                `Arcuate popliteal ligament`
+            ],
+            correct: `B`,
+            explanation: `The oblique popliteal ligament on the back of the knee joint is formed by an expansion of the semimembranosus tendon. The semimembranosus inserts into the posterior surface of the medial condyle of the tibia, and its tendon gives off an expansion that passes superolaterally to form the oblique popliteal ligament. This ligament strengthens the posterior capsule of the knee joint. The patellar ligament is the continuation of the quadriceps tendon from the patella to the tibial tuberosity. The inguinal ligament is in the groin. The sacrotuberous ligament is in the pelvis. The arcuate popliteal ligament is a different ligament of the knee, arising from the head of the fibula. The oblique popliteal ligament is an important stabilizing structure of the posterior knee.`
+        },
+        {
+            q: `Where does semimembranosus insert on the tibia?`,
+            options: [
+                `Anterior tibial tuberosity`,
+                `Posterior surface of the medial condyle of the tibia`,
+                `Lateral condyle of the tibia`,
+                `Inferior surface of the calcaneus`,
+                `Head of the fibula`
+            ],
+            correct: `B`,
+            explanation: `The semimembranosus inserts into the posterior surface of the medial condyle of the tibia. It is a true hamstring muscle, innervated by the tibial nerve. It originates from the ischial tuberosity and inserts into the posterior surface of the medial condyle of the tibia. Its tendon gives off an expansion that forms the oblique popliteal ligament. It extends the hip, flexes the knee, and medially rotates the flexed leg. The anterior tibial tuberosity is the insertion of the patellar ligament. The lateral condyle of the tibia is an insertion site for the biceps femoris and iliotibial tract. The inferior surface of the calcaneus is the insertion of the calcaneal tendon. The head of the fibula is the insertion of the biceps femoris. The semimembranosus is called "semimembranosus" because its upper part is a flat, membranous tendon.`
+        },
+        {
+            q: `Which muscle lies directly posterior to the sciatic nerve as the nerve descends in the thigh?`,
+            options: [
+                `Vastus lateralis`,
+                `Adductor magnus`,
+                `Sartorius`,
+                `Gracilis`,
+                `Rectus femoris`
+            ],
+            correct: `B`,
+            explanation: `The adductor magnus lies directly posterior to the sciatic nerve as the nerve descends in the thigh. The sciatic nerve descends in the posterior compartment of the thigh, lying on the posterior surface of the adductor magnus. The adductor magnus forms a muscular bed for the sciatic nerve. The vastus lateralis is in the anterior compartment. The sartorius is in the anterior compartment. The gracilis is in the medial compartment. The rectus femoris is in the anterior compartment. The relationship of the sciatic nerve to the adductor magnus is important for understanding the anatomy of the posterior thigh and for surgical approaches to the sciatic nerve. The sciatic nerve is also related to the hamstring muscles, which lie posterior to it.`
+        },
+        {
+            q: `Which structure in the adductor magnus allows passage of vessels from the adductor canal to the popliteal fossa?`,
+            options: [
+                `Obturator foramen`,
+                `Adductor hiatus`,
+                `Lesser sciatic foramen`,
+                `Quadrate tubercle`,
+                `Femoral canal`
+            ],
+            correct: `B`,
+            explanation: `The adductor hiatus is the structure in the adductor magnus that allows passage of vessels from the adductor canal to the popliteal fossa. The adductor hiatus is an opening in the tendon of the adductor magnus, located at the junction of the middle and lower thirds of the thigh. The femoral artery and vein pass through the adductor hiatus to become the popliteal artery and vein. The adductor hiatus is an important anatomical landmark for vascular surgery and for understanding the transition from the thigh to the popliteal fossa. The obturator foramen transmits the obturator nerve and vessels. The lesser sciatic foramen transmits the pudendal nerve and internal pudendal vessels. The quadrate tubercle is on the femur. The femoral canal is the medial compartment of the femoral sheath.`
+        },
+        {
+            q: `Which thigh muscle crosses obliquely from lateral (superior) to medial (inferior) across the anterior thigh?`,
+            options: [
+                `Rectus femoris`,
+                `Sartorius`,
+                `Vastus intermedius`,
+                `Adductor brevis`,
+                `Gracilis`
+            ],
+            correct: `B`,
+            explanation: `The sartorius crosses obliquely from lateral (superior) to medial (inferior) across the anterior thigh. It originates from the anterior superior iliac spine and inserts into the upper part of the medial surface of the tibia. It is the longest muscle in the body and runs obliquely across the anterior thigh. It forms the lateral border of the femoral triangle and the roof of the adductor canal. It is a hip flexor, abductor, and lateral rotator, and a knee flexor. The rectus femoris runs vertically down the anterior thigh. The vastus intermedius is deep to the rectus femoris. The adductor brevis is in the medial compartment. The gracilis is in the medial compartment and runs vertically along the medial thigh.`
+        },
+        {
+            q: `Which quadriceps muscle attaches along the posterior border of the femur (upper end and shaft) and helps form the medial border of the quadriceps tendon?`,
+            options: [
+                `Vastus medialis`,
+                `Vastus intermedius`,
+                `Rectus femoris (straight head)`,
+                `Sartorius`,
+                `Vastus lateralis`
+            ],
+            correct: `A`,
+            explanation: `The vastus medialis attaches along the posterior border of the femur (upper end and shaft) and helps form the medial border of the quadriceps tendon. It originates from the medial surface of the femur and the intermuscular septum. It is the most medial component of the quadriceps femoris. Its lower fibers are horizontal and are important for stabilizing the patella and preventing lateral dislocation. It is innervated by the femoral nerve and extends the knee. The vastus intermedius originates from the anterior and lateral surfaces of the femoral shaft. The rectus femoris originates from the anterior inferior iliac spine and the ilium above the acetabulum. The sartorius is not part of the quadriceps femoris. The vastus lateralis originates from the lateral surface of the femur. The vastus medialis is an important muscle for knee extension and patellar stability.`
+        },
+        {
+            q: `In anatomical cross-section of the thigh, which bone landmark serves as the central anchor for the intermuscular septa?`,
+            options: [
+                `Patella`,
+                `Linea aspera of the femur`,
+                `Lesser trochanter`,
+                `Fovea capitis`,
+                `Adductor tubercle`
+            ],
+            correct: `B`,
+            explanation: `The linea aspera of the femur serves as the central anchor for the intermuscular septa in anatomical cross-section of the thigh. The linea aspera is a prominent ridge on the posterior aspect of the femur. The three intermuscular septa (anterior, medial, and posterior) attach to the linea aspera, dividing the thigh into three compartments. The linea aspera is also an attachment site for many muscles, including the adductors and vastus muscles. The patella is a sesamoid bone in the knee. The lesser trochanter is the insertion of the iliopsoas. The fovea capitis is on the head of the femur. The adductor tubercle is the insertion of the hamstring part of the adductor magnus. The linea aspera is a key landmark for understanding the compartmental anatomy of the thigh.`
+        },
+        {
+            q: `Which muscle of the medial compartment lies most superficially and medially along the inner thigh?`,
+            options: [
+                `Adductor brevis`,
+                `Gracilis`,
+                `Pectineus`,
+                `Obturator externus`,
+                `Adductor longus`
+            ],
+            correct: `B`,
+            explanation: `The gracilis is the muscle of the medial compartment that lies most superficially and medially along the inner thigh. It is a thin, strap-like muscle that runs along the medial side of the thigh. It originates from the ischial ramus and inserts into the upper part of the medial surface of the tibia as part of the pes anserinus. It adducts the thigh and flexes the knee. It is innervated by the obturator nerve. The adductor brevis is deeper and more lateral. The pectineus is in the anterior compartment and forms part of the floor of the femoral triangle. The obturator externus is a deep lateral rotator of the hip. The adductor longus is more anterior and lateral than the gracilis. The gracilis is the most superficial and medial muscle of the medial compartment.`
+        },
+        {
+            q: `Which muscle is situated deepest among the four components of the quadriceps femoris, directly beneath rectus femoris?`,
+            options: [
+                `Vastus medialis`,
+                `Vastus lateralis`,
+                `Vastus intermedius`,
+                `Sartorius`,
+                `Vastus medialis and vastus lateralis`
+            ],
+            correct: `C`,
+            explanation: `The vastus intermedius is situated deepest among the four components of the quadriceps femoris, directly beneath the rectus femoris. It originates from the anterior and lateral surfaces of the upper two-thirds of the femur. It lies deep to the rectus femoris and between the vastus medialis and vastus lateralis. It is innervated by the femoral nerve and extends the knee. The vastus medialis and vastus lateralis are more superficial and lie on the medial and lateral sides of the thigh, respectively. The sartorius is not part of the quadriceps femoris. The vastus intermedius is the deepest component and is often obscured by the rectus femoris in dissection.`
+        },
+        {
+            q: `Which two muscles share an origin on the body of the pubis among the medial compartment adductors?`,
+            options: [
+                `Adductor longus and adductor brevis`,
+                `Gracilis and adductor magnus (adductor part)`,
+                `Adductor brevis and gracilis`,
+                `Adductor longus and adductor magnus`,
+                `Pectineus and adductor longus`
+            ],
+            correct: `A`,
+            explanation: `The adductor longus and adductor brevis share an origin on the body of the pubis. The adductor longus originates from the body of the pubis, just below the pubic crest. The adductor brevis originates from the body and inferior ramus of the pubis. These two muscles are in the medial compartment and are innervated by the obturator nerve. The gracilis originates from the ischial ramus. The adductor magnus (adductor part) originates from the ischiopubic ramus. The pectineus originates from the superior pubic ramus. The adductor longus and adductor brevis are the two muscles that share an origin on the body of the pubis. They are both hip adductors.`
+        },
+        {
+            q: `Which muscle acts as a two-joint muscle flexing the hip and extending the knee?`,
+            options: [
+                `Vastus lateralis`,
+                `Vastus intermedius`,
+                `Rectus femoris`,
+                `Psoas major`,
+                `Vastus medialis`
+            ],
+            correct: `C`,
+            explanation: `The rectus femoris acts as a two-joint muscle, flexing the hip and extending the knee. It is the only biarticular muscle of the quadriceps femoris. It originates from the anterior inferior iliac spine (straight head) and the ilium above the acetabulum (reflected head). It crosses both the hip and knee joints. It flexes the hip and extends the knee. It is innervated by the femoral nerve. The vastus lateralis, vastus intermedius, and vastus medialis are monoarticular muscles that only extend the knee. The psoas major is a hip flexor but does not extend the knee. The rectus femoris is an important muscle for activities such as kicking and running.`
+        },
+        {
+            q: `Which muscle lies immediately lateral to adductor longus in the floor of the femoral triangle?`,
+            options: [
+                `Iliacus`,
+                `Pectineus`,
+                `Sartorius`,
+                `Gracilis`,
+                `Rectus femoris`
+            ],
+            correct: `B`,
+            explanation: `The pectineus lies immediately lateral to the adductor longus in the floor of the femoral triangle. The floor of the femoral triangle is formed, from medial to lateral, by the adductor longus, pectineus, psoas major, and iliacus. The pectineus is a flat, quadrangular muscle that forms the medial part of the floor. It is innervated by the femoral nerve and is a hip flexor and adductor. The iliacus is more lateral in the floor. The sartorius forms the lateral border of the femoral triangle. The gracilis is in the medial compartment and is not in the floor of the femoral triangle. The rectus femoris is in the anterior compartment and is not in the floor. The pectineus is an important landmark in the femoral triangle.`
+        }
+    ];
+
+    /* =====================================================================
+       FULL RESERVOIR — SECTION B (25 SAQs)
+       ===================================================================== */
+    const sectionBPool = [
+        {
+            question: `Describe the three fascial compartments of the thigh and explain how the intermuscular septa and femur organize them.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The thigh is divided into three fascial compartments: anterior, medial, and posterior. These compartments are separated by three intermuscular septa (anterior, medial, and posterior) that extend from the deep fascia (fascia lata) to the femur. The septa attach to the linea aspera on the posterior aspect of the femur, which serves as a central anchor. The anterior compartment contains the quadriceps femoris and hip flexors; the medial compartment contains the adductors; and the posterior compartment contains the hamstrings.</p>`
+        },
+        {
+            question: `List the muscles of the anterior compartment of the thigh and group them by their primary joint actions (hip flexors vs. knee extensors).`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Hip flexors:</strong> sartorius, pectineus, iliopsoas (psoas major and iliacus), and rectus femoris (also a knee extensor).</p>
+            <p><strong>Knee extensors:</strong> quadriceps femoris (rectus femoris, vastus medialis, vastus lateralis, vastus intermedius).</p>`
+        },
+        {
+            question: `State the origin, insertion, and combined actions of sartorius, explaining why it is associated with the "tailor's position."`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Origin:</strong> Anterior superior iliac spine. <strong>Insertion:</strong> Upper part of the medial surface of the tibia (pes anserinus). <strong>Actions:</strong> Flexion, abduction, and lateral rotation of the hip; flexion of the knee. This combined action produces the "tailor's position" (cross-legged position).</p>`
+        },
+        {
+            question: `Describe the attachments and actions of pectineus, noting its position relative to the anterior and medial thigh.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Origin:</strong> Superior pubic ramus. <strong>Insertion:</strong> Back of the femur below the lesser trochanter (pectineal line). <strong>Actions:</strong> Flexion and adduction of the hip. The pectineus is a transitional muscle between the anterior and medial compartments, innervated by the femoral nerve (with occasional obturator contribution).</p>`
+        },
+        {
+            question: `Explain how iliopsoas is formed, where it inserts, and its primary function at the hip joint.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The iliopsoas is formed by the psoas major and iliacus muscles. Both insert into the lesser trochanter of the femur. Its primary function is flexion of the hip joint. It is the most powerful hip flexor and is innervated by the femoral nerve (iliacus) and the lumbar plexus (psoas major).</p>`
+        },
+        {
+            question: `Compare the proximal attachments of the four components of the quadriceps femoris muscle group.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Rectus femoris:</strong> Straight head from anterior inferior iliac spine; reflected head from ilium above acetabulum.</li>
+                <li><strong>Vastus medialis:</strong> Medial surface of femur and intermuscular septum.</li>
+                <li><strong>Vastus lateralis:</strong> Lateral surface of femur and intermuscular septum.</li>
+                <li><strong>Vastus intermedius:</strong> Anterior and lateral surfaces of the upper two-thirds of the femoral shaft.</li>
+            </ul>`
+        },
+        {
+            question: `Trace the distal tendon arrangement of quadriceps femoris from the patella to the tibia and state its main action.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The four heads of the quadriceps femoris insert into the patella. From the patella, the tendon continues as the ligamentum patellae (patellar ligament) to insert into the tibial tuberosity. The main action is extension of the knee joint.</p>`
+        },
+        {
+            question: `Define the boundaries (base, lateral, medial), roof, and floor (from medial to lateral) of the femoral triangle.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Base:</strong> Inguinal ligament. <strong>Lateral border:</strong> Medial border of sartorius. <strong>Medial border:</strong> Medial border of adductor longus. <strong>Roof:</strong> Skin, superficial fascia, and deep fascia. <strong>Floor (medial to lateral):</strong> Adductor longus, pectineus, psoas major, iliacus.</p>`
+        },
+        {
+            question: `Define the adductor (subsartorial) canal, including its site, proximal and distal limits, roof, and floor.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The adductor canal is a tunnel in the middle third of the thigh. It extends from the apex of the femoral triangle to the adductor hiatus. The roof is formed by the sartorius. The floor is formed by the adductor longus and adductor magnus. It contains the femoral artery, femoral vein, saphenous nerve, and nerve to vastus medialis.</p>`
+        },
+        {
+            question: `List the four muscles of the medial compartment of the thigh and state their shared primary action at the hip.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The four muscles of the medial compartment are: adductor longus, adductor brevis, adductor magnus (adductor part), and gracilis. Their shared primary action is adduction of the hip joint.</p>`
+        },
+        {
+            question: `Contrast gracilis with adductor longus and adductor brevis regarding distal attachment and knee joint action.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The gracilis inserts into the upper part of the medial surface of the tibia (pes anserinus) and flexes the knee. The adductor longus and adductor brevis insert into the linea aspera of the femur and do not act on the knee joint.</p>`
+        },
+        {
+            question: `Identify the three tendons that form the pes anserinus and state their attachment site on the tibia.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The pes anserinus is formed by the tendons of the gracilis, sartorius, and semitendinosus. They attach to the upper part of the medial surface of the tibia.</p>`
+        },
+        {
+            question: `Describe the attachments and action of the hamstring (ischial) part of adductor magnus and explain its dual anatomical classification.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The hamstring part of the adductor magnus originates from the ischial ramus and ischial tuberosity and inserts into the adductor tubercle of the medial condyle of the femur. Its action is extension of the thigh at the hip. It is classified as both an adductor (medial compartment) and a hamstring (posterior compartment) because of its origin, innervation (tibial nerve), and action.</p>`
+        },
+        {
+            question: `List the muscles of the posterior compartment of the thigh (hamstring group and hamstring portion of adductor magnus).`,
+            answer: `<h4>Model Answer</h4>
+            <p>The posterior compartment contains: biceps femoris (long and short heads), semitendinosus, semimembranosus, and the hamstring part of the adductor magnus.</p>`
+        },
+        {
+            question: `Compare the origins, insertion, and actions of the long head and short head of biceps femoris.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Long head:</strong> Origin from ischial tuberosity; inserts into head of fibula; extends hip, flexes knee, laterally rotates flexed leg. <strong>Short head:</strong> Origin from linea aspera; inserts into head of fibula; flexes knee, laterally rotates flexed leg (does not extend hip).</p>`
+        },
+        {
+            question: `Describe the origin, insertion, and actions of semitendinosus.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Origin:</strong> Ischial tuberosity. <strong>Insertion:</strong> Upper part of the medial surface of the tibial shaft (pes anserinus). <strong>Actions:</strong> Extends the hip, flexes the knee, and medially rotates the flexed leg.</p>`
+        },
+        {
+            question: `Describe the origin, insertion, and actions of semimembranosus, including its contribution to the oblique popliteal ligament.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Origin:</strong> Ischial tuberosity. <strong>Insertion:</strong> Posterior surface of the medial condyle of the tibia. <strong>Actions:</strong> Extends the hip, flexes the knee, and medially rotates the flexed leg. Its tendon gives off an expansion that forms the oblique popliteal ligament.</p>`
+        },
+        {
+            question: `Explain why the long head of biceps femoris, semitendinosus, and semimembranosus can both extend the hip and flex the knee.`,
+            answer: `<h4>Model Answer</h4>
+            <p>These muscles originate from the ischial tuberosity (above the hip joint) and insert below the knee joint (on the tibia or fibula). Because they cross both the hip and knee joints, they can act on both joints: extending the hip and flexing the knee.</p>`
+        },
+        {
+            question: `Contrast the rotational actions of biceps femoris versus semitendinosus and semimembranosus on a flexed leg at the knee.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The biceps femoris laterally rotates the flexed leg at the knee. The semitendinosus and semimembranosus medially rotate the flexed leg at the knee.</p>`
+        },
+        {
+            question: `Describe the spatial relationship of the sciatic nerve to adductor magnus and the hamstring muscles in the posterior thigh.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The sciatic nerve descends in the posterior thigh, lying on the posterior surface of the adductor magnus. The hamstring muscles lie posterior to the sciatic nerve. The sciatic nerve is thus sandwiched between the adductor magnus anteriorly and the hamstrings posteriorly.</p>`
+        },
+        {
+            question: `How does the fascia lata relate to the deep compartments and the iliotibial tract in the lateral/anterior thigh?`,
+            answer: `<h4>Model Answer</h4>
+            <p>The fascia lata is the deep fascia of the thigh. It sends intermuscular septa to the femur, dividing the thigh into compartments. Laterally, it thickens to form the iliotibial tract, which receives insertions from the tensor fasciae latae and gluteus maximus and inserts into the lateral condyle of the tibia.</p>`
+        },
+        {
+            question: `Explain the functional difference between monoarticular vasti muscles and biarticular rectus femoris during standing and walking.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The vasti (vastus medialis, lateralis, intermedius) are monoarticular and act only to extend the knee. The rectus femoris is biarticular, crossing both the hip and knee. During standing and walking, the vasti provide pure knee extension, while the rectus femoris can simultaneously flex the hip and extend the knee, contributing to activities such as kicking and rising from a seated position.</p>`
+        },
+        {
+            question: `Describe the relative positions of adductor longus, adductor brevis, and adductor magnus from anterior/superior to posterior/inferior in the medial thigh.`,
+            answer: `<h4>Model Answer</h4>
+            <p>From anterior/superior to posterior/inferior, the adductors are arranged as: adductor longus (most anterior), adductor brevis (middle), and adductor magnus (most posterior and largest). The gracilis lies most medially and superficially.</p>`
+        },
+        {
+            question: `Why is the adductor hiatus clinically and anatomically significant as a transition between thigh compartments/spaces?`,
+            answer: `<h4>Model Answer</h4>
+            <p>The adductor hiatus is an opening in the adductor magnus tendon through which the femoral artery and vein pass from the adductor canal in the thigh to the popliteal fossa behind the knee. It marks the transition from the thigh to the popliteal region and is an important landmark for vascular surgery and for understanding the course of the femoral vessels.</p>`
+        },
+        {
+            question: `How do the muscles of the medial and anterior compartments contribute to stabilizing the hip and pelvis during unilateral weight-bearing?`,
+            answer: `<h4>Model Answer</h4>
+            <p>The adductors (medial compartment) and hip flexors/abductors (anterior compartment) work together to stabilize the hip and pelvis during unilateral weight-bearing. The adductors balance the abductors (gluteus medius and minimus) to keep the pelvis level, while the hip flexors and extensors control pelvic tilt. This coordinated action is essential for maintaining balance during walking and standing on one leg.</p>`
+        }
+    ];
+
+    /* =====================================================================
+       RANDOM SELECTION UTILITIES
+       ===================================================================== */
+    function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function pickRandom(arr, n) {
+        return shuffleArray(arr).slice(0, Math.min(n, arr.length));
+    }
+
+    /* =====================================================================
+       RANDOMIZED SECTIONS
+       ===================================================================== */
+    const MCQS_TO_SHOW = 15;
+    const SAQS_TO_SHOW = 5;
+
+    const sectionA = pickRandom(sectionAPool, MCQS_TO_SHOW);
+    const sectionB = pickRandom(sectionBPool, SAQS_TO_SHOW);
+
+    /* =====================================================================
+       RENDERING FUNCTIONS
+       ===================================================================== */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        let html = '';
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            html += '<div class="question" id="q-' + qid + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span> ' + q.q + '</p>';
+            html += '<div class="options">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                html += '<label><input type="radio" name="' + qid + '" value="' + L + '"> <strong>' + L + ')</strong> ' + opt + '</label>';
+            });
+            html += '</div>';
+            html += '<div class="question-feedback" id="fb-' + qid + '"></div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-A').textContent = sectionA.length;
+    }
+
+    function submitSectionA() {
+        let score = 0;
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            const radios = document.getElementsByName(qid);
+            let selected = null;
+            for (let r = 0; r < radios.length; r++) {
+                if (radios[r].checked) { selected = radios[r]; break; }
+            }
+            const correct = q.correct.toUpperCase();
+            if (selected && selected.value === correct) score++;
+
+            let html = '<div class="answer-block"><div class="answer-list">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                let cls = 'answer-item';
+                if (L === correct) cls += ' answer-correct';
+                if (selected && selected.value === L) {
+                    cls += ' user-choice';
+                    if (L !== correct) cls += ' answer-wrong';
+                }
+                const mark = (selected && selected.value === L) ? ' ◀ your answer' : '';
+                html += '<div class="' + cls + '">' + L + ') ' + opt + mark + '</div>';
+            });
+            html += '</div>';
+
+            const correctIdx = correct.charCodeAt(0) - 65;
+            const correctText = (correctIdx >= 0 && correctIdx < q.options.length) ? q.options[correctIdx] : '';
+
+            if (!selected) {
+                html += '<div class="explanation wrong">No answer selected. Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            } else if (selected.value === correct) {
+                html += '<div class="explanation">✅ <strong>Correct.</strong><br><br>' + q.explanation + '</div>';
+            } else {
+                html += '<div class="explanation wrong">❌ <strong>Incorrect.</strong> Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            }
+
+            const fb = document.getElementById('fb-' + qid);
+            if (fb) fb.innerHTML = html;
+        });
+
+        const total = sectionA.length;
+        const pct = Math.round((score / total) * 100);
+        const box = document.getElementById('result-A');
+        box.style.display = 'block';
+        document.getElementById('score-A').innerText = score + ' / ' + total + '  (' + pct + '%)';
+
+        document.querySelectorAll('#panel-A input[type="radio"]').forEach(r => r.disabled = true);
+    }
+
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        let html = '';
+        sectionB.forEach((item, i) => {
+            const sqid = 'B-saq' + (i + 1);
+            html += '<div class="saq-block">';
+            html += '<div class="saq-title">Question ' + (i + 1) + '</div>';
+            html += '<div class="saq-text">' + item.question + '</div>';
+            html += '<button type="button" class="btn btn-sm" onclick="toggleAnswer(\'' + sqid + '\')"><i class="fas fa-eye"></i> Show Answer</button>';
+            html += '<div class="essay-answer" id="ans-' + sqid + '">' + item.answer + '</div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-B').textContent = sectionB.length;
+    }
+
+    function toggleAnswer(qid) {
+        const el = document.getElementById('ans-' + qid);
+        if (el) el.classList.toggle('show');
+    }
+
+    /* ─── INIT ─── */
+    renderSectionA();
+    renderSectionB();
+
+    /* ─── TAB SWITCHING ─── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.dataset.target;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + target).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+    </script>
+
+</body>
+</html>
+
+    

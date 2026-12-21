@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lower Limb Osteology & Joints – ToToZ Quiz</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.2rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-microscope"></i>
+                <h1>Lower Limb Osteology & Joints – ToToZ Quiz</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Random selection:</strong> Each refresh picks <strong>15 MCQs</strong> and <strong>5 SAQs</strong> from the full reservoir. Reload the page to get a new set.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Section B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Circle the most appropriate answer. Select an option for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Section B – Short Answer Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       FULL RESERVOIR — SECTION A (50 MCQs)
+       ===================================================================== */
+    const sectionAPool = [
+        {
+            q: `Which feature of the femur serves as the primary attachment site for the iliopsoas tendon?`,
+            options: [
+                `Lesser trochanter`,
+                `Greater trochanter`,
+                `Intertrochanteric crest`,
+                `Linea aspera`,
+                `Pectineal line`
+            ],
+            correct: `A`,
+            explanation: `The lesser trochanter is the primary attachment site for the iliopsoas tendon. The iliopsoas is formed by the psoas major and iliacus muscles, and its tendon inserts into the lesser trochanter of the femur. This makes the iliopsoas the most powerful flexor of the hip joint. The greater trochanter is the insertion site for the gluteus medius and minimus and the lateral rotators of the hip. The intertrochanteric crest is a ridge on the posterior aspect of the femur between the greater and lesser trochanters, and the quadrate tubercle lies on it. The linea aspera is a ridge on the posterior shaft of the femur that serves as an attachment for the adductors and vastus muscles. The pectineal line is a continuation of the linea aspera and is the insertion site for the pectineus. Understanding the attachments of the proximal femur is important for understanding hip biomechanics and for surgical approaches to the hip.`
+        },
+        {
+            q: `Blood supply to the head of the femur in adults relies heavily on retinacular arteries derived primarily from which vessel(s)?`,
+            options: [
+                `Obturator artery alone`,
+                `Medial and lateral circumflex femoral arteries`,
+                `Deep artery of the thigh perforating branches`,
+                `Superior gluteal artery`,
+                `Inferior gluteal artery`
+            ],
+            correct: `B`,
+            explanation: `The blood supply to the head of the femur in adults relies heavily on retinacular arteries derived primarily from the medial and lateral circumflex femoral arteries, which are branches of the profunda femoris (deep artery of the thigh). These retinacular arteries travel along the femoral neck beneath the capsule and supply the femoral head. The artery to the head of the femur within the ligamentum teres (from the obturator artery) is minor and variable in adults. The deep artery of the thigh perforating branches supply the posterior thigh muscles, not the femoral head. The superior and inferior gluteal arteries supply the gluteal region. This blood supply is clinically important because fractures of the femoral neck can disrupt the retinacular vessels, leading to avascular necrosis of the femoral head.`
+        },
+        {
+            q: `Which structure passes through the fovea of the head of the femur?`,
+            options: [
+                `Ligament of the head of the femur (round ligament)`,
+                `Iliofemoral ligament`,
+                `Pubofemoral ligament`,
+                `Zona orbicularis`,
+                `Ischiofemoral ligament`
+            ],
+            correct: `A`,
+            explanation: `The ligament of the head of the femur (round ligament, ligamentum teres) passes through the fovea of the head of the femur. The fovea capitis is a small depression on the medial aspect of the femoral head. The ligamentum teres attaches to the fovea and to the transverse acetabular ligament. It carries a small artery (the artery to the head of the femur, from the obturator artery), which is important in children but contributes little to the blood supply in adults. The iliofemoral, pubofemoral, and ischiofemoral ligaments are capsular ligaments of the hip joint. The zona orbicularis is a circular band of fibers in the hip joint capsule. The ligamentum teres is an intracapsular ligament that is important for hip stability in children and for proprioception.`
+        },
+        {
+            q: `On the posterior shaft of the femur, the linea aspera splits inferiorly into the medial and lateral supracondylar lines, enclosing which surface?`,
+            options: [
+                `Popliteal surface`,
+                `Intercondylar fossa`,
+                `Gluteus tuberosity`,
+                `Pectineal line`,
+                `Adductor tubercle`
+            ],
+            correct: `A`,
+            explanation: `On the posterior shaft of the femur, the linea aspera splits inferiorly into the medial and lateral supracondylar lines, which enclose the popliteal surface. The popliteal surface is a triangular area on the posterior aspect of the distal femur, just above the femoral condyles. It forms part of the floor of the popliteal fossa. The intercondylar fossa is a deep notch between the femoral condyles on the posterior aspect of the distal femur, and it contains the cruciate ligaments. The gluteal tuberosity is a rough area on the posterior aspect of the proximal femur where the gluteus maximus inserts. The pectineal line is a continuation of the linea aspera superiorly. The adductor tubercle is a small prominence on the medial condyle where the hamstring part of the adductor magnus inserts. The popliteal surface is an important landmark for understanding the anatomy of the distal femur and the popliteal fossa.`
+        },
+        {
+            q: `Which femoral condyle projects more distally relative to the horizontal plane when the femur is held vertically?`,
+            options: [
+                `Lateral condyle`,
+                `Medial condyle`,
+                `Both project equally`,
+                `Neither projects distally; the patellar surface projects most distally`,
+                `The greater trochanter projects most distally`
+            ],
+            correct: `B`,
+            explanation: `When the femur is held vertically, the medial condyle projects more distally than the lateral condyle. This is an important anatomical feature because it compensates for the obliquity of the femur. The femur angles medially from the hip to the knee (the physiological valgus angle), so the medial condyle projects further distally to allow the knee joint line to be horizontal. This arrangement is essential for normal weight-bearing and for the alignment of the lower limb. The lateral condyle is more prominent anteriorly. Both condyles do not project equally; the medial condyle is more distal. The patellar surface is on the anterior aspect of the distal femur and articulates with the patella. The greater trochanter is on the proximal femur. Understanding this asymmetry is important for understanding knee biomechanics and for total knee arthroplasty.`
+        },
+        {
+            q: `The adductor tubercle is located superior to which part of the femur?`,
+            options: [
+                `Lateral epicondyle`,
+                `Medial condyle`,
+                `Lateral condyle`,
+                `Intercondylar line`,
+                `Popliteal surface`
+            ],
+            correct: `B`,
+            explanation: `The adductor tubercle is located superior to the medial condyle of the femur. It is a small prominence on the medial epicondyle, just above the medial condyle. It serves as the insertion site for the hamstring part of the adductor magnus. The adductor tubercle is an important landmark for identifying the medial side of the distal femur and for understanding the anatomy of the adductor magnus. The lateral epicondyle is on the lateral side of the distal femur. The lateral condyle is on the lateral side. The intercondylar line is a ridge between the condyles on the posterior aspect of the femur. The popliteal surface is on the posterior aspect of the distal femur. The adductor tubercle is a key landmark for surgical approaches to the knee and for understanding the attachment of the adductor magnus.`
+        },
+        {
+            q: `Which statement accurately describes the patella?`,
+            options: [
+                `It is a long bone with a medullary cavity`,
+                `It is the largest sesamoid bone in the body, embedded in the quadriceps femoris tendon`,
+                `Its posterior articular surface has a single smooth facet`,
+                `It ossifies from multiple centers that remain separate into adulthood`,
+                `It is a flat bone of the tarsus`
+            ],
+            correct: `B`,
+            explanation: `The patella is the largest sesamoid bone in the body and is embedded in the quadriceps femoris tendon. It is a triangular bone with a base superiorly and an apex inferiorly. Its posterior articular surface has two facets (medial and lateral) that articulate with the femoral condyles. The patella ossifies from multiple centers that fuse during adolescence. It is not a long bone, does not have a medullary cavity, and is not a tarsal bone. The patella functions to increase the lever arm of the quadriceps femoris, protect the anterior aspect of the knee joint, and improve the efficiency of knee extension. It is an important component of the knee extensor mechanism.`
+        },
+        {
+            q: `Which structure attaches to the tibial tuberosity anteriorly?`,
+            options: [
+                `Patellar ligament`,
+                `Tendon of semitendinosus`,
+                `Iliotibial tract`,
+                `Fibular collateral ligament`,
+                `Tendon of gracilis`
+            ],
+            correct: `A`,
+            explanation: `The patellar ligament attaches to the tibial tuberosity anteriorly. The patellar ligament is the continuation of the quadriceps tendon from the patella to the tibial tuberosity. It is a strong, thick band that transmits the force of the quadriceps femoris to the tibia, extending the knee. The tibial tuberosity is a prominent elevation on the anterior aspect of the proximal tibia. The tendon of the semitendinosus inserts into the upper part of the medial surface of the tibia as part of the pes anserinus. The iliotibial tract inserts into Gerdy's tubercle on the anterolateral tibia. The fibular collateral ligament inserts into the head of the fibula. The tendon of the gracilis inserts into the upper part of the medial surface of the tibia as part of the pes anserinus. The tibial tuberosity is a key landmark for the knee extensor mechanism and is a site of Osgood-Schlatter disease in adolescents.`
+        },
+        {
+            q: `Gerdy's tubercle on the anterolateral tibia serves as the attachment for which structure?`,
+            options: [
+                `Pes anserinus`,
+                `Iliotibial tract`,
+                `Anterior cruciate ligament`,
+                `Posterior meniscofemoral ligament`,
+                `Patellar ligament`
+            ],
+            correct: `B`,
+            explanation: `Gerdy's tubercle on the anterolateral tibia serves as the attachment for the iliotibial tract. Gerdy's tubercle is a small prominence on the anterolateral aspect of the proximal tibia, just below the lateral condyle. The iliotibial tract is a thickening of the fascia lata that receives insertions from the tensor fasciae latae and gluteus maximus and inserts into Gerdy's tubercle. It is an important stabilizer of the lateral knee. The pes anserinus inserts on the medial surface of the tibia. The anterior cruciate ligament attaches to the anterior intercondylar area of the tibia. The posterior meniscofemoral ligament is part of the posterior knee. The patellar ligament attaches to the tibial tuberosity. Gerdy's tubercle is an important landmark for lateral knee surgery and for understanding the anatomy of the iliotibial tract.`
+        },
+        {
+            q: `Which three muscles insert into the pes anserinus on the proximal medial shaft of the tibia?`,
+            options: [
+                `Sartorius, gracilis, semitendinosus`,
+                `Gracilis, semimembranosus, biceps femoris`,
+                `Sartorius, pectineus, gracilis`,
+                `Semitendinosus, semimembranosus, popliteus`,
+                `Sartorius, gracilis, semimembranosus`
+            ],
+            correct: `A`,
+            explanation: `The pes anserinus is formed by the tendons of the sartorius, gracilis, and semitendinosus. These three muscles insert into the upper part of the medial surface of the tibia. The pes anserinus is a three-pronged tendinous expansion that resembles a goose's foot. The sartorius tendon is the most anterior and superficial, the gracilis tendon is in the middle, and the semitendinosus tendon is the most posterior and deep. The pes anserinus is an important anatomical landmark and a site of pes anserine bursitis. The semimembranosus inserts on the posterior surface of the medial condyle of the tibia. The biceps femoris inserts on the head of the fibula. The pectineus inserts on the pectineal line of the femur. The popliteus inserts on the posterior surface of the tibia above the soleal line. The pes anserinus is a key landmark for medial knee surgery and for understanding the anatomy of the medial thigh and knee.`
+        },
+        {
+            q: `The soleal line is located on which aspect of the tibia?`,
+            options: [
+                `Anterior border`,
+                `Posterior surface`,
+                `Lateral condyle`,
+                `Medial malleolus`,
+                `Interosseous border`
+            ],
+            correct: `B`,
+            explanation: `The soleal line is located on the posterior surface of the tibia. It is a prominent ridge that runs obliquely downward and medially from the posterior aspect of the lateral condyle to the medial border of the tibia. It serves as the origin for the soleus muscle. The soleal line is an important landmark for understanding the anatomy of the posterior leg and for surgical approaches to the tibia. The anterior border is the sharp crest of the tibia. The lateral condyle is a proximal landmark. The medial malleolus is a distal landmark. The interosseous border is the lateral border of the tibia where the interosseous membrane attaches. The soleal line is a key landmark for the origin of the soleus and for understanding the blood supply to the tibia.`
+        },
+        {
+            q: `Which structure articulates with the fibular notch on the distal lateral tibia?`,
+            options: [
+                `Head of the fibula`,
+                `Neck of the fibula`,
+                `Distal end of the fibula`,
+                `Lateral cuneiform`,
+                `Talus`
+            ],
+            correct: `C`,
+            explanation: `The distal end of the fibula articulates with the fibular notch on the distal lateral tibia. The fibular notch is a concave depression on the lateral aspect of the distal tibia. The distal fibula fits into this notch to form the distal tibiofibular syndesmosis. This joint is a fibrous syndesmosis that allows slight movement and is important for the stability of the ankle mortise. The head of the fibula articulates with the lateral condyle of the tibia at the proximal tibiofibular joint. The neck of the fibula is just below the head and is a landmark for the common fibular nerve. The lateral cuneiform is a tarsal bone. The talus articulates with the tibia and fibula at the ankle joint. The distal tibiofibular joint is an important structure for ankle stability and is often injured in ankle fractures.`
+        },
+        {
+            q: `Which statement about the fibula is true?`,
+            options: [
+                `It bears the majority of body weight at the knee joint`,
+                `Its head articulates with the posterolateral aspect of the lateral tibial condyle`,
+                `Its apex lies inferior to the articular facet of the fibular head`,
+                `The lateral malleolus is shorter and less prominent than the medial malleolus`,
+                `It is the primary weight-bearing bone of the leg`
+            ],
+            correct: `B`,
+            explanation: `The head of the fibula articulates with the posterolateral aspect of the lateral tibial condyle. This is the proximal tibiofibular joint, a plane synovial joint. The fibula does not bear the majority of body weight at the knee joint; the tibia is the primary weight-bearing bone of the leg. The apex of the fibula (styloid process) is a projection on the head of the fibula, superior to the articular facet. The lateral malleolus is longer and more prominent than the medial malleolus and extends further distally. The fibula is not the primary weight-bearing bone; it serves mainly for muscle attachments and forms the lateral malleolus of the ankle. The proximal tibiofibular joint is important for stability and for the attachment of the biceps femoris and fibular collateral ligament.`
+        },
+        {
+            q: `The common fibular (peroneal) nerve is particularly vulnerable to injury where it winds around which bony landmark?`,
+            options: [
+                `Medial malleolus`,
+                `Neck of the fibula`,
+                `Tibial tuberosity`,
+                `Head of the talus`,
+                `Lateral malleolus`
+            ],
+            correct: `B`,
+            explanation: `The common fibular (peroneal) nerve is particularly vulnerable to injury where it winds around the neck of the fibula. The common fibular nerve is a branch of the sciatic nerve that descends along the lateral aspect of the knee and winds around the neck of the fibula, where it is superficial and covered only by skin and fascia. It then divides into the superficial and deep fibular nerves. Injury to the common fibular nerve at the fibular neck can occur from fractures, compression, or laceration, leading to foot drop and sensory loss over the lateral leg and dorsum of the foot. The medial malleolus is on the medial side of the ankle. The tibial tuberosity is on the anterior tibia. The head of the talus is in the foot. The lateral malleolus is the distal end of the fibula. The fibular neck is a critical landmark for the common fibular nerve and is important for clinical examination and surgical approaches to the lateral knee.`
+        },
+        {
+            q: `How many tarsal bones are present in a single human foot?`,
+            options: [
+                `5`,
+                `6`,
+                `7`,
+                `8`,
+                `9`
+            ],
+            correct: `C`,
+            explanation: `There are seven tarsal bones in a single human foot: the talus, calcaneus, navicular, cuboid, and three cuneiform bones (medial, intermediate, and lateral). These bones form the hindfoot and midfoot and are arranged to support the arches of the foot and to allow for weight-bearing and locomotion. The talus and calcaneus form the hindfoot; the navicular, cuboid, and cuneiforms form the midfoot. The tarsal bones are short bones that articulate with each other and with the metatarsals. The talus articulates with the tibia and fibula at the ankle joint. The calcaneus is the largest tarsal bone and forms the heel. The navicular is on the medial side of the foot, and the cuboid is on the lateral side. The three cuneiforms are wedge-shaped and contribute to the transverse arch. The seven tarsal bones are a key part of the foot skeleton.`
+        },
+        {
+            q: `Which tarsal bone lacks muscular attachments on its surface?`,
+            options: [
+                `Calcaneus`,
+                `Talus`,
+                `Navicular`,
+                `Cuboid`,
+                `Medial cuneiform`
+            ],
+            correct: `B`,
+            explanation: `The talus is the tarsal bone that lacks muscular attachments on its surface. The talus is unique because no muscles originate from or insert on it. It is covered mostly by articular cartilage and is involved in the ankle, subtalar, and talocalcaneonavicular joints. The talus serves as a link between the leg and the foot, transmitting weight from the tibia to the calcaneus and the forefoot. The calcaneus has attachments for the calcaneal tendon and intrinsic foot muscles. The navicular has attachments for the tibialis posterior. The cuboid has attachments for the peroneus longus and intrinsic foot muscles. The medial cuneiform has attachments for the tibialis anterior and peroneus longus. The talus is unique in lacking muscular attachments, which is important for understanding its role in foot biomechanics and its blood supply.`
+        },
+        {
+            q: `The sustentaculum tali is a medial shelf-like projection on which bone?`,
+            options: [
+                `Talus`,
+                `Calcaneus`,
+                `Navicular`,
+                `Medial cuneiform`,
+                `Cuboid`
+            ],
+            correct: `B`,
+            explanation: `The sustentaculum tali is a medial shelf-like projection on the calcaneus. It is a bony prominence on the medial side of the calcaneus that supports the talus. The sustentaculum tali is an important landmark for the talocalcaneonavicular joint and for the attachment of the spring ligament (plantar calcaneonavicular ligament). It also forms a groove for the tendon of the flexor hallucis longus. The talus is the bone that sits on the sustentaculum tali. The navicular is anterior to the talus. The medial cuneiform is further anterior. The cuboid is on the lateral side of the foot. The sustentaculum tali is a key landmark for understanding the anatomy of the hindfoot and for surgical approaches to the calcaneus.`
+        },
+        {
+            q: `Which tarsal bone articulates with the bases of the fourth and fifth metatarsals?`,
+            options: [
+                `Lateral cuneiform`,
+                `Intermediate cuneiform`,
+                `Cuboid`,
+                `Navicular`,
+                `Medial cuneiform`
+            ],
+            correct: `C`,
+            explanation: `The cuboid articulates with the bases of the fourth and fifth metatarsals. The cuboid is a cube-shaped bone on the lateral side of the foot. It articulates posteriorly with the calcaneus, medially with the lateral cuneiform and navicular, and anteriorly with the fourth and fifth metatarsals. The cuboid is an important part of the lateral longitudinal arch and the transverse arch of the foot. It also has a groove on its inferior surface for the tendon of the peroneus longus. The lateral cuneiform articulates with the third metatarsal. The intermediate cuneiform articulates with the second metatarsal. The navicular articulates with the talus and the cuneiforms. The medial cuneiform articulates with the first metatarsal. The cuboid is a key bone for the lateral column of the foot and for understanding the tarsometatarsal joints.`
+        },
+        {
+            q: `Which metatarsal bone typically has a prominent tuberosity at its base where fibularis (peroneus) brevis inserts?`,
+            options: [
+                `First metatarsal`,
+                `Second metatarsal`,
+                `Third metatarsal`,
+                `Fifth metatarsal`,
+                `Fourth metatarsal`
+            ],
+            correct: `D`,
+            explanation: `The fifth metatarsal bone typically has a prominent tuberosity at its base where the fibularis (peroneus) brevis inserts. The tuberosity of the fifth metatarsal is a bony prominence on the lateral aspect of the base of the fifth metatarsal. It is an important landmark for the insertion of the fibularis brevis tendon and for the attachment of the plantar aponeurosis. The tuberosity is a common site of avulsion fractures (Jones fracture) and is an important landmark for clinical examination of the foot. The first metatarsal is the thickest and bears the most weight. The second metatarsal is the longest. The third and fourth metatarsals are intermediate. The fifth metatarsal is on the lateral side of the foot and has the prominent tuberosity. Understanding the anatomy of the fifth metatarsal is important for diagnosing foot fractures and for understanding the attachments of the lateral foot muscles.`
+        },
+        {
+            q: `How many phalanges are normally found in a single foot?`,
+            options: [
+                `12`,
+                `14`,
+                `15`,
+                `28`,
+                `16`
+            ],
+            correct: `B`,
+            explanation: `There are 14 phalanges in a single human foot. The great toe (hallux) has two phalanges: a proximal and a distal phalanx. The other four toes (second, third, fourth, and fifth) each have three phalanges: a proximal, a middle, and a distal phalanx. This gives a total of 2 + (4 × 3) = 14 phalanges. The phalanges are long bones that articulate with the metatarsals at the metatarsophalangeal joints and with each other at the interphalangeal joints. They are important for balance, propulsion, and gripping the ground during gait. The number of phalanges in the foot is the same as in the hand (14), but the arrangement is different because the great toe has only two phalanges. Understanding the phalanges is important for understanding the anatomy of the toes and for clinical conditions such as hammer toe and claw toe.`
+        },
+        {
+            q: `Which hip joint ligament is the strongest of the capsular ligaments and prevents hyperextension of the hip?`,
+            options: [
+                `Iliofemoral ligament (Y ligament of Bigelow)`,
+                `Pubofemoral ligament`,
+                `Ischiofemoral ligament`,
+                `Transverse acetabular ligament`,
+                `Ligament of the head of the femur`
+            ],
+            correct: `A`,
+            explanation: `The iliofemoral ligament (Y ligament of Bigelow) is the strongest of the capsular ligaments of the hip and prevents hyperextension of the hip. It is a Y-shaped ligament that arises from the anterior inferior iliac spine and the rim of the acetabulum and inserts into the intertrochanteric line of the femur. It is particularly strong in the standing position and helps to maintain the upright posture by preventing hyperextension of the hip. The pubofemoral ligament is anteroinferior and limits abduction and extension. The ischiofemoral ligament is posterior and limits extension and internal rotation. The transverse acetabular ligament is part of the acetabular labrum. The ligament of the head of the femur is intracapsular and carries a small artery. The iliofemoral ligament is the strongest ligament in the body and is important for hip stability.`
+        },
+        {
+            q: `Which hip joint ligament primarily limits abduction and extension of the femur?`,
+            options: [
+                `Iliofemoral ligament`,
+                `Pubofemoral ligament`,
+                `Ischiofemoral ligament`,
+                `Ligament of the head of the femur`,
+                `Transverse acetabular ligament`
+            ],
+            correct: `B`,
+            explanation: `The pubofemoral ligament primarily limits abduction and extension of the femur. It is a triangular ligament that arises from the pubic part of the acetabular rim and the obturator crest and inserts into the lower part of the intertrochanteric line. It is located on the anteroinferior aspect of the hip joint. It limits abduction and extension of the hip. The iliofemoral ligament is the strongest and limits hyperextension. The ischiofemoral ligament is posterior and limits extension and internal rotation. The ligament of the head of the femur is intracapsular. The transverse acetabular ligament is part of the acetabular labrum. The pubofemoral ligament is an important stabilizer of the hip and is particularly important for limiting abduction.`
+        },
+        {
+            q: `Which hip joint ligament tightens during extension and internal rotation of the hip?`,
+            options: [
+                `Pubofemoral ligament`,
+                `Ischiofemoral ligament`,
+                `Iliofemoral ligament's inferior band only`,
+                `Plantar calcaneonavicular ligament`,
+                `Ligament of the head of the femur`
+            ],
+            correct: `B`,
+            explanation: `The ischiofemoral ligament tightens during extension and internal rotation of the hip. It is a posterior capsular ligament that arises from the ischial part of the acetabular rim and inserts into the greater trochanter. It spirals around the posterior aspect of the hip joint. It limits extension and internal rotation of the hip. The pubofemoral ligament limits abduction and extension. The iliofemoral ligament limits hyperextension. The plantar calcaneonavicular ligament is in the foot. The ligament of the head of the femur is intracapsular. The ischiofemoral ligament is an important stabilizer of the hip and is particularly important for limiting internal rotation and extension.`
+        },
+        {
+            q: `The acetabular labrum functions primarily to:`,
+            options: [
+                `Attach the hamstring muscles to the femur`,
+                `Deepen the acetabular socket and provide a suction seal around the femoral head`,
+                `Prevent lateral patellar tracking`,
+                `Transmit weight from the tibia to the fibula`,
+                `Attach the iliopsoas tendon`
+            ],
+            correct: `B`,
+            explanation: `The acetabular labrum functions primarily to deepen the acetabular socket and provide a suction seal around the femoral head. The labrum is a fibrocartilaginous ring that surrounds the acetabulum. It increases the depth of the socket and helps to stabilize the hip joint by creating a negative-pressure seal. The labrum is important for hip stability and for distributing loads across the joint. It does not attach the hamstring muscles to the femur, prevent lateral patellar tracking, transmit weight from the tibia to the fibula, or attach the iliopsoas tendon. The acetabular labrum is an important structure for understanding hip biomechanics and for clinical conditions such as labral tears.`
+        },
+        {
+            q: `Which cruciate ligament prevents anterior displacement of the tibia relative to the femur?`,
+            options: [
+                `Posterior cruciate ligament`,
+                `Anterior cruciate ligament`,
+                `Transverse ligament of the knee`,
+                `Oblique popliteal ligament`,
+                `Fibular collateral ligament`
+            ],
+            correct: `B`,
+            explanation: `The anterior cruciate ligament (ACL) prevents anterior displacement of the tibia relative to the femur. The ACL attaches to the anterior intercondylar area of the tibia and passes superiorly, posteriorly, and laterally to attach to the posteromedial aspect of the lateral femoral condyle. It is named for its tibial attachment. It resists anterior translation of the tibia on the femur and provides rotatory stability to the knee. The posterior cruciate ligament prevents posterior displacement of the tibia. The transverse ligament of the knee connects the menisci. The oblique popliteal ligament reinforces the posterior capsule. The fibular collateral ligament is on the lateral side of the knee. The ACL is an important ligament for knee stability and is commonly injured in sports.`
+        },
+        {
+            q: `Which cruciate ligament is stronger and resists posterior displacement of the tibia on the femur (as well as anterior translation of the femur on a fixed tibia)?`,
+            options: [
+                `Anterior cruciate ligament`,
+                `Posterior cruciate ligament`,
+                `Fibular collateral ligament`,
+                `Arcuate popliteal ligament`,
+                `Tibial collateral ligament`
+            ],
+            correct: `B`,
+            explanation: `The posterior cruciate ligament (PCL) is stronger and resists posterior displacement of the tibia on the femur. It also resists anterior translation of the femur on a fixed tibia. The PCL attaches to the posterior intercondylar area of the tibia and passes superiorly, anteriorly, and medially to attach to the anterolateral aspect of the medial femoral condyle. It is named for its tibial attachment. It is stronger than the ACL and is the primary stabilizer against posterior tibial translation. The ACL prevents anterior displacement. The fibular collateral ligament is on the lateral side of the knee. The arcuate popliteal ligament reinforces the posterior capsule. The tibial collateral ligament is on the medial side of the knee. The PCL is an important ligament for knee stability and is commonly injured in dashboard injuries.`
+        },
+        {
+            q: `Which meniscus is C-shaped and firmly attached along its periphery to the tibial collateral (MCL) ligament?`,
+            options: [
+                `Lateral meniscus`,
+                `Medial meniscus`,
+                `Both menisci equally`,
+                `Neither meniscus attaches to a collateral ligament`,
+                `The lateral meniscus is C-shaped`
+            ],
+            correct: `B`,
+            explanation: `The medial meniscus is C-shaped and firmly attached along its periphery to the tibial collateral (MCL) ligament. The medial meniscus is larger and more C-shaped than the lateral meniscus. It is attached to the medial collateral ligament and the joint capsule, making it less mobile and more prone to injury. The lateral meniscus is nearly circular (O-shaped), smaller, and more mobile. It is separated from the fibular collateral ligament by the popliteus tendon. Both menisci are fibrocartilaginous and are important for load transmission, shock absorption, and joint stability. The medial meniscus is more commonly torn than the lateral meniscus because of its firm attachment to the MCL. Understanding the anatomy of the menisci is important for diagnosing knee injuries.`
+        },
+        {
+            q: `Which meniscus is nearly circular (O-shaped), smaller, and more mobile than the other?`,
+            options: [
+                `Medial meniscus`,
+                `Lateral meniscus`,
+                `Both have identical shape and mobility`,
+                `Neither is fibrocartilaginous`,
+                `The medial meniscus is circular`
+            ],
+            correct: `B`,
+            explanation: `The lateral meniscus is nearly circular (O-shaped), smaller, and more mobile than the medial meniscus. It is separated from the fibular collateral ligament by the popliteus tendon, which allows it to move more freely. The medial meniscus is C-shaped and firmly attached to the tibial collateral ligament, making it less mobile. Both menisci are fibrocartilaginous and are important for load transmission, shock absorption, and joint stability. The lateral meniscus is less commonly torn than the medial meniscus because of its greater mobility. Understanding the anatomy of the menisci is important for diagnosing knee injuries and for understanding the biomechanics of the knee.`
+        },
+        {
+            q: `Which structure separates the lateral meniscus from the fibular collateral ligament?`,
+            options: [
+                `Tendon of popliteus`,
+                `Tendon of semimembranosus`,
+                `Patellar ligament`,
+                `Medial patellofemoral ligament`,
+                `Oblique popliteal ligament`
+            ],
+            correct: `A`,
+            explanation: `The tendon of the popliteus separates the lateral meniscus from the fibular collateral ligament. The popliteus tendon passes through the popliteal hiatus, which allows the lateral meniscus to be more mobile than the medial meniscus. The popliteus muscle is a key structure of the posterolateral knee and is important for unlocking the knee. The tendon of the semimembranosus forms the oblique popliteal ligament. The patellar ligament is anterior. The medial patellofemoral ligament is on the medial side of the knee. The oblique popliteal ligament is posterior. The popliteus tendon is an important landmark for understanding the anatomy of the lateral knee and for diagnosing posterolateral corner injuries.`
+        },
+        {
+            q: `Which knee ligament is cord-like (not fused to the joint capsule) and extends from the lateral epicondyle of the femur to the head of the fibula?`,
+            options: [
+                `Tibial collateral ligament`,
+                `Fibular collateral ligament`,
+                `Arcuate popliteal ligament`,
+                `Oblique popliteal ligament`,
+                `Patellar ligament`
+            ],
+            correct: `B`,
+            explanation: `The fibular collateral ligament (lateral collateral ligament, LCL) is cord-like and not fused to the joint capsule. It extends from the lateral epicondyle of the femur to the head of the fibula. It is a rounded cord that is separated from the lateral meniscus by the popliteus tendon. It resists varus stress and is an important stabilizer of the lateral knee. The tibial collateral ligament is broad and flat and is fused to the joint capsule and medial meniscus. The arcuate popliteal ligament is posterior. The oblique popliteal ligament is posterior. The patellar ligament is anterior. The fibular collateral ligament is an important ligament for lateral knee stability and is commonly injured in varus stress injuries.`
+        },
+        {
+            q: `Which structure reinforces the posterior aspect of the knee joint capsule and is an expansion of the semimembranosus tendon?`,
+            options: [
+                `Oblique popliteal ligament`,
+                `Fibular collateral ligament`,
+                `Transverse ligament of the knee`,
+                `Coronary ligament`,
+                `Patellar ligament`
+            ],
+            correct: `A`,
+            explanation: `The oblique popliteal ligament reinforces the posterior aspect of the knee joint capsule and is an expansion of the semimembranosus tendon. It passes superolaterally from the semimembranosus tendon and blends with the posterior capsule. It is an important stabilizer of the posterior knee. The fibular collateral ligament is on the lateral side. The transverse ligament of the knee connects the menisci. The coronary ligament is a part of the meniscal attachment. The patellar ligament is anterior. The oblique popliteal ligament is an important structure for understanding the anatomy of the posterior knee and for diagnosing posterior knee injuries.`
+        },
+        {
+            q: `The "unhappy triad" (O'Donoghue triad) classically involves injury to which three knee structures?`,
+            options: [
+                `ACL, tibial collateral ligament, and medial meniscus`,
+                `PCL, fibular collateral ligament, and lateral meniscus`,
+                `ACL, fibular collateral ligament, and patellar ligament`,
+                `PCL, tibial collateral ligament, and popliteus tendon`,
+                `ACL, tibial collateral ligament, and lateral meniscus`
+            ],
+            correct: `A`,
+            explanation: `The "unhappy triad" (O'Donoghue triad) classically involves injury to the anterior cruciate ligament (ACL), the tibial collateral ligament (medial collateral ligament, MCL), and the medial meniscus. This injury pattern typically occurs from a lateral blow to the knee with the foot planted, which causes valgus stress and rotational forces. The MCL is torn, the ACL is torn, and the medial meniscus is torn because it is attached to the MCL. The lateral meniscus is less commonly involved because it is more mobile. The unhappy triad is an important clinical pattern for understanding knee injuries and for diagnosing ligamentous and meniscal tears.`
+        },
+        {
+            q: `Which joint classification describes the proximal tibiofibular joint?`,
+            options: [
+                `Fibrous syndesmosis`,
+                `Plane synovial joint`,
+                `Cartilaginous symphysis`,
+                `Ball-and-socket synovial joint`,
+                `Hinge synovial joint`
+            ],
+            correct: `B`,
+            explanation: `The proximal tibiofibular joint is a plane synovial joint. It is formed by the articulation between the head of the fibula and the posterolateral aspect of the lateral tibial condyle. It allows slight gliding movements and is reinforced by the anterior and posterior ligaments of the fibular head. It is not a fibrous syndesmosis (that is the distal tibiofibular joint), a cartilaginous symphysis, a ball-and-socket joint, or a hinge joint. The proximal tibiofibular joint is important for the attachment of the biceps femoris and the fibular collateral ligament. Understanding the classification of the tibiofibular joints is important for understanding knee and ankle biomechanics.`
+        },
+        {
+            q: `Which joint classification describes the distal tibiofibular joint?`,
+            options: [
+                `Fibrous syndesmosis`,
+                `Hinge synovial joint`,
+                `Saddle synovial joint`,
+                `Primary cartilaginous joint`,
+                `Plane synovial joint`
+            ],
+            correct: `A`,
+            explanation: `The distal tibiofibular joint is a fibrous syndesmosis. It is formed by the articulation between the distal end of the fibula and the fibular notch of the tibia. It is a fibrous joint that allows slight movement and is reinforced by the anterior and posterior tibiofibular ligaments and the interosseous ligament. It is important for the stability of the ankle mortise. It is not a hinge, saddle, primary cartilaginous, or plane synovial joint. The distal tibiofibular syndesmosis is an important structure for ankle stability and is often injured in ankle fractures (high ankle sprain). Understanding the classification of the tibiofibular joints is important for understanding ankle biomechanics and for diagnosing ankle injuries.`
+        },
+        {
+            q: `The interosseous membrane between the tibia and fibula serves all of the following functions EXCEPT:`,
+            options: [
+                `Providing attachment for leg muscles`,
+                `Holding the tibia and fibula together`,
+                `Allowing free axial rotation of the fibula around the tibia`,
+                `Resisting downward movement of the fibula relative to the tibia`,
+                `Transmitting forces between the tibia and fibula`
+            ],
+            correct: `C`,
+            explanation: `The interosseous membrane between the tibia and fibula serves several functions: it provides attachment for leg muscles, holds the tibia and fibula together, resists downward movement of the fibula relative to the tibia, and transmits forces between the tibia and fibula. It does NOT allow free axial rotation of the fibula around the tibia. The interosseous membrane is a fibrous sheet that connects the shafts of the tibia and fibula. It is an important structure for leg stability and for muscle attachment. It also separates the anterior and deep posterior compartments of the leg. The interosseous membrane is a key structure for understanding the anatomy of the leg and for understanding the spread of infection or tumor between compartments.`
+        },
+        {
+            q: `Which type of synovial joint is the talocrural (ankle) joint?`,
+            options: [
+                `Plane joint`,
+                `Hinge (ginglymus) joint`,
+                `Condyloid joint`,
+                `Pivot joint`,
+                `Ball-and-socket joint`
+            ],
+            correct: `B`,
+            explanation: `The talocrural (ankle) joint is a hinge (ginglymus) joint. It is formed by the articulation between the distal tibia and fibula (the mortise) and the trochlea of the talus. It allows primarily dorsiflexion and plantarflexion. It is not a plane joint, condyloid joint, pivot joint, or ball-and-socket joint. The talocrural joint is a uniaxial synovial joint that is important for walking and running. The stability of the ankle joint depends on the congruency of the mortise and the ligaments. Understanding the classification of the ankle joint is important for understanding ankle biomechanics and for diagnosing ankle injuries.`
+        },
+        {
+            q: `Which movements occur primarily at the talocrural (ankle) joint?`,
+            options: [
+                `Dorsiflexion and plantarflexion`,
+                `Inversion and eversion`,
+                `Abduction and adduction`,
+                `Circumduction and axial rotation`,
+                `Flexion and extension of the toes`
+            ],
+            correct: `A`,
+            explanation: `The movements that occur primarily at the talocrural (ankle) joint are dorsiflexion and plantarflexion. Dorsiflexion is the movement of the foot upward (toward the shin), and plantarflexion is the movement of the foot downward (pointing the toes). The talocrural joint is a hinge joint that allows these movements. Inversion and eversion occur primarily at the subtalar and transverse tarsal joints. Abduction and adduction of the foot occur at the subtalar and transverse tarsal joints. Circumduction and axial rotation are not primary movements of the ankle. Flexion and extension of the toes occur at the metatarsophalangeal and interphalangeal joints. Understanding the movements of the ankle joint is important for understanding gait and for diagnosing ankle injuries.`
+        },
+        {
+            q: `In which position is the ankle (talocrural) joint most stable (close-packed)?`,
+            options: [
+                `Full plantarflexion`,
+                `Full dorsiflexion`,
+                `Neutral mid-position`,
+                `Full inversion`,
+                `Full eversion`
+            ],
+            correct: `B`,
+            explanation: `The ankle (talocrural) joint is most stable in full dorsiflexion. This is because the trochlea of the talus is wider anteriorly than posteriorly. In dorsiflexion, the wider anterior part of the trochlea wedges into the mortise, making the joint more stable. In plantarflexion, the narrower posterior part of the trochlea is in the mortise, allowing more play and making the joint less stable. This is why ankle sprains are more common in plantarflexion. The close-packed position of the ankle is full dorsiflexion. Understanding the stability of the ankle joint is important for understanding ankle injuries and for rehabilitation.`
+        },
+        {
+            q: `Which band is NOT part of the medial (deltoid) ligament of the ankle?`,
+            options: [
+                `Tibionavicular part`,
+                `Tibiocalcaneal part`,
+                `Anterior tibiotalar part`,
+                `Calcaneofibular part`,
+                `Posterior tibiotalar part`
+            ],
+            correct: `D`,
+            explanation: `The calcaneofibular part is NOT part of the medial (deltoid) ligament of the ankle. The deltoid ligament is a strong, fan-shaped ligament on the medial side of the ankle. It consists of the tibionavicular part, the tibiocalcaneal part, the anterior tibiotalar part, and the posterior tibiotalar part. The calcaneofibular ligament is part of the lateral ligament of the ankle, along with the anterior talofibular ligament and the posterior talofibular ligament. The deltoid ligament resists eversion and stabilizes the medial ankle. The calcaneofibular ligament resists inversion and stabilizes the lateral ankle. Understanding the components of the ankle ligaments is important for diagnosing ankle sprains and for understanding ankle stability.`
+        },
+        {
+            q: `The lateral ligament of the ankle consists of three distinct ligaments. Which of the following is one of them?`,
+            options: [
+                `Anterior talofibular ligament`,
+                `Tibiocalcaneal ligament`,
+                `Plantar calcaneonavicular ligament`,
+                `Long plantar ligament`,
+                `Tibionavicular ligament`
+            ],
+            correct: `A`,
+            explanation: `The anterior talofibular ligament is one of the three distinct ligaments of the lateral ligament of the ankle. The lateral ligament consists of the anterior talofibular ligament, the calcaneofibular ligament, and the posterior talofibular ligament. The anterior talofibular ligament is the most commonly injured ligament in inversion ankle sprains. The tibiocalcaneal ligament and tibionavicular ligament are parts of the medial (deltoid) ligament. The plantar calcaneonavicular ligament (spring ligament) and long plantar ligament are in the foot. The lateral ligament is important for ankle stability and is commonly injured in sports. Understanding the components of the lateral ligament is important for diagnosing ankle sprains.`
+        },
+        {
+            q: `Which lateral ankle ligament is most frequently injured in an inversion sprain?`,
+            options: [
+                `Calcaneofibular ligament`,
+                `Posterior talofibular ligament`,
+                `Anterior talofibular ligament`,
+                `Anterior tibiofibular ligament`,
+                `Posterior tibiofibular ligament`
+            ],
+            correct: `C`,
+            explanation: `The anterior talofibular ligament is the most frequently injured ligament in an inversion sprain. It is the weakest of the lateral ankle ligaments and is taut in plantarflexion. Inversion and plantarflexion of the foot place maximum stress on the anterior talofibular ligament, making it the most commonly torn ligament in ankle sprains. The calcaneofibular ligament is also injured in inversion sprains but less commonly than the anterior talofibular ligament. The posterior talofibular ligament is rarely injured. The anterior and posterior tibiofibular ligaments are part of the distal tibiofibular syndesmosis. Understanding the anatomy of the lateral ankle ligaments is important for diagnosing and treating ankle sprains.`
+        },
+        {
+            q: `Which joint is located between the inferior surface of the talus and the superior surface of the calcaneus?`,
+            options: [
+                `Talocrural joint`,
+                `Subtalar (posterior talocalcaneal) joint`,
+                `Transverse tarsal joint`,
+                `Tarsometatarsal joint`,
+                `Talocalcaneonavicular joint`
+            ],
+            correct: `B`,
+            explanation: `The subtalar (posterior talocalcaneal) joint is located between the inferior surface of the talus and the superior surface of the calcaneus. It is a plane synovial joint that allows inversion and eversion of the foot. The talocrural joint is between the tibia, fibula, and talus. The transverse tarsal joint is formed by the talocalcaneonavicular and calcaneocuboid joints. The tarsometatarsal joints are between the tarsal bones and metatarsals. The talocalcaneonavicular joint is a compound joint that includes the talus, calcaneus, and navicular. The subtalar joint is an important joint for foot inversion and eversion and for adapting the foot to uneven terrain. Understanding the anatomy of the subtalar joint is important for understanding foot biomechanics and for diagnosing foot injuries.`
+        },
+        {
+            q: `Which motions occur predominantly at the subtalar and transverse tarsal joints?`,
+            options: [
+                `Dorsiflexion and plantarflexion`,
+                `Inversion and eversion of the foot`,
+                `Flexion and extension of the knee`,
+                `Hip abduction and adduction`,
+                `Abduction and adduction of the toes`
+            ],
+            correct: `B`,
+            explanation: `The motions that occur predominantly at the subtalar and transverse tarsal joints are inversion and eversion of the foot. Inversion is the movement of the sole of the foot inward (toward the midline), and eversion is the movement of the sole of the foot outward (away from the midline). These movements are important for adapting the foot to uneven terrain and for maintaining balance. Dorsiflexion and plantarflexion occur at the talocrural (ankle) joint. Flexion and extension of the knee occur at the knee joint. Hip abduction and adduction occur at the hip joint. Abduction and adduction of the toes occur at the metatarsophalangeal joints. The subtalar and transverse tarsal joints are important for foot inversion and eversion and for understanding foot biomechanics.`
+        },
+        {
+            q: `Which strong ligament bridges from the sustentaculum tali of the calcaneus to the plantar surface of the navicular and supports the head of the talus?`,
+            options: [
+                `Plantar calcaneonavicular (spring) ligament`,
+                `Long plantar ligament`,
+                `Bifurcate ligament`,
+                `Anterior talofibular ligament`,
+                `Deltoid ligament`
+            ],
+            correct: `A`,
+            explanation: `The plantar calcaneonavicular (spring) ligament bridges from the sustentaculum tali of the calcaneus to the plantar surface of the navicular and supports the head of the talus. It is a strong ligament that is important for the medial longitudinal arch of the foot. It is called the spring ligament because of its elastic properties. It forms part of the talocalcaneonavicular joint and is important for supporting the head of the talus. The long plantar ligament runs from the calcaneus to the cuboid and metatarsal bases. The bifurcate ligament is a Y-shaped ligament that connects the calcaneus to the navicular and cuboid. The anterior talofibular ligament is part of the lateral ankle ligament. The deltoid ligament is on the medial side of the ankle. The spring ligament is an important structure for understanding the medial longitudinal arch and for diagnosing flat foot.`
+        },
+        {
+            q: `Which ligament runs from the plantar surface of the calcaneus to the cuboid and extends forward to the bases of metatarsals 2–5, forming a tunnel for fibularis (peroneus) longus?`,
+            options: [
+                `Spring ligament`,
+                `Long plantar ligament`,
+                `Medial collateral ligament`,
+                `Interosseous talocalcaneal ligament`,
+                `Short plantar ligament`
+            ],
+            correct: `B`,
+            explanation: `The long plantar ligament runs from the plantar surface of the calcaneus to the cuboid and extends forward to the bases of metatarsals 2–5, forming a tunnel for the fibularis (peroneus) longus tendon. It is a strong ligament that is important for the lateral longitudinal arch of the foot. It lies superficial to the short plantar ligament. It forms a tunnel for the peroneus longus tendon as it crosses the sole of the foot. The spring ligament supports the head of the talus and the medial longitudinal arch. The medial collateral ligament is the deltoid ligament of the ankle. The interosseous talocalcaneal ligament is in the sinus tarsi. The short plantar ligament lies deep to the long plantar ligament. The long plantar ligament is an important structure for understanding the lateral longitudinal arch and for the course of the peroneus longus tendon.`
+        },
+        {
+            q: `The transverse tarsal (Chopart) joint is formed by which two articulations?`,
+            options: [
+                `Talocalcaneonavicular and calcaneocuboid joints`,
+                `Talocrural and subtalar joints`,
+                `Cuneonavicular and intercuneiform joints`,
+                `Tarsometatarsal and intermetatarsal joints`,
+                `Subtalar and talocrural joints`
+            ],
+            correct: `A`,
+            explanation: `The transverse tarsal (Chopart) joint is formed by the talocalcaneonavicular and calcaneocuboid joints. It is a compound joint that separates the hindfoot from the midfoot. It is important for foot inversion and eversion and for adapting the foot to uneven terrain. The talocalcaneonavicular joint is a ball-and-socket-like joint formed by the head of the talus, the navicular, and the spring ligament. The calcaneocuboid joint is a plane synovial joint between the calcaneus and cuboid. The talocrural joint is the ankle joint. The subtalar joint is between the talus and calcaneus. The cuneonavicular and intercuneiform joints are in the midfoot. The tarsometatarsal and intermetatarsal joints are in the forefoot. The transverse tarsal joint is an important landmark for foot surgery and for understanding foot biomechanics.`
+        },
+        {
+            q: `Which joint line is also known as Lisfranc's joint?`,
+            options: [
+                `Transverse tarsal joint`,
+                `Tarsometatarsal joints`,
+                `Metatarsophalangeal joints`,
+                `Proximal interphalangeal joints`,
+                `Subtalar joint`
+            ],
+            correct: `B`,
+            explanation: `The tarsometatarsal joints are also known as Lisfranc's joint. This joint line is formed by the articulations between the tarsal bones (cuneiforms and cuboid) and the bases of the metatarsals. It is an important joint for foot stability and for weight transmission. The second metatarsal base is recessed and forms a keystone of the joint. Lisfranc injuries are important to recognize and treat because they can lead to chronic foot pain and instability. The transverse tarsal joint is also known as Chopart's joint. The metatarsophalangeal joints are in the forefoot. The proximal interphalangeal joints are in the toes. The subtalar joint is between the talus and calcaneus. Lisfranc's joint is an important landmark for foot surgery and for diagnosing foot injuries.`
+        },
+        {
+            q: `Which joint classification describes the metatarsophalangeal (MTP) joints?`,
+            options: [
+                `Condyloid (ellipsoid) synovial joints`,
+                `Hinge synovial joints`,
+                `Plane synovial joints`,
+                `Pivot synovial joints`,
+                `Ball-and-socket joints`
+            ],
+            correct: `A`,
+            explanation: `The metatarsophalangeal (MTP) joints are condyloid (ellipsoid) synovial joints. They are formed by the articulation between the heads of the metatarsals and the bases of the proximal phalanges. They allow flexion, extension, abduction, and adduction. They are important for toe movement and for gait. The interphalangeal joints are hinge synovial joints. The tarsometatarsal joints are plane synovial joints. The pivot joints are in the forearm and neck. The ball-and-socket joints are in the hip and shoulder. The MTP joints are important for understanding toe biomechanics and for diagnosing foot conditions such as hallux valgus.`
+        },
+        {
+            q: `Which joint classification describes the interphalangeal (IP) joints of the toes?`,
+            options: [
+                `Hinge synovial joints`,
+                `Saddle synovial joints`,
+                `Ball-and-socket joints`,
+                `Syndesmoses`,
+                `Condyloid synovial joints`
+            ],
+            correct: `A`,
+            explanation: `The interphalangeal (IP) joints of the toes are hinge synovial joints. They are formed by the articulation between the phalanges. They allow flexion and extension. They are important for toe movement and for gait. The saddle joints are in the thumb. The ball-and-socket joints are in the hip and shoulder. The syndesmoses are fibrous joints. The condyloid joints are the MTP joints. The IP joints are important for understanding toe biomechanics and for diagnosing toe conditions such as hammer toe.`
+        },
+        {
+            q: `Which structure is located within the sinus tarsi?`,
+            options: [
+                `Interosseous talocalcaneal ligament`,
+                `Patellar retinaculum`,
+                `Ligamentum teres of the femur`,
+                `Medial meniscus`,
+                `Spring ligament`
+            ],
+            correct: `A`,
+            explanation: `The interosseous talocalcaneal ligament is located within the sinus tarsi. The sinus tarsi is a canal between the talus and calcaneus. It contains the interosseous talocalcaneal ligament, fat, and vessels. The sinus tarsi is an important landmark for the subtalar joint and for diagnosing sinus tarsi syndrome. The patellar retinaculum is in the knee. The ligamentum teres of the femur is in the hip. The medial meniscus is in the knee. The spring ligament is in the foot but not in the sinus tarsi. The sinus tarsi is an important structure for understanding the anatomy of the subtalar joint and for diagnosing lateral foot pain.`
+        }
+    ];
+
+    /* =====================================================================
+       FULL RESERVOIR — SECTION B (25 SAQs)
+       ===================================================================== */
+    const sectionBPool = [
+        {
+            question: `Describe the proximal end of the femur, including its head, neck, greater and lesser trochanters, and intertrochanteric landmarks.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The proximal end of the femur includes the spherical head, which has a fovea capitis for the ligament of the head of the femur. The neck connects the head to the shaft and forms an angle of inclination of about 125° in adults. The greater trochanter is a large, quadrangular projection on the posterolateral aspect. The lesser trochanter is a conical projection on the posteromedial aspect and is the insertion site for the iliopsoas tendon. The intertrochanteric line is on the anterior aspect, and the intertrochanteric crest is on the posterior aspect, with the quadrate tubercle on the crest.</p>`
+        },
+        {
+            question: `Explain the arterial supply to the femoral head and neck and why fractures of the femoral neck carry a risk of avascular necrosis.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The arterial supply to the femoral head and neck is primarily from the retinacular arteries, which are branches of the medial and lateral circumflex femoral arteries (from the profunda femoris). These arteries travel along the femoral neck beneath the capsule. The artery to the head of the femur in the ligamentum teres is minor and variable in adults. Fractures of the femoral neck can disrupt the retinacular vessels, leading to avascular necrosis of the femoral head.</p>`
+        },
+        {
+            question: `Describe the distal end of the femur, highlighting the medial and lateral condyles, epicondyles, patellar surface, and intercondylar fossa.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The distal end of the femur includes the medial and lateral condyles, which are separated posteriorly by the intercondylar fossa. The medial and lateral epicondyles are on the sides of the condyles. The patellar surface is on the anterior aspect and articulates with the patella. The adductor tubercle is superior to the medial condyle. The popliteal surface is on the posterior aspect of the distal femur. The medial condyle projects more distally than the lateral condyle when the femur is held vertically.</p>`
+        },
+        {
+            question: `Discuss the anatomy, articular facets, and functional role of the patella in the extensor mechanism of the knee.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The patella is the largest sesamoid bone in the body, embedded in the quadriceps femoris tendon. It is triangular with a base superiorly and an apex inferiorly. Its posterior articular surface has medial and lateral facets that articulate with the femoral condyles. The patella increases the lever arm of the quadriceps femoris, protects the anterior aspect of the knee joint, and improves the efficiency of knee extension.</p>`
+        },
+        {
+            question: `Outline the key bony landmarks on the proximal and distal ends of the tibia, including their functional significance.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Proximal tibia:</strong> medial and lateral condyles, tibial plateau, intercondylar eminence, tibial tuberosity (patellar ligament insertion), Gerdy's tubercle (iliotibial tract insertion), and soleal line (soleus origin). <strong>Distal tibia:</strong> fibular notch (distal tibiofibular syndesmosis), medial malleolus, and inferior articular surface for the talus.</p>`
+        },
+        {
+            question: `Compare the tibia and fibula in terms of weight-bearing role, articular relationships, and key palpable landmarks.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The tibia is the massive, primary weight-bearing bone of the leg. The fibula is slender and serves mainly for muscle attachments and forms the lateral malleolus. The head of the fibula articulates with the lateral tibial condyle at the proximal tibiofibular joint. The distal fibula fits into the fibular notch of the tibia at the distal tibiofibular syndesmosis. Key palpable landmarks include the tibial tuberosity, medial malleolus, head of the fibula, and lateral malleolus.</p>`
+        },
+        {
+            question: `Explain the clinical significance of the fibular neck and lateral malleolus.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The fibular neck is clinically significant because the common fibular (peroneal) nerve winds around it and is vulnerable to injury, which can cause foot drop. The lateral malleolus is clinically significant because it is longer and more prominent than the medial malleolus, and it deepens the lateral ankle mortise. It is also a common site of ankle fractures.</p>`
+        },
+        {
+            question: `Describe the arrangement of the seven tarsal bones and their general roles in forming the hindfoot and midfoot.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The seven tarsal bones are the talus, calcaneus, navicular, cuboid, and three cuneiforms (medial, intermediate, lateral). The talus and calcaneus form the hindfoot. The navicular, cuboid, and cuneiforms form the midfoot. They are arranged to support the arches of the foot, transmit weight, and allow for inversion and eversion.</p>`
+        },
+        {
+            question: `Detail the osteological features and articulations of the talus and calcaneus.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The talus has a body, neck, and head. The trochlea articulates with the tibia and fibula at the ankle joint. The talus has no muscular attachments. The calcaneus is the largest tarsal bone. It has the calcaneal tuberosity posteriorly (for the calcaneal tendon), the sustentaculum tali medially, facets for the talus superiorly, and the cuboid anteriorly. The talus and calcaneus articulate at the subtalar joint.</p>`
+        },
+        {
+            question: `Describe the structural features of the metatarsals and phalanges, noting distinctions of the first and fifth rays.`,
+            answer: `<h4>Model Answer</h4>
+            <p>There are five metatarsals, each with a base, shaft, and head. The first metatarsal is shorter and stouter and has plantar sesamoid bones at its head. The fifth metatarsal has a prominent tuberosity at its base for the fibularis brevis insertion. There are 14 phalanges: the great toe has two (proximal and distal), and toes 2–5 have three each (proximal, middle, and distal).</p>`
+        },
+        {
+            question: `Describe the hip (coxofemoral) joint capsule and acetabular labrum, and explain how they contribute to joint stability.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The hip joint capsule attaches to the acetabular margin and transverse acetabular ligament and to the intertrochanteric line anteriorly and the neck base posteriorly. The acetabular labrum is a fibrocartilaginous ring that deepens the acetabular socket and provides a suction seal around the femoral head. Together, the capsule and labrum contribute to hip stability by deepening the socket and creating a negative-pressure seal.</p>`
+        },
+        {
+            question: `Compare the three capsular ligaments of the hip joint (iliofemoral, pubofemoral, and ischiofemoral) in terms of location and primary limiting actions.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Iliofemoral:</strong> anterior, strongest, limits hyperextension. <strong>Pubofemoral:</strong> anteroinferior, limits abduction and extension. <strong>Ischiofemoral:</strong> posterior, limits extension and internal rotation.</p>`
+        },
+        {
+            question: `Describe the knee joint as a compound synovial joint, including its articular surfaces and major bursae/synovial pouches.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The knee joint is a compound synovial joint formed by the femoral condyles, tibial condyles, and patella. It is a condylar/hinge joint. It has a spacious capsule with the suprapatellar bursa, popliteal recess, and perimeniscal and infrapatellar fat pads. The knee joint is the largest and most complex joint in the body.</p>`
+        },
+        {
+            question: `Compare the anterior and posterior cruciate ligaments regarding attachments, obliquity, and stabilization of the tibia on the femur.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>ACL:</strong> attaches to the anterior intercondylar area of the tibia and passes superiorly, posteriorly, and laterally to the posteromedial aspect of the lateral femoral condyle. It resists anterior tibial translation. <strong>PCL:</strong> attaches to the posterior intercondylar area of the tibia and passes superiorly, anteriorly, and medially to the anterolateral aspect of the medial femoral condyle. It resists posterior tibial translation. The PCL is stronger than the ACL.</p>`
+        },
+        {
+            question: `Compare the medial and lateral menisci in shape, attachments, mobility, and role in load transmission.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The medial meniscus is C-shaped and firmly attached to the tibial collateral ligament, making it less mobile. The lateral meniscus is nearly circular (O-shaped), smaller, and more mobile, separated from the fibular collateral ligament by the popliteus tendon. Both menisci are fibrocartilaginous and are important for load transmission, shock absorption, and joint stability.</p>`
+        },
+        {
+            question: `Describe the extracapsular and capsular ligaments that stabilize the knee medially, laterally, and posteriorly.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Medially:</strong> tibial collateral ligament (broad, flat, fused to capsule). <strong>Laterally:</strong> fibular collateral ligament (cord-like, not fused to capsule). <strong>Posteriorly:</strong> oblique popliteal ligament (expansion of semimembranosus tendon) and arcuate popliteal ligament.</p>`
+        },
+        {
+            question: `Explain the biomechanics of knee flexion, extension, and the "locking" and "unlocking" (screw-home) mechanism.`,
+            answer: `<h4>Model Answer</h4>
+            <p>During flexion and extension, the femoral condyles roll and glide on the tibial plateau. Near full extension, the medial femoral condyle glides further posteriorly, causing the femur to internally rotate on the fixed tibia (or the tibia to externally rotate on the femur), locking the knee. The popliteus muscle unlocks the knee by laterally rotating the femur on the tibia (or medially rotating the tibia on the femur) to initiate flexion.</p>`
+        },
+        {
+            question: `Compare the proximal tibiofibular joint, interosseous membrane, and distal tibiofibular syndesmosis in structure and function.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The proximal tibiofibular joint is a plane synovial joint. The interosseous membrane is a fibrous sheet linking the shafts of the tibia and fibula, transmitting force and providing muscle origins. The distal tibiofibular joint is a fibrous syndesmosis (interosseous ligament and anterior/posterior tibiofibular ligaments) that allows slight mortise adjustment.</p>`
+        },
+        {
+            question: `Describe the bony mortise and articular surfaces of the talocrural (ankle) joint and how mortise congruency changes between dorsiflexion and plantarflexion.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The ankle mortise is formed by the distal tibia, medial malleolus, and lateral malleolus, gripping the trochlea of the talus. The trochlea is wider anteriorly than posteriorly. In dorsiflexion, the wider anterior part wedges into the mortise, increasing stability. In plantarflexion, the narrower posterior part is in the mortise, allowing more play and making the joint less stable.</p>`
+        },
+        {
+            question: `Describe the components and function of the medial (deltoid) ligament of the ankle.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The deltoid ligament is a strong, fan-shaped ligament on the medial side of the ankle. It consists of the tibionavicular part, tibiocalcaneal part, anterior tibiotalar part, and posterior tibiotalar part. It resists eversion and stabilizes the medial ankle.</p>`
+        },
+        {
+            question: `Describe the three components of the lateral ligament of the ankle and explain why inversion sprains most commonly affect the anterior talofibular ligament.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The lateral ligament of the ankle consists of the anterior talofibular ligament, calcaneofibular ligament, and posterior talofibular ligament. The anterior talofibular ligament is the most commonly injured in inversion sprains because it is the weakest and is taut in plantarflexion, which is the position of the foot during an inversion sprain.</p>`
+        },
+        {
+            question: `Explain the anatomy and functional relationship of the subtalar and talocalcaneonavicular joints in producing foot inversion and eversion.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The subtalar (posterior talocalcaneal) joint is a plane synovial joint between the talus and calcaneus. The talocalcaneonavicular joint is a ball-and-socket-like joint formed by the head of the talus, the navicular, and the spring ligament. Together, these joints permit inversion and eversion of the foot, allowing the foot to adapt to uneven terrain.</p>`
+        },
+        {
+            question: `Describe the calcaneocuboid joint and its role together with the talocalcaneonavicular joint as the transverse tarsal joint.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The calcaneocuboid joint is a plane synovial joint between the anterior calcaneus and the posterior cuboid. Together with the talocalcaneonavicular joint, it forms the transverse tarsal (Chopart) joint. This joint is important for foot inversion and eversion and for adapting the forefoot to uneven ground.</p>`
+        },
+        {
+            question: `Explain the roles of the plantar calcaneonavicular (spring) ligament and long and short plantar ligaments in supporting the longitudinal arches of the foot.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The spring ligament supports the head of the talus and the medial longitudinal arch. The long plantar ligament spans from the calcaneus to the cuboid and metatarsal bases, supporting the lateral longitudinal arch and forming a tunnel for the fibularis longus. The short plantar ligament lies deep to the long plantar ligament and also supports the lateral longitudinal arch.</p>`
+        },
+        {
+            question: `Describe the tarsometatarsal (Lisfranc), metatarsophalangeal, and interphalangeal joints and their supporting plantar/collateral ligaments.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The tarsometatarsal (Lisfranc) joints are plane synovial joints with the second metatarsal base recessed as a keystone. The metatarsophalangeal joints are condyloid synovial joints with plantar plates and deep transverse metatarsal ligaments. The interphalangeal joints are hinge synovial joints with collateral and plantar ligaments.</p>`
+        }
+    ];
+
+    /* =====================================================================
+       RANDOM SELECTION UTILITIES
+       ===================================================================== */
+    function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function pickRandom(arr, n) {
+        return shuffleArray(arr).slice(0, Math.min(n, arr.length));
+    }
+
+    /* =====================================================================
+       RANDOMIZED SECTIONS
+       ===================================================================== */
+    const MCQS_TO_SHOW = 15;
+    const SAQS_TO_SHOW = 5;
+
+    const sectionA = pickRandom(sectionAPool, MCQS_TO_SHOW);
+    const sectionB = pickRandom(sectionBPool, SAQS_TO_SHOW);
+
+    /* =====================================================================
+       RENDERING FUNCTIONS
+       ===================================================================== */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        let html = '';
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            html += '<div class="question" id="q-' + qid + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span> ' + q.q + '</p>';
+            html += '<div class="options">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                html += '<label><input type="radio" name="' + qid + '" value="' + L + '"> <strong>' + L + ')</strong> ' + opt + '</label>';
+            });
+            html += '</div>';
+            html += '<div class="question-feedback" id="fb-' + qid + '"></div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-A').textContent = sectionA.length;
+    }
+
+    function submitSectionA() {
+        let score = 0;
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            const radios = document.getElementsByName(qid);
+            let selected = null;
+            for (let r = 0; r < radios.length; r++) {
+                if (radios[r].checked) { selected = radios[r]; break; }
+            }
+            const correct = q.correct.toUpperCase();
+            if (selected && selected.value === correct) score++;
+
+            let html = '<div class="answer-block"><div class="answer-list">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                let cls = 'answer-item';
+                if (L === correct) cls += ' answer-correct';
+                if (selected && selected.value === L) {
+                    cls += ' user-choice';
+                    if (L !== correct) cls += ' answer-wrong';
+                }
+                const mark = (selected && selected.value === L) ? ' ◀ your answer' : '';
+                html += '<div class="' + cls + '">' + L + ') ' + opt + mark + '</div>';
+            });
+            html += '</div>';
+
+            const correctIdx = correct.charCodeAt(0) - 65;
+            const correctText = (correctIdx >= 0 && correctIdx < q.options.length) ? q.options[correctIdx] : '';
+
+            if (!selected) {
+                html += '<div class="explanation wrong">No answer selected. Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            } else if (selected.value === correct) {
+                html += '<div class="explanation">✅ <strong>Correct.</strong><br><br>' + q.explanation + '</div>';
+            } else {
+                html += '<div class="explanation wrong">❌ <strong>Incorrect.</strong> Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            }
+
+            const fb = document.getElementById('fb-' + qid);
+            if (fb) fb.innerHTML = html;
+        });
+
+        const total = sectionA.length;
+        const pct = Math.round((score / total) * 100);
+        const box = document.getElementById('result-A');
+        box.style.display = 'block';
+        document.getElementById('score-A').innerText = score + ' / ' + total + '  (' + pct + '%)';
+
+        document.querySelectorAll('#panel-A input[type="radio"]').forEach(r => r.disabled = true);
+    }
+
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        let html = '';
+        sectionB.forEach((item, i) => {
+            const sqid = 'B-saq' + (i + 1);
+            html += '<div class="saq-block">';
+            html += '<div class="saq-title">Question ' + (i + 1) + '</div>';
+            html += '<div class="saq-text">' + item.question + '</div>';
+            html += '<button type="button" class="btn btn-sm" onclick="toggleAnswer(\'' + sqid + '\')"><i class="fas fa-eye"></i> Show Answer</button>';
+            html += '<div class="essay-answer" id="ans-' + sqid + '">' + item.answer + '</div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-B').textContent = sectionB.length;
+    }
+
+    function toggleAnswer(qid) {
+        const el = document.getElementById('ans-' + qid);
+        if (el) el.classList.toggle('show');
+    }
+
+    /* ─── INIT ─── */
+    renderSectionA();
+    renderSectionB();
+
+    /* ─── TAB SWITCHING ─── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.dataset.target;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + target).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+    </script>
+
+</body>
+</html>

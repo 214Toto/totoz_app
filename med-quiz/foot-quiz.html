@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foot Anatomy – ToToZ Quiz</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.2rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-microscope"></i>
+                <h1>Foot Anatomy – ToToZ Quiz</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Random selection:</strong> Each refresh picks <strong>15 MCQs</strong> and <strong>5 SAQs</strong> from the full reservoir. Reload the page to get a new set.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Section B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Circle the most appropriate answer. Select an option for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Section B – Short Answer Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       FULL RESERVOIR — SECTION A (50 MCQs, each with 5 options & paragraph explanations)
+       ===================================================================== */
+    const sectionAPool = [
+        {
+            q: `Which general characteristic describes the skin of the sole of the foot?`,
+            options: [
+                `Thin, hairy, with few sweat glands`,
+                `Thick and hairless, with flexure creases at sites of movement and numerous sweat glands`,
+                `Thin and hairless, lacking sweat glands`,
+                `Thick and hairy over the plantar aponeurosis`,
+                `Thin, hairy, with numerous sebaceous glands`
+            ],
+            correct: `B`,
+            explanation: `The skin of the sole of the foot is thick and hairless (glabrous), with flexure creases at sites of movement and numerous sweat glands. This specialized skin is adapted to withstand the mechanical stresses of weight-bearing and locomotion. The thick stratum corneum provides protection against abrasion, while the absence of hair follicles and sebaceous glands is characteristic of glabrous skin. The numerous sweat glands are important for thermoregulation and for increasing friction to improve grip. The flexure creases are located at joints and areas of movement, allowing the skin to fold without damage during walking and running. This skin is continuous with the skin of the dorsum at the margins of the foot but is structurally and functionally distinct.`
+        },
+        {
+            q: `What is the plantar aponeurosis?`,
+            options: [
+                `A superficial fat pad over the heel`,
+                `A triangular thickening of deep fascia protecting underlying nerves, vessels, and muscles`,
+                `A synovial sheath around the flexor hallucis longus tendon`,
+                `A ligament joining the talus to the navicular`,
+                `A tendinous expansion of the tibialis anterior`
+            ],
+            correct: `B`,
+            explanation: `The plantar aponeurosis is a triangular thickening of the deep fascia in the sole of the foot. It is a dense, fibrous sheet that protects the underlying nerves, vessels, and muscles from compression during weight-bearing. It is thickest centrally and is attached posteriorly to the medial and lateral tubercles of the calcaneum. Its apex is at the calcaneum, and its base divides into five slips that pass into the toes. The plantar aponeurosis plays a crucial role in supporting the longitudinal arches of the foot and in the windlass mechanism, which tightens the aponeurosis during toe extension to stabilize the foot during push-off. It is not a fat pad, synovial sheath, or ligament.`
+        },
+        {
+            q: `Where is the apex of the plantar aponeurosis attached, and how does its base divide?`,
+            options: [
+                `Apex at 1st metatarsal; base divides into two slips`,
+                `Apex at medial and lateral tubercles of the calcaneum; base divides into five slips passing into the toes`,
+                `Apex at navicular; base attaches to cuboid`,
+                `Apex at medial malleolus; base attaches to 5th metatarsal`,
+                `Apex at talus; base divides into three slips`
+            ],
+            correct: `B`,
+            explanation: `The plantar aponeurosis has its apex attached posteriorly to the medial and lateral tubercles of the calcaneum. From this narrow apex, it fans out anteriorly and divides into five slips that pass into the toes, one for each toe. Each slip divides further to attach to the fibrous digital sheaths and the bases of the proximal phalanges. This arrangement allows the aponeurosis to distribute tension across the sole of the foot during weight-bearing and to protect the underlying structures. The five slips correspond to the five toes, with the slip to the hallux being the thickest. The plantar aponeurosis is a key structure in maintaining the longitudinal arch and in the windlass mechanism during gait.`
+        },
+        {
+            q: `How many muscle layers are described in the sole of the foot from superficial to deep?`,
+            options: [
+                `Two layers`,
+                `Three layers`,
+                `Four layers`,
+                `Five layers`,
+                `Six layers`
+            ],
+            correct: `C`,
+            explanation: `The sole of the foot is classically described as having four muscle layers from superficial to deep. This layered arrangement is a useful anatomical and surgical concept for organizing the intrinsic muscles of the foot. The first layer is the most superficial and includes the abductor hallucis, flexor digitorum brevis, and abductor digiti minimi. The second layer includes the quadratus plantae, the lumbricals, and the long flexor tendons (flexor digitorum longus and flexor hallucis longus). The third layer includes the flexor hallucis brevis, adductor hallucis, and flexor digiti minimi brevis. The fourth and deepest layer includes the interossei (three plantar and four dorsal), the peroneus longus tendon, and the tibialis posterior tendon. This four-layer organization helps in understanding the complex anatomy of the sole and in surgical approaches.`
+        },
+        {
+            q: `Which three muscles form the first (most superficial) layer of the sole of the foot?`,
+            options: [
+                `Abductor hallucis, flexor digitorum brevis, abductor digiti minimi`,
+                `Quadratus plantae, lumbricals, adductor hallucis`,
+                `Flexor hallucis brevis, adductor hallucis, flexor digiti minimi brevis`,
+                `Dorsal interossei, plantar interossei, lumbricals`,
+                `Extensor digitorum brevis, extensor hallucis brevis, abductor hallucis`
+            ],
+            correct: `A`,
+            explanation: `The first (most superficial) layer of the sole of the foot consists of three muscles: abductor hallucis, flexor digitorum brevis, and abductor digiti minimi. These muscles are located immediately deep to the plantar aponeurosis. The abductor hallucis lies medially and abducts the great toe; the flexor digitorum brevis lies centrally and flexes the lateral four toes; the abductor digiti minimi lies laterally and abducts the little toe. Together, these muscles form a muscular layer that helps support the arches of the foot and provides a protective cushion for the deeper structures. The first layer is the most superficial of the four muscle layers and is separated from the skin by the plantar aponeurosis and subcutaneous fat.`
+        },
+        {
+            q: `Which structures form the second layer of the sole of the foot?`,
+            options: [
+                `Abductor hallucis, flexor digitorum brevis, abductor digiti minimi`,
+                `Quadratus plantae, lumbricals, flexor digitorum longus tendon, flexor hallucis longus tendon`,
+                `Flexor hallucis brevis, adductor hallucis, flexor digiti minimi brevis`,
+                `Plantar interossei, dorsal interossei, peroneus longus tendon`,
+                `Extensor digitorum brevis, extensor hallucis brevis, tibialis anterior tendon`
+            ],
+            correct: `B`,
+            explanation: `The second layer of the sole of the foot contains the quadratus plantae muscle, the four lumbrical muscles, and the tendons of the flexor digitorum longus and flexor hallucis longus. The quadratus plantae (flexor accessorius) assists the flexor digitorum longus by correcting the oblique pull of its tendons. The lumbricals arise from the tendons of the flexor digitorum longus and insert into the extensor expansions of the toes. The long flexor tendons pass through this layer on their way to the toes. This layer is important for coordinating toe flexion and for the function of the lumbricals, which flex the metatarsophalangeal joints and extend the interphalangeal joints. The second layer is deeper than the first layer and is separated from it by a fascial plane.`
+        },
+        {
+            q: `Which three muscles form the third layer of the sole of the foot?`,
+            options: [
+                `Abductor hallucis, quadratus plantae, lumbricals`,
+                `Flexor hallucis brevis, adductor hallucis, flexor digiti minimi brevis`,
+                `Flexor digitorum brevis, abductor digiti minimi, quadratus plantae`,
+                `Dorsal interossei, plantar interossei, tibialis posterior`,
+                `Extensor digitorum brevis, extensor hallucis brevis, peroneus tertius`
+            ],
+            correct: `B`,
+            explanation: `The third layer of the sole of the foot consists of three muscles: flexor hallucis brevis, adductor hallucis, and flexor digiti minimi brevis. The flexor hallucis brevis lies beneath the first metatarsal and flexes the great toe at the metatarsophalangeal joint; it contains two sesamoid bones in its tendons. The adductor hallucis has two heads (oblique and transverse) and adducts the great toe. The flexor digiti minimi brevis lies along the fifth metatarsal and flexes the little toe at the metatarsophalangeal joint. These muscles are deeper than the second layer and are important for the fine control of the toes and for supporting the transverse arch of the foot. The third layer is separated from the second layer by the long flexor tendons and the lumbricals.`
+        },
+        {
+            q: `Which structures make up the fourth (deepest) layer of the sole of the foot?`,
+            options: [
+                `Interossei (3 plantar + 4 dorsal), peroneus (fibularis) longus tendon, tibialis posterior tendon`,
+                `Abductor hallucis, flexor digitorum brevis, abductor digiti minimi`,
+                `Lumbricals, quadratus plantae, flexor digitorum brevis`,
+                `Flexor hallucis brevis, adductor hallucis, flexor digiti minimi brevis`,
+                `Extensor digitorum brevis, extensor hallucis brevis, extensor digitorum longus tendon`
+            ],
+            correct: `A`,
+            explanation: `The fourth and deepest layer of the sole of the foot contains the interossei muscles (three plantar and four dorsal), the tendon of the peroneus (fibularis) longus, and the tendon of the tibialis posterior. The interossei are located between the metatarsals and are responsible for abduction and adduction of the toes. The peroneus longus tendon crosses the sole obliquely from lateral to medial, while the tibialis posterior tendon inserts into the navicular and other tarsal bones. These tendons are important for supporting the arches of the foot and for the mechanics of the foot during gait. This layer lies directly against the metatarsals and the deep fascia of the foot. The fourth layer is the deepest of the four muscle layers and is separated from the third layer by the interossei and the long tendons.`
+        },
+        {
+            q: `How many dorsal and plantar interossei are in the fourth layer of the sole?`,
+            options: [
+                `3 dorsal and 4 plantar interossei`,
+                `4 dorsal and 3 plantar interossei`,
+                `4 dorsal and 4 plantar interossei`,
+                `3 dorsal and 3 plantar interossei`,
+                `5 dorsal and 4 plantar interossei`
+            ],
+            correct: `B`,
+            explanation: `The fourth layer of the sole of the foot contains four dorsal interossei and three plantar interossei. The four dorsal interossei are located between the five metatarsals (in the four intermetatarsal spaces) and abduct the toes. The three plantar interossei are located on the plantar aspect of the metatarsals and adduct the toes. This arrangement is analogous to the interossei of the hand, but in the foot, the second toe is the axis for abduction and adduction. The dorsal interossei abduct the toes away from the second toe, while the plantar interossei adduct the toes toward the second toe. The interossei also assist in flexing the metatarsophalangeal joints and extending the interphalangeal joints. The numbers (4 dorsal, 3 plantar) are important for remembering the anatomy of the fourth layer.`
+        },
+        {
+            q: `Which interossei abduct the toes, and which adduct the toes?`,
+            options: [
+                `Plantar interossei abduct; dorsal interossei adduct`,
+                `Dorsal interossei abduct; plantar interossei adduct`,
+                `Both abduct the toes`,
+                `Both adduct the toes`,
+                `Dorsal interossei adduct; plantar interossei abduct`
+            ],
+            correct: `B`,
+            explanation: `The dorsal interossei abduct the toes, while the plantar interossei adduct the toes. In the foot, the axis for abduction and adduction is the second toe. The dorsal interossei (four muscles) are located between the metatarsals and abduct the toes away from the second toe. The plantar interossei (three muscles) are located on the plantar aspect of the metatarsals and adduct the toes toward the second toe. This arrangement is similar to the hand, but in the hand, the axis is the middle finger (third digit), whereas in the foot, the axis is the second toe. The interossei are essential for the fine control of the toes and for stabilizing the metatarsophalangeal joints during gait. The mnemonic "DAB" (Dorsal Abduct) and "PAD" (Plantar Adduct) is useful for remembering their actions.`
+        },
+        {
+            q: `What are the two heads of adductor hallucis in the third layer?`,
+            options: [
+                `Medial head and lateral head`,
+                `Oblique head and transverse head`,
+                `Long head and short head`,
+                `Superior head and inferior head`,
+                `Anterior head and posterior head`
+            ],
+            correct: `B`,
+            explanation: `The adductor hallucis muscle, located in the third layer of the sole of the foot, has two heads: the oblique head and the transverse head. The oblique head arises from the bases of the second, third, and fourth metatarsals and from the sheath of the peroneus longus tendon. The transverse head arises from the plantar ligaments of the metatarsophalangeal joints and the deep transverse metatarsal ligaments. Both heads insert into the lateral side of the base of the proximal phalanx of the great toe, along with the lateral head of the flexor hallucis brevis. The adductor hallucis adducts the great toe and assists in flexing the metatarsophalangeal joint. The two heads have different orientations: the oblique head runs obliquely across the sole, while the transverse head runs transversely. This muscle is important for the transverse arch of the foot and for the stability of the great toe during gait.`
+        },
+        {
+            q: `Unlike the small muscles of the hand, what is the chief role of the small muscles of the sole of the foot?`,
+            options: [
+                `Fine, independent pincer movements of individual toes`,
+                `Supporting the arches of the foot`,
+                `Dorsiflexing the ankle joint`,
+                `Inverting the subtalar joint`,
+                `Producing rapid, precise movements of the toes`
+            ],
+            correct: `B`,
+            explanation: `Unlike the small muscles of the hand, which are specialized for fine, independent pincer movements of the digits, the small muscles of the sole of the foot have the chief role of supporting the arches of the foot. The intrinsic muscles of the foot are less specialized for fine motor control and more specialized for postural support, weight-bearing, and locomotion. They help maintain the medial longitudinal, lateral longitudinal, and transverse arches of the foot, which are essential for shock absorption and for adapting the foot to uneven terrain. While the intrinsic muscles of the foot do contribute to toe movements, their primary function is to provide dynamic support to the arches and to stabilize the foot during gait. This difference reflects the different functional demands placed on the hand and foot.`
+        },
+        {
+            q: `Which muscle is located on the dorsum of the foot?`,
+            options: [
+                `Flexor digitorum brevis`,
+                `Extensor digitorum brevis`,
+                `Quadratus plantae`,
+                `Abductor hallucis`,
+                `Flexor hallucis brevis`
+            ],
+            correct: `B`,
+            explanation: `The extensor digitorum brevis is the only intrinsic muscle located on the dorsum of the foot. It arises from the anterior part of the upper surface of the calcaneum and from the inferior extensor retinaculum. Its tendons insert into the proximal phalanx of the big toe (as extensor hallucis brevis) and into the extensor expansions of the second, third, and fourth toes. It extends the toes at the metatarsophalangeal and interphalangeal joints. The other muscles listed (flexor digitorum brevis, quadratus plantae, abductor hallucis, flexor hallucis brevis) are located in the sole of the foot. The extensor digitorum brevis is important for extending the toes and for assisting the long extensor tendons. It is innervated by the deep fibular nerve.`
+        },
+        {
+            q: `Where does extensor digitorum brevis originate?`,
+            options: [
+                `Medial process of calcaneal tuberosity`,
+                `Anterior part of upper surface of the calcaneum and from inferior extensor retinaculum`,
+                `Navicular tuberosity and medial cuneiform`,
+                `Bases of metatarsals 2–5`,
+                `Lateral malleolus and talus`
+            ],
+            correct: `B`,
+            explanation: `The extensor digitorum brevis originates from the anterior part of the upper surface of the calcaneum and from the inferior extensor retinaculum. This origin is located on the dorsolateral aspect of the foot, just anterior to the sinus tarsi. The muscle passes distally and divides into four tendons. The most medial tendon (often called extensor hallucis brevis) inserts into the proximal phalanx of the big toe, while the other three tendons insert into the extensor expansions of the second, third, and fourth toes. The extensor digitorum brevis extends the toes and assists the extensor digitorum longus. It is innervated by the deep fibular nerve (L5–S1). The other options describe origins of other muscles or structures, such as the abductor hallucis (medial process of calcaneal tuberosity) or the tibialis posterior (navicular tuberosity).`
+        },
+        {
+            q: `Where do the tendons of extensor digitorum brevis insert?`,
+            options: [
+                `Into the proximal phalanx of the big toe and extensor expansion of 2nd, 3rd, and 4th toes`,
+                `Into the bases of distal phalanges of all five toes`,
+                `Into the 5th metatarsal base`,
+                `Into the plantar surface of the middle phalanges`,
+                `Into the bases of the proximal phalanges of all five toes`
+            ],
+            correct: `A`,
+            explanation: `The tendons of the extensor digitorum brevis insert into the proximal phalanx of the big toe (the most medial tendon, often called extensor hallucis brevis) and into the extensor expansions of the second, third, and fourth toes. The extensor expansion is a complex tendinous structure on the dorsum of each toe that receives contributions from the extensor digitorum longus, extensor digitorum brevis, lumbricals, and interossei. The extensor digitorum brevis tendons join the lateral sides of the extensor digitorum longus tendons to the second, third, and fourth toes. This arrangement allows the extensor digitorum brevis to assist in extending the toes at the metatarsophalangeal and interphalangeal joints. The muscle does not insert into the fifth toe or into the distal phalanges directly.`
+        },
+        {
+            q: `What is the action of extensor digitorum brevis?`,
+            options: [
+                `Flexes the toes`,
+                `Extends the toes`,
+                `Abducts the hallux`,
+                `Adducts the 5th toe`,
+                `Inverts the foot`
+            ],
+            correct: `B`,
+            explanation: `The action of the extensor digitorum brevis is to extend the toes. Specifically, it extends the second, third, and fourth toes at the metatarsophalangeal and interphalangeal joints, and its most medial tendon (extensor hallucis brevis) extends the big toe at the metatarsophalangeal joint. It assists the extensor digitorum longus and extensor hallucis longus in extending the toes. The muscle is innervated by the deep fibular nerve (L5–S1). It does not flex the toes (that is the action of the flexor muscles), abduct the hallux (that is the abductor hallucis), adduct the fifth toe (that is the plantar interossei), or invert the foot (that is the tibialis posterior). The extensor digitorum brevis is an important muscle for dorsiflexion of the toes and for clearing the toes during the swing phase of gait.`
+        },
+        {
+            q: `How does the extensor expansion on the dorsum of each toe divide?`,
+            options: [
+                `Into two slips (medial and lateral)`,
+                `Into three parts: a central part into the base of the middle phalanx, and two lateral parts into the base of the distal phalanx`,
+                `Into four slips to all phalanges`,
+                `It does not divide`,
+                `Into two parts: a medial part into the proximal phalanx and a lateral part into the distal phalanx`
+            ],
+            correct: `B`,
+            explanation: `The extensor expansion on the dorsum of each toe divides into three parts: a central part that inserts into the base of the middle phalanx, and two lateral parts that insert into the base of the distal phalanx. This arrangement is similar to the extensor expansion of the fingers. The central part is formed primarily by the extensor digitorum longus tendon, while the lateral parts receive contributions from the extensor digitorum brevis, lumbricals, and interossei. The extensor expansion allows the coordinated action of the extensor, lumbrical, and interosseous muscles to extend the interphalangeal joints while flexing the metatarsophalangeal joints. This complex arrangement is essential for the fine control of toe movements during gait. Understanding the extensor expansion is important for understanding the biomechanics of the toes and for clinical conditions such as claw toe and hammer toe.`
+        },
+        {
+            q: `Which intrinsic foot muscles insert into the extensor expansion alongside the extensor tendons?`,
+            options: [
+                `Abductor hallucis and flexor hallucis brevis`,
+                `Interossei and lumbrical muscles`,
+                `Quadratus plantae and abductor digiti minimi`,
+                `Flexor digiti minimi brevis and adductor hallucis`,
+                `Flexor digitorum brevis and quadratus plantae`
+            ],
+            correct: `B`,
+            explanation: `The interossei and lumbrical muscles insert into the extensor expansion alongside the extensor tendons. The lumbricals arise from the tendons of the flexor digitorum longus and insert into the medial side of the extensor expansion of the lateral four toes. The interossei (both dorsal and plantar) insert into the extensor expansion and the bases of the proximal phalanges. This arrangement allows the lumbricals and interossei to flex the metatarsophalangeal joints and extend the interphalangeal joints—a function analogous to that of the lumbricals and interossei in the hand. The extensor expansion is a complex tendinous structure that integrates the actions of the extrinsic and intrinsic muscles of the toes. The other muscles listed (abductor hallucis, flexor hallucis brevis, quadratus plantae, etc.) do not insert into the extensor expansion; they have different insertions and actions.`
+        },
+        {
+            q: `Which tendon joins each extensor digitorum longus tendon to the 2nd, 3rd, and 4th toes on its lateral side?`,
+            options: [
+                `Tibialis anterior tendon`,
+                `Tendon of extensor digitorum brevis`,
+                `Fibularis brevis tendon`,
+                `Flexor digitorum brevis tendon`,
+                `Tibialis posterior tendon`
+            ],
+            correct: `B`,
+            explanation: `The tendon of the extensor digitorum brevis joins each extensor digitorum longus tendon to the second, third, and fourth toes on its lateral side. This joining occurs on the dorsum of the foot, where the extensor digitorum brevis tendons pass obliquely to join the lateral sides of the corresponding extensor digitorum longus tendons. This arrangement allows the extensor digitorum brevis to assist the extensor digitorum longus in extending the toes. The extensor digitorum brevis also has a medial tendon (extensor hallucis brevis) that inserts into the proximal phalanx of the big toe. The other tendons listed (tibialis anterior, fibularis brevis, flexor digitorum brevis, tibialis posterior) do not join the extensor digitorum longus tendons in this way. The tibialis anterior inserts into the medial cuneiform and first metatarsal; the fibularis brevis inserts into the fifth metatarsal; the flexor digitorum brevis inserts into the middle phalanges; the tibialis posterior inserts into the navicular and other tarsal bones.`
+        },
+        {
+            q: `What is the deep fascia of the dorsum of the foot like, and what does it thicken into just distal to the ankle joint?`,
+            options: [
+                `Very thick everywhere; forms plantar aponeurosis`,
+                `Very thin; thickens just distal to the ankle joint to form the inferior extensor retinaculum`,
+                `Cartilaginous; forms the spring ligament`,
+                `Absent on the dorsum`,
+                `Thick and fibrous; forms the superior extensor retinaculum`
+            ],
+            correct: `B`,
+            explanation: `The deep fascia of the dorsum of the foot is very thin, allowing for the passage of tendons and vessels. Just distal to the ankle joint, it thickens to form the inferior extensor retinaculum, a Y-shaped band of fascia that holds the extensor tendons in place and prevents bowstringing during dorsiflexion. The inferior extensor retinaculum is attached laterally to the calcaneum and medially to the navicular and medial malleolus. The thinness of the deep fascia on the dorsum of the foot is in contrast to the thick plantar aponeurosis on the sole. The plantar aponeurosis is a thickening of the deep fascia in the sole, not the dorsum. The spring ligament is a ligament of the talocalcaneonavicular joint, and the superior extensor retinaculum is located more proximally on the leg. The deep fascia of the dorsum is not absent; it is present but thin.`
+        },
+        {
+            q: `Which bones form the medial longitudinal arch of the foot?`,
+            options: [
+                `Calcaneum, cuboid, and 4th–5th metatarsals`,
+                `Calcaneum, talus, navicular, 3 cuneiform bones, and 3 medial metatarsal bones`,
+                `Talus, navicular, cuboid, and all 5 metatarsals`,
+                `Calcaneum, talus, cuboid, and 1st–3rd metatarsals`,
+                `Calcaneum, navicular, and 5th metatarsal`
+            ],
+            correct: `B`,
+            explanation: `The medial longitudinal arch of the foot is formed by the calcaneum, talus, navicular, three cuneiform bones (medial, intermediate, and lateral), and the three medial metatarsal bones (first, second, and third). The talus is the keystone of the arch, and the navicular and cuneiforms form the midfoot. The medial longitudinal arch is higher and more mobile than the lateral longitudinal arch and is important for shock absorption and for adapting the foot to uneven terrain. It is supported by the plantar aponeurosis, the plantar calcaneonavicular (spring) ligament, the tibialis posterior tendon, and the intrinsic muscles of the foot. The lateral longitudinal arch, by contrast, is formed by the calcaneum, cuboid, and the fourth and fifth metatarsals. The transverse arch is formed by the bases of the metatarsals, the cuboid, and the three cuneiform bones.`
+        },
+        {
+            q: `Which bones form the lateral longitudinal arch of the foot?`,
+            options: [
+                `Calcaneum, talus, navicular, and cuneiforms`,
+                `Calcaneum, cuboid, and lateral 4th and 5th metatarsal bones`,
+                `Talus, cuboid, and 2nd–4th metatarsals`,
+                `Calcaneum, navicular, and 5th metatarsal`,
+                `Calcaneum, talus, and 1st–3rd metatarsals`
+            ],
+            correct: `B`,
+            explanation: `The lateral longitudinal arch of the foot is formed by the calcaneum, cuboid, and the lateral fourth and fifth metatarsal bones. This arch is lower and more rigid than the medial longitudinal arch and is important for weight-bearing and balance. The calcaneum forms the posterior pillar, and the fourth and fifth metatarsals form the anterior pillar. The cuboid is the keystone of the lateral longitudinal arch. This arch is supported by the long plantar ligament, the plantar aponeurosis, and the fibularis longus tendon. The medial longitudinal arch, by contrast, is formed by the calcaneum, talus, navicular, three cuneiforms, and the first three metatarsals. The transverse arch is formed by the bases of the metatarsals, the cuboid, and the three cuneiform bones. The lateral longitudinal arch is less mobile than the medial arch and is adapted for weight-bearing and propulsion.`
+        },
+        {
+            q: `At what joint level does the transverse arch of the foot lie, and which bones form it?`,
+            options: [
+                `At the ankle joint; formed by tibia, fibula, and talus`,
+                `At the level of tarsometatarsal joints; formed by bases of metatarsal bones, cuboid, and 3 cuneiform bones`,
+                `At the metatarsophalangeal joints; formed by heads of metatarsals`,
+                `At the talonavicular joint; formed by talus and navicular`,
+                `At the subtalar joint; formed by talus and calcaneum`
+            ],
+            correct: `B`,
+            explanation: `The transverse arch of the foot lies at the level of the tarsometatarsal joints and is formed by the bases of the metatarsal bones, the cuboid, and the three cuneiform bones. This arch runs transversely across the foot and is important for distributing weight across the metatarsal heads during standing and walking. The transverse arch is supported by the peroneus longus tendon, the tibialis posterior tendon, and the intrinsic muscles of the foot. It is higher medially than laterally and is continuous with the medial and lateral longitudinal arches. The transverse arch is important for the accommodation of the foot to uneven surfaces and for the transmission of forces during gait. The ankle joint is formed by the tibia, fibula, and talus; the metatarsophalangeal joints are formed by the metatarsal heads and proximal phalanges; the talonavicular joint is part of the midfoot; the subtalar joint is between the talus and calcaneum.`
+        },
+        {
+            q: `Which of the following is a function of the arches of the foot?`,
+            options: [
+                `Weight bearing, supporting walking and running, acting as a shock absorber, and providing space for sole neurovascular bundle`,
+                `Preventing all pronation and supination`,
+                `Replacing the need for intrinsic muscles`,
+                `Locking the ankle joint during dorsiflexion`,
+                `Producing red blood cells`
+            ],
+            correct: `A`,
+            explanation: `The arches of the foot have several important functions: weight bearing, supporting walking and running, acting as a shock absorber, and providing space for the sole neurovascular bundle. The arches allow the foot to adapt to uneven terrain and to distribute weight efficiently during standing and locomotion. They also provide a protected space for the nerves and vessels in the sole of the foot, preventing them from being compressed during weight-bearing. The arches are supported by ligaments, tendons, and intrinsic muscles, and their integrity is essential for normal foot function. The arches do not prevent all pronation and supination (these movements are necessary for shock absorption and adaptation), they do not replace the need for intrinsic muscles (the muscles are important for dynamic support), they do not lock the ankle joint, and they do not produce red blood cells. Loss of the arches (flat foot) can lead to pain and dysfunction.`
+        },
+        {
+            q: `Why does a young child's foot appear flat?`,
+            options: [
+                `Absence of tarsal bones`,
+                `Presence of a large amount of subcutaneous fat on the sole of the foot`,
+                `Rupture of the plantar aponeurosis`,
+                `Paralysis of the interossei`,
+                `Congenital absence of the medial longitudinal arch`
+            ],
+            correct: `B`,
+            explanation: `A young child's foot appears flat because of the presence of a large amount of subcutaneous fat on the sole of the foot. This fat pad obscures the developing arches, which are not yet fully formed. As the child grows and begins to walk, the fat pad diminishes, the muscles and ligaments strengthen, and the arches become more apparent. The tarsal bones are present in the child, but the arch is not yet visible due to the fat. The plantar aponeurosis is not ruptured; it is developing. Paralysis of the interossei would cause other symptoms, not just a flat appearance. The medial longitudinal arch is present but obscured by fat. Flat feet in young children are usually a normal developmental stage and do not require treatment unless they persist or cause symptoms.`
+        },
+        {
+            q: `What forms the blind tunnels along the inferior surface of each toe from metatarsal head to base of distal phalanx?`,
+            options: [
+                `Fibrous digital sheath together with inferior surfaces of phalanges and interphalangeal joints`,
+                `Plantar aponeurosis alone`,
+                `Superficial transverse metatarsal ligaments alone`,
+                `Extensor hood alone`,
+                `Plantar fascia and skin`
+            ],
+            correct: `A`,
+            explanation: `The blind tunnels along the inferior surface of each toe are formed by the fibrous digital sheath together with the inferior surfaces of the phalanges and interphalangeal joints. These tunnels extend from the metatarsal head to the base of the distal phalanx and contain the flexor tendons and their synovial sheaths. The fibrous digital sheath is a strong fibrous tunnel that holds the flexor tendons in place and prevents bowstringing during toe flexion. The synovial sheath is a double-layered membrane that surrounds the tendons and reduces friction. These tunnels are clinically important because infection can track along the sheath, leading to spread of infection in the foot. The plantar aponeurosis, superficial transverse metatarsal ligaments, and extensor hood are different structures that do not form these tunnels.`
+        },
+        {
+            q: `Which tendons are surrounded by synovial flexor sheaths in the toes?`,
+            options: [
+                `Tendons of flexor hallucis longus and flexor digitorum longus`,
+                `Tendons of extensor digitorum longus and peroneus tertius`,
+                `Fibularis brevis tendon only`,
+                `Lumbrical tendons only`,
+                `Tendons of extensor hallucis longus and extensor digitorum brevis`
+            ],
+            correct: `A`,
+            explanation: `The tendons surrounded by synovial flexor sheaths in the toes are the tendons of flexor hallucis longus and flexor digitorum longus. These tendons pass through the fibrous digital sheaths in the toes and are surrounded by synovial sheaths that reduce friction during toe flexion. The flexor hallucis longus tendon passes through a sheath in the great toe, and the flexor digitorum longus tendons pass through sheaths in the lateral four toes. The synovial sheaths are important for the smooth gliding of the tendons and are clinically relevant because infection can spread along the sheaths. The extensor tendons (extensor digitorum longus, peroneus tertius, extensor hallucis longus, extensor digitorum brevis) are on the dorsum of the foot and are not surrounded by flexor sheaths. The fibularis brevis tendon inserts into the fifth metatarsal and does not have a flexor sheath in the toes. The lumbrical tendons do not have synovial sheaths.`
+        },
+        {
+            q: `Which muscles are chiefly responsible for abduction at the metatarsophalangeal (MTP) joints?`,
+            options: [
+                `Adductor hallucis and plantar interossei`,
+                `Abductor hallucis, abductor digiti minimi, and dorsal interossei`,
+                `Lumbricals and flexor digitorum brevis`,
+                `Extensor hallucis longus and tibialis anterior`,
+                `Flexor hallucis brevis and extensor digitorum brevis`
+            ],
+            correct: `B`,
+            explanation: `The muscles chiefly responsible for abduction at the metatarsophalangeal (MTP) joints are the abductor hallucis, abductor digiti minimi, and the dorsal interossei. The abductor hallucis abducts the great toe, the abductor digiti minimi abducts the little toe, and the dorsal interossei abduct the second, third, and fourth toes away from the second toe (the axis of the foot). These muscles work together to abduct the toes at the MTP joints. The adductor hallucis and plantar interossei are responsible for adduction. The lumbricals and flexor digitorum brevis are primarily flexors. The extensor hallucis longus and tibialis anterior are dorsiflexors of the ankle and toes. The flexor hallucis brevis and extensor digitorum brevis are primarily flexors and extensors, respectively. Abduction of the toes is important for spreading the toes and for stabilizing the foot during gait.`
+        },
+        {
+            q: `Which muscles are chiefly responsible for adduction at the metatarsophalangeal (MTP) joints?`,
+            options: [
+                `Abductor hallucis and abductor digiti minimi`,
+                `Adductor hallucis and plantar interossei`,
+                `Dorsal interossei and lumbricals`,
+                `Flexor hallucis brevis and extensor digitorum brevis`,
+                `Flexor digitorum brevis and quadratus plantae`
+            ],
+            correct: `B`,
+            explanation: `The muscles chiefly responsible for adduction at the metatarsophalangeal (MTP) joints are the adductor hallucis and the plantar interossei. The adductor hallucis adducts the great toe, and the plantar interossei adduct the third, fourth, and fifth toes toward the second toe (the axis of the foot). These muscles work together to adduct the toes at the MTP joints. The abductor hallucis and abductor digiti minimi are responsible for abduction. The dorsal interossei are also abductors. The lumbricals are primarily flexors of the MTP joints and extensors of the IP joints. The flexor hallucis brevis is a flexor of the great toe. The extensor digitorum brevis is an extensor. Adduction of the toes is important for gripping the ground and for stabilizing the foot during gait.`
+        },
+        {
+            q: `Which muscles are chiefly responsible for flexion at the metatarsophalangeal (MTP) joints?`,
+            options: [
+                `Flexor digitorum brevis, lumbricals, and interossei`,
+                `Extensor digitorum longus and extensor hallucis longus`,
+                `Abductor hallucis and abductor digiti minimi`,
+                `Peroneus longus and tibialis posterior`,
+                `Flexor hallucis longus and flexor digitorum longus`
+            ],
+            correct: `A`,
+            explanation: `The muscles chiefly responsible for flexion at the metatarsophalangeal (MTP) joints are the flexor digitorum brevis, the lumbricals, and the interossei. The flexor digitorum brevis flexes the lateral four toes at the MTP and proximal interphalangeal joints. The lumbricals flex the MTP joints and extend the interphalangeal joints. The interossei (both dorsal and plantar) flex the MTP joints and extend the interphalangeal joints. These muscles work together to flex the toes at the MTP joints, which is important for gripping the ground during gait. The extensor digitorum longus and extensor hallucis longus are extensors. The abductor hallucis and abductor digiti minimi are abductors. The peroneus longus and tibialis posterior are evertors and invertors of the foot, respectively. The flexor hallucis longus and flexor digitorum longus are primarily flexors of the interphalangeal joints, although they also assist in MTP flexion.`
+        },
+        {
+            q: `Which muscles are chiefly responsible for extension at the metatarsophalangeal (MTP) joints?`,
+            options: [
+                `Flexor digitorum brevis and quadratus plantae`,
+                `Extensor hallucis longus, extensor digitorum longus, and extensor digitorum brevis`,
+                `Plantar and dorsal interossei`,
+                `Abductor hallucis and flexor hallucis brevis`,
+                `Flexor hallucis longus and flexor digitorum longus`
+            ],
+            correct: `B`,
+            explanation: `The muscles chiefly responsible for extension at the metatarsophalangeal (MTP) joints are the extensor hallucis longus, extensor digitorum longus, and extensor digitorum brevis. The extensor hallucis longus extends the great toe at the MTP and interphalangeal joints. The extensor digitorum longus extends the lateral four toes at the MTP and interphalangeal joints. The extensor digitorum brevis assists in extending the toes at the MTP and interphalangeal joints. These muscles work together to extend the toes, which is important for clearing the toes during the swing phase of gait. The flexor digitorum brevis and quadratus plantae are flexors. The interossei flex the MTP joints and extend the IP joints. The abductor hallucis and flexor hallucis brevis are abductors and flexors, respectively. The flexor hallucis longus and flexor digitorum longus are flexors.`
+        },
+        {
+            q: `Which muscles are chiefly responsible for flexion at the interphalangeal (IP) joints?`,
+            options: [
+                `Flexor hallucis longus and flexor digitorum longus`,
+                `Extensor hallucis longus and extensor digitorum brevis`,
+                `Dorsal interossei and abductor digiti minimi`,
+                `Lumbricals and adductor hallucis`,
+                `Flexor digitorum brevis and quadratus plantae`
+            ],
+            correct: `A`,
+            explanation: `The muscles chiefly responsible for flexion at the interphalangeal (IP) joints are the flexor hallucis longus and flexor digitorum longus. The flexor hallucis longus flexes the great toe at the interphalangeal joint, and the flexor digitorum longus flexes the lateral four toes at the proximal and distal interphalangeal joints. These long flexor tendons pass through the fibrous digital sheaths in the toes and are surrounded by synovial sheaths. The flexor digitorum brevis flexes the proximal interphalangeal joints but not the distal interphalangeal joints. The lumbricals and interossei extend the interphalangeal joints. The extensor hallucis longus and extensor digitorum brevis are extensors. The dorsal interossei and abductor digiti minimi are abductors. The flexor digitorum brevis and quadratus plantae assist in flexion but are not the chief flexors of the IP joints. Flexion of the IP joints is important for gripping the ground and for the push-off phase of gait.`
+        },
+        {
+            q: `Which muscles are chiefly responsible for extension at the interphalangeal (IP) joints?`,
+            options: [
+                `Flexor digitorum longus and flexor hallucis longus`,
+                `Extensor hallucis longus, extensor digitorum longus, and extensor digitorum brevis`,
+                `Quadratus plantae and flexor digitorum brevis`,
+                `Plantar interossei and adductor hallucis`,
+                `Lumbricals and interossei`
+            ],
+            correct: `B`,
+            explanation: `The muscles chiefly responsible for extension at the interphalangeal (IP) joints are the extensor hallucis longus, extensor digitorum longus, and extensor digitorum brevis. These muscles extend the toes at the interphalangeal joints through their insertions into the extensor expansions. The extensor hallucis longus extends the great toe at the interphalangeal joint, and the extensor digitorum longus and extensor digitorum brevis extend the lateral four toes at the interphalangeal joints. The lumbricals and interossei also extend the interphalangeal joints, but they are not the chief extensors; they are primarily flexors of the MTP joints. The flexor digitorum longus and flexor hallucis longus are flexors. The quadratus plantae and flexor digitorum brevis are flexors. The plantar interossei and adductor hallucis are adductors. Extension of the IP joints is important for clearing the toes during the swing phase of gait and for the normal toe-off.`
+        },
+        {
+            q: `How many lumbrical muscles are present in the second layer of the sole?`,
+            options: [
+                `Two`,
+                `Three`,
+                `Four`,
+                `Five`,
+                `Six`
+            ],
+            correct: `C`,
+            explanation: `There are four lumbrical muscles in the second layer of the sole of the foot. They arise from the tendons of the flexor digitorum longus and insert into the medial side of the extensor expansions of the lateral four toes. The lumbricals flex the metatarsophalangeal joints and extend the interphalangeal joints. They are analogous to the lumbricals of the hand, but in the foot, there are four lumbricals (one for each of the lateral four toes), whereas in the hand, there are also four lumbricals. The lumbricals are important for the fine control of the toes and for the coordination of toe movements during gait. They are innervated by the medial and lateral plantar nerves. The number of lumbricals (four) is a key anatomical fact for understanding the second layer of the sole.`
+        },
+        {
+            q: `Which muscle in the second layer assists the flexor digitorum longus tendons?`,
+            options: [
+                `Quadratus plantae`,
+                `Flexor hallucis brevis`,
+                `Abductor digiti minimi`,
+                `Plantar interosseous`,
+                `Flexor digiti minimi brevis`
+            ],
+            correct: `A`,
+            explanation: `The quadratus plantae (also known as the flexor accessorius) is the muscle in the second layer that assists the flexor digitorum longus tendons. It arises from the calcaneum and inserts into the tendons of the flexor digitorum longus. Its action is to correct the oblique pull of the flexor digitorum longus tendons, aligning them so that they pull directly on the toes. This allows the flexor digitorum longus to flex the toes more effectively. The quadratus plantae is innervated by the lateral plantar nerve. The other muscles listed (flexor hallucis brevis, abductor digiti minimi, plantar interosseous, flexor digiti minimi brevis) are in different layers or have different actions. The quadratus plantae is an important accessory muscle for toe flexion and is a key structure in the second layer of the sole.`
+        },
+        {
+            q: `Which bone feature on the calcaneus provides attachment for layer 1 muscles (lateral and medial processes)?`,
+            options: [
+                `Tuberosity of the calcaneus`,
+                `Fibular trochlea`,
+                `Anterior talar facet`,
+                `Neck of calcaneus`,
+                `Sustentaculum tali`
+            ],
+            correct: `A`,
+            explanation: `The tuberosity of the calcaneus provides attachment for the muscles of the first layer of the sole. The medial process of the calcaneal tuberosity gives origin to the abductor hallucis, flexor digitorum brevis, and abductor digiti minimi. The lateral process gives origin to the abductor digiti minimi and part of the flexor digitorum brevis. The calcaneal tuberosity is a large, rough prominence on the posterior aspect of the calcaneus and is an important landmark for the attachment of the plantar aponeurosis and the intrinsic muscles of the foot. The fibular trochlea is on the lateral side of the calcaneus and is associated with the fibularis tendons. The anterior talar facet is on the superior surface of the calcaneus and articulates with the talus. The neck of the calcaneus is anterior to the tuberosity. The sustentaculum tali is a shelf-like projection on the medial side of the calcaneus that supports the talus. The calcaneal tuberosity is the key attachment site for the first layer muscles.`
+        },
+        {
+            q: `Which sesamoid bones are associated with the plantar aspect of the 1st metatarsophalangeal joint in the foot illustrations?`,
+            options: [
+                `Two sesamoid bones beneath the head of the 1st metatarsal`,
+                `One sesamoid bone beneath the 5th metatarsal`,
+                `Sesamoid bones in all five toes`,
+                `No sesamoid bones in the foot`,
+                `Three sesamoid bones beneath the 1st metatarsal`
+            ],
+            correct: `A`,
+            explanation: `Two sesamoid bones are associated with the plantar aspect of the first metatarsophalangeal joint. These sesamoid bones are embedded in the tendons of the flexor hallucis brevis and articulate with the plantar surface of the head of the first metatarsal. They are important for protecting the flexor hallucis longus tendon, for increasing the leverage of the flexor hallucis brevis, and for distributing weight during standing and walking. The sesamoid bones are a common site of pathology, including sesamoiditis and fractures. The other options are incorrect: there is one sesamoid bone beneath the fifth metatarsal (the fibular sesamoid), but the question specifically asks about the first metatarsophalangeal joint. Sesamoid bones are not present in all five toes, and there are two (not three) beneath the first metatarsal. The sesamoid bones are an important anatomical feature of the forefoot.`
+        },
+        {
+            q: `Which ligament bridges across the plantar aspect of the metatarsal heads/MP joints in the sole illustrations?`,
+            options: [
+                `Deep transverse metatarsal ligaments`,
+                `Inguinal ligament`,
+                `Sacrospinous ligament`,
+                `Oblique popliteal ligament`,
+                `Plantar aponeurosis`
+            ],
+            correct: `A`,
+            explanation: `The deep transverse metatarsal ligaments bridge across the plantar aspect of the metatarsal heads and metatarsophalangeal joints. These ligaments connect the heads of the metatarsals and are important for maintaining the transverse arch of the foot. They also provide attachment for the transverse head of the adductor hallucis and for the plantar interossei. The deep transverse metatarsal ligaments are analogous to the deep transverse metacarpal ligaments in the hand. The inguinal ligament is in the groin, the sacrospinous ligament is in the pelvis, the oblique popliteal ligament is in the knee, and the plantar aponeurosis is in the sole of the foot but is a different structure. The deep transverse metatarsal ligaments are important for the stability of the forefoot and for the function of the intrinsic muscles.`
+        },
+        {
+            q: `Which muscle forms the medial border of the first layer of the sole?`,
+            options: [
+                `Abductor digiti minimi`,
+                `Abductor hallucis`,
+                `Flexor digitorum brevis`,
+                `Flexor hallucis brevis`,
+                `Quadratus plantae`
+            ],
+            correct: `B`,
+            explanation: `The abductor hallucis forms the medial border of the first layer of the sole of the foot. It arises from the medial process of the calcaneal tuberosity and inserts into the medial side of the base of the proximal phalanx of the great toe. It abducts the great toe and assists in flexing the metatarsophalangeal joint. The abductor hallucis is innervated by the medial plantar nerve. The abductor digiti minimi forms the lateral border of the first layer, and the flexor digitorum brevis occupies the central position. The flexor hallucis brevis is in the third layer, and the quadratus plantae is in the second layer. The abductor hallucis is an important muscle for the medial longitudinal arch and for the stability of the great toe.`
+        },
+        {
+            q: `Which muscle forms the lateral border of the first layer of the sole?`,
+            options: [
+                `Abductor hallucis`,
+                `Abductor digiti minimi`,
+                `Flexor digiti minimi brevis`,
+                `Quadratus plantae`,
+                `Flexor digitorum brevis`
+            ],
+            correct: `B`,
+            explanation: `The abductor digiti minimi forms the lateral border of the first layer of the sole of the foot. It arises from the lateral and medial processes of the calcaneal tuberosity and inserts into the lateral side of the base of the proximal phalanx of the fifth toe. It abducts the fifth toe and assists in flexing the metatarsophalangeal joint. The abductor digiti minimi is innervated by the lateral plantar nerve. The abductor hallucis forms the medial border, and the flexor digitorum brevis occupies the central position. The flexor digiti minimi brevis is in the third layer, and the quadratus plantae is in the second layer. The abductor digiti minimi is important for the lateral longitudinal arch and for the stability of the fifth toe.`
+        },
+        {
+            q: `Which muscle occupies the central position of the first layer of the sole?`,
+            options: [
+                `Flexor digitorum brevis`,
+                `Quadratus plantae`,
+                `Adductor hallucis`,
+                `First dorsal interosseous`,
+                `Abductor hallucis`
+            ],
+            correct: `A`,
+            explanation: `The flexor digitorum brevis occupies the central position of the first layer of the sole of the foot. It arises from the medial process of the calcaneal tuberosity and from the plantar aponeurosis. It divides into four tendons that insert into the middle phalanges of the lateral four toes. It flexes the lateral four toes at the proximal interphalangeal joints and assists in flexing the metatarsophalangeal joints. The flexor digitorum brevis is innervated by the medial plantar nerve. The abductor hallucis forms the medial border, and the abductor digiti minimi forms the lateral border. The quadratus plantae is in the second layer, the adductor hallucis is in the third layer, and the first dorsal interosseous is in the fourth layer. The flexor digitorum brevis is an important muscle for toe flexion and for supporting the longitudinal arch of the foot.`
+        },
+        {
+            q: `Where does flexor digitorum brevis send its tendons?`,
+            options: [
+                `To the lateral four toes (splitting/passing to the middle phalanges)`,
+                `Only to the big toe`,
+                `Only to the 5th toe`,
+                `To the navicular bone`,
+                `To the first three toes only`
+            ],
+            correct: `A`,
+            explanation: `The flexor digitorum brevis sends its tendons to the lateral four toes (the second, third, fourth, and fifth toes). Each tendon splits into two slips around the corresponding flexor digitorum longus tendon and inserts into the middle phalanx. This arrangement is similar to the flexor digitorum superficialis in the hand. The flexor digitorum brevis flexes the lateral four toes at the proximal interphalangeal joints and assists in flexing the metatarsophalangeal joints. It does not send tendons to the big toe (that is the flexor hallucis brevis and flexor hallucis longus), the navicular bone, or only the first three toes. The flexor digitorum brevis is a key muscle of the first layer of the sole and is important for toe flexion and for supporting the longitudinal arch.`
+        },
+        {
+            q: `Which muscle in the third layer lies along the lateral border of the 5th metatarsal/toe?`,
+            options: [
+                `Flexor hallucis brevis`,
+                `Flexor digiti minimi brevis`,
+                `Oblique head of adductor hallucis`,
+                `First plantar interosseous`,
+                `Abductor digiti minimi`
+            ],
+            correct: `B`,
+            explanation: `The flexor digiti minimi brevis is the muscle in the third layer that lies along the lateral border of the fifth metatarsal and toe. It arises from the base of the fifth metatarsal and the sheath of the peroneus longus tendon and inserts into the lateral side of the base of the proximal phalanx of the fifth toe. It flexes the fifth toe at the metatarsophalangeal joint. It is innervated by the lateral plantar nerve. The flexor hallucis brevis lies beneath the first metatarsal, the oblique head of the adductor hallucis runs obliquely across the sole, and the first plantar interosseous is in the fourth layer. The abductor digiti minimi is in the first layer. The flexor digiti minimi brevis is an important muscle for the fifth toe and for the lateral longitudinal arch.`
+        },
+        {
+            q: `Which muscle in the third layer lies beneath the 1st metatarsal shaft?`,
+            options: [
+                `Flexor hallucis brevis`,
+                `Flexor digiti minimi brevis`,
+                `Third plantar interosseous`,
+                `Fourth dorsal interosseous`,
+                `Adductor hallucis`
+            ],
+            correct: `A`,
+            explanation: `The flexor hallucis brevis is the muscle in the third layer that lies beneath the first metatarsal shaft. It arises from the medial and lateral sides of the plantar surface of the cuboid and the lateral cuneiform bones and inserts into the medial and lateral sides of the base of the proximal phalanx of the great toe. Its tendons contain two sesamoid bones, which articulate with the head of the first metatarsal. It flexes the great toe at the metatarsophalangeal joint. It is innervated by the medial plantar nerve. The flexor digiti minimi brevis lies along the fifth metatarsal, the third plantar interosseous is in the fourth layer, the fourth dorsal interosseous is in the fourth layer, and the adductor hallucis has oblique and transverse heads that span the sole. The flexor hallucis brevis is an important muscle for the great toe and for the medial longitudinal arch.`
+        },
+        {
+            q: `What is the axis of abduction and adduction of the toes in the foot?`,
+            options: [
+                `The 1st toe`,
+                `The 2nd toe`,
+                `The 3rd toe`,
+                `The 5th toe`,
+                `The 4th toe`
+            ],
+            correct: `B`,
+            explanation: `The axis of abduction and adduction of the toes in the foot is the second toe. This means that abduction moves the toes away from the second toe, and adduction moves the toes toward the second toe. The dorsal interossei abduct the toes (away from the second toe), and the plantar interossei adduct the toes (toward the second toe). In the hand, the axis is the middle finger (third digit), but in the foot, the axis is the second toe. This difference is important for understanding the actions of the interossei and for clinical assessment of toe movements. The second toe is the longest toe in many individuals and serves as the central axis for the foot. The other options (first, third, fourth, fifth toes) are not the axis for abduction and adduction.`
+        },
+        {
+            q: `Which structure connects the calcaneus and 5th metatarsal laterally in the first-layer view?`,
+            options: [
+                `Ligamentous attachment between calcaneus and metatarsal V`,
+                `Ligamentum patellae`,
+                `Interosseous membrane`,
+                `Medial malleolus`,
+                `Plantar aponeurosis`
+            ],
+            correct: `A`,
+            explanation: `A ligamentous attachment connects the calcaneus and the fifth metatarsal laterally in the first-layer view. This is the lateral band of the plantar aponeurosis, which extends from the calcaneum to the fifth metatarsal. It is a thickening of the deep fascia that helps support the lateral longitudinal arch of the foot. The ligamentum patellae is in the knee, the interosseous membrane is between the tibia and fibula, the medial malleolus is on the medial side of the ankle, and the plantar aponeurosis is the central thickening of the deep fascia in the sole. The lateral band of the plantar aponeurosis is an important structure for the lateral longitudinal arch and for the stability of the foot.`
+        },
+        {
+            q: `Which two tendons from the leg enter the fourth layer of the sole of the foot?`,
+            options: [
+                `Tibialis anterior and extensor hallucis longus`,
+                `Peroneus (fibularis) longus and tibialis posterior`,
+                `Gastrocnemius and soleus`,
+                `Extensor digitorum longus and peroneus tertius`,
+                `Flexor hallucis longus and flexor digitorum longus`
+            ],
+            correct: `B`,
+            explanation: `The two tendons from the leg that enter the fourth layer of the sole of the foot are the peroneus (fibularis) longus tendon and the tibialis posterior tendon. The peroneus longus tendon enters the sole from the lateral side, passes obliquely across the sole, and inserts into the medial cuneiform and the base of the first metatarsal. The tibialis posterior tendon enters the sole from the medial side and inserts into the navicular, cuneiforms, and bases of the metatarsals. These tendons are important for supporting the arches of the foot and for the mechanics of the foot during gait. The tibialis anterior and extensor hallucis longus are dorsiflexors and do not enter the sole. The gastrocnemius and soleus are plantarflexors of the ankle and do not enter the sole. The extensor digitorum longus and peroneus tertius are dorsiflexors and evertors and do not enter the sole. The flexor hallucis longus and flexor digitorum longus tendons enter the sole but are in the second layer, not the fourth layer.`
+        },
+        {
+            q: `Which movement is shown in the relaxed/adducted reference diagram of the foot?`,
+            options: [
+                `Plantar flexion of the ankle`,
+                `Adducted toes relative to the longitudinal reference line`,
+                `Full inversion of the calcaneus`,
+                `Extension of the hallux only`,
+                `Dorsiflexion of the ankle`
+            ],
+            correct: `B`,
+            explanation: `The relaxed/adducted reference diagram of the foot shows the toes adducted relative to the longitudinal reference line. In this diagram, the toes are positioned toward the second toe (the axis of the foot), which is the position of adduction. This is a reference position for understanding the movements of the toes. The other options (plantar flexion of the ankle, full inversion of the calcaneus, extension of the hallux only, dorsiflexion of the ankle) are not shown in this diagram. The adducted position of the toes is the resting position and is used as a reference for assessing abduction and adduction. The longitudinal reference line passes through the second toe, and the toes are adducted toward this line. This diagram is useful for understanding the actions of the interossei and for clinical assessment of toe movements.`
+        },
+        {
+            q: `Why are the fibrous digital sheaths clinically important on the plantar aspect of the toes?`,
+            options: [
+                `They form blind tunnels containing flexor tendons and synovial sheaths, meaning infection can track along the sheath`,
+                `They anchor the dorsalis pedis artery to the phalanges`,
+                `They replace the plantar aponeurosis`,
+                `They prevent toe extension completely`,
+                `They contain the extensor tendons`
+            ],
+            correct: `A`,
+            explanation: `The fibrous digital sheaths are clinically important on the plantar aspect of the toes because they form blind tunnels containing the flexor tendons and their synovial sheaths. This means that infection can track along the sheath, potentially spreading from one toe to another or into the sole of the foot. The synovial sheaths are closed sacs that surround the tendons and reduce friction, but they can also serve as a conduit for infection. This is why infections of the toes (such as felon or paronychia) can spread proximally along the flexor sheaths and cause serious infections in the foot. The fibrous digital sheaths do not anchor the dorsalis pedis artery (which is on the dorsum), replace the plantar aponeurosis, prevent toe extension (they actually allow smooth flexion), or contain the extensor tendons (which are on the dorsum). Understanding the anatomy of the fibrous digital sheaths is important for the clinical management of foot infections.`
+        },
+        {
+            q: `Which muscle lies directly deep to the plantar aponeurosis centrally?`,
+            options: [
+                `Flexor digitorum brevis`,
+                `Adductor hallucis (transverse head)`,
+                `Third plantar interosseous`,
+                `Peroneus longus tendon`,
+                `Abductor hallucis`
+            ],
+            correct: `A`,
+            explanation: `The flexor digitorum brevis lies directly deep to the plantar aponeurosis centrally. The plantar aponeurosis is the thick central part of the deep fascia of the sole, and immediately deep to it is the flexor digitorum brevis, which is the central muscle of the first layer. The flexor digitorum brevis arises from the medial process of the calcaneal tuberosity and from the plantar aponeurosis and divides into four tendons that insert into the middle phalanges of the lateral four toes. The adductor hallucis (transverse head) is in the third layer, the third plantar interosseous is in the fourth layer, the peroneus longus tendon is in the fourth layer, and the abductor hallucis is in the first layer but lies medially, not centrally. The flexor digitorum brevis is the muscle that is most directly related to the plantar aponeurosis and is often involved in plantar fasciitis.`
+        }
+    ];
+
+    /* =====================================================================
+       FULL RESERVOIR — SECTION B (25 SAQs)
+       ===================================================================== */
+    const sectionBPool = [
+        {
+            question: `Describe the characteristics of the skin on the sole of the foot (thickness, hair, creases, sweat glands).`,
+            answer: `<h4>Model Answer</h4>
+            <p>The skin on the sole of the foot is thick and hairless (glabrous). It has flexure creases at sites of movement and numerous sweat glands. The thick stratum corneum provides protection against abrasion, and the absence of hair follicles and sebaceous glands is characteristic of glabrous skin. The numerous sweat glands are important for thermoregulation and for increasing friction. The flexure creases are located at joints and areas of movement, allowing the skin to fold without damage during walking and running.</p>`
+        },
+        {
+            question: `Describe the plantar aponeurosis, including its apex, base division into slips, and protective function.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The plantar aponeurosis is a triangular thickening of the deep fascia in the sole of the foot. Its apex is attached posteriorly to the medial and lateral tubercles of the calcaneum. Its base divides into five slips that pass into the toes, one for each toe. Each slip divides further to attach to the fibrous digital sheaths and the bases of the proximal phalanges. The plantar aponeurosis protects the underlying nerves, vessels, and muscles from compression during weight-bearing and plays a crucial role in supporting the longitudinal arches of the foot and in the windlass mechanism.</p>`
+        },
+        {
+            question: `List all four muscle layers of the sole of the foot from superficial to deep.`,
+            answer: `<h4>Model Answer</h4>
+            <ol>
+                <li><strong>First layer (most superficial):</strong> Abductor hallucis, flexor digitorum brevis, abductor digiti minimi.</li>
+                <li><strong>Second layer:</strong> Quadratus plantae, lumbricals, flexor digitorum longus tendon, flexor hallucis longus tendon.</li>
+                <li><strong>Third layer:</strong> Flexor hallucis brevis, adductor hallucis (oblique and transverse heads), flexor digiti minimi brevis.</li>
+                <li><strong>Fourth layer (deepest):</strong> Interossei (3 plantar + 4 dorsal), peroneus (fibularis) longus tendon, tibialis posterior tendon.</li>
+            </ol>`
+        },
+        {
+            question: `Name the three muscles of the first layer of the sole and state their general positions from medial to lateral.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The three muscles of the first layer of the sole are:</p>
+            <ul>
+                <li><strong>Abductor hallucis</strong> – medial border.</li>
+                <li><strong>Flexor digitorum brevis</strong> – central position.</li>
+                <li><strong>Abductor digiti minimi</strong> – lateral border.</li>
+            </ul>`
+        },
+        {
+            question: `Name the four structures (two muscles and two long tendons) of the second layer of the sole.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The four structures of the second layer of the sole are:</p>
+            <ul>
+                <li><strong>Quadratus plantae</strong> (muscle).</li>
+                <li><strong>Lumbricals</strong> (four muscles).</li>
+                <li><strong>Tendon of flexor digitorum longus</strong>.</li>
+                <li><strong>Tendon of flexor hallucis longus</strong>.</li>
+            </ul>`
+        },
+        {
+            question: `Name the three muscles of the third layer of the sole, including the two heads of adductor hallucis.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The three muscles of the third layer of the sole are:</p>
+            <ul>
+                <li><strong>Flexor hallucis brevis</strong>.</li>
+                <li><strong>Adductor hallucis</strong> – with two heads: the oblique head and the transverse head.</li>
+                <li><strong>Flexor digiti minimi brevis</strong>.</li>
+            </ul>`
+        },
+        {
+            question: `Name the structures of the fourth layer of the sole, specifying the numbers of dorsal and plantar interossei.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The structures of the fourth layer of the sole are:</p>
+            <ul>
+                <li><strong>Interossei</strong>: 4 dorsal interossei and 3 plantar interossei.</li>
+                <li><strong>Peroneus (fibularis) longus tendon</strong>.</li>
+                <li><strong>Tibialis posterior tendon</strong>.</li>
+            </ul>`
+        },
+        {
+            question: `Contrast the actions of the dorsal interossei and plantar interossei on the toes.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The dorsal interossei abduct the toes (away from the second toe, the axis of the foot), while the plantar interossei adduct the toes (toward the second toe). The dorsal interossei are four muscles located between the metatarsals, and the plantar interossei are three muscles located on the plantar aspect of the metatarsals. Both groups also assist in flexing the metatarsophalangeal joints and extending the interphalangeal joints.</p>`
+        },
+        {
+            question: `Explain the primary functional difference between the small muscles of the hand and the small muscles of the sole of the foot.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The small muscles of the hand are specialized for fine, independent pincer movements of the digits, allowing precise manipulation of objects. In contrast, the small muscles of the sole of the foot have the chief role of supporting the arches of the foot. They are less specialized for fine motor control and more specialized for postural support, weight-bearing, and locomotion. This difference reflects the different functional demands placed on the hand and foot.</p>`
+        },
+        {
+            question: `Describe the origin, insertion, and action of extensor digitorum brevis on the dorsum of the foot.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Origin:</strong> Anterior part of the upper surface of the calcaneum and from the inferior extensor retinaculum.</p>
+            <p><strong>Insertion:</strong> The most medial tendon (extensor hallucis brevis) inserts into the proximal phalanx of the big toe; the other three tendons insert into the extensor expansions of the second, third, and fourth toes.</p>
+            <p><strong>Action:</strong> Extends the toes at the metatarsophalangeal and interphalangeal joints. It assists the extensor digitorum longus and extensor hallucis longus.</p>`
+        },
+        {
+            question: `Describe the extensor expansion on the dorsum of a toe, its three divisions (central and two lateral), and which intrinsic muscles insert into it.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The extensor expansion is a complex tendinous structure on the dorsum of each toe. It divides into three parts: a central part that inserts into the base of the middle phalanx, and two lateral parts that insert into the base of the distal phalanx. The intrinsic muscles that insert into the extensor expansion are the interossei and the lumbrical muscles. These muscles flex the metatarsophalangeal joints and extend the interphalangeal joints.</p>`
+        },
+        {
+            question: `Describe the deep fascia of the dorsum of the foot and its thickening distal to the ankle joint.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The deep fascia of the dorsum of the foot is very thin, allowing for the passage of tendons and vessels. Just distal to the ankle joint, it thickens to form the inferior extensor retinaculum, a Y-shaped band of fascia that holds the extensor tendons in place and prevents bowstringing during dorsiflexion. The inferior extensor retinaculum is attached laterally to the calcaneum and medially to the navicular and medial malleolus.</p>`
+        },
+        {
+            question: `List the bones forming the medial longitudinal arch of the foot.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The medial longitudinal arch is formed by the calcaneum, talus, navicular, three cuneiform bones (medial, intermediate, and lateral), and the three medial metatarsal bones (first, second, and third). The talus is the keystone of the arch.</p>`
+        },
+        {
+            question: `List the bones forming the lateral longitudinal arch of the foot.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The lateral longitudinal arch is formed by the calcaneum, cuboid, and the lateral fourth and fifth metatarsal bones. The cuboid is the keystone of the arch.</p>`
+        },
+        {
+            question: `State the location and bony components of the transverse arch of the foot.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The transverse arch of the foot lies at the level of the tarsometatarsal joints. It is formed by the bases of the metatarsal bones, the cuboid, and the three cuneiform bones. It runs transversely across the foot and is important for distributing weight across the metatarsal heads.</p>`
+        },
+        {
+            question: `List four functions of the arches of the foot and explain why a young child's foot appears flat.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Functions of the arches:</strong></p>
+            <ul>
+                <li>Weight bearing.</li>
+                <li>Supporting walking and running.</li>
+                <li>Acting as a shock absorber.</li>
+                <li>Providing space for the sole neurovascular bundle.</li>
+            </ul>
+            <p><strong>Why a young child's foot appears flat:</strong> A young child's foot appears flat because of the presence of a large amount of subcutaneous fat on the sole of the foot, which obscures the developing arches. As the child grows and begins to walk, the fat pad diminishes and the arches become more apparent.</p>`
+        },
+        {
+            question: `Describe the fibrous flexor sheaths of the toes and how they form blind tunnels.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The fibrous flexor sheaths of the toes are strong fibrous tunnels that extend from the metatarsal head to the base of the distal phalanx. They are formed by the fibrous digital sheath together with the inferior surfaces of the phalanges and interphalangeal joints. These sheaths form blind tunnels that contain the flexor tendons and their synovial sheaths. They are clinically important because infection can track along the sheath.</p>`
+        },
+        {
+            question: `Identify which flexor tendons are surrounded by synovial flexor sheaths in the toes.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The tendons surrounded by synovial flexor sheaths in the toes are the tendons of the flexor hallucis longus and the flexor digitorum longus. These tendons pass through the fibrous digital sheaths in the toes and are surrounded by synovial sheaths that reduce friction during toe flexion.</p>`
+        },
+        {
+            question: `List the muscles chiefly responsible for flexion, extension, abduction, and adduction at the metatarsophalangeal (MTP) joints.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Flexion:</strong> Flexor digitorum brevis, lumbricals, and interossei.</li>
+                <li><strong>Extension:</strong> Extensor hallucis longus, extensor digitorum longus, and extensor digitorum brevis.</li>
+                <li><strong>Abduction:</strong> Abductor hallucis, abductor digiti minimi, and dorsal interossei.</li>
+                <li><strong>Adduction:</strong> Adductor hallucis and plantar interossei.</li>
+            </ul>`
+        },
+        {
+            question: `List the muscles chiefly responsible for flexion and extension at the interphalangeal (IP) joints.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Flexion:</strong> Flexor hallucis longus and flexor digitorum longus.</li>
+                <li><strong>Extension:</strong> Extensor hallucis longus, extensor digitorum longus, and extensor digitorum brevis.</li>
+            </ul>`
+        },
+        {
+            question: `Explain how quadratus plantae and lumbricals interact with the flexor digitorum longus tendons in the second layer of the sole.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The quadratus plantae arises from the calcaneum and inserts into the tendons of the flexor digitorum longus. Its action is to correct the oblique pull of the flexor digitorum longus tendons, aligning them so that they pull directly on the toes. The lumbricals arise from the tendons of the flexor digitorum longus and insert into the extensor expansions of the lateral four toes. They flex the metatarsophalangeal joints and extend the interphalangeal joints. Together, the quadratus plantae and lumbricals coordinate the action of the flexor digitorum longus and the intrinsic muscles of the toes.</p>`
+        },
+        {
+            question: `Explain how the oblique and transverse heads of adductor hallucis differ in orientation and role in the third layer.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The oblique head of the adductor hallucis arises from the bases of the second, third, and fourth metatarsals and runs obliquely across the sole. The transverse head arises from the plantar ligaments of the metatarsophalangeal joints and the deep transverse metatarsal ligaments and runs transversely. Both heads insert into the lateral side of the base of the proximal phalanx of the great toe. The oblique head is more powerful and assists in adduction and flexion, while the transverse head is important for the transverse arch of the foot and for stabilizing the great toe.</p>`
+        },
+        {
+            question: `Describe how the tendons of tibialis posterior and peroneus (fibularis) longus cross the sole in the fourth layer to maintain the arches.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The tibialis posterior tendon enters the sole from the medial side and inserts into the navicular, cuneiforms, and bases of the metatarsals. It supports the medial longitudinal arch and inverts the foot. The peroneus longus tendon enters the sole from the lateral side, passes obliquely across the sole, and inserts into the medial cuneiform and the base of the first metatarsal. It supports the transverse and lateral longitudinal arches and everts the foot. Together, these tendons form a sling around the midfoot that helps maintain the arches of the foot.</p>`
+        },
+        {
+            question: `Explain why the 2nd toe serves as the axis for abduction and adduction in the foot.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The second toe serves as the axis for abduction and adduction in the foot because it is the central and longest toe in many individuals. The dorsal interossei abduct the toes away from the second toe, and the plantar interossei adduct the toes toward the second toe. This arrangement is analogous to the hand, where the middle finger (third digit) is the axis, but in the foot, the second toe is the axis. This axis is important for understanding the actions of the interossei and for clinical assessment of toe movements.</p>`
+        },
+        {
+            question: `How do the long extrinsic tendons (from the leg) and short intrinsic muscles of the foot cooperate during propulsion in walking and running?`,
+            answer: `<h4>Model Answer</h4>
+            <p>During propulsion in walking and running, the long extrinsic tendons (such as the flexor hallucis longus, flexor digitorum longus, and peroneus longus) provide the powerful flexion and stabilization needed for push-off. The short intrinsic muscles (such as the lumbricals, interossei, and flexor digitorum brevis) fine-tune the position of the toes and stabilize the arches of the foot. The intrinsic muscles flex the metatarsophalangeal joints and extend the interphalangeal joints, while the extrinsic tendons flex the interphalangeal joints and plantarflex the ankle. Together, they coordinate the complex movements of the foot during gait, ensuring efficient force transmission and shock absorption.</p>`
+        }
+    ];
+
+    /* =====================================================================
+       RANDOM SELECTION UTILITIES
+       ===================================================================== */
+    function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function pickRandom(arr, n) {
+        return shuffleArray(arr).slice(0, Math.min(n, arr.length));
+    }
+
+    /* =====================================================================
+       RANDOMIZED SECTIONS
+       ===================================================================== */
+    const MCQS_TO_SHOW = 15;
+    const SAQS_TO_SHOW = 5;
+
+    const sectionA = pickRandom(sectionAPool, MCQS_TO_SHOW);
+    const sectionB = pickRandom(sectionBPool, SAQS_TO_SHOW);
+
+    /* =====================================================================
+       RENDERING FUNCTIONS
+       ===================================================================== */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        let html = '';
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            html += '<div class="question" id="q-' + qid + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span> ' + q.q + '</p>';
+            html += '<div class="options">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                html += '<label><input type="radio" name="' + qid + '" value="' + L + '"> <strong>' + L + ')</strong> ' + opt + '</label>';
+            });
+            html += '</div>';
+            html += '<div class="question-feedback" id="fb-' + qid + '"></div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-A').textContent = sectionA.length;
+    }
+
+    function submitSectionA() {
+        let score = 0;
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            const radios = document.getElementsByName(qid);
+            let selected = null;
+            for (let r = 0; r < radios.length; r++) {
+                if (radios[r].checked) { selected = radios[r]; break; }
+            }
+            const correct = q.correct.toUpperCase();
+            if (selected && selected.value === correct) score++;
+
+            let html = '<div class="answer-block"><div class="answer-list">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                let cls = 'answer-item';
+                if (L === correct) cls += ' answer-correct';
+                if (selected && selected.value === L) {
+                    cls += ' user-choice';
+                    if (L !== correct) cls += ' answer-wrong';
+                }
+                const mark = (selected && selected.value === L) ? ' ◀ your answer' : '';
+                html += '<div class="' + cls + '">' + L + ') ' + opt + mark + '</div>';
+            });
+            html += '</div>';
+
+            const correctIdx = correct.charCodeAt(0) - 65;
+            const correctText = (correctIdx >= 0 && correctIdx < q.options.length) ? q.options[correctIdx] : '';
+
+            if (!selected) {
+                html += '<div class="explanation wrong">No answer selected. Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            } else if (selected.value === correct) {
+                html += '<div class="explanation">✅ <strong>Correct.</strong><br><br>' + q.explanation + '</div>';
+            } else {
+                html += '<div class="explanation wrong">❌ <strong>Incorrect.</strong> Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            }
+
+            const fb = document.getElementById('fb-' + qid);
+            if (fb) fb.innerHTML = html;
+        });
+
+        const total = sectionA.length;
+        const pct = Math.round((score / total) * 100);
+        const box = document.getElementById('result-A');
+        box.style.display = 'block';
+        document.getElementById('score-A').innerText = score + ' / ' + total + '  (' + pct + '%)';
+
+        document.querySelectorAll('#panel-A input[type="radio"]').forEach(r => r.disabled = true);
+    }
+
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        let html = '';
+        sectionB.forEach((item, i) => {
+            const sqid = 'B-saq' + (i + 1);
+            html += '<div class="saq-block">';
+            html += '<div class="saq-title">Question ' + (i + 1) + '</div>';
+            html += '<div class="saq-text">' + item.question + '</div>';
+            html += '<button type="button" class="btn btn-sm" onclick="toggleAnswer(\'' + sqid + '\')"><i class="fas fa-eye"></i> Show Answer</button>';
+            html += '<div class="essay-answer" id="ans-' + sqid + '">' + item.answer + '</div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-B').textContent = sectionB.length;
+    }
+
+    function toggleAnswer(qid) {
+        const el = document.getElementById('ans-' + qid);
+        if (el) el.classList.toggle('show');
+    }
+
+    /* ─── INIT ─── */
+    renderSectionA();
+    renderSectionB();
+
+    /* ─── TAB SWITCHING ─── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.dataset.target;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + target).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+    </script>
+
+</body>
+</html>

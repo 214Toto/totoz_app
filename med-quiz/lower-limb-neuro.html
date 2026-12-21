@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lower Limb Anatomy – ToToZ Quiz</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.2rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-microscope"></i>
+                <h1>Lower Limb Anatomy</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;ToToZ Quiz</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Random selection:</strong> Refresh Page to have new <strong>15 MCQs</strong> and <strong>5 SAQs</strong> from the full reservoir. Reload the page to get a new set.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Section B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Circle the most appropriate answer. Select an option for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Section B – Short Answer Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       FULL RESERVOIR — SECTION A (50 MCQs, each with 5 options & paragraph explanations)
+       ===================================================================== */
+    const sectionAPool = [
+        {
+            q: `The sacral plexus is formed from the anterior (ventral) rami of which spinal nerve roots?`,
+            options: [
+                `L1–L4`,
+                `L4–S3 (with contributions from S4)`,
+                `L2–L4 only`,
+                `S1–S5 and coccygeal`,
+                `T12–L2`
+            ],
+            correct: `B`,
+            explanation: `The sacral plexus is formed by the anterior (ventral) rami of spinal nerves L4, L5, S1, S2, S3, and contributions from S4. The L4 and L5 roots combine to form the lumbosacral trunk, which descends into the pelvis to join the sacral roots. This plexus lies on the posterior pelvic wall, anterior to the piriformis muscle, and gives rise to the sciatic nerve, pudendal nerve, superior and inferior gluteal nerves, and several other branches. Understanding its root values is essential for localizing lesions: damage to L4–S3 can produce combined motor and sensory deficits in the gluteal region, posterior thigh, leg, and foot. The sacral plexus is distinct from the lumbar plexus (L1–L4), which supplies the anterior and medial thigh.`
+        },
+        {
+            q: `Where does the sciatic nerve typically exit the pelvis?`,
+            options: [
+                `Obturator foramen`,
+                `Lesser sciatic foramen`,
+                `Greater sciatic foramen, inferior to piriformis`,
+                `Greater sciatic foramen, superior to piriformis`,
+                `Femoral canal`
+            ],
+            correct: `C`,
+            explanation: `The sciatic nerve is the largest nerve in the body, formed by the sacral plexus (L4–S3). It exits the pelvis through the greater sciatic foramen, passing inferior to the piriformis muscle (in the infrapiriform space). This is the classic anatomical relationship; in some individuals, the common fibular division may pierce the piriformis (a variant that can predispose to piriformis syndrome). After exiting, the sciatic nerve descends in the gluteal region, passes between the ischial tuberosity and greater trochanter, and enters the posterior compartment of the thigh. Structures exiting superior to piriformis include the superior gluteal nerve and vessels. The obturator foramen transmits the obturator nerve and vessels; the lesser sciatic foramen transmits the pudendal nerve and internal pudendal vessels, and the tendon of obturator internus.`
+        },
+        {
+            q: `Which muscle of the posterior compartment of the thigh is innervated by the common fibular (peroneal) component of the sciatic nerve rather than the tibial component?`,
+            options: [
+                `Long head of biceps femoris`,
+                `Semitendinosus`,
+                `Semimembranosus`,
+                `Short head of biceps femoris`,
+                `Adductor magnus`
+            ],
+            correct: `D`,
+            explanation: `The sciatic nerve divides into two major components: the tibial division and the common fibular (peroneal) division. The tibial division innervates the long head of biceps femoris, semitendinosus, semimembranosus, and the hamstring part of adductor magnus. The common fibular division innervates only the short head of biceps femoris in the posterior thigh (it also supplies the anterior and lateral compartments of the leg via its deep and superficial fibular branches). This distinction is clinically important: a lesion of the common fibular division can weaken knee flexion (short head of biceps) and cause foot drop, while a tibial division lesion affects the other hamstrings and plantarflexors. The short head of biceps femoris is the only hamstring muscle supplied by the common fibular division.`
+        },
+        {
+            q: `During improperly placed gluteal intramuscular injections, which part of the sciatic nerve is affected in roughly 90% of lesions because its fibers lie more superficially?`,
+            options: [
+                `Tibial division`,
+                `Common fibular (peroneal) division`,
+                `Posterior femoral cutaneous branch`,
+                `Medial plantar branch`,
+                `Sural nerve`
+            ],
+            correct: `B`,
+            explanation: `The common fibular (peroneal) division of the sciatic nerve lies more superficially within the nerve trunk and is therefore more vulnerable to injury during improperly placed gluteal intramuscular injections. In about 90% of sciatic nerve lesions from gluteal injections, the common fibular fibers are preferentially affected. This produces foot drop (loss of dorsiflexion) and weakness of eversion, with sensory loss over the lateral leg and dorsum of the foot. The tibial division lies deeper and is relatively spared in partial lesions. To avoid this complication, injections should be given in the upper outer quadrant of the buttock (gluteus medius/maximus) or the ventrogluteal site, avoiding the inferomedial quadrant where the sciatic nerve courses.`
+        },
+        {
+            q: `Which gluteal region is recommended as the safe site for intramuscular injections to avoid sciatic nerve injury?`,
+            options: [
+                `Inferomedial quadrant`,
+                `Over the ischial tuberosity`,
+                `Upper outer quadrant (gluteus maximus/medius)`,
+                `Directly over the greater trochanter`,
+                `Lower inner quadrant`
+            ],
+            correct: `C`,
+            explanation: `The upper outer quadrant of the buttock (dorsogluteal site) is the recommended safe site for intramuscular injections because it avoids the sciatic nerve, which courses through the inferomedial quadrant and mid-gluteal region. The upper outer quadrant overlies the gluteus medius and gluteus maximus, where the risk of nerve injury is minimal. The ventrogluteal site (hip) is an alternative safe site. Injections into the inferomedial quadrant or over the ischial tuberosity risk damaging the sciatic nerve, inferior gluteal nerve, and other structures. Directly over the greater trochanter is not a recommended site because of the risk of bursitis and nerve injury.`
+        },
+        {
+            q: `A patient presents with foot drop and an inverted foot (talipes equinovarus) after a proximal fibular neck fracture. Which nerve is most likely injured?`,
+            options: [
+                `Tibial nerve`,
+                `Femoral nerve`,
+                `Common fibular (peroneal) nerve`,
+                `Obturator nerve`,
+                `Sural nerve`
+            ],
+            correct: `C`,
+            explanation: `The common fibular (peroneal) nerve winds around the neck of the fibula, where it is superficial and vulnerable to fracture, compression, or laceration. Injury at this site paralyzes the muscles of the anterior compartment (dorsiflexors: tibialis anterior, extensor hallucis longus, extensor digitorum longus) and lateral compartment (evertors: fibularis longus and brevis). The result is foot drop and an inverted foot (talipes equinovarus) because the unopposed tibialis posterior (tibial nerve) inverts the foot. Sensation is lost over the lateral leg, dorsum of the foot, and first web space (deep fibular nerve). The tibial nerve supplies the posterior compartment (plantarflexors) and intrinsic foot muscles; the femoral nerve supplies the anterior thigh; the obturator nerve supplies the medial thigh; the sural nerve is purely sensory.`
+        },
+        {
+            q: `Paralysis of the plantar flexors and invertors of the foot due to a complete tibial nerve lesion leaves unopposed dorsiflexion and eversion, producing:`,
+            options: [
+                `Talipes equinovarus`,
+                `Talipes calcaneovalgus`,
+                `Trendelenburg gait`,
+                `Waddling gait`,
+                `Steppage gait`
+            ],
+            correct: `B`,
+            explanation: `A complete tibial nerve lesion paralyzes the plantarflexors (gastrocnemius, soleus, plantaris) and invertors (tibialis posterior) of the foot. The unopposed dorsiflexors (tibialis anterior, extensor digitorum longus, extensor hallucis longus) and evertors (fibularis longus and brevis) pull the foot into dorsiflexion and eversion, producing talipes calcaneovalgus. The patient cannot stand on tiptoe and has a calcaneal gait. In contrast, talipes equinovarus (clubfoot) results from common fibular nerve injury with unopposed inversion and plantarflexion. Trendelenburg gait is due to superior gluteal nerve palsy (gluteus medius weakness); waddling gait is seen in muscular dystrophy or bilateral hip dislocation; steppage gait is a compensatory gait for foot drop.`
+        },
+        {
+            q: `Following a complete sciatic nerve lesion, sensation is preserved along the medial leg and medial border of the foot up to the base of the great toe because that region is supplied by the:`,
+            options: [
+                `Sural nerve`,
+                `Superficial fibular nerve`,
+                `Saphenous nerve`,
+                `Lateral plantar nerve`,
+                `Deep fibular nerve`
+            ],
+            correct: `C`,
+            explanation: `The saphenous nerve, a cutaneous branch of the femoral nerve (L2–L4), supplies sensation to the medial leg and the medial border of the foot up to the base of the great toe. Because the saphenous nerve arises from the femoral nerve (lumbar plexus), it is not a branch of the sciatic nerve and is therefore spared in a complete sciatic nerve lesion. This preserved sensation is a key clinical sign distinguishing a sciatic nerve lesion from a more proximal lumbosacral plexus or root lesion. The sural nerve (tibial and common fibular contributions) supplies the lateral leg and foot; the superficial fibular nerve supplies the dorsum of most of the foot; the deep fibular nerve supplies the first web space; the lateral plantar nerve supplies the lateral sole.`
+        },
+        {
+            q: `Sensory loss specifically in the web space (cleft) between the first and second toes points to involvement of which nerve?`,
+            options: [
+                `Superficial fibular nerve`,
+                `Deep fibular nerve`,
+                `Medial plantar nerve`,
+                `Sural nerve`,
+                `Saphenous nerve`
+            ],
+            correct: `B`,
+            explanation: `The deep fibular (peroneal) nerve supplies the skin of the first web space (the cleft between the first and second toes). This is a classic autonomous sensory zone for the deep fibular nerve. The superficial fibular nerve supplies the dorsum of most of the foot and toes (excluding the first web space and lateral border). The medial plantar nerve supplies the medial sole and medial 3½ toes; the sural nerve supplies the lateral foot and lateral malleolus; the saphenous nerve supplies the medial leg and medial border of the foot. Testing sensation in the first web space is a reliable way to assess deep fibular nerve function, especially after fibular neck injury or anterior compartment syndrome.`
+        },
+        {
+            q: `Which nerve provides cutaneous innervation to the dorsum of most of the foot and toes (excluding the first web space and lateral border)?`,
+            options: [
+                `Deep fibular nerve`,
+                `Superficial fibular nerve`,
+                `Medial calcaneal nerve`,
+                `Saphenous nerve`,
+                `Lateral plantar nerve`
+            ],
+            correct: `B`,
+            explanation: `The superficial fibular (peroneal) nerve supplies the skin of the dorsum of most of the foot and the dorsal surfaces of the toes, excluding the first web space (deep fibular nerve) and the lateral border of the foot (sural nerve). It arises from the common fibular nerve in the lateral compartment of the leg and pierces the deep fascia in the lower leg to become cutaneous. It also supplies the fibularis longus and brevis muscles. The deep fibular nerve supplies the first web space and the anterior compartment muscles; the medial calcaneal nerve supplies the heel; the saphenous nerve supplies the medial leg and medial border of the foot; the lateral plantar nerve supplies the lateral sole and little toe.`
+        },
+        {
+            q: `Which of the following intrinsic muscles of the sole of the foot is innervated by the medial plantar nerve?`,
+            options: [
+                `Adductor hallucis`,
+                `Abductor digiti minimi`,
+                `Abductor hallucis`,
+                `Quadratus plantae`,
+                `Flexor digitorum brevis`
+            ],
+            correct: `C`,
+            explanation: `The medial plantar nerve innervates four intrinsic muscles of the sole: abductor hallucis, flexor digitorum brevis, flexor hallucis brevis, and the first lumbrical. It also supplies the skin of the medial sole and medial 3½ toes. The lateral plantar nerve supplies the remaining intrinsic muscles (except the first and second dorsal interossei, which are supplied by the deep fibular nerve): abductor digiti minimi, quadratus plantae, flexor digiti minimi brevis, adductor hallucis, plantar interossei, dorsal interossei (except first and second), and the lateral three lumbricals. The medial plantar nerve is the larger sensory branch of the tibial nerve, analogous to the median nerve in the hand.`
+        },
+        {
+            q: `Which intrinsic foot muscles receive innervation from the deep fibular nerve rather than the plantar nerves?`,
+            options: [
+                `First and second dorsal interossei`,
+                `First and second lumbricals`,
+                `Flexor hallucis brevis and abductor hallucis`,
+                `Plantar interossei`,
+                `Abductor digiti minimi`
+            ],
+            correct: `A`,
+            explanation: `The deep fibular nerve supplies the first and second dorsal interossei muscles in the foot. These are the only intrinsic foot muscles not innervated by the medial or lateral plantar nerves. The deep fibular nerve also supplies the extensor digitorum brevis and extensor hallucis brevis on the dorsum of the foot. The medial plantar nerve supplies abductor hallucis, flexor digitorum brevis, flexor hallucis brevis, and the first lumbrical; the lateral plantar nerve supplies the remaining intrinsic muscles (abductor digiti minimi, quadratus plantae, adductor hallucis, plantar interossei, and the lateral three lumbricals). This distinction is important in localizing foot lesions and understanding the innervation pattern of the sole.`
+        },
+        {
+            q: `As the tibial nerve passes behind the medial malleolus deep to the flexor retinaculum, it gives off branches to supply the skin of the heel called:`,
+            options: [
+                `Lateral calcaneal branches`,
+                `Medial calcaneal branches`,
+                `Sural communicating branches`,
+                `Dorsal digital branches`,
+                `Plantar digital branches`
+            ],
+            correct: `B`,
+            explanation: `The medial calcaneal branches arise from the tibial nerve as it passes behind the medial malleolus, deep to the flexor retinaculum. They supply the skin of the heel. These branches are important clinically because they can be compressed in tarsal tunnel syndrome, causing heel pain and paresthesia. The lateral calcaneal branches arise from the sural nerve and supply the lateral heel. The sural communicating branch connects the sural nerve with the common fibular nerve. Dorsal digital branches arise from the superficial fibular nerve; plantar digital branches arise from the plantar nerves.`
+        },
+        {
+            q: `Which nerve is formed by contributions typically involving the medial sural cutaneous nerve (from the tibial nerve) and lateral sural cutaneous nerve / sural communicating branch (from the common fibular nerve)?`,
+            options: [
+                `Saphenous nerve`,
+                `Sural nerve`,
+                `Obturator nerve`,
+                `Deep fibular nerve`,
+                `Medial plantar nerve`
+            ],
+            correct: `B`,
+            explanation: `The sural nerve is typically formed by the union of the medial sural cutaneous nerve (from the tibial nerve) and the lateral sural cutaneous nerve or sural communicating branch (from the common fibular nerve). It descends along the posterior leg, passes behind the lateral malleolus, and supplies the skin of the lateral foot and little toe. It is purely sensory and is often used for nerve grafting or biopsy. The saphenous nerve arises from the femoral nerve; the obturator nerve arises from the lumbar plexus; the deep fibular nerve arises from the common fibular nerve; the medial plantar nerve arises from the tibial nerve.`
+        },
+        {
+            q: `Which movement of the knee remains relatively preserved (though weakened) after a high sciatic nerve injury because its innervating nerves do not travel in the sciatic nerve?`,
+            options: [
+                `Flexion by semitendinosus`,
+                `Flexion by biceps femoris`,
+                `Flexion by sartorius and gracilis`,
+                `Extension by quadriceps femoris`,
+                `Flexion by popliteus`
+            ],
+            correct: `C`,
+            explanation: `Knee flexion is weakened but relatively preserved after a high sciatic nerve injury because the sartorius (femoral nerve) and gracilis (obturator nerve) assist in knee flexion and are not branches of the sciatic nerve. The hamstrings (semitendinosus, semimembranosus, biceps femoris) are supplied by the sciatic nerve and are paralyzed. Knee extension by quadriceps femoris (femoral nerve) is completely spared. The popliteus is supplied by the tibial nerve and would be affected. This preserved flexion via sartorius and gracilis is a useful clinical sign in distinguishing sciatic nerve lesions from more proximal lesions.`
+        },
+        {
+            q: `Compression of the tibial nerve within the fibro-osseous canal posterior to the medial malleolus beneath the flexor retinaculum is clinically known as:`,
+            options: [
+                `Meralgia paresthetica`,
+                `Tarsal tunnel syndrome`,
+                `Piriformis syndrome`,
+                `Anterior interosseous syndrome`,
+                `Compartment syndrome`
+            ],
+            correct: `B`,
+            explanation: `Tarsal tunnel syndrome is compression of the tibial nerve (or its branches) within the fibro-osseous canal posterior to the medial malleolus, deep to the flexor retinaculum. It causes pain, burning, and paresthesia in the sole of the foot, often worse at night, and may be associated with weakness of the intrinsic foot muscles. Causes include trauma, tenosynovitis, varicosities, and space-occupying lesions. Meralgia paresthetica is compression of the lateral femoral cutaneous nerve; piriformis syndrome is compression of the sciatic nerve by the piriformis muscle; anterior interosseous syndrome is compression of the anterior interosseous nerve in the forearm; compartment syndrome is increased pressure within a closed fascial compartment.`
+        },
+        {
+            q: `The femoral nerve arises from the posterior divisions of which lumbar ventral rami?`,
+            options: [
+                `L1–L3`,
+                `L2–L4`,
+                `L4–S1`,
+                `T12–L2`,
+                `L3–L5`
+            ],
+            correct: `B`,
+            explanation: `The femoral nerve arises from the posterior divisions of the ventral rami of L2, L3, and L4 (the lumbar plexus). It is the largest branch of the lumbar plexus and supplies the anterior compartment of the thigh (quadriceps femoris, sartorius, pectineus) and the hip flexors (iliacus). It also gives rise to the saphenous nerve, which supplies the medial leg and foot. The obturator nerve arises from the anterior divisions of L2–L4; the lateral femoral cutaneous nerve arises from L2–L3; the superior gluteal nerve arises from L4–S1; the inferior gluteal nerve arises from L5–S2. Knowing the root values helps localize lesions: femoral nerve palsy causes weakness of knee extension and loss of the patellar reflex.`
+        },
+        {
+            q: `As the femoral nerve passes deep to the inguinal ligament into the femoral triangle, its position relative to the femoral artery and vein is:`,
+            options: [
+                `Medial to the femoral vein`,
+                `Between the femoral artery and femoral vein`,
+                `Lateral to the femoral vessels`,
+                `Posterior to the femoral sheath inside the femoral canal`,
+                `Anterior to the femoral artery`
+            ],
+            correct: `C`,
+            explanation: `The femoral nerve passes deep to the inguinal ligament into the femoral triangle, lying lateral to the femoral artery and vein. The classic mnemonic NAVL (from lateral to medial: Nerve, Artery, Vein, Lymphatics) describes the arrangement in the femoral triangle. The femoral nerve is outside the femoral sheath, while the artery and vein are enclosed within it. This lateral position is important for femoral nerve blocks and for surgical approaches to the femoral vessels. The femoral vein lies medial to the artery, and the femoral canal (containing lymphatics) is the most medial compartment of the femoral sheath.`
+        },
+        {
+            q: `Which muscle is innervated by the femoral nerve before the nerve enters the thigh beneath the inguinal ligament?`,
+            options: [
+                `Iliacus`,
+                `Gracilis`,
+                `Adductor longus`,
+                `Obturator externus`,
+                `Pectineus`
+            ],
+            correct: `A`,
+            explanation: `The femoral nerve supplies the iliacus muscle within the abdomen, before it passes beneath the inguinal ligament. The nerve to the pectineus may also arise near or just after the inguinal ligament. The iliacus is a hip flexor and is innervated by branches of the femoral nerve in the iliac fossa. Gracilis, adductor longus, and obturator externus are supplied by the obturator nerve (L2–L4); pectineus may receive dual innervation from the femoral and obturator nerves, but the iliacus is uniquely supplied by the femoral nerve before it enters the thigh. This anatomical detail is relevant for understanding the functional deficits of femoral nerve lesions, which include weakness of hip flexion (iliopsoas) and knee extension (quadriceps).`
+        },
+        {
+            q: `Which of the following is a cutaneous branch of the femoral nerve?`,
+            options: [
+                `Lateral cutaneous nerve of thigh`,
+                `Posterior cutaneous nerve of thigh`,
+                `Saphenous nerve`,
+                `Genitofemoral nerve`,
+                `Sural nerve`
+            ],
+            correct: `C`,
+            explanation: `The saphenous nerve is the largest cutaneous branch of the femoral nerve. It supplies the skin of the medial leg and the medial border of the foot up to the base of the great toe. The lateral cutaneous nerve of the thigh arises directly from the lumbar plexus (L2–L3) and supplies the anterolateral thigh; the posterior cutaneous nerve of the thigh arises from the sacral plexus and supplies the posterior thigh and popliteal fossa; the genitofemoral nerve arises from L1–L2 and supplies the groin and scrotum/labium majus; the sural nerve arises from the tibial and common fibular nerves and supplies the lateral foot. The saphenous nerve is often used for nerve grafts and is at risk during saphenous vein harvesting.`
+        },
+        {
+            q: `The obturator nerve (L2–L4, classically taught as L3–L4 in the slides) divides into anterior and posterior branches separated by which muscle?`,
+            options: [
+                `Pectineus`,
+                `Adductor brevis`,
+                `Gracilis`,
+                `Obturator internus`,
+                `Adductor longus`
+            ],
+            correct: `B`,
+            explanation: `The obturator nerve divides into anterior and posterior branches as it passes through the obturator canal, separated by the adductor brevis muscle. The anterior branch passes anterior to adductor brevis and supplies adductor longus, gracilis, adductor brevis, and pectineus (variable), and gives a branch to the hip joint. The posterior branch passes posterior to adductor brevis and supplies obturator externus, adductor brevis, and the hamstring part of adductor magnus, and gives a branch to the knee joint. The obturator nerve also gives sensory branches to the medial thigh and articular branches to the hip and knee joints. This arrangement is clinically relevant for obturator nerve blocks and for understanding referred pain from hip to knee.`
+        },
+        {
+            q: `Which muscle is supplied by the posterior branch of the obturator nerve?`,
+            options: [
+                `Gracilis`,
+                `Adductor longus`,
+                `Obturator externus`,
+                `Sartorius`,
+                `Pectineus`
+            ],
+            correct: `C`,
+            explanation: `The posterior branch of the obturator nerve supplies the obturator externus muscle, as well as the adductor brevis and the hamstring (extensor) part of the adductor magnus. The anterior branch supplies adductor longus, gracilis, adductor brevis, and pectineus (variable). The obturator externus is a lateral rotator of the thigh and is supplied by the posterior branch. Gracilis and adductor longus are supplied by the anterior branch; sartorius is supplied by the femoral nerve; pectineus is supplied by the femoral nerve (with variable obturator contribution). Knowledge of this branching pattern is essential for understanding the motor deficits in obturator nerve palsy (weakness of hip adduction).`
+        },
+        {
+            q: `Injury to the superior gluteal nerve (L4–S1) during posterior hip approaches or gluteal injections primarily impairs abduction of the thigh by gluteus medius and minimus, causing a positive:`,
+            options: [
+                `Trendelenburg sign`,
+                `Tinel sign`,
+                `Babinski sign`,
+                `Thomas test`,
+                `Lasègue sign`
+            ],
+            correct: `A`,
+            explanation: `The superior gluteal nerve (L4–S1) exits the greater sciatic foramen above the piriformis and supplies the gluteus medius, gluteus minimus, and tensor fasciae latae. These muscles are the primary abductors of the hip. Injury to the superior gluteal nerve causes weakness of hip abduction, producing a positive Trendelenburg sign: when the patient stands on the affected leg, the pelvis drops on the unsupported (contralateral) side due to weakness of the ipsilateral gluteus medius. The patient also exhibits a Trendelenburg gait (lurching toward the affected side). The Tinel sign is used to detect nerve irritation; Babinski sign is a sign of upper motor neuron lesion; Thomas test assesses hip flexion contracture; Lasègue sign is used for sciatic nerve irritation.`
+        },
+        {
+            q: `Entrapment or compression of the lateral femoral cutaneous nerve (often near the inguinal ligament) produces paresthesia or numbness on the anterolateral thigh known as:`,
+            options: [
+                `Tarsal tunnel syndrome`,
+                `Meralgia paresthetica`,
+                `Sciatica`,
+                `Morton neuroma`,
+                `Piriformis syndrome`
+            ],
+            correct: `B`,
+            explanation: `Meralgia paresthetica is entrapment or compression of the lateral femoral cutaneous nerve, which arises from the lumbar plexus (L2–L3) and passes near the anterior superior iliac spine and inguinal ligament. It causes burning, tingling, and numbness on the anterolateral thigh without motor weakness (it is purely sensory). Risk factors include obesity, tight clothing, pregnancy, and diabetes. Tarsal tunnel syndrome is compression of the tibial nerve at the ankle; sciatica is pain radiating along the sciatic nerve; Morton neuroma is a perineural fibrosis of a plantar digital nerve; piriformis syndrome is compression of the sciatic nerve by the piriformis muscle.`
+        },
+        {
+            q: `Which nerve exits the greater sciatic foramen below piriformis and supplies the gluteus maximus muscle?`,
+            options: [
+                `Superior gluteal nerve`,
+                `Inferior gluteal nerve`,
+                `Nerve to quadratus femoris`,
+                `Pudendal nerve`,
+                `Sciatic nerve`
+            ],
+            correct: `B`,
+            explanation: `The inferior gluteal nerve (L5–S2) exits the greater sciatic foramen below the piriformis muscle and supplies the gluteus maximus, the primary extensor of the hip. Injury to this nerve (e.g., from posterior hip dislocation or surgery) causes weakness of hip extension, making it difficult to rise from a sitting position, climb stairs, or jump. The superior gluteal nerve exits above piriformis and supplies gluteus medius, minimus, and tensor fasciae latae. The nerve to quadratus femoris exits below piriformis and supplies quadratus femoris and inferior gemellus. The pudendal nerve exits below piriformis and supplies the perineum. The sciatic nerve exits below piriformis and supplies the posterior thigh and all leg/foot muscles.`
+        },
+        {
+            q: `The femoral artery begins as a continuation of the external iliac artery posterior to the inguinal ligament at the:`,
+            options: [
+                `Midpoint of the inguinal ligament`,
+                `Mid-inguinal point`,
+                `Pubic tubercle`,
+                `Adductor hiatus`,
+                `Anterior superior iliac spine`
+            ],
+            correct: `B`,
+            explanation: `The femoral artery begins as the continuation of the external iliac artery posterior to the inguinal ligament at the mid-inguinal point, which is midway between the anterior superior iliac spine and the pubic symphysis. This is a key surface landmark for palpating the femoral pulse and for femoral artery catheterization. The midpoint of the inguinal ligament is halfway between the ASIS and the pubic tubercle, which is slightly medial to the mid-inguinal point; the femoral artery lies at the mid-inguinal point. The adductor hiatus is where the femoral artery becomes the popliteal artery. The pubic tubercle is a landmark for femoral hernia.`
+        },
+        {
+            q: `When compressing the femoral artery to control hemorrhage just inferior to the mid-inguinal point, against which bony/anatomical structures is it pressed posteriorly?`,
+            options: [
+                `Ischial spine and lesser trochanter`,
+                `Superior pubic ramus and femoral head`,
+                `Inferior pubic ramus and greater trochanter`,
+                `Iliac crest and neck of femur`,
+                `Sacrum and coccyx`
+            ],
+            correct: `B`,
+            explanation: `When compressing the femoral artery just inferior to the mid-inguinal point, the artery is pressed posteriorly against the superior pubic ramus and the femoral head. This is the standard technique for controlling severe hemorrhage from the lower limb. The femoral artery lies relatively superficial in the femoral triangle, and firm pressure against these bony landmarks can occlude the vessel. The ischial spine is a landmark for pudendal nerve blocks; the greater trochanter is lateral; the iliac crest is superior; the sacrum and coccyx are posterior midline. Knowing this anatomical relationship is essential for emergency hemorrhage control and for femoral artery puncture.`
+        },
+        {
+            q: `The femoral artery leaves the adductor canal by passing through the adductor hiatus to become the:`,
+            options: [
+                `Profunda femoris artery`,
+                `Anterior tibial artery`,
+                `Popliteal artery`,
+                `Saphenous artery`,
+                `Descending genicular artery`
+            ],
+            correct: `C`,
+            explanation: `The femoral artery passes through the adductor canal (Hunter's canal) and exits through the adductor hiatus, a gap in the adductor magnus tendon, to become the popliteal artery. The adductor hiatus is located at the junction of the middle and lower thirds of the thigh. The popliteal artery then descends through the popliteal fossa. The profunda femoris artery arises from the femoral artery in the femoral triangle and supplies the thigh; the anterior tibial artery is a branch of the popliteal artery; the saphenous artery is a small branch of the descending genicular artery; the descending genicular artery arises from the femoral artery just before the adductor hiatus.`
+        },
+        {
+            q: `Which artery is the main arterial supply to the thigh and typically arises from the posterolateral aspect of the femoral artery?`,
+            options: [
+                `Superficial epigastric artery`,
+                `Profunda femoris (deep artery of thigh) artery`,
+                `Descending genicular artery`,
+                `Obturator artery`,
+                `Superficial circumflex iliac artery`
+            ],
+            correct: `B`,
+            explanation: `The profunda femoris (deep artery of the thigh) is the main arterial supply to the thigh. It typically arises from the posterolateral aspect of the femoral artery, about 3–5 cm below the inguinal ligament. It gives off the medial and lateral circumflex femoral arteries and perforating arteries (usually three or four) that supply the posterior and lateral compartments of the thigh. The superficial epigastric, superficial circumflex iliac, and superficial external pudendal arteries are small superficial branches of the femoral artery. The descending genicular artery arises from the femoral artery just before the adductor hiatus. The obturator artery arises from the internal iliac artery.`
+        },
+        {
+            q: `Which vessels unite to form the cruciate anastomosis at the level of the lesser trochanter?`,
+            options: [
+                `Superior gluteal, deep circumflex iliac, lateral circumflex femoral, and obturator arteries`,
+                `Medial and lateral circumflex femoral arteries, inferior gluteal artery, and first perforating artery`,
+                `Popliteal, anterior tibial, posterior tibial, and fibular arteries`,
+                `Inferior epigastric, superficial epigastric, medial circumflex femoral, and obturator arteries`,
+                `Superior gluteal, inferior gluteal, obturator, and internal pudendal arteries`
+            ],
+            correct: `B`,
+            explanation: `The cruciate anastomosis is formed at the level of the lesser trochanter by the medial circumflex femoral artery, lateral circumflex femoral artery, inferior gluteal artery, and first perforating artery (from the profunda femoris). This anastomosis provides collateral blood flow to the lower limb if the femoral artery is ligated or obstructed between the inguinal ligament and the profunda femoris origin. The superior gluteal, deep circumflex iliac, lateral circumflex femoral, and obturator arteries form the trochanteric anastomosis (along with ascending branches of the medial and lateral circumflex femoral arteries), which supplies the femoral head and neck. The popliteal and tibial arteries form the genicular anastomosis around the knee.`
+        },
+        {
+            q: `What is the primary functional role of the trochanteric anastomosis?`,
+            options: [
+                `Supplying the sole of the foot`,
+                `Supplying the head and neck of the femur`,
+                `Supplying the gastrocnemius and soleus`,
+                `Bypassing occlusion of the dorsalis pedis artery`,
+                `Supplying the anterior thigh muscles`
+            ],
+            correct: `B`,
+            explanation: `The trochanteric anastomosis is formed by branches of the superior and inferior gluteal arteries and the ascending branches of the medial and lateral circumflex femoral arteries. Its primary role is to supply the head and neck of the femur. This anastomosis is clinically important because it provides a collateral circulation to the femoral head, which is at risk of avascular necrosis after femoral neck fracture or dislocation. The cruciate anastomosis supplies the lower limb as a whole; the genicular anastomosis supplies the knee; the plantar arch supplies the sole; the dorsalis pedis artery supplies the dorsum of the foot.`
+        },
+        {
+            q: `Within the popliteal fossa, what is the deepest neurovascular structure (lying closest to the knee joint capsule and popliteal surface of the femur)?`,
+            options: [
+                `Tibial nerve`,
+                `Common fibular nerve`,
+                `Popliteal vein`,
+                `Popliteal artery`,
+                `Sural nerve`
+            ],
+            correct: `D`,
+            explanation: `Within the popliteal fossa, the popliteal artery is the deepest neurovascular structure, lying closest to the knee joint capsule and the popliteal surface of the femur. The popliteal vein lies superficial to the artery, and the tibial nerve lies most superficial (closest to the skin). The common fibular nerve is lateral and superficial. This relationship is important for palpating the popliteal pulse: the artery is deep and must be compressed against the tibia or femur. It also explains why the popliteal artery is vulnerable to injury in knee dislocations and why popliteal artery aneurysms can compress the popliteal vein and tibial nerve.`
+        },
+        {
+            q: `Where is the popliteal pulse most reliably palpated?`,
+            options: [
+                `Superficial medial aspect of the upper popliteal fossa`,
+                `Inferior part of the popliteal fossa against the tibia (with knee slightly flexed)`,
+                `Directly over the patella`,
+                `Behind the fibular head`,
+                `In the adductor canal`
+            ],
+            correct: `B`,
+            explanation: `The popliteal pulse is most reliably palpated in the inferior part of the popliteal fossa, where the popliteal artery can be compressed against the tibia with the knee slightly flexed. The artery is deep in the fossa and is difficult to feel if the knee is fully extended because the fascia and muscles are tight. Flexing the knee relaxes the structures and allows the artery to be pressed against the tibia. The pulse is often described as being felt just medial to the midline of the fossa. The popliteal artery is not palpable over the patella (patellar tap is for effusion) or behind the fibular head (common fibular nerve). The adductor canal is in the thigh.`
+        },
+        {
+            q: `The popliteal artery terminates at the lower border of which muscle by dividing into the anterior and posterior tibial arteries?`,
+            options: [
+                `Plantaris`,
+                `Popliteus`,
+                `Gastrocnemius`,
+                `Gracilis`,
+                `Soleus`
+            ],
+            correct: `B`,
+            explanation: `The popliteal artery terminates at the lower border of the popliteus muscle by dividing into the anterior tibial artery and the posterior tibial artery. The popliteus muscle forms part of the floor of the popliteal fossa. The anterior tibial artery passes through the interosseous membrane to enter the anterior compartment of the leg; the posterior tibial artery descends in the posterior compartment and gives off the fibular artery. The plantaris and gastrocnemius are superficial muscles of the posterior leg; gracilis is in the medial thigh; soleus is deep to gastrocnemius. This anatomical landmark is important for understanding the vascular supply of the leg and for surgical approaches to the popliteal artery.`
+        },
+        {
+            q: `On the dorsum of the foot, the dorsalis pedis pulse is palpated over the tarsal bones between the tendons of:`,
+            options: [
+                `Tibialis anterior and fibularis tertius`,
+                `Extensor hallucis longus and extensor digitorum longus`,
+                `Flexor hallucis longus and flexor digitorum longus`,
+                `Tibialis posterior and flexor digitorum longus`,
+                `Extensor hallucis brevis and extensor digitorum brevis`
+            ],
+            correct: `B`,
+            explanation: `The dorsalis pedis pulse is palpated on the dorsum of the foot, over the tarsal bones, between the tendons of extensor hallucis longus and extensor digitorum longus. The dorsalis pedis artery is the continuation of the anterior tibial artery after it passes deep to the inferior extensor retinaculum. It is an important landmark for assessing peripheral arterial disease. The tibialis anterior tendon lies medial to the dorsalis pedis artery; the fibularis tertius tendon lies lateral. The flexor tendons are on the plantar aspect. The extensor hallucis brevis and extensor digitorum brevis are deep to the long extensor tendons. Absence of the dorsalis pedis pulse may indicate peripheral arterial disease, but it can be congenitally absent in a small percentage of individuals.`
+        },
+        {
+            q: `Which artery is the larger terminal branch of the posterior tibial artery and curves medially at the base of the fifth metatarsal to form the plantar arch?`,
+            options: [
+                `Medial plantar artery`,
+                `Lateral plantar artery`,
+                `First dorsal metatarsal artery`,
+                `Arcuate artery`,
+                `Fibular artery`
+            ],
+            correct: `B`,
+            explanation: `The lateral plantar artery is the larger terminal branch of the posterior tibial artery. It passes laterally across the sole of the foot and curves medially at the base of the fifth metatarsal to form the plantar arch. The medial plantar artery is smaller and supplies the medial side of the sole. The first dorsal metatarsal artery is a branch of the dorsalis pedis artery; the arcuate artery is also a branch of the dorsalis pedis; the fibular artery is a branch of the posterior tibial artery that supplies the lateral compartment. The plantar arch is completed by the deep plantar branch of the dorsalis pedis artery and gives rise to plantar metatarsal and digital arteries.`
+        },
+        {
+            q: `The posterior tibial pulse is typically felt posteroinferior to the medial malleolus when the foot is slightly:`,
+            options: [
+                `Dorsiflexed and everted`,
+                `Plantarflexed and everted`,
+                `Inverted to relax the flexor retinaculum`,
+                `Abducted at the subtalar joint`,
+                `Extended at the toes`
+            ],
+            correct: `C`,
+            explanation: `The posterior tibial pulse is palpated posteroinferior to the medial malleolus. Slight inversion of the foot relaxes the flexor retinaculum and allows the artery to be compressed against the underlying bone. The posterior tibial artery passes behind the medial malleolus deep to the flexor retinaculum, along with the tibial nerve and tendons of tibialis posterior, flexor digitorum longus, and flexor hallucis longus. Dorsiflexion and eversion may tighten the retinaculum and make palpation more difficult. The pulse is an important indicator of peripheral arterial disease and is routinely checked in diabetic foot examinations.`
+        },
+        {
+            q: `Which branch of the posterior tibial artery is the largest and supplies a nutrient artery to the fibula as well as muscular branches to the lateral and posterior leg compartments?`,
+            options: [
+                `Fibular (peroneal) artery`,
+                `Medial plantar artery`,
+                `Anterior tibial recurrent artery`,
+                `Deep plantar artery`,
+                `Posterior medial malleolar artery`
+            ],
+            correct: `A`,
+            explanation: `The fibular (peroneal) artery is the largest branch of the posterior tibial artery. It arises from the posterior tibial artery in the posterior compartment of the leg and descends along the fibula, supplying the fibula (via a nutrient artery) and the muscles of the lateral and posterior compartments. It also gives off perforating branches that pierce the interosseous membrane to supply the anterior compartment. The medial plantar artery is a terminal branch of the posterior tibial; the anterior tibial recurrent artery is a branch of the anterior tibial; the deep plantar artery is a branch of the dorsalis pedis; the posterior medial malleolar artery is a small branch of the posterior tibial. The fibular artery is important in vascular surgery and in free fibular flap harvesting.`
+        },
+        {
+            q: `The great saphenous vein begins at the medial end of the dorsal venous arch, ascends anterior to the medial malleolus (accompanied by the saphenous nerve), and drains into the femoral vein through the:`,
+            options: [
+                `Adductor hiatus`,
+                `Saphenous opening (hiatus)`,
+                `Femoral canal`,
+                `Obturator canal`,
+                `Popliteal fossa`
+            ],
+            correct: `B`,
+            explanation: `The great saphenous vein begins at the medial end of the dorsal venous arch and ascends along the medial side of the leg and thigh. It passes anterior to the medial malleolus (accompanied by the saphenous nerve), posterior to the medial femoral condyle, and pierces the saphenous opening (hiatus) in the fascia lata to drain into the femoral vein. The saphenous opening is located about 2.5–3.25 cm inferolateral to the pubic tubercle. The great saphenous vein is the longest vein in the body and is used for venous cutdown and vascular grafting. The adductor hiatus transmits the femoral artery and vein; the femoral canal is the medial compartment of the femoral sheath; the obturator canal transmits the obturator nerve and vessels; the popliteal fossa contains the popliteal vessels and nerves.`
+        },
+        {
+            q: `Where does the small saphenous vein originate and pass relative to the lateral malleolus?`,
+            options: [
+                `Medial dorsal venous arch; anterior to the lateral malleolus`,
+                `Lateral dorsal venous arch; posterior to the lateral malleolus`,
+                `Plantar venous arch; anterior to the medial malleolus`,
+                `Great toe digital vein; superior to the lateral malleolus`,
+                `Medial marginal vein; anterior to the medial malleolus`
+            ],
+            correct: `B`,
+            explanation: `The small saphenous vein originates from the lateral end of the dorsal venous arch and ascends posterior to the lateral malleolus. It continues along the midline of the posterior leg and terminates in the popliteal vein (or may join the great saphenous vein or bifurcate to both). It is accompanied by the sural nerve. The great saphenous vein originates from the medial end of the dorsal venous arch and passes anterior to the medial malleolus. The small saphenous vein is used for venous grafts and is a site for varicose veins. It is important to distinguish its course from the great saphenous vein during vein harvesting and surgical procedures.`
+        },
+        {
+            q: `Paired deep veins accompanying arteries within a common vascular sheath are known as:`,
+            options: [
+                `Perforating veins`,
+                `Venae comitantes`,
+                `Communicating superficial veins`,
+                `Saphenous tributaries`,
+                `Muscular veins`
+            ],
+            correct: `B`,
+            explanation: `Venae comitantes are paired deep veins that accompany arteries within a common vascular sheath. They are found in the limbs, particularly in the leg and forearm. Arterial pulsation helps propel blood through the venae comitantes, aiding venous return, especially during exercise. They are connected by cross-anastomoses and contain valves that direct flow toward the heart. Perforating veins pierce the deep fascia to connect superficial and deep veins; communicating superficial veins connect superficial veins to each other; saphenous tributaries drain into the saphenous veins; muscular veins drain the muscles. The venae comitantes are an important component of the deep venous system and are involved in the pathophysiology of deep vein thrombosis.`
+        },
+        {
+            q: `Why are perforating veins less likely to allow reflux from deep to superficial veins during muscle contraction under normal conditions?`,
+            options: [
+                `They lack valves entirely`,
+                `They pierce the deep fascia obliquely and contain valves directing flow from superficial to deep`,
+                `They drain directly into the inferior vena cava`,
+                `They lie completely superficial to the superficial fascia`,
+                `They are compressed by the fascia during contraction`
+            ],
+            correct: `B`,
+            explanation: `Perforating veins pierce the deep fascia obliquely and contain valves that direct blood flow from the superficial veins to the deep veins. During muscle contraction, the deep veins are compressed and blood is forced upward toward the heart. The oblique passage of the perforating veins through the deep fascia means that contraction of the muscles tends to compress these veins, preventing reflux from deep to superficial. Under normal conditions, the valves ensure unidirectional flow from superficial to deep. Incompetence of these valves leads to varicose veins and chronic venous insufficiency. The perforating veins are distinct from the superficial and deep veins and are crucial for maintaining proper venous return.`
+        },
+        {
+            q: `Incompetence of valves in perforating veins or the great saphenous vein—allowing high-pressure deep venous blood to flow outward into superficial veins—is a key mechanism in:`,
+            options: [
+                `Varicose veins`,
+                `Femoral artery aneurysm`,
+                `Meralgia paresthetica`,
+                `Talipes calcaneovalgus`,
+                `Compartment syndrome`
+            ],
+            correct: `A`,
+            explanation: `Varicose veins are dilated, tortuous superficial veins, most commonly affecting the great saphenous vein and its tributaries. They result from incompetence of the valves in the superficial veins and perforating veins, allowing high-pressure deep venous blood to reflux into the superficial system. This leads to venous dilation, stasis, and symptoms such as aching, heaviness, and itching. Chronic venous insufficiency can cause skin changes and venous ulcers. Femoral artery aneurysm is an arterial problem; meralgia paresthetica is a nerve entrapment; talipes calcaneovalgus is a foot deformity; compartment syndrome is increased pressure within a fascial compartment. Varicose veins are a common clinical condition and are distinct from deep vein thrombosis, which involves the deep veins.`
+        },
+        {
+            q: `A thrombus detaching from a deep vein of the lower limb and traveling to the lungs causes:`,
+            options: [
+                `Fat embolism syndrome`,
+                `Pulmonary thromboembolism`,
+                `Coronary thrombosis`,
+                `Varicose ulceration`,
+                `Compartment syndrome`
+            ],
+            correct: `B`,
+            explanation: `A thrombus that forms in a deep vein of the lower limb (deep vein thrombosis, DVT) can detach and travel through the venous system to the right side of the heart and into the pulmonary arteries, causing a pulmonary thromboembolism (PE). This is a life-threatening complication of DVT. Risk factors include immobilization, surgery, trauma, malignancy, and hypercoagulable states. Fat embolism syndrome occurs after long bone fractures; coronary thrombosis occurs in the coronary arteries; varicose ulceration is a complication of chronic venous insufficiency; compartment syndrome is increased pressure within a fascial compartment. Pulmonary embolism is a medical emergency and requires prompt diagnosis and treatment.`
+        },
+        {
+            q: `Superficial lymphatic vessels of the lower limb largely follow the great saphenous vein and drain primarily into the:`,
+            options: [
+                `Popliteal lymph nodes only`,
+                `Superficial inguinal lymph nodes`,
+                `Internal iliac lymph nodes directly`,
+                `Para-aortic lymph nodes`,
+                `Deep inguinal lymph nodes`
+            ],
+            correct: `B`,
+            explanation: `Superficial lymphatic vessels of the lower limb largely follow the great saphenous vein and drain primarily into the superficial inguinal lymph nodes. These nodes are located in the subcutaneous tissue of the femoral triangle, just inferior to the inguinal ligament. They receive lymph from the lower limb, perineum, external genitalia, and lower abdominal wall. Some superficial lymphatics from the lateral foot and leg follow the small saphenous vein and drain into the popliteal lymph nodes. Deep lymphatic vessels follow the deep arteries and veins and drain into the deep inguinal nodes and then to the external iliac nodes. Superficial inguinal lymphadenopathy is a common finding in infections of the lower limb.`
+        },
+        {
+            q: `Which compartment of the femoral sheath contains the femoral canal (a potential site for a femoral hernia)?`,
+            options: [
+                `Lateral compartment`,
+                `Intermediate compartment`,
+                `Medial compartment`,
+                `Posterior compartment`,
+                `Anterior compartment`
+            ],
+            correct: `C`,
+            explanation: `The femoral sheath is a fascial sleeve formed by the transversalis fascia and iliopsoas fascia. It is divided into three compartments: lateral (containing the femoral artery), intermediate (containing the femoral vein), and medial (the femoral canal). The femoral canal is the medial compartment and contains lymphatics and the deep inguinal lymph node (Cloquet's node). It is a potential site for a femoral hernia, which protrudes through the femoral ring into the canal. The femoral ring is bounded by the inguinal ligament anteriorly, the pubic bone posteriorly, the lacunar ligament medially, and the femoral vein laterally. Femoral hernias are more common in women and carry a high risk of strangulation.`
+        },
+        {
+            q: `Which structure forms the superomedial boundary of the popliteal fossa?`,
+            options: [
+                `Biceps femoris tendon`,
+                `Semimembranosus and semitendinosus muscles`,
+                `Lateral head of gastrocnemius`,
+                `Plantaris muscle`,
+                `Medial head of gastrocnemius`
+            ],
+            correct: `B`,
+            explanation: `The popliteal fossa is a diamond-shaped space behind the knee. Its superomedial boundary is formed by the semimembranosus and semitendinosus muscles. The superolateral boundary is formed by the biceps femoris tendon. The inferomedial boundary is formed by the medial head of the gastrocnemius, and the inferolateral boundary is formed by the lateral head of the gastrocnemius (and plantaris). The floor is formed by the popliteal surface of the femur, the knee joint capsule, and the popliteus fascia. The popliteal artery, popliteal vein, tibial nerve, and common fibular nerve are contained within the fossa. Understanding the boundaries is important for physical examination and surgical approaches.`
+        },
+        {
+            q: `A femoral hernia typically protrudes through the femoral ring/canal inferior and lateral to which landmark?`,
+            options: [
+                `Anterior superior iliac spine`,
+                `Pubic tubercle`,
+                `Greater trochanter`,
+                `Ischial tuberosity`,
+                `Inguinal ligament midpoint`
+            ],
+            correct: `B`,
+            explanation: `A femoral hernia protrudes through the femoral ring into the femoral canal. The femoral ring is located inferior and lateral to the pubic tubercle. This is a key clinical landmark for distinguishing a femoral hernia from an inguinal hernia: an inguinal hernia emerges superior and medial to the pubic tubercle, while a femoral hernia emerges inferior and lateral to it. The femoral ring is bounded by the inguinal ligament anteriorly, the pubic bone posteriorly, the lacunar ligament medially, and the femoral vein laterally. Femoral hernias are more common in women and carry a high risk of strangulation because of the narrow, rigid boundaries of the femoral ring.`
+        },
+        {
+            q: `Deep lymphatic vessels accompanying the major deep arteries/veins of the lower limb drain into the popliteal lymph nodes and ultimately into the:`,
+            options: [
+                `Deep inguinal lymph nodes`,
+                `Superficial inguinal lymph nodes`,
+                `Axillary lymph nodes`,
+                `Mediastinal lymph nodes`,
+                `Para-aortic lymph nodes directly`
+            ],
+            correct: `A`,
+            explanation: `Deep lymphatic vessels of the lower limb accompany the deep arteries and veins. They drain into the popliteal lymph nodes and then follow the femoral vessels to the deep inguinal lymph nodes. From there, lymph passes to the external iliac nodes and then to the para-aortic nodes. Superficial lymphatics drain primarily into the superficial inguinal nodes. The axillary and mediastinal nodes drain other regions of the body. Knowledge of these pathways is important for understanding the spread of infection and cancer from the lower limb. Deep inguinal lymph nodes are located deep to the fascia lata, medial to the femoral vein.`
+        },
+        {
+            q: `Acute elevation of pressure within a closed fascial compartment of the leg (such as the anterior compartment) threatening muscle and nerve viability is called:`,
+            options: [
+                `Tarsal tunnel syndrome`,
+                `Compartment syndrome`,
+                `Baker's cyst`,
+                `Saphenous varicosity`,
+                `Piriformis syndrome`
+            ],
+            correct: `B`,
+            explanation: `Compartment syndrome is a surgical emergency characterized by increased pressure within a closed fascial compartment, leading to compromised blood flow and potential muscle and nerve necrosis. The anterior compartment of the leg is most commonly affected. Causes include fractures, crush injuries, reperfusion after ischemia, and tight casts. Symptoms include severe pain out of proportion to the injury, pain with passive stretch, paresthesia, and later pallor and paralysis. If untreated, it can lead to permanent disability. Tarsal tunnel syndrome is nerve compression at the ankle; Baker's cyst is a popliteal cyst; saphenous varicosity is varicose veins; piriformis syndrome is sciatic nerve compression. Compartment syndrome requires urgent fasciotomy.`
+        }
+    ];
+
+    /* =====================================================================
+       FULL RESERVOIR — SECTION B (25 SAQs)
+       ===================================================================== */
+    const sectionBPool = [
+        {
+            question: `Trace the formation, pelvic course, and exit of the sciatic nerve, including its root values and relation to the piriformis muscle.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The sciatic nerve is formed by the ventral rami of L4–S3 (lumbosacral trunk L4–L5 plus S1–S3). It lies on the posterior pelvic wall, anterior to the piriformis muscle. It exits the pelvis through the greater sciatic foramen, inferior to the piriformis muscle (infrapiriform space). It then passes between the ischial tuberosity and the greater trochanter into the posterior thigh, where it descends deep to the long head of biceps femoris. It divides into the tibial and common fibular nerves, usually at the apex of the popliteal fossa, though division can occur higher.</p>`
+        },
+        {
+            question: `Explain why the common fibular division of the sciatic nerve is more vulnerable than the tibial division in gluteal intramuscular injections and hip dislocations.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The common fibular (peroneal) fibers lie more superficially within the sciatic nerve trunk and are therefore more vulnerable to injury. In about 90% of incomplete sciatic nerve lesions from gluteal injections, the common fibular fibers are preferentially affected. This produces foot drop and weakness of eversion, with sensory loss over the lateral leg and dorsum of the foot. The tibial division lies deeper and is relatively spared. To avoid injury, injections should be given in the upper outer quadrant of the buttock.</p>`
+        },
+        {
+            question: `Compare the motor and sensory deficits of a complete sciatic nerve injury vs. a common fibular nerve injury at the neck of the fibula.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Complete sciatic nerve injury:</strong> Weakness of hip extension and knee flexion (hamstrings), paralysis of all leg and foot muscles (foot drop, stamping gait), and sensory loss below the knee except the saphenous territory (medial leg and medial border of foot). Knee flexion is weakened but preserved via sartorius and gracilis.</p>
+            <p><strong>Common fibular nerve injury at the fibular neck:</strong> Paralysis of the anterior and lateral compartments (foot drop and inversion / talipes equinovarus), with sensory loss over the lateral leg, dorsum of the foot, and first web space. Plantarflexion and inversion (tibial nerve) are intact, as is sensation on the sole.</p>`
+        },
+        {
+            question: `Describe the course, muscular targets, and terminal branches of the tibial nerve from the popliteal fossa to the sole of the foot.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The tibial nerve descends through the popliteal fossa into the posterior compartment of the leg with the posterior tibial vessels. It supplies the posterior leg muscles (gastrocnemius, soleus, plantaris, popliteus, tibialis posterior, flexor digitorum longus, flexor hallucis longus). It passes deep to the flexor retinaculum behind the medial malleolus (tarsal tunnel), giving off medial calcaneal branches to the heel, and then bifurcates into the medial and lateral plantar nerves in the sole of the foot.</p>`
+        },
+        {
+            question: `Contrast the motor and sensory distributions of the medial and lateral plantar nerves.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Medial plantar nerve:</strong> Larger sensory branch; supplies the anterior two-thirds of the sole and the medial 3½ toes. Motor: supplies four intrinsic muscles—abductor hallucis, flexor digitorum brevis, flexor hallucis brevis, and the first lumbrical.</p>
+            <p><strong>Lateral plantar nerve:</strong> Supplies the skin of the lateral sole and little toe. Motor: supplies the remaining intrinsic foot muscles (except the first and second dorsal interossei, which are supplied by the deep fibular nerve): abductor digiti minimi, quadratus plantae, flexor digiti minimi brevis, adductor hallucis, plantar interossei, dorsal interossei (except first and second), and the lateral three lumbricals.</p>`
+        },
+        {
+            question: `Outline the origin, femoral triangle relationship, divisions, and distribution of the femoral nerve.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The femoral nerve arises from the lumbar plexus (L2–L4, posterior divisions). It supplies the iliacus and pectineus before/near the inguinal ligament and passes deep to the inguinal ligament, lateral to the femoral vessels. It divides into anterior and posterior divisions. The anterior division supplies the anterior and medial thigh cutaneous branches and sartorius. The posterior division supplies the quadriceps motor branches and the saphenous nerve, which supplies the medial leg and foot.</p>`
+        },
+        {
+            question: `Describe the course and division of the obturator nerve and list the muscles supplied by its anterior and posterior branches.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The obturator nerve arises from the lumbar plexus (L2–L4, anterior divisions) and exits the pelvis through the obturator canal into the medial thigh. It divides into anterior and posterior branches, separated by the adductor brevis muscle. <strong>Anterior branch:</strong> adductor longus, gracilis, adductor brevis, pectineus (variable), and skin of the medial thigh. <strong>Posterior branch:</strong> obturator externus, adductor brevis, and the hamstring part of adductor magnus.</p>`
+        },
+        {
+            question: `List the main clinical causes of sciatica and explain its anatomical basis.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Sciatica is pain radiating along the sciatic nerve, typically from the lower back or buttock down the posterior thigh and leg. Causes include intervertebral disc prolapse compressing lower lumbar or sacral nerve roots, intrapelvic mass or tumor pressing on the sacral plexus or sciatic nerve, and neuritis or inflammation. The anatomical basis is compression or irritation of the sciatic nerve or its contributing roots, producing radiating pain along its distribution (posterior thigh, posterior/lateral leg, and lateral foot).</p>`
+        },
+        {
+            question: `Trace the femoral artery from its origin to its termination, noting its key relations in the femoral triangle and adductor canal.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The femoral artery is the continuation of the external iliac artery posterior to the inguinal ligament at the mid-inguinal point. In the femoral triangle, it is superficial anteriorly, with the femoral vein medial and the femoral nerve lateral (NAVL). Posteriorly it lies on the psoas and hip joint. It travels through the adductor canal under the sartorius muscle and exits through the adductor hiatus to become the popliteal artery.</p>`
+        },
+        {
+            question: `List the branches of the femoral artery and describe the origin, course, and branches of the profunda femoris artery.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Branches of the femoral artery: superficial epigastric, superficial circumflex iliac, superficial and deep external pudendal arteries, and the profunda femoris artery. The profunda femoris (deep artery of the thigh) arises laterally/posteriorly from the femoral artery, passes behind the femoral vessels, and gives off the medial and lateral circumflex femoral arteries and perforating arteries (usually three or four), ending as the fourth perforating artery. It is the main arterial supply to the thigh.</p>`
+        },
+        {
+            question: `Explain the formation and clinical significance of the cruciate and trochanteric anastomoses.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Cruciate anastomosis</strong> (at the lesser trochanter): formed by the medial and lateral circumflex femoral arteries, inferior gluteal artery, and first perforating artery. It provides collateral blood flow to the lower limb if the femoral artery is ligated or obstructed.</p>
+            <p><strong>Trochanteric anastomosis:</strong> formed by branches of the superior and inferior gluteal arteries and ascending branches of the medial and lateral circumflex femoral arteries. It supplies the head and neck of the femur. Both anastomoses link the internal iliac and femoral arterial systems.</p>`
+        },
+        {
+            question: `Describe the position, relations, termination, and clinical importance of the popliteal artery.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The popliteal artery is the continuation of the femoral artery at the adductor hiatus. It is the deepest structure in the popliteal fossa, lying deep to the popliteal vein and tibial nerve, close to the knee joint capsule. It ends at the lower border of the popliteus muscle by dividing into the anterior and posterior tibial arteries. The popliteal pulse is best felt in the inferior fossa against the tibia with the knee slightly flexed. A diminished pulse suggests proximal or femoral obstruction.</p>`
+        },
+        {
+            question: `Describe the genicular anastomosis around the knee and explain its physiological role.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The genicular anastomosis is formed around the knee joint by the genicular branches of the popliteal artery (superior and inferior medial and lateral genicular arteries) and adjacent anastomotic contributors (e.g., descending genicular, circumflex fibular, and anterior tibial recurrent arteries). It supplies the capsule and ligaments of the knee and maintains blood flow around the knee during sustained or extreme knee flexion, when the popliteal artery may be narrowed.</p>`
+        },
+        {
+            question: `Compare the course, main branches, and pulse palpation sites of the anterior tibial and posterior tibial arteries.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Anterior tibial artery:</strong> Enters the anterior compartment with the deep fibular nerve, supplies the anterior leg and dorsum of the foot, and continues past the ankle midway between the malleoli as the dorsalis pedis artery, palpated between the extensor hallucis longus and extensor digitorum longus tendons over the tarsals.</p>
+            <p><strong>Posterior tibial artery:</strong> Larger terminal branch of the popliteal artery; supplies the posterior leg and sole, gives off the fibular (peroneal) artery, a nutrient artery to the tibia, and calcaneal branches, and divides into the medial and lateral plantar arteries. Its pulse is felt posteroinferior to the medial malleolus with the foot inverted.</p>`
+        },
+        {
+            question: `Describe the formation and branches of the plantar arch in the sole of the foot.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The plantar arch is formed primarily by the lateral plantar artery curving medially at the base of the fifth metatarsal, completed by the medial plantar artery and the deep plantar branch of the dorsalis pedis artery. It gives off plantar metatarsal and digital arteries to the sole, muscles, fascia, and toes. It is the main arterial supply to the sole of the foot.</p>`
+        },
+        {
+            question: `Differentiate superficial and deep veins of the lower limb, including their anatomical locations and valve characteristics.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Superficial veins</strong> (great saphenous, small saphenous, dorsal venous arch) lie in the subcutaneous tissue. <strong>Deep veins</strong> (venae comitantes, popliteal, femoral) lie deep to the deep fascia alongside the arteries. Both have valves, but valves are more numerous in the deep veins, normally directing blood upward and from superficial to deep. Perforating veins connect the two systems and also contain valves directing flow superficial to deep.</p>`
+        },
+        {
+            question: `Trace the origin, course, and termination of the great saphenous vein and state two clinical uses.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The great saphenous vein begins at the medial end of the dorsal venous arch (medial marginal vein) and passes anterior to the medial malleolus with the saphenous nerve. It ascends along the medial leg and thigh, passes posterior to the medial femoral condyle, and pierces the saphenous opening (about 2.5–3.25 cm inferolateral to the pubic tubercle) to drain into the femoral vein. <strong>Clinical uses:</strong> saphenous venous cutdown (for shock or infants) and vascular grafting (e.g., coronary artery bypass).</p>`
+        },
+        {
+            question: `Describe the origin, course, and termination variations of the small saphenous vein.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The small saphenous vein arises from the lateral end of the dorsal venous arch and ascends posterior to the lateral malleolus along the midline of the posterior leg. It terminates in the popliteal vein, but variations include joining the great saphenous vein or bifurcating to both. It is accompanied by the sural nerve.</p>`
+        },
+        {
+            question: `Explain how venae comitantes and perforating veins assist venous return from the lower limb.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Venae comitantes are paired deep veins that share a sheath with arteries, so arterial pulsation helps propel venous blood, especially during exercise. Perforating veins pierce the deep fascia obliquely and contain valves directing flow from superficial to deep. Calf muscle contraction compresses the deep veins and narrows the oblique channels of perforating veins, preventing deep-to-superficial reflux and promoting venous return toward the heart.</p>`
+        },
+        {
+            question: `Outline the pathophysiology and complications of varicose veins and deep vein thrombosis (DVT).`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Varicose veins:</strong> Dilation and degeneration of superficial veins (often posteromedial) due to incompetent perforating or great saphenous valves, allowing high deep venous pressure to be transmitted to superficial veins. Complications include chronic venous insufficiency and venous ulcers.</p>
+            <p><strong>Deep vein thrombosis (DVT):</strong> Thrombus formation in deep veins after trauma, fractures, or venous stasis from immobilization. Risks include local thrombophlebitis and pulmonary thromboembolism if a thrombus embolizes to the lungs.</p>`
+        },
+        {
+            question: `Describe the superior and inferior gluteal nerves (roots, passage relative to piriformis, muscles supplied, and gait abnormality on injury).`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Superior gluteal nerve</strong> (L4–S1) exits the greater sciatic foramen above piriformis and supplies gluteus medius, gluteus minimus, and tensor fasciae latae. Injury causes a Trendelenburg gait (contralateral pelvic drop on standing on the affected leg).</p>
+            <p><strong>Inferior gluteal nerve</strong> (L5–S2) exits below piriformis and supplies gluteus maximus. Injury causes difficulty rising from a sitting position and climbing stairs.</p>`
+        },
+        {
+            question: `Describe the lateral femoral cutaneous nerve (origin, course near inguinal ligament, and clinical presentation of entrapment).`,
+            answer: `<h4>Model Answer</h4>
+            <p>The lateral femoral cutaneous nerve arises from the lumbar plexus (L2–L3) and passes near the anterior superior iliac spine and inguinal ligament into the anterior/lateral thigh, supplying the skin of the anterolateral thigh. Entrapment or compression causes meralgia paresthetica: burning, tingling, or numbness over the anterolateral thigh without motor loss.</p>`
+        },
+        {
+            question: `Describe the compartments of the femoral sheath and the anatomical basis of a femoral hernia.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The femoral sheath is a fascial sleeve formed by the transversalis and iliopsoas fascia around the proximal femoral vessels. It has three compartments: lateral (femoral artery), intermediate (femoral vein), and medial (femoral canal, containing lymphatics and Cloquet's node). A femoral hernia protrudes through the femoral ring into the femoral canal, emerging inferior and lateral to the pubic tubercle. It carries a high risk of strangulation.</p>`
+        },
+        {
+            question: `Outline the lymphatic drainage pathways of the lower limb (superficial vs. deep routes) and their clinical relevance.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Superficial lymphatics</strong> follow the great saphenous vein to the superficial inguinal lymph nodes (and the small saphenous route can relay to popliteal nodes). <strong>Deep lymphatics</strong> follow the deep arteries and veins through the popliteal lymph nodes to the deep inguinal nodes, then to the external iliac and para-aortic nodes. Infections or tumors of the foot or leg can cause tender inguinal lymphadenopathy or lymphedema if obstructed.</p>`
+        },
+        {
+            question: `Describe the boundaries of the popliteal fossa and explain tarsal tunnel syndrome.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The popliteal fossa is a diamond-shaped space behind the knee. It is bounded superomedially by the semimembranosus and semitendinosus muscles, superolaterally by the biceps femoris tendon, and inferomedially/inferolaterally by the medial and lateral heads of the gastrocnemius. The floor is formed by the popliteal surface of the femur, knee joint capsule, and popliteus fascia.</p>
+            <p><strong>Tarsal tunnel syndrome</strong> results from compression of the tibial nerve (or its plantar branches) beneath the flexor retinaculum behind the medial malleolus. It causes plantar pain, paresthesia, and weakness of the intrinsic foot muscles.</p>`
+        }
+    ];
+
+    /* =====================================================================
+       RANDOM SELECTION UTILITIES
+       ===================================================================== */
+    function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function pickRandom(arr, n) {
+        return shuffleArray(arr).slice(0, Math.min(n, arr.length));
+    }
+
+    /* =====================================================================
+       RANDOMIZED SECTIONS
+       ===================================================================== */
+    const MCQS_TO_SHOW = 15;
+    const SAQS_TO_SHOW = 5;
+
+    const sectionA = pickRandom(sectionAPool, MCQS_TO_SHOW);
+    const sectionB = pickRandom(sectionBPool, SAQS_TO_SHOW);
+
+    /* =====================================================================
+       RENDERING FUNCTIONS
+       ===================================================================== */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        let html = '';
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            html += '<div class="question" id="q-' + qid + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span> ' + q.q + '</p>';
+            html += '<div class="options">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                html += '<label><input type="radio" name="' + qid + '" value="' + L + '"> <strong>' + L + ')</strong> ' + opt + '</label>';
+            });
+            html += '</div>';
+            html += '<div class="question-feedback" id="fb-' + qid + '"></div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-A').textContent = sectionA.length;
+    }
+
+    function submitSectionA() {
+        let score = 0;
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            const radios = document.getElementsByName(qid);
+            let selected = null;
+            for (let r = 0; r < radios.length; r++) {
+                if (radios[r].checked) { selected = radios[r]; break; }
+            }
+            const correct = q.correct.toUpperCase();
+            if (selected && selected.value === correct) score++;
+
+            let html = '<div class="answer-block"><div class="answer-list">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                let cls = 'answer-item';
+                if (L === correct) cls += ' answer-correct';
+                if (selected && selected.value === L) {
+                    cls += ' user-choice';
+                    if (L !== correct) cls += ' answer-wrong';
+                }
+                const mark = (selected && selected.value === L) ? ' ◀ your answer' : '';
+                html += '<div class="' + cls + '">' + L + ') ' + opt + mark + '</div>';
+            });
+            html += '</div>';
+
+            const correctIdx = correct.charCodeAt(0) - 65;
+            const correctText = (correctIdx >= 0 && correctIdx < q.options.length) ? q.options[correctIdx] : '';
+
+            if (!selected) {
+                html += '<div class="explanation wrong">No answer selected. Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            } else if (selected.value === correct) {
+                html += '<div class="explanation">✅ <strong>Correct.</strong><br><br>' + q.explanation + '</div>';
+            } else {
+                html += '<div class="explanation wrong">❌ <strong>Incorrect.</strong> Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            }
+
+            const fb = document.getElementById('fb-' + qid);
+            if (fb) fb.innerHTML = html;
+        });
+
+        const total = sectionA.length;
+        const pct = Math.round((score / total) * 100);
+        const box = document.getElementById('result-A');
+        box.style.display = 'block';
+        document.getElementById('score-A').innerText = score + ' / ' + total + '  (' + pct + '%)';
+
+        document.querySelectorAll('#panel-A input[type="radio"]').forEach(r => r.disabled = true);
+    }
+
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        let html = '';
+        sectionB.forEach((item, i) => {
+            const sqid = 'B-saq' + (i + 1);
+            html += '<div class="saq-block">';
+            html += '<div class="saq-title">Question ' + (i + 1) + '</div>';
+            html += '<div class="saq-text">' + item.question + '</div>';
+            html += '<button type="button" class="btn btn-sm" onclick="toggleAnswer(\'' + sqid + '\')"><i class="fas fa-eye"></i> Show Answer</button>';
+            html += '<div class="essay-answer" id="ans-' + sqid + '">' + item.answer + '</div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-B').textContent = sectionB.length;
+    }
+
+    function toggleAnswer(qid) {
+        const el = document.getElementById('ans-' + qid);
+        if (el) el.classList.toggle('show');
+    }
+
+    /* ─── INIT ─── */
+    renderSectionA();
+    renderSectionB();
+
+    /* ─── TAB SWITCHING ─── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.dataset.target;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + target).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+    </script>
+
+</body>
+</html>

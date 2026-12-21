@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leg Anatomy – ToToZ Quiz</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.2rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-microscope"></i>
+                <h1>Leg Anatomy – ToToZ Quiz</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Random selection:</strong> Each refresh picks <strong>15 MCQs</strong> and <strong>5 SAQs</strong> from the full reservoir. Reload the page to get a new set.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Section B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Circle the most appropriate answer. Select an option for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Section B – Short Answer Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       FULL RESERVOIR — SECTION A (50 MCQs)
+       ===================================================================== */
+    const sectionAPool = [
+        {
+            q: `How many fascial compartments are present in the leg?`,
+            options: [
+                `Two (anterior and posterior)`,
+                `Three (anterior, lateral, and posterior)`,
+                `Four (anterior, lateral, superficial posterior, deep posterior)`,
+                `Three (medial, lateral, posterior)`,
+                `One continuous compartment`
+            ],
+            correct: `B`,
+            explanation: `The leg is divided into three main fascial compartments: anterior, lateral, and posterior. The posterior compartment is further subdivided by the transverse intermuscular septum into superficial and deep groups, but the classic compartmental classification recognizes three primary compartments. The anterior compartment contains dorsiflexors and toe extensors; the lateral compartment contains evertors; the posterior compartment contains plantarflexors. This compartmental organization is clinically critical because each compartment is enclosed by unyielding deep fascia, intermuscular septa, and the interosseous membrane, making the leg prone to compartment syndrome after trauma. The compartments are separated by the deep fascia of the leg, the anterior and posterior intermuscular septa, and the interosseous membrane.`
+        },
+        {
+            q: `Which structures divide the leg into its three main fascial compartments?`,
+            options: [
+                `Deep fascia, anterior and posterior intermuscular septa, and the interosseous membrane`,
+                `Superior and inferior extensor retinacula and plantar aponeurosis`,
+                `Medial and lateral malleoli and calcaneal tendon`,
+                `Transverse intermuscular septum and popliteus fascia`,
+                `Only the interosseous membrane`
+            ],
+            correct: `A`,
+            explanation: `The leg is divided into its three main fascial compartments by the deep fascia of the leg, the anterior and posterior intermuscular septa, and the interosseous membrane. The deep fascia attaches to the anterior and medial borders of the tibia and to the anterior and posterior borders of the fibula. The anterior intermuscular septum extends from the deep fascia to the anterior border of the fibula, separating the anterior and lateral compartments. The posterior intermuscular septum extends to the posterior border of the fibula, separating the lateral and posterior compartments. The interosseous membrane connects the tibia and fibula and separates the anterior and deep posterior compartments. These structures create rigid, unyielding boundaries that can lead to compartment syndrome when pressure rises within a compartment.`
+        },
+        {
+            q: `Where does the deep fascia of the leg attach along the tibia?`,
+            options: [
+                `Posterior border and soleal line`,
+                `Anterior and medial borders of the tibia`,
+                `Interosseous border only`,
+                `Medial malleolus only`,
+                `Lateral condyle only`
+            ],
+            correct: `B`,
+            explanation: `The deep fascia of the leg attaches to the anterior and medial borders of the tibia. This attachment is important because it completes the fascial envelope of the leg, enclosing the muscles and neurovascular structures. The anterior border of the tibia is the sharp anterior crest, and the medial border is the subcutaneous medial surface. The deep fascia also attaches to the fibula and to the intermuscular septa. The posterior border and soleal line are on the posterior surface of the tibia, not the borders where the deep fascia attaches. The interosseous border is where the interosseous membrane attaches. The medial malleolus and lateral condyle are bony landmarks, not the main attachment sites of the deep fascia.`
+        },
+        {
+            q: `Where do the anterior and posterior intermuscular septa attach on the fibula?`,
+            options: [
+                `Head and neck of the fibula`,
+                `Anterior and posterior borders of the fibula`,
+                `Medial crest of the fibula`,
+                `Lateral malleolus only`,
+                `Interosseous border only`
+            ],
+            correct: `B`,
+            explanation: `The anterior and posterior intermuscular septa attach to the anterior and posterior borders of the fibula. These septa extend from the deep fascia to the fibula and separate the lateral compartment from the anterior and posterior compartments, respectively. The anterior border of the fibula gives attachment to the anterior intermuscular septum, while the posterior border gives attachment to the posterior intermuscular septum. The head and neck of the fibula are proximal landmarks, the medial crest is on the posterior surface of the fibula, the lateral malleolus is distal, and the interosseous border is where the interosseous membrane attaches. Understanding these attachments is important for understanding the compartmental anatomy and the spread of infection or tumor within the leg.`
+        },
+        {
+            q: `Which general functional group characterizes the anterior compartment of the leg?`,
+            options: [
+                `Evertors`,
+                `Extensors (dorsiflexors and toe extensors)`,
+                `Plantar flexors`,
+                `Invertors`,
+                `Adductors`
+            ],
+            correct: `B`,
+            explanation: `The anterior compartment of the leg is characterized by the extensor group of muscles, which include the dorsiflexors of the ankle and the extensors of the toes. The muscles of the anterior compartment are tibialis anterior, extensor hallucis longus, extensor digitorum longus, and peroneus (fibularis) tertius. Their primary actions are dorsiflexion of the ankle and extension of the toes. They are all innervated by the deep fibular (peroneal) nerve. The lateral compartment contains the evertors (peroneus longus and brevis), and the posterior compartment contains the plantarflexors (gastrocnemius, soleus, etc.). The anterior compartment muscles are important for clearing the toes during the swing phase of gait and for dorsiflexing the ankle during heel strike.`
+        },
+        {
+            q: `Which four muscles belong to the anterior compartment of the leg?`,
+            options: [
+                `Tibialis anterior, extensor hallucis longus, extensor digitorum longus, peroneus (fibularis) tertius`,
+                `Tibialis anterior, extensor digitorum brevis, peroneus longus, peroneus brevis`,
+                `Tibialis posterior, extensor hallucis longus, flexor digitorum longus, popliteus`,
+                `Tibialis anterior, soleus, gastrocnemius, plantaris`,
+                `Extensor hallucis brevis, extensor digitorum brevis, tibialis anterior, fibularis tertius`
+            ],
+            correct: `A`,
+            explanation: `The four muscles of the anterior compartment of the leg are the tibialis anterior, extensor hallucis longus, extensor digitorum longus, and peroneus (fibularis) tertius. All four are innervated by the deep fibular nerve and receive their blood supply from the anterior tibial artery. The tibialis anterior dorsiflexes the ankle and inverts the foot; the extensor hallucis longus extends the great toe and dorsiflexes the ankle; the extensor digitorum longus extends the lateral four toes and dorsiflexes the ankle; and the peroneus tertius dorsiflexes the ankle and everts the foot. The extensor digitorum brevis is an intrinsic muscle of the foot, not the leg. The peroneus longus and brevis are in the lateral compartment. The tibialis posterior, flexor digitorum longus, and popliteus are in the posterior compartment. The soleus, gastrocnemius, and plantaris are in the superficial posterior compartment.`
+        },
+        {
+            q: `Which muscle of the anterior compartment originates primarily from the lateral surface of the shaft of the tibia and interosseous membrane rather than the fibula?`,
+            options: [
+                `Extensor digitorum longus`,
+                `Extensor hallucis longus`,
+                `Tibialis anterior`,
+                `Fibularis tertius`,
+                `Extensor hallucis brevis`
+            ],
+            correct: `C`,
+            explanation: `The tibialis anterior originates primarily from the lateral surface of the shaft of the tibia and the interosseous membrane, rather than the fibula. This is a key distinguishing feature of its origin. The other anterior compartment muscles—extensor hallucis longus, extensor digitorum longus, and fibularis tertius—originate primarily from the anterior surface of the shaft of the fibula and the interosseous membrane. The tibialis anterior also originates from the lateral tibial condyle and the adjacent interosseous membrane. Its origin from the tibia gives it a medial line of pull, which is important for its action of inverting the foot. The extensor hallucis longus, extensor digitorum longus, and fibularis tertius have more lateral origins, which is consistent with their actions on the toes and foot.`
+        },
+        {
+            q: `Where do extensor hallucis longus, extensor digitorum longus, and fibularis tertius originate?`,
+            options: [
+                `Medial surface of the tibia`,
+                `Anterior surface of the shaft of the fibula and interosseous membrane`,
+                `Lateral condyle of the femur`,
+                `Posterior surface of the fibula`,
+                `Soleal line of the tibia`
+            ],
+            correct: `B`,
+            explanation: `The extensor hallucis longus, extensor digitorum longus, and fibularis tertius originate from the anterior surface of the shaft of the fibula and the interosseous membrane. This common origin is located in the anterior compartment of the leg. The extensor hallucis longus arises from the middle half of the anterior surface of the fibula and the interosseous membrane. The extensor digitorum longus arises from the upper three-quarters of the anterior surface of the fibula and the interosseous membrane. The fibularis tertius arises from the lower third of the anterior surface of the fibula and the interosseous membrane. These muscles are all innervated by the deep fibular nerve. The medial surface of the tibia is subcutaneous and not an origin for these muscles. The lateral condyle of the femur is an origin for muscles of the thigh, not the leg. The posterior surface of the fibula is an origin for muscles of the posterior compartment, such as flexor hallucis longus. The soleal line is on the posterior tibia and is an origin for the soleus.`
+        },
+        {
+            q: `Where does tibialis anterior insert distally?`,
+            options: [
+                `Base of the 5th metatarsal`,
+                `Medial cuneiform and base of the 1st metatarsal bone`,
+                `Base of the distal phalanx of the big toe`,
+                `Tuberosity of the navicular`,
+                `Lateral cuneiform`
+            ],
+            correct: `B`,
+            explanation: `The tibialis anterior inserts distally into the medial cuneiform and the base of the first metatarsal bone. This insertion is on the medial side of the foot, which is consistent with its action of inverting the foot at the subtalar joint. The tendon passes anterior to the ankle joint, deep to the superior and inferior extensor retinacula, and inserts into the medial cuneiform and first metatarsal. The tibialis anterior also supports the medial longitudinal arch of the foot. The base of the fifth metatarsal is the insertion of the peroneus brevis and peroneus tertius. The base of the distal phalanx of the big toe is the insertion of the extensor hallucis longus. The tuberosity of the navicular is the insertion of the tibialis posterior. The lateral cuneiform is not a primary insertion site for the tibialis anterior.`
+        },
+        {
+            q: `Which actions are performed by tibialis anterior?`,
+            options: [
+                `Dorsiflexes ankle, inverts foot at subtalar joint, supports medial longitudinal arch`,
+                `Plantar flexes ankle, everts foot at subtalar joint, supports lateral arch`,
+                `Dorsiflexes ankle, everts foot, flexes toes`,
+                `Plantar flexes ankle, inverts foot, extends big toe`,
+                `Dorsiflexes ankle, abducts foot, extends toes`
+            ],
+            correct: `A`,
+            explanation: `The tibialis anterior performs three main actions: dorsiflexion of the ankle, inversion of the foot at the subtalar joint, and support of the medial longitudinal arch of the foot. It is the strongest dorsiflexor of the ankle and is essential for clearing the toes during the swing phase of gait. Its insertion on the medial cuneiform and first metatarsal gives it a medial pull, producing inversion. It also helps support the medial longitudinal arch by acting as a dynamic stabilizer. The tibialis anterior is innervated by the deep fibular nerve. It does not plantarflex the ankle, evert the foot, flex the toes, or extend the big toe. Those actions are performed by other muscles. Weakness of the tibialis anterior (e.g., in deep fibular nerve injury) causes foot drop.`
+        },
+        {
+            q: `Where does extensor hallucis longus insert?`,
+            options: [
+                `Base of the proximal phalanx of the big toe`,
+                `Base of the distal phalanx of the big toe`,
+                `Medial cuneiform`,
+                `Extensor expansion of the 2nd toe`,
+                `First metatarsal head`
+            ],
+            correct: `B`,
+            explanation: `The extensor hallucis longus inserts into the base of the distal phalanx of the big toe. Its tendon passes anterior to the ankle joint, deep to the extensor retinacula, and inserts into the dorsal aspect of the base of the distal phalanx of the hallux. This insertion allows it to extend the great toe at both the metatarsophalangeal and interphalangeal joints. It also assists in dorsiflexion of the ankle and inversion of the foot. The extensor hallucis longus is innervated by the deep fibular nerve. The base of the proximal phalanx of the big toe is the insertion of the extensor hallucis brevis and the flexor hallucis brevis. The medial cuneiform is the insertion of the tibialis anterior. The extensor expansion of the second toe receives the extensor digitorum longus and brevis. The first metatarsal head is not an insertion site for the extensor hallucis longus.`
+        },
+        {
+            q: `Which actions are performed by extensor hallucis longus?`,
+            options: [
+                `Extends big toe, dorsiflexes ankle, inverts foot at subtalar joint`,
+                `Flexes big toe, plantar flexes ankle, everts foot`,
+                `Extends all five toes, everts foot, supports transverse arch`,
+                `Abducts big toe, dorsiflexes ankle, inverts foot`,
+                `Flexes big toe, dorsiflexes ankle, everts foot`
+            ],
+            correct: `A`,
+            explanation: `The extensor hallucis longus performs three main actions: extension of the big toe, dorsiflexion of the ankle, and inversion of the foot at the subtalar joint. It extends the great toe at both the metatarsophalangeal and interphalangeal joints. It assists the tibialis anterior in dorsiflexing the ankle. Its slight medial line of pull contributes to inversion of the foot. The extensor hallucis longus is innervated by the deep fibular nerve. It does not flex the big toe (that is the flexor hallucis longus and brevis), plantarflex the ankle (that is the gastrocnemius and soleus), evert the foot (that is the peroneus longus and brevis), or extend all five toes (that is the extensor digitorum longus and brevis). It also does not abduct the big toe (that is the abductor hallucis).`
+        },
+        {
+            q: `Where does extensor digitorum longus insert?`,
+            options: [
+                `Bases of distal phalanges of all five toes`,
+                `Extensor expansion of the lateral four toes`,
+                `Base of the 5th metatarsal`,
+                `Plantar surface of the middle phalanges`,
+                `Bases of proximal phalanges of all toes`
+            ],
+            correct: `B`,
+            explanation: `The extensor digitorum longus inserts into the extensor expansion of the lateral four toes (the second, third, fourth, and fifth toes). Its tendon divides into four slips on the dorsum of the foot, each of which joins the extensor expansion of the corresponding toe. The extensor expansion then divides into a central part inserting into the middle phalanx and two lateral parts inserting into the distal phalanx. This arrangement allows the extensor digitorum longus to extend the toes at the metatarsophalangeal and interphalangeal joints. The extensor digitorum longus also assists in dorsiflexion of the ankle and eversion of the foot. It does not insert into the distal phalanges of all five toes (the great toe is supplied by the extensor hallucis longus), the base of the fifth metatarsal (that is the peroneus brevis and tertius), the plantar surface of the middle phalanges (that is the flexor digitorum brevis), or the bases of the proximal phalanges of all toes.`
+        },
+        {
+            q: `Where does peroneus (fibularis) tertius insert?`,
+            options: [
+                `Base of the 1st metatarsal`,
+                `Base of the 5th metatarsal`,
+                `Cuboid bone`,
+                `Lateral cuneiform`,
+                `Medial cuneiform`
+            ],
+            correct: `B`,
+            explanation: `The peroneus (fibularis) tertius inserts into the base of the fifth metatarsal. It is a small muscle of the anterior compartment that is often considered part of the extensor digitorum longus. Its tendon passes anterior to the ankle joint, deep to the extensor retinacula, and inserts into the dorsal aspect of the base of the fifth metatarsal. Its action is dorsiflexion of the ankle and eversion of the foot at the subtalar joint. It is innervated by the deep fibular nerve. The base of the first metatarsal is the insertion of the tibialis anterior and peroneus longus. The cuboid bone is not a primary insertion site for the peroneus tertius. The lateral cuneiform is not a primary insertion site. The medial cuneiform is the insertion of the tibialis anterior and peroneus longus.`
+        },
+        {
+            q: `Which movement at the subtalar joint is produced by peroneus tertius?`,
+            options: [
+                `Inversion`,
+                `Eversion`,
+                `Adduction`,
+                `No subtalar action`,
+                `Abduction`
+            ],
+            correct: `B`,
+            explanation: `The peroneus (fibularis) tertius produces eversion of the foot at the subtalar joint. Although it is located in the anterior compartment, its insertion on the lateral side of the foot (base of the fifth metatarsal) gives it an everting action. It also dorsiflexes the ankle. The peroneus tertius is innervated by the deep fibular nerve. It does not invert the foot (that is the tibialis anterior and tibialis posterior), adduct the foot (that is the tibialis posterior), or have no subtalar action. It also does not abduct the foot (that is the peroneus longus and brevis). The peroneus tertius is a small muscle but is important for dorsiflexion and eversion of the foot during gait.`
+        },
+        {
+            q: `Which two muscles form the lateral compartment of the leg?`,
+            options: [
+                `Fibularis tertius and fibularis brevis`,
+                `Peroneus (fibularis) longus and peroneus (fibularis) brevis`,
+                `Fibularis longus and tibialis posterior`,
+                `Gastrocnemius and soleus`,
+                `Tibialis anterior and fibularis longus`
+            ],
+            correct: `B`,
+            explanation: `The lateral compartment of the leg contains two muscles: the peroneus (fibularis) longus and the peroneus (fibularis) brevis. Both are evertors of the foot and are innervated by the superficial fibular nerve. The peroneus longus is the longer and more superficial muscle, arising from the head and upper two-thirds of the lateral surface of the fibula. The peroneus brevis is deeper and shorter, arising from the lower two-thirds of the lateral surface of the fibula. Their tendons pass behind the lateral malleolus, deep to the superior and inferior peroneal retinacula. The fibularis tertius is in the anterior compartment, not the lateral compartment. The tibialis posterior is in the deep posterior compartment. The gastrocnemius and soleus are in the superficial posterior compartment. The tibialis anterior is in the anterior compartment.`
+        },
+        {
+            q: `Where do peroneus longus and peroneus brevis originate?`,
+            options: [
+                `Anterior surface of the tibia`,
+                `Lateral surface of the shaft of the fibula`,
+                `Interosseous membrane only`,
+                `Medial condyle of the femur`,
+                `Posterior surface of the tibia`
+            ],
+            correct: `B`,
+            explanation: `The peroneus (fibularis) longus and peroneus (fibularis) brevis originate from the lateral surface of the shaft of the fibula. The peroneus longus arises from the head and upper two-thirds of the lateral surface of the fibula, and the peroneus brevis arises from the lower two-thirds of the lateral surface. They are separated by the anterior and posterior intermuscular septa and are enclosed in the lateral compartment. Both muscles are innervated by the superficial fibular nerve. The anterior surface of the tibia is the origin of the tibialis anterior. The interosseous membrane is the origin of the extensor muscles of the anterior compartment. The medial condyle of the femur is an origin for thigh muscles. The posterior surface of the tibia is an origin for muscles of the posterior compartment, such as the popliteus and flexor digitorum longus.`
+        },
+        {
+            q: `Where does peroneus (fibularis) brevis insert?`,
+            options: [
+                `Base of the 1st metatarsal and medial cuneiform`,
+                `Base of the 5th metatarsal bone`,
+                `Groove on the inferior aspect of the cuboid`,
+                `Posterior calcaneus`,
+                `Tuberosity of the navicular`
+            ],
+            correct: `B`,
+            explanation: `The peroneus (fibularis) brevis inserts into the base of the fifth metatarsal bone. Its tendon passes behind the lateral malleolus, deep to the superior peroneal retinaculum, and inserts into the lateral side of the base of the fifth metatarsal. Its action is eversion of the foot at the subtalar joint and support of the lateral longitudinal arch. It is innervated by the superficial fibular nerve. The base of the first metatarsal and medial cuneiform is the insertion of the peroneus longus. The groove on the inferior aspect of the cuboid is where the peroneus longus tendon passes, not where it inserts. The posterior calcaneus is the insertion of the calcaneal tendon. The tuberosity of the navicular is the insertion of the tibialis posterior.`
+        },
+        {
+            q: `Where does peroneus (fibularis) longus insert after passing through the groove on the inferior aspect of the cuboid?`,
+            options: [
+                `Base of the 5th metatarsal`,
+                `Base of the 1st metatarsal and medial cuneiform`,
+                `Head of the fibula`,
+                `Navicular tuberosity`,
+                `Lateral cuneiform`
+            ],
+            correct: `B`,
+            explanation: `The peroneus (fibularis) longus inserts into the base of the first metatarsal and the medial cuneiform after passing through the groove on the inferior aspect of the cuboid. Its tendon passes behind the lateral malleolus, deep to the peroneal retinacula, then courses obliquely across the sole of the foot to insert on the medial side. This insertion allows it to evert the foot, plantarflex the first ray, and support the lateral longitudinal and transverse arches. It is innervated by the superficial fibular nerve. The base of the fifth metatarsal is the insertion of the peroneus brevis and tertius. The head of the fibula is not an insertion site. The navicular tuberosity is the insertion of the tibialis posterior. The lateral cuneiform is not a primary insertion site for the peroneus longus.`
+        },
+        {
+            q: `Which arches of the foot are supported by peroneus longus?`,
+            options: [
+                `Medial longitudinal arch only`,
+                `Lateral longitudinal and transverse arches`,
+                `Medial longitudinal and transverse arches`,
+                `None of the arches`,
+                `Medial and lateral longitudinal arches`
+            ],
+            correct: `B`,
+            explanation: `The peroneus (fibularis) longus supports the lateral longitudinal and transverse arches of the foot. Its tendon passes obliquely across the sole from lateral to medial, inserting into the base of the first metatarsal and medial cuneiform. This oblique course creates a sling that supports the transverse arch. Its position on the lateral side also supports the lateral longitudinal arch. The peroneus longus does not support the medial longitudinal arch (that is supported by the tibialis posterior, tibialis anterior, and plantar aponeurosis). The peroneus brevis supports the lateral longitudinal arch. The tibialis posterior supports the medial longitudinal arch and the transverse arch. Understanding the arch support of the peroneus longus is important for understanding foot biomechanics and the consequences of tendon dysfunction.`
+        },
+        {
+            q: `Which arch(es) of the foot are supported by peroneus brevis?`,
+            options: [
+                `Lateral longitudinal arch of the foot`,
+                `Transverse arch only`,
+                `Medial longitudinal arch only`,
+                `Medial and transverse arches`,
+                `Medial longitudinal arch and transverse arch`
+            ],
+            correct: `A`,
+            explanation: `The peroneus (fibularis) brevis supports the lateral longitudinal arch of the foot. Its tendon inserts into the base of the fifth metatarsal, which is part of the lateral longitudinal arch. Its position on the lateral side of the foot gives it a role in stabilizing the lateral arch. It does not support the transverse arch (that is the peroneus longus and tibialis posterior) or the medial longitudinal arch (that is the tibialis posterior and tibialis anterior). The peroneus brevis is innervated by the superficial fibular nerve. It is an evertor of the foot and also assists in plantarflexion. Weakness or rupture of the peroneus brevis tendon can lead to instability of the lateral ankle and foot.`
+        },
+        {
+            q: `Which general functional group characterizes the lateral compartment of the leg?`,
+            options: [
+                `Flexors`,
+                `Evertors`,
+                `Dorsiflexors`,
+                `Adductors`,
+                `Invertors`
+            ],
+            correct: `B`,
+            explanation: `The lateral compartment of the leg is characterized by the evertor group of muscles, which include the peroneus (fibularis) longus and peroneus (fibularis) brevis. These muscles are the primary evertors of the foot at the subtalar joint. They are innervated by the superficial fibular nerve. The anterior compartment contains the dorsiflexors, the posterior compartment contains the plantarflexors, and the deep posterior compartment contains the invertors (tibialis posterior). The lateral compartment muscles are important for balancing the invertor action of the tibialis anterior and tibialis posterior, and for stabilizing the foot during gait. Weakness of the evertors can lead to inversion injuries of the ankle.`
+        },
+        {
+            q: `What does the superior peroneal retinaculum connect?`,
+            options: [
+                `Medial malleolus to calcaneus`,
+                `Lateral malleolus to calcaneus`,
+                `Fibular head to tibial tuberosity`,
+                `Navicular to cuboid`,
+                `Medial malleolus to navicular`
+            ],
+            correct: `B`,
+            explanation: `The superior peroneal retinaculum connects the lateral malleolus to the calcaneus. It is a fibrous band that holds the tendons of the peroneus longus and brevis in place behind the lateral malleolus. It prevents the tendons from subluxating or dislocating during ankle movement. The superior peroneal retinaculum is attached to the lateral malleolus and to the lateral side of the calcaneus. The medial malleolus to calcaneus describes the flexor retinaculum. The fibular head to tibial tuberosity is not a retinaculum. The navicular to cuboid is not a retinaculum. The medial malleolus to navicular is not a retinaculum. Injury to the superior peroneal retinaculum can cause peroneal tendon instability.`
+        },
+        {
+            q: `How are the synovial sheaths of peroneus longus and brevis arranged deep to the superior versus inferior peroneal retinacula?`,
+            options: [
+                `Separate sheaths under both retinacula`,
+                `Single common tubular sheath deep to superior retinaculum; separate sheaths deep to inferior retinaculum`,
+                `Single common sheath under both retinacula`,
+                `Neither tendon has a synovial sheath`,
+                `No sheath under the superior retinaculum`
+            ],
+            correct: `B`,
+            explanation: `The synovial sheaths of the peroneus longus and brevis are arranged as a single common tubular sheath deep to the superior peroneal retinaculum, and as separate sheaths deep to the inferior peroneal retinaculum. The common sheath under the superior retinaculum allows the two tendons to glide together behind the lateral malleolus. Deep to the inferior retinaculum, the tendons separate, and each has its own synovial sheath. This arrangement is important for reducing friction and allowing smooth movement of the tendons. The synovial sheaths can be a site of tenosynovitis, especially in athletes. Understanding the sheath arrangement is important for interpreting MRI and ultrasound of the lateral ankle.`
+        },
+        {
+            q: `Which structure subdivides the posterior compartment of the leg into superficial and deep muscle groups?`,
+            options: [
+                `Interosseous membrane`,
+                `Transverse intermuscular septum of the leg`,
+                `Anterior intermuscular septum`,
+                `Flexor retinaculum`,
+                `Deep fascia only`
+            ],
+            correct: `B`,
+            explanation: `The transverse intermuscular septum of the leg subdivides the posterior compartment into superficial and deep muscle groups. This septum is a fascial layer that separates the superficial muscles (gastrocnemius, soleus, plantaris) from the deep muscles (popliteus, flexor digitorum longus, tibialis posterior, flexor hallucis longus). The transverse intermuscular septum is attached to the posterior borders of the tibia and fibula. It is an important landmark for surgical approaches to the posterior leg and for understanding the compartmental anatomy. The interosseous membrane separates the anterior and deep posterior compartments. The anterior intermuscular septum separates the anterior and lateral compartments. The flexor retinaculum is at the ankle. The deep fascia is the outer envelope of the leg, not the septum that subdivides the posterior compartment.`
+        },
+        {
+            q: `Which three muscles form the superficial group of the posterior compartment of the leg?`,
+            options: [
+                `Gastrocnemius, soleus, and plantaris`,
+                `Popliteus, soleus, and tibialis posterior`,
+                `Gastrocnemius, plantaris, and popliteus`,
+                `Soleus, flexor hallucis longus, and flexor digitorum longus`,
+                `Tibialis posterior, flexor digitorum longus, and flexor hallucis longus`
+            ],
+            correct: `A`,
+            explanation: `The superficial group of the posterior compartment of the leg consists of three muscles: the gastrocnemius, soleus, and plantaris. The gastrocnemius is the most superficial and has two heads (medial and lateral) that arise from the femoral condyles. The soleus lies deep to the gastrocnemius and arises from the soleal line of the tibia and the posterior fibula. The plantaris is a small muscle with a long tendon that arises from the lateral supracondylar ridge of the femur. All three muscles insert via the calcaneal tendon (tendo calcaneus) into the posterior surface of the calcaneum. They are plantarflexors of the ankle. The popliteus, tibialis posterior, flexor digitorum longus, and flexor hallucis longus are in the deep group.`
+        },
+        {
+            q: `Where do the lateral and medial heads of gastrocnemius originate?`,
+            options: [
+                `Lateral head from lateral condyle of femur; medial head from above medial condyle`,
+                `Both from the posterior shaft of the fibula`,
+                `Lateral head from fibular head; medial head from tibial shaft`,
+                `Both from the lateral supracondylar ridge`,
+                `Both from the soleal line`
+            ],
+            correct: `A`,
+            explanation: `The lateral head of the gastrocnemius originates from the lateral condyle of the femur, and the medial head originates from above the medial condyle of the femur. These origins are on the posterior aspect of the femoral condyles. The two heads form the boundaries of the inferior part of the popliteal fossa. The gastrocnemius is a two-joint muscle, crossing both the knee and ankle joints. It plantarflexes the ankle and flexes the knee. It is innervated by the tibial nerve. The posterior shaft of the fibula is the origin of the soleus and flexor hallucis longus. The fibular head is the origin of the peroneus longus. The tibial shaft is the origin of the soleus and tibialis posterior. The lateral supracondylar ridge is the origin of the plantaris. The soleal line is the origin of the soleus.`
+        },
+        {
+            q: `Where does plantaris originate?`,
+            options: [
+                `Soleal line of the tibia`,
+                `Lateral supracondylar ridge of the femur`,
+                `Head of the fibula`,
+                `Posterior surface of the calcaneus`,
+                `Medial condyle of the femur`
+            ],
+            correct: `B`,
+            explanation: `The plantaris originates from the lateral supracondylar ridge of the femur. It is a small muscle with a short belly and a long, thin tendon. The tendon passes between the gastrocnemius and soleus and inserts into the posterior surface of the calcaneum, either independently or by joining the calcaneal tendon. The plantaris is a weak plantarflexor of the ankle and a weak flexor of the knee. It is innervated by the tibial nerve. The soleal line of the tibia is the origin of the soleus. The head of the fibula is the origin of the peroneus longus. The posterior surface of the calcaneus is the insertion of the calcaneal tendon. The medial condyle of the femur is the origin of the medial head of the gastrocnemius. The plantaris is often used as a graft in tendon reconstruction.`
+        },
+        {
+            q: `Where do gastrocnemius and soleus insert via the tendo calcaneus (calcaneal tendon)?`,
+            options: [
+                `Base of the 1st metatarsal`,
+                `Posterior surface of the calcaneum`,
+                `Sustentaculum tali`,
+                `Navicular tuberosity`,
+                `Lateral malleolus`
+            ],
+            correct: `B`,
+            explanation: `The gastrocnemius and soleus insert via the tendo calcaneus (calcaneal tendon, Achilles tendon) into the posterior surface of the calcaneum. The calcaneal tendon is the thickest and strongest tendon in the body. It is formed by the union of the tendons of the gastrocnemius and soleus, with the plantaris tendon often joining it. The tendon inserts into the middle part of the posterior surface of the calcaneum. The calcaneal tendon is a common site of injury, including tendinopathy and rupture. The base of the first metatarsal is the insertion of the tibialis anterior and peroneus longus. The sustentaculum tali is a shelf on the calcaneus that supports the talus. The navicular tuberosity is the insertion of the tibialis posterior. The lateral malleolus is a bony landmark, not an insertion site.`
+        },
+        {
+            q: `Which muscle of the superficial posterior group does NOT cross the knee joint?`,
+            options: [
+                `Gastrocnemius`,
+                `Plantaris`,
+                `Soleus`,
+                `All three cross the knee joint`,
+                `None of the three cross the knee joint`
+            ],
+            correct: `C`,
+            explanation: `The soleus does not cross the knee joint. It originates from the soleal line of the tibia and the posterior surface of the fibula, both of which are below the knee joint. Therefore, it acts only on the ankle joint, producing plantarflexion. The gastrocnemius and plantaris both originate from the femur (above the knee joint) and therefore cross the knee joint, acting on both the knee and ankle. The gastrocnemius flexes the knee and plantarflexes the ankle; the plantaris weakly flexes the knee and plantarflexes the ankle. The soleus is a powerful plantarflexor of the ankle and is important for maintaining posture and for propulsion during walking and running. It is innervated by the tibial nerve.`
+        },
+        {
+            q: `Which superficial posterior muscle provides the main propulsive force in walking and running along with gastrocnemius and plantaris?`,
+            options: [
+                `Plantaris`,
+                `Soleus`,
+                `Popliteus`,
+                `Tibialis posterior`,
+                `Flexor hallucis longus`
+            ],
+            correct: `B`,
+            explanation: `The soleus provides the main propulsive force in walking and running along with the gastrocnemius and plantaris. The soleus is a powerful plantarflexor of the ankle and is rich in slow-twitch muscle fibers, making it important for postural control and endurance. During walking and running, the soleus contracts to propel the body forward during the push-off phase. The gastrocnemius also contributes to propulsion, especially during running and jumping. The plantaris is a weak contributor. The popliteus is a knee muscle, the tibialis posterior is an invertor and plantarflexor, and the flexor hallucis longus is a toe flexor. The soleus is often called the "peripheral heart" because its contraction helps pump venous blood back to the heart.`
+        },
+        {
+            q: `Which four muscles make up the deep group of the posterior compartment of the leg?`,
+            options: [
+                `Popliteus, flexor digitorum longus, tibialis posterior, flexor hallucis longus`,
+                `Soleus, popliteus, tibialis posterior, fibularis longus`,
+                `Flexor digitorum longus, flexor hallucis longus, plantaris, popliteus`,
+                `Tibialis posterior, tibialis anterior, flexor digitorum longus, popliteus`,
+                `Gastrocnemius, soleus, plantaris, popliteus`
+            ],
+            correct: `A`,
+            explanation: `The deep group of the posterior compartment of the leg consists of four muscles: the popliteus, flexor digitorum longus, tibialis posterior, and flexor hallucis longus. These muscles lie deep to the transverse intermuscular septum. The popliteus unlocks the knee; the flexor digitorum longus flexes the lateral four toes; the tibialis posterior inverts the foot and supports the medial longitudinal arch; and the flexor hallucis longus flexes the great toe. All four are innervated by the tibial nerve. The soleus, gastrocnemius, and plantaris are in the superficial group. The fibularis longus is in the lateral compartment. The tibialis anterior is in the anterior compartment.`
+        },
+        {
+            q: `Where does popliteus originate and insert?`,
+            options: [
+                `Origin: groove on lateral surface of lateral condyle of femur (intracapsular); Insertion: posterior surface of tibial shaft above soleal line`,
+                `Origin: posterior tibial shaft; Insertion: lateral femoral condyle`,
+                `Origin: fibular head; Insertion: medial tibial condyle`,
+                `Origin: soleal line; Insertion: posterior calcaneus`,
+                `Origin: medial femoral condyle; Insertion: posterior tibia`
+            ],
+            correct: `A`,
+            explanation: `The popliteus originates from the groove on the lateral surface of the lateral condyle of the femur (an intracapsular origin) and inserts into the posterior surface of the tibial shaft above the soleal line. Its tendon passes through the knee joint capsule and is intracapsular but extrasynovial. The popliteus is a key muscle for unlocking the knee joint. It is innervated by the tibial nerve. The posterior tibial shaft is its insertion, not its origin. The fibular head is the origin of the peroneus longus. The soleal line is the origin of the soleus. The posterior calcaneus is the insertion of the calcaneal tendon. The medial femoral condyle is the origin of the medial head of the gastrocnemius.`
+        },
+        {
+            q: `What is the characteristic knee action of popliteus?`,
+            options: [
+                `Extends the knee joint`,
+                `Unlocks the knee joint (by lateral rotation of femur on tibia or slight medial rotation of leg accompanying flexion)`,
+                `Abducts the knee joint`,
+                `Hyperextends the knee`,
+                `Flexes the knee only`
+            ],
+            correct: `B`,
+            explanation: `The characteristic knee action of the popliteus is to unlock the knee joint. When the knee is fully extended, it is "locked" by the screw-home mechanism. The popliteus contracts to laterally rotate the femur on the tibia (or medially rotate the tibia on the femur when the foot is fixed), which unlocks the knee and allows flexion to begin. The popliteus also weakly flexes the knee. It is innervated by the tibial nerve. It does not extend the knee (that is the quadriceps), abduct the knee (that is not a normal knee movement), or hyperextend the knee (that is a pathological condition). The popliteus is an important muscle for normal knee function and is often involved in posterolateral corner injuries of the knee.`
+        },
+        {
+            q: `Where does flexor digitorum longus originate and insert?`,
+            options: [
+                `Origin: posterior surface of tibial shaft; Insertion: bases of distal phalanges of lateral four toes`,
+                `Origin: posterior surface of fibular shaft; Insertion: base of distal phalanx of big toe`,
+                `Origin: posterior tibia and fibula; Insertion: navicular`,
+                `Origin: lateral femoral condyle; Insertion: middle phalanges`,
+                `Origin: interosseous membrane; Insertion: 1st metatarsal base`
+            ],
+            correct: `A`,
+            explanation: `The flexor digitorum longus originates from the posterior surface of the tibial shaft and inserts into the bases of the distal phalanges of the lateral four toes. Its tendon passes behind the medial malleolus, deep to the flexor retinaculum, and divides into four tendons in the sole of the foot. These tendons insert into the bases of the distal phalanges of the second, third, fourth, and fifth toes. Its action is flexion of the lateral four toes and plantarflexion of the ankle. It also supports the medial longitudinal arch. It is innervated by the tibial nerve. The posterior surface of the fibular shaft is the origin of the flexor hallucis longus. The navicular is the insertion of the tibialis posterior. The lateral femoral condyle is the origin of the popliteus. The interosseous membrane is an origin for anterior compartment muscles.`
+        },
+        {
+            q: `Where does flexor hallucis longus originate and insert?`,
+            options: [
+                `Origin: posterior surface of tibial shaft; Insertion: lateral four toes`,
+                `Origin: posterior surface of shaft of fibula; Insertion: base of distal phalanx of big toe`,
+                `Origin: interosseous membrane; Insertion: 1st metatarsal base`,
+                `Origin: calcaneus; Insertion: proximal phalanx of big toe`,
+                `Origin: medial tibial shaft; Insertion: distal phalanx of big toe`
+            ],
+            correct: `B`,
+            explanation: `The flexor hallucis longus originates from the posterior surface of the shaft of the fibula and inserts into the base of the distal phalanx of the big toe. Its tendon passes behind the medial malleolus, deep to the flexor retinaculum, and inserts into the plantar aspect of the base of the distal phalanx of the hallux. Its action is flexion of the great toe at the interphalangeal and metatarsophalangeal joints and plantarflexion of the ankle. It also supports the medial longitudinal arch. It is innervated by the tibial nerve. The posterior surface of the tibial shaft is the origin of the flexor digitorum longus. The lateral four toes are the insertion of the flexor digitorum longus. The interosseous membrane is an origin for anterior compartment muscles. The calcaneus is the insertion of the calcaneal tendon. The medial tibial shaft is not the origin of the flexor hallucis longus.`
+        },
+        {
+            q: `Where does tibialis posterior originate?`,
+            options: [
+                `Posterior surface of shafts of tibia and fibula and interosseous membrane`,
+                `Anterior surface of fibula only`,
+                `Medial condyle of femur only`,
+                `Lateral surface of fibula only`,
+                `Soleal line of tibia only`
+            ],
+            correct: `A`,
+            explanation: `The tibialis posterior originates from the posterior surface of the shafts of the tibia and fibula and the interosseous membrane. It is the deepest muscle of the posterior compartment and lies between the flexor digitorum longus and flexor hallucis longus. Its origin spans the posterior surfaces of both bones and the interosseous membrane. Its tendon passes behind the medial malleolus, deep to the flexor retinaculum, and inserts into the tuberosity of the navicular and other tarsal bones. Its actions are plantarflexion of the ankle, inversion of the foot, and support of the medial longitudinal arch. It is innervated by the tibial nerve. The anterior surface of the fibula is the origin of the anterior compartment muscles. The medial condyle of the femur is the origin of the medial head of the gastrocnemius. The lateral surface of the fibula is the origin of the peroneus longus and brevis. The soleal line is the origin of the soleus.`
+        },
+        {
+            q: `Where does tibialis posterior insert?`,
+            options: [
+                `Base of the 5th metatarsal`,
+                `Tuberosity of the navicular bone and other neighboring tarsal bones`,
+                `Base of the distal phalanx of the big toe`,
+                `Posterior calcaneus`,
+                `Medial cuneiform only`
+            ],
+            correct: `B`,
+            explanation: `The tibialis posterior inserts into the tuberosity of the navicular bone and other neighboring tarsal bones. Its tendon passes behind the medial malleolus, deep to the flexor retinaculum, and inserts primarily into the tuberosity of the navicular. It also sends slips to the cuneiforms, cuboid, and bases of the second, third, and fourth metatarsals. This broad insertion allows it to support the medial longitudinal arch and the transverse arch of the foot. Its actions are plantarflexion of the ankle, inversion of the foot, and support of the arches. It is innervated by the tibial nerve. The base of the fifth metatarsal is the insertion of the peroneus brevis and tertius. The base of the distal phalanx of the big toe is the insertion of the flexor hallucis longus. The posterior calcaneus is the insertion of the calcaneal tendon. The medial cuneiform is one of its insertion sites but not the only one.`
+        },
+        {
+            q: `Which actions are performed by tibialis posterior?`,
+            options: [
+                `Plantar flexes ankle, inverts foot at subtalar and transverse tarsal joints, supports medial longitudinal arch`,
+                `Dorsiflexes ankle, everts foot, supports lateral arch`,
+                `Flexes toes and extends ankle`,
+                `Abducts foot and flexes knee`,
+                `Dorsiflexes ankle, inverts foot, extends toes`
+            ],
+            correct: `A`,
+            explanation: `The tibialis posterior performs three main actions: plantarflexion of the ankle, inversion of the foot at the subtalar and transverse tarsal joints, and support of the medial longitudinal arch. It is a powerful invertor and plantarflexor. Its insertion on the navicular and other tarsal bones allows it to support the medial longitudinal arch and the transverse arch. It is innervated by the tibial nerve. It does not dorsiflex the ankle (that is the tibialis anterior), evert the foot (that is the peroneus longus and brevis), support the lateral arch (that is the peroneus longus and brevis), flex the toes (that is the flexor digitorum longus and flexor hallucis longus), extend the ankle (that is the anterior compartment muscles), abduct the foot (that is the peroneus longus and brevis), or flex the knee (that is the hamstrings and popliteus).`
+        },
+        {
+            q: `Which muscles form the boundaries of the diamond-shaped popliteal fossa?`,
+            options: [
+                `Superomedial: semimembranosus & semitendinosus; Superolateral: biceps femoris; Inferomedial: medial head of gastrocnemius; Inferolateral: lateral head of gastrocnemius & plantaris`,
+                `Superomedial: biceps femoris; Superolateral: semitendinosus; Inferior: soleus`,
+                `Anterior: sartorius & gracilis; Posterior: soleus & plantaris`,
+                `Medial: adductor magnus; Lateral: vastus lateralis`,
+                `Superior: quadriceps; Inferior: tibialis anterior`
+            ],
+            correct: `A`,
+            explanation: `The popliteal fossa is a diamond-shaped space behind the knee. Its boundaries are: superomedially, the semimembranosus and semitendinosus muscles; superolaterally, the biceps femoris tendon; inferomedially, the medial head of the gastrocnemius; and inferolaterally, the lateral head of the gastrocnemius and the plantaris. The floor is formed by the popliteal surface of the femur, the posterior cruciate ligament, and the popliteus muscle. The roof is formed by skin, superficial fascia, and deep fascia. The fossa contains the popliteal artery, popliteal vein, tibial nerve, and common fibular nerve. Understanding these boundaries is important for physical examination and surgical approaches to the knee.`
+        },
+        {
+            q: `What forms the floor of the popliteal fossa?`,
+            options: [
+                `Skin and superficial fascia`,
+                `Popliteal surface of femur, posterior cruciate ligament (PCL) of knee joint, and popliteus muscle`,
+                `Soleus and gastrocnemius`,
+                `Tibialis posterior and fibularis longus`,
+                `Interosseous membrane`
+            ],
+            correct: `B`,
+            explanation: `The floor of the popliteal fossa is formed by the popliteal surface of the femur, the posterior cruciate ligament (PCL) of the knee joint, and the popliteus muscle. The popliteal surface of the femur is the bony floor superiorly. The PCL forms part of the floor in the region of the knee joint. The popliteus muscle forms the floor inferiorly. The popliteal artery lies directly on the floor, making it vulnerable to injury in knee dislocations. The roof is formed by skin, superficial fascia, and deep fascia. The soleus and gastrocnemius are boundaries, not the floor. The tibialis posterior and fibularis longus are in the leg, not the popliteal fossa. The interosseous membrane is between the tibia and fibula.`
+        },
+        {
+            q: `Between which two structures does the flexor retinaculum stretch at the medial ankle?`,
+            options: [
+                `Lateral malleolus to calcaneus`,
+                `Back of medial malleolus of tibia to medial side of calcaneum`,
+                `Medial malleolus to navicular`,
+                `Tibial tuberosity to calcaneus`,
+                `Lateral malleolus to navicular`
+            ],
+            correct: `B`,
+            explanation: `The flexor retinaculum stretches between the back of the medial malleolus of the tibia and the medial side of the calcaneum. It is a fibrous band that forms the roof of the tarsal tunnel. Deep to the flexor retinaculum pass the tendons of tibialis posterior, flexor digitorum longus, and flexor hallucis longus, along with the posterior tibial artery, veins, and tibial nerve. The flexor retinaculum holds these structures in place and prevents bowstringing during ankle movement. The lateral malleolus to calcaneus describes the peroneal retinacula. The medial malleolus to navicular is not the flexor retinaculum. The tibial tuberosity to calcaneus is not a retinaculum. The lateral malleolus to navicular is not a retinaculum.`
+        },
+        {
+            q: `Which tendons pass behind the medial malleolus deep to the flexor retinaculum from medial to lateral?`,
+            options: [
+                `Tibialis posterior tendon, flexor digitorum longus tendon, and flexor hallucis longus tendon`,
+                `Flexor hallucis longus tendon, flexor digitorum longus tendon, and tibialis anterior tendon`,
+                `Tibialis anterior, peroneus longus, and peroneus brevis`,
+                `Gastrocnemius, soleus, and plantaris`,
+                `Tibialis posterior, flexor hallucis longus, and flexor digitorum longus`
+            ],
+            correct: `A`,
+            explanation: `The tendons that pass behind the medial malleolus deep to the flexor retinaculum, from medial to lateral, are the tibialis posterior tendon, the flexor digitorum longus tendon, and the flexor hallucis longus tendon. This order is often remembered by the mnemonic "Tom, Dick, and Harry" (Tibialis posterior, flexor Digitorum longus, flexor Hallucis longus). The posterior tibial artery, veins, and tibial nerve also pass through this region, with the artery and nerve lying between the flexor digitorum longus and flexor hallucis longus tendons. This arrangement is important for understanding tarsal tunnel syndrome, which involves compression of the tibial nerve in this region. The other options have incorrect orders or include tendons that do not pass behind the medial malleolus.`
+        },
+        {
+            q: `What is the superior extensor retinaculum attached to?`,
+            options: [
+                `Medial and lateral malleoli`,
+                `Lower part of anterior borders of tibia and fibula above the ankle`,
+                `Calcaneus and navicular`,
+                `Head of fibula and tibial tuberosity`,
+                `Medial malleolus and calcaneus`
+            ],
+            correct: `B`,
+            explanation: `The superior extensor retinaculum is attached to the lower part of the anterior borders of the tibia and fibula above the ankle. It is a transverse band of deep fascia that holds the extensor tendons in place and prevents bowstringing during dorsiflexion. It is located just above the ankle joint. The tendons that pass deep to it are, from medial to lateral, the tibialis anterior, extensor hallucis longus, extensor digitorum longus, and peroneus tertius. The medial and lateral malleoli are attachments for the flexor and peroneal retinacula, respectively. The calcaneus and navicular are attachments for the inferior extensor retinaculum. The head of the fibula and tibial tuberosity are proximal landmarks. The medial malleolus and calcaneus are attachments for the flexor retinaculum.`
+        },
+        {
+            q: `What shape does the inferior extensor retinaculum have?`,
+            options: [
+                `Ring-shaped`,
+                `Y-shaped band located anterior to the ankle`,
+                `Triangular sheet`,
+                `Circular collar`,
+                `Linear band`
+            ],
+            correct: `B`,
+            explanation: `The inferior extensor retinaculum has a Y-shaped band located anterior to the ankle. It is attached laterally to the calcaneum and medially to the navicular and medial malleolus. Its stem is attached to the calcaneum, and its two arms attach to the navicular and medial malleolus. It holds the extensor tendons in place and prevents bowstringing. The tendons that pass deep to it are the same as those passing deep to the superior extensor retinaculum: tibialis anterior, extensor hallucis longus, extensor digitorum longus, and peroneus tertius. The inferior extensor retinaculum is an important landmark for ankle surgery and for understanding the anatomy of the dorsum of the foot. It is not ring-shaped, triangular, circular, or linear.`
+        },
+        {
+            q: `Which tendons pass deep to the extensor retinacula from medial to lateral?`,
+            options: [
+                `Tibialis anterior, extensor hallucis longus, extensor digitorum longus, peroneus tertius`,
+                `Peroneus tertius, extensor digitorum longus, extensor hallucis longus, tibialis anterior`,
+                `Tibialis posterior, flexor digitorum longus, flexor hallucis longus`,
+                `Tibialis anterior, peroneus longus, peroneus brevis`,
+                `Extensor hallucis longus, tibialis anterior, extensor digitorum longus, peroneus tertius`
+            ],
+            correct: `A`,
+            explanation: `The tendons that pass deep to the extensor retinacula from medial to lateral are the tibialis anterior, extensor hallucis longus, extensor digitorum longus, and peroneus tertius. This order is important for understanding the anatomy of the anterior ankle and for surgical approaches. The tibialis anterior is the most medial and largest tendon. The extensor hallucis longus lies lateral to it. The extensor digitorum longus lies further lateral. The peroneus tertius is the most lateral. These tendons are held in place by the superior and inferior extensor retinacula. The other options have incorrect orders or include tendons from other compartments. The tibialis posterior, flexor digitorum longus, and flexor hallucis longus pass behind the medial malleolus, not the anterior ankle. The peroneus longus and brevis pass behind the lateral malleolus.`
+        },
+        {
+            q: `Which tendons share a common synovial sheath on the dorsum of the foot extending to the level of the base of the 5th metatarsal?`,
+            options: [
+                `Tibialis anterior and extensor hallucis longus`,
+                `Extensor digitorum longus and peroneus tertius`,
+                `Tibialis anterior and peroneus tertius`,
+                `Extensor hallucis longus and peroneus brevis`,
+                `Tibialis anterior and extensor digitorum longus`
+            ],
+            correct: `B`,
+            explanation: `The tendons of the extensor digitorum longus and peroneus tertius share a common synovial sheath on the dorsum of the foot, extending to the level of the base of the fifth metatarsal. This common sheath allows the tendons to glide smoothly over the dorsum of the foot. The tibialis anterior and extensor hallucis longus have separate synovial sheaths. The peroneus brevis tendon passes behind the lateral malleolus and does not share a sheath with the extensor hallucis longus. The tibialis anterior and extensor digitorum longus do not share a common sheath. Understanding the synovial sheaths of the extensor tendons is important for interpreting MRI and ultrasound of the ankle and for understanding the spread of infection or inflammation.`
+        },
+        {
+            q: `Which muscle of the leg crosses obliquely behind the lateral malleolus and then passes underneath the foot to insert on the medial side?`,
+            options: [
+                `Tibialis anterior`,
+                `Peroneus (fibularis) longus`,
+                `Tibialis posterior`,
+                `Extensor hallucis longus`,
+                `Peroneus brevis`
+            ],
+            correct: `B`,
+            explanation: `The peroneus (fibularis) longus crosses obliquely behind the lateral malleolus and then passes underneath the foot to insert on the medial side. Its tendon passes behind the lateral malleolus, deep to the superior and inferior peroneal retinacula, then courses obliquely across the sole of the foot to insert into the base of the first metatarsal and medial cuneiform. This oblique course is important for its role in supporting the transverse arch and for eversion of the foot. The tibialis anterior passes anterior to the ankle. The tibialis posterior passes behind the medial malleolus. The extensor hallucis longus passes anterior to the ankle. The peroneus brevis passes behind the lateral malleolus but inserts on the lateral side (base of the fifth metatarsal), not the medial side.`
+        },
+        {
+            q: `Which two deep posterior leg muscles support both medial and lateral longitudinal arches?`,
+            options: [
+                `Tibialis posterior and popliteus`,
+                `Flexor digitorum longus and (also note FHL supports medial longitudinal arch)`,
+                `Popliteus and flexor hallucis longus`,
+                `Soleus and plantaris`,
+                `Tibialis anterior and peroneus longus`
+            ],
+            correct: `B`,
+            explanation: `The flexor digitorum longus and flexor hallucis longus are the two deep posterior leg muscles that support both the medial and lateral longitudinal arches. The flexor digitorum longus supports the medial longitudinal arch and also contributes to the lateral arch through its tendons to the lateral toes. The flexor hallucis longus supports the medial longitudinal arch. The tibialis posterior primarily supports the medial longitudinal arch. The popliteus does not support the arches. The soleus and plantaris are not arch support muscles. The tibialis anterior and peroneus longus are in different compartments. This question is somewhat ambiguous because the tibialis posterior is the primary arch support muscle of the deep posterior compartment, but the flexor digitorum longus and flexor hallucis longus also contribute to arch support.`
+        },
+        {
+            q: `Which structure forms the roof of the popliteal fossa?`,
+            options: [
+                `Popliteus and PCL`,
+                `Skin, superficial fascia, and deep fascia of the thigh/popliteal fascia`,
+                `Interosseous membrane`,
+                `Transverse intermuscular septum`,
+                `Gastrocnemius and soleus`
+            ],
+            correct: `B`,
+            explanation: `The roof of the popliteal fossa is formed by the skin, superficial fascia, and deep fascia of the thigh/popliteal fascia. The deep fascia is continuous with the fascia lata of the thigh and the deep fascia of the leg. The roof is relatively thin, allowing the popliteal pulse to be palpated. The floor is formed by the popliteal surface of the femur, the posterior cruciate ligament, and the popliteus muscle. The popliteus and PCL form the floor, not the roof. The interosseous membrane is between the tibia and fibula. The transverse intermuscular septum is in the leg. The gastrocnemius and soleus are boundaries of the fossa, not the roof.`
+        }
+    ];
+
+    /* =====================================================================
+       FULL RESERVOIR — SECTION B (25 SAQs)
+       ===================================================================== */
+    const sectionBPool = [
+        {
+            question: `Describe the deep fascia of the leg, the two intermuscular septa, and the interosseous membrane, explaining how they create three compartments.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The deep fascia of the leg attaches to the anterior and medial borders of the tibia and to the anterior and posterior borders of the fibula. The anterior intermuscular septum extends from the deep fascia to the anterior border of the fibula, separating the anterior and lateral compartments. The posterior intermuscular septum extends to the posterior border of the fibula, separating the lateral and posterior compartments. The interosseous membrane connects the tibia and fibula and separates the anterior and deep posterior compartments. Together, these structures create three compartments: anterior, lateral, and posterior.</p>`
+        },
+        {
+            question: `List the four muscles of the anterior compartment of the leg and state their general functional role.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The four muscles of the anterior compartment are:</p>
+            <ul>
+                <li><strong>Tibialis anterior</strong> – dorsiflexion, inversion, medial arch support.</li>
+                <li><strong>Extensor hallucis longus</strong> – extension of great toe, dorsiflexion, inversion.</li>
+                <li><strong>Extensor digitorum longus</strong> – extension of lateral four toes, dorsiflexion, eversion.</li>
+                <li><strong>Peroneus (fibularis) tertius</strong> – dorsiflexion, eversion.</li>
+            </ul>
+            <p>Their general functional role is dorsiflexion of the ankle and extension of the toes.</p>`
+        },
+        {
+            question: `Contrast the origin of tibialis anterior with the origins of extensor hallucis longus, extensor digitorum longus, and fibularis tertius.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The tibialis anterior originates primarily from the lateral surface of the shaft of the tibia and the interosseous membrane. The extensor hallucis longus, extensor digitorum longus, and fibularis tertius originate from the anterior surface of the shaft of the fibula and the interosseous membrane. This distinction is important because it reflects the medial vs. lateral line of pull of these muscles.</p>`
+        },
+        {
+            question: `State the insertion and actions of tibialis anterior and extensor hallucis longus.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Tibialis anterior:</strong> Inserts into the medial cuneiform and base of the first metatarsal. Actions: dorsiflexion of ankle, inversion of foot, support of medial longitudinal arch.</p>
+            <p><strong>Extensor hallucis longus:</strong> Inserts into the base of the distal phalanx of the big toe. Actions: extension of big toe, dorsiflexion of ankle, inversion of foot.</p>`
+        },
+        {
+            question: `State the insertion and actions of extensor digitorum longus and peroneus (fibularis) tertius.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Extensor digitorum longus:</strong> Inserts into the extensor expansion of the lateral four toes. Actions: extension of lateral four toes, dorsiflexion of ankle, eversion of foot.</p>
+            <p><strong>Peroneus tertius:</strong> Inserts into the base of the fifth metatarsal. Actions: dorsiflexion of ankle, eversion of foot.</p>`
+        },
+        {
+            question: `Describe the superior and inferior extensor retinacula and list the tendons passing deep to them from medial to lateral.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The superior extensor retinaculum is attached to the lower part of the anterior borders of the tibia and fibula above the ankle. The inferior extensor retinaculum is a Y-shaped band attached laterally to the calcaneum and medially to the navicular and medial malleolus. The tendons passing deep to them from medial to lateral are: tibialis anterior, extensor hallucis longus, extensor digitorum longus, and peroneus tertius.</p>`
+        },
+        {
+            question: `Describe the synovial sheaths of the long extensor tendons on the dorsum of the foot, including the common sheath for extensor digitorum longus and peroneus tertius.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The tibialis anterior and extensor hallucis longus have separate synovial sheaths. The extensor digitorum longus and peroneus tertius share a common synovial sheath on the dorsum of the foot, extending to the level of the base of the fifth metatarsal. These sheaths reduce friction and allow smooth gliding of the tendons.</p>`
+        },
+        {
+            question: `List the two muscles of the lateral compartment of the leg, state their common origin, and compare their insertions.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The two muscles of the lateral compartment are peroneus (fibularis) longus and peroneus (fibularis) brevis. They both originate from the lateral surface of the shaft of the fibula. The peroneus longus inserts into the base of the first metatarsal and medial cuneiform. The peroneus brevis inserts into the base of the fifth metatarsal.</p>`
+        },
+        {
+            question: `Compare the actions and arch-support functions of peroneus (fibularis) longus and peroneus (fibularis) brevis.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Both muscles are evertors of the foot. The peroneus longus supports the lateral longitudinal and transverse arches. The peroneus brevis supports the lateral longitudinal arch. The peroneus longus also plantarflexes the first ray. They are innervated by the superficial fibular nerve.</p>`
+        },
+        {
+            question: `Describe the superior and inferior peroneal retinacula and explain how the synovial sheaths of peroneus longus and brevis differ beneath each.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The superior peroneal retinaculum connects the lateral malleolus to the calcaneus. The inferior peroneal retinaculum is a continuation of the superior retinaculum and attaches to the calcaneus. Deep to the superior retinaculum, the peroneus longus and brevis share a single common tubular synovial sheath. Deep to the inferior retinaculum, they have separate synovial sheaths.</p>`
+        },
+        {
+            question: `Explain how the transverse intermuscular septum divides the posterior compartment of the leg into superficial and deep groups.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The transverse intermuscular septum is a fascial layer that separates the superficial muscles of the posterior compartment (gastrocnemius, soleus, plantaris) from the deep muscles (popliteus, flexor digitorum longus, tibialis posterior, flexor hallucis longus). It is attached to the posterior borders of the tibia and fibula.</p>`
+        },
+        {
+            question: `List the three muscles of the superficial posterior compartment and compare their origins, insertions, and actions.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Gastrocnemius:</strong> Originates from the femoral condyles; inserts via calcaneal tendon into calcaneum; plantarflexes ankle and flexes knee.</li>
+                <li><strong>Soleus:</strong> Originates from soleal line of tibia and posterior fibula; inserts via calcaneal tendon into calcaneum; plantarflexes ankle.</li>
+                <li><strong>Plantaris:</strong> Originates from lateral supracondylar ridge of femur; inserts into calcaneum; weakly plantarflexes ankle and flexes knee.</li>
+            </ul>`
+        },
+        {
+            question: `Explain why gastrocnemius and plantaris act on both the knee and ankle whereas soleus acts only across the ankle.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The gastrocnemius and plantaris originate from the femur (above the knee joint), so they cross both the knee and ankle joints and can act on both. The soleus originates from the tibia and fibula (below the knee joint), so it crosses only the ankle joint and acts only on the ankle.</p>`
+        },
+        {
+            question: `List the four muscles of the deep posterior compartment of the leg.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The four muscles of the deep posterior compartment are: popliteus, flexor digitorum longus, tibialis posterior, and flexor hallucis longus.</p>`
+        },
+        {
+            question: `Describe the attachments and action of popliteus, including how it "unlocks" the knee joint.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The popliteus originates from the groove on the lateral surface of the lateral condyle of the femur (intracapsular) and inserts into the posterior surface of the tibial shaft above the soleal line. Its action is to unlock the knee joint by laterally rotating the femur on the tibia (or medially rotating the tibia on the femur when the foot is fixed). It also weakly flexes the knee.</p>`
+        },
+        {
+            question: `Compare the origins, insertions, and actions of flexor digitorum longus and flexor hallucis longus.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Flexor digitorum longus:</strong> Originates from the posterior surface of the tibial shaft; inserts into the bases of the distal phalanges of the lateral four toes; flexes the lateral four toes and plantarflexes the ankle.</p>
+            <p><strong>Flexor hallucis longus:</strong> Originates from the posterior surface of the fibular shaft; inserts into the base of the distal phalanx of the big toe; flexes the big toe and plantarflexes the ankle.</p>`
+        },
+        {
+            question: `Describe the origin, insertion, and actions of tibialis posterior, including its role in supporting the medial longitudinal arch.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The tibialis posterior originates from the posterior surfaces of the tibia and fibula and the interosseous membrane. It inserts into the tuberosity of the navicular and other tarsal bones. Its actions are plantarflexion of the ankle, inversion of the foot, and support of the medial longitudinal arch. It is a key dynamic stabilizer of the medial arch.</p>`
+        },
+        {
+            question: `Define the diamond-shaped popliteal fossa: state its superior and inferior boundaries (medial and lateral), roof, and floor.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Superomedial:</strong> semimembranosus and semitendinosus. <strong>Superolateral:</strong> biceps femoris. <strong>Inferomedial:</strong> medial head of gastrocnemius. <strong>Inferolateral:</strong> lateral head of gastrocnemius and plantaris. <strong>Roof:</strong> skin, superficial fascia, and deep fascia. <strong>Floor:</strong> popliteal surface of femur, posterior cruciate ligament, and popliteus muscle.</p>`
+        },
+        {
+            question: `Describe the flexor retinaculum at the medial ankle and list the three muscle tendons passing behind the medial malleolus from medial to lateral.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The flexor retinaculum stretches from the back of the medial malleolus to the medial side of the calcaneum. The three muscle tendons passing behind the medial malleolus from medial to lateral are: tibialis posterior, flexor digitorum longus, and flexor hallucis longus. The posterior tibial vessels and tibial nerve also pass through this region.</p>`
+        },
+        {
+            question: `Explain how tibialis anterior and tibialis posterior work together or complementarily in inversion and arch support.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Both tibialis anterior and tibialis posterior are invertors of the foot. The tibialis anterior is a dorsiflexor and invertor, while the tibialis posterior is a plantarflexor and invertor. Together they form a dynamic sling that supports the medial longitudinal arch. The tibialis anterior supports the arch during dorsiflexion, and the tibialis posterior supports it during plantarflexion and weight-bearing.</p>`
+        },
+        {
+            question: `Explain how muscles of the lateral compartment (evertors) balance muscles of the medial/posterior compartments (invertors) at the subtalar joint.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The peroneus longus and brevis (evertors) balance the tibialis anterior and tibialis posterior (invertors) at the subtalar joint. This balance is essential for maintaining the foot in a neutral position during gait and for adapting to uneven terrain. Weakness of the evertors can lead to excessive inversion and ankle sprains.</p>`
+        },
+        {
+            question: `Why are the fascial compartments of the leg clinically prone to high pressure (compartment syndrome) after tibial or fibular trauma?`,
+            answer: `<h4>Model Answer</h4>
+            <p>The fascial compartments of the leg are enclosed by unyielding deep fascia, intermuscular septa, and the interosseous membrane. After tibial or fibular trauma, bleeding and swelling within a compartment can increase pressure, compromising blood flow and nerve function. This can lead to compartment syndrome, which requires urgent fasciotomy.</p>`
+        },
+        {
+            question: `Trace the path of the fibularis longus tendon from the lateral leg around the lateral malleolus to its insertion in the sole.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The fibularis longus tendon passes behind the lateral malleolus, deep to the superior peroneal retinaculum, then deep to the inferior peroneal retinaculum. It then passes through the groove on the inferior aspect of the cuboid and crosses the sole obliquely to insert into the base of the first metatarsal and medial cuneiform.</p>`
+        },
+        {
+            question: `Compare how the calcaneal tendon (tendo calcaneus) transmits force from the superficial posterior group to the foot.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The calcaneal tendon is formed by the union of the tendons of the gastrocnemius and soleus, with the plantaris tendon often joining it. It inserts into the posterior surface of the calcaneum. Contraction of the gastrocnemius and soleus pulls on the calcaneal tendon, plantarflexing the ankle and transmitting force to the foot for propulsion during walking and running.</p>`
+        },
+        {
+            question: `Which muscles of the leg insert on the 1st ray (medial cuneiform/1st metatarsal/hallux) versus the 5th ray (5th metatarsal)?`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>1st ray:</strong> Tibialis anterior (medial cuneiform and base of 1st metatarsal), peroneus longus (base of 1st metatarsal and medial cuneiform), extensor hallucis longus (base of distal phalanx of hallux), flexor hallucis longus (base of distal phalanx of hallux).</p>
+            <p><strong>5th ray:</strong> Peroneus brevis (base of 5th metatarsal), peroneus tertius (base of 5th metatarsal).</p>`
+        }
+    ];
+
+    /* =====================================================================
+       RANDOM SELECTION UTILITIES
+       ===================================================================== */
+    function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function pickRandom(arr, n) {
+        return shuffleArray(arr).slice(0, Math.min(n, arr.length));
+    }
+
+    /* =====================================================================
+       RANDOMIZED SECTIONS
+       ===================================================================== */
+    const MCQS_TO_SHOW = 15;
+    const SAQS_TO_SHOW = 5;
+
+    const sectionA = pickRandom(sectionAPool, MCQS_TO_SHOW);
+    const sectionB = pickRandom(sectionBPool, SAQS_TO_SHOW);
+
+    /* =====================================================================
+       RENDERING FUNCTIONS
+       ===================================================================== */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        let html = '';
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            html += '<div class="question" id="q-' + qid + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span> ' + q.q + '</p>';
+            html += '<div class="options">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                html += '<label><input type="radio" name="' + qid + '" value="' + L + '"> <strong>' + L + ')</strong> ' + opt + '</label>';
+            });
+            html += '</div>';
+            html += '<div class="question-feedback" id="fb-' + qid + '"></div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-A').textContent = sectionA.length;
+    }
+
+    function submitSectionA() {
+        let score = 0;
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            const radios = document.getElementsByName(qid);
+            let selected = null;
+            for (let r = 0; r < radios.length; r++) {
+                if (radios[r].checked) { selected = radios[r]; break; }
+            }
+            const correct = q.correct.toUpperCase();
+            if (selected && selected.value === correct) score++;
+
+            let html = '<div class="answer-block"><div class="answer-list">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                let cls = 'answer-item';
+                if (L === correct) cls += ' answer-correct';
+                if (selected && selected.value === L) {
+                    cls += ' user-choice';
+                    if (L !== correct) cls += ' answer-wrong';
+                }
+                const mark = (selected && selected.value === L) ? ' ◀ your answer' : '';
+                html += '<div class="' + cls + '">' + L + ') ' + opt + mark + '</div>';
+            });
+            html += '</div>';
+
+            const correctIdx = correct.charCodeAt(0) - 65;
+            const correctText = (correctIdx >= 0 && correctIdx < q.options.length) ? q.options[correctIdx] : '';
+
+            if (!selected) {
+                html += '<div class="explanation wrong">No answer selected. Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            } else if (selected.value === correct) {
+                html += '<div class="explanation">✅ <strong>Correct.</strong><br><br>' + q.explanation + '</div>';
+            } else {
+                html += '<div class="explanation wrong">❌ <strong>Incorrect.</strong> Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            }
+
+            const fb = document.getElementById('fb-' + qid);
+            if (fb) fb.innerHTML = html;
+        });
+
+        const total = sectionA.length;
+        const pct = Math.round((score / total) * 100);
+        const box = document.getElementById('result-A');
+        box.style.display = 'block';
+        document.getElementById('score-A').innerText = score + ' / ' + total + '  (' + pct + '%)';
+
+        document.querySelectorAll('#panel-A input[type="radio"]').forEach(r => r.disabled = true);
+    }
+
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        let html = '';
+        sectionB.forEach((item, i) => {
+            const sqid = 'B-saq' + (i + 1);
+            html += '<div class="saq-block">';
+            html += '<div class="saq-title">Question ' + (i + 1) + '</div>';
+            html += '<div class="saq-text">' + item.question + '</div>';
+            html += '<button type="button" class="btn btn-sm" onclick="toggleAnswer(\'' + sqid + '\')"><i class="fas fa-eye"></i> Show Answer</button>';
+            html += '<div class="essay-answer" id="ans-' + sqid + '">' + item.answer + '</div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-B').textContent = sectionB.length;
+    }
+
+    function toggleAnswer(qid) {
+        const el = document.getElementById('ans-' + qid);
+        if (el) el.classList.toggle('show');
+    }
+
+    /* ─── INIT ─── */
+    renderSectionA();
+    renderSectionB();
+
+    /* ─── TAB SWITCHING ─── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.dataset.target;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + target).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+    </script>
+
+</body>
+</html>

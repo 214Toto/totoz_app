@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Epithelial Tissue – ToToZ Quiz</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer h5 { color: var(--primary); margin: 0.6rem 0 0.2rem 0; font-size: 0.9rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.3rem; }
+        .essay-answer p { margin-bottom: 0.4rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-microscope"></i>
+                <h1>Epithelial Tissue – ToToZ Quiz</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Random selection:</strong> Each refresh picks <strong>15 MCQs</strong> and <strong>5 SAQs</strong> from the full reservoir. Reload the page to get a new set.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Section B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Circle the most appropriate answer. Select an option for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Section B – Short Answer Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       FULL RESERVOIR — SECTION A (50 MCQs)
+       ===================================================================== */
+    const sectionAPool = [
+        {
+            q: `Which structural distinction best separates the parenchyma of most visceral organs from their stroma?`,
+            options: [
+                `Parenchyma consists exclusively of avascular connective tissue, whereas stroma is composed of contractile cells.`,
+                `Parenchyma contains the specialized cells performing the organ's main functions, whereas stroma provides structural support, typically as connective tissue.`,
+                `Parenchyma lacks a basement membrane, whereas stroma always rests on a continuous basal lamina.`,
+                `Parenchyma is restricted to endocrine glands, whereas stroma forms all luminal lining layers.`,
+                `Parenchyma is always epithelial, whereas stroma is always muscular.`
+            ],
+            correct: `B`,
+            explanation: `The parenchyma of an organ consists of the specialized cells that carry out the organ's main functions—for example, the hepatocytes in the liver, the nephrons in the kidney, or the secretory acini in a gland. The stroma is the supporting framework of the organ, typically composed of connective tissue, blood vessels, and nerves. The stroma provides structural support, nurtures the parenchyma, and divides the organ into lobes and lobules. Parenchyma is not exclusively avascular connective tissue (it is often highly vascular), does not lack a basement membrane (epithelial parenchyma rests on a basal lamina), is not restricted to endocrine glands, and is not always epithelial (e.g., muscle parenchyma in the heart). Understanding the parenchyma-stroma distinction is fundamental to histology and pathology.`
+        },
+        {
+            q: `Why are stained nuclear profiles particularly valuable when evaluating epithelial sheets under routine light microscopy?`,
+            options: [
+                `Lipid-rich cell membranes are often indistinct at standard magnification, making nuclear shape and layering key indicators of cell morphology.`,
+                `Nuclei directly synthesize the reticular lamina, allowing estimation of underlying collagen density.`,
+                `Nuclear staining reveals the exact number of connexons present along adjacent lateral borders.`,
+                `Nuclei remain visible even in fully keratinized surface squames of the epidermis.`,
+                `Nuclei are the only organelles visible in living cells.`
+            ],
+            correct: `A`,
+            explanation: `In routine light microscopy, cell membranes are often indistinct because they are thin and lipid-rich, and standard stains do not sharply delineate them. Therefore, nuclear shape, size, and layering are key indicators of cell morphology and epithelial classification. The shape of the nucleus often mirrors the shape of the cell (e.g., flattened nuclei in squamous cells, round nuclei in cuboidal cells, oval nuclei in columnar cells). The number of nuclear layers helps distinguish simple from stratified epithelia. Nuclei do not synthesize the reticular lamina (that is produced by fibroblasts), do not reveal connexon numbers, and are not visible in fully keratinized surface squames (which are anuclear). Nuclear profiles are therefore essential for identifying and classifying epithelia.`
+        },
+        {
+            q: `How do epithelial cells located far from capillaries in thick covering sheets primarily obtain oxygen and metabolic substrates?`,
+            options: [
+                `Through direct penetration of fenestrated capillaries across the apical plasma membrane.`,
+                `By diffusion from vessels in adjacent connective tissue across the basement membrane.`,
+                `Via active transport through gap junctions linking underlying smooth muscle fibers.`,
+                `By retrograde axonal transport originating in subepithelial ganglia.`,
+                `By phagocytosis of red blood cells from the surface.`
+            ],
+            correct: `B`,
+            explanation: `Epithelial tissue is avascular—it contains no blood vessels. Therefore, epithelial cells obtain oxygen and metabolic substrates by diffusion from vessels in the adjacent connective tissue across the basement membrane. This diffusion is efficient for thin epithelia but limits the thickness of epithelial sheets. In thick epithelia (such as the epidermis), the cells farthest from the basement membrane may be poorly nourished and may undergo keratinization or death. The connective tissue papillae increase the surface area for diffusion in epithelia subjected to mechanical stress. Epithelial cells do not receive capillaries across the apical membrane, do not use gap junctions to obtain nutrients from smooth muscle, do not receive axonal transport, and do not phagocytose red blood cells.`
+        },
+        {
+            q: `What is the functional significance of connective tissue papillae projecting into epithelia subjected to mechanical abrasion, such as the skin or tongue?`,
+            options: [
+                `They replace the basal lamina so that desmosomes can anchor directly to fibroblasts.`,
+                `They increase the surface area of contact between the epithelium and underlying vascularized tissue.`,
+                `They convert simple cuboidal cells into contractile myoepithelial units.`,
+                `They eliminate the need for apical tight junctions during transepithelial transport.`,
+                `They provide a pathway for nerve fibers to enter the epithelium.`
+            ],
+            correct: `B`,
+            explanation: `Connective tissue papillae are finger-like projections of the underlying connective tissue that indent the epithelium. They increase the surface area of contact between the epithelium and the vascularized connective tissue, improving the diffusion of nutrients and oxygen to the avascular epithelium. They also increase the mechanical strength of the attachment between the epithelium and the connective tissue, which is important in epithelia subjected to abrasion, such as the skin and tongue. The papillae do not replace the basal lamina, convert cuboidal cells into myoepithelial cells, eliminate the need for tight junctions, or provide a pathway for nerve fibers (though nerve fibers may be present in the papillae). The papillae are a key adaptation of thick epithelia.`
+        },
+        {
+            q: `Which ultrastructural relationship accurately describes the two main divisions of a basement membrane?`,
+            options: [
+                `An electron-dense reticular lamina lies directly beneath the cells, anchored to a diffuse basal lamina by type IV collagen.`,
+                `A fine basal lamina secreted largely by epithelial cells is linked to a more fibrous reticular lamina by anchoring fibrils.`,
+                `Both layers are synthesized exclusively by fibroblasts and lack glycoprotein cross-links.`,
+                `The basal lamina is restricted to vascular endothelia, whereas the reticular lamina surrounds all epithelia.`,
+                `The basal lamina is composed of type I collagen, whereas the reticular lamina is composed of laminin.`
+            ],
+            correct: `B`,
+            explanation: `The basement membrane consists of two main divisions: the basal lamina and the reticular lamina. The basal lamina is a fine, electron-dense layer secreted largely by the epithelial cells. It is composed of type IV collagen, laminin, nidogen, and perlecan. The reticular lamina is a more fibrous layer beneath the basal lamina, secreted by fibroblasts of the underlying connective tissue. It is composed primarily of type III collagen (reticular fibers). The two layers are linked by anchoring fibrils, which are composed of type VII collagen. The basal lamina is not restricted to vascular endothelia; it underlies all epithelia. The basal lamina is not composed of type I collagen, and the reticular lamina is not composed of laminin. Understanding the basement membrane is important for understanding epithelial attachment and filtration.`
+        },
+        {
+            q: `Which macromolecular pair is characteristic of the basal lamina itself rather than the underlying reticular lamina?`,
+            options: [
+                `Type III collagen and elastin microfibrils`,
+                `Type IV collagen and laminin`,
+                `Keratin tonofilaments and spectrin`,
+                `Fibronectin and chondroitin sulfate`,
+                `Type I collagen and hyaluronic acid`
+            ],
+            correct: `B`,
+            explanation: `The basal lamina is characterized by type IV collagen and laminin. Type IV collagen forms a non-fibrillar network that provides structural support, and laminin is a glycoprotein that mediates cell attachment and organizes the basal lamina. Other components of the basal lamina include nidogen and perlecan. The reticular lamina is composed primarily of type III collagen (reticular fibers) and is secreted by fibroblasts. Keratin tonofilaments are intracellular intermediate filaments, and spectrin is a cytoskeletal protein. Fibronectin and chondroitin sulfate are extracellular matrix components but are not characteristic of the basal lamina. Type I collagen and hyaluronic acid are found in the connective tissue, not the basal lamina. Understanding the molecular composition of the basal lamina is important for understanding its functions.`
+        },
+        {
+            q: `How do nidogen and perlecan contribute to the properties of the basal lamina?`,
+            options: [
+                `They form the central hydrophilic pore of gap junction connexons.`,
+                `They cross-link laminin to the collagen network and help regulate molecular filtration porosity.`,
+                `They replace cadherins in calcium-dependent lateral cell adhesion.`,
+                `They generate ATP along basal infoldings to drive ion pumps.`,
+                `They anchor keratin filaments to the plasma membrane.`
+            ],
+            correct: `B`,
+            explanation: `Nidogen and perlecan are components of the basal lamina that contribute to its properties. Nidogen (also called entactin) cross-links laminin to the type IV collagen network, stabilizing the basal lamina. Perlecan is a heparan sulfate proteoglycan that helps regulate molecular filtration porosity and contributes to the charge-selective barrier of the basal lamina. Together, these molecules help organize the basal lamina and maintain its filtration function. They do not form gap junction pores, replace cadherins, generate ATP, or anchor keratin filaments. Understanding the roles of nidogen and perlecan is important for understanding the structure and function of the basal lamina.`
+        },
+        {
+            q: `Which collagen type forms the primary anchoring fibrils that tether the basal lamina to the reticular lamina?`,
+            options: [
+                `Type I collagen`,
+                `Type III collagen`,
+                `Type IV collagen`,
+                `Type VII collagen`,
+                `Type II collagen`
+            ],
+            correct: `D`,
+            explanation: `Type VII collagen forms the primary anchoring fibrils that tether the basal lamina to the reticular lamina. These anchoring fibrils extend from the basal lamina into the underlying connective tissue, where they form loops around collagen fibers. Type VII collagen is important for the stability of the basement membrane, and mutations in type VII collagen cause epidermolysis bullosa dystrophica, a blistering skin disease. Type I collagen is the most abundant collagen in the body and is found in bone, skin, and tendons. Type III collagen forms reticular fibers. Type IV collagen forms the non-fibrillar network of the basal lamina. Type II collagen is found in cartilage. Understanding anchoring fibrils is important for understanding epithelial attachment and blistering diseases.`
+        },
+        {
+            q: `External laminae surrounding skeletal muscle fibers, peripheral nerves, and adipocytes are best understood as:`,
+            options: [
+                `Specialized invaginations of the rough endoplasmic reticulum.`,
+                `Basal lamina-like sleeves that regulate macromolecular exchange with surrounding connective tissue.`,
+                `Stratified squamous coverings lacking transmembrane receptors.`,
+                `Desmosomal plaques fused to adjacent Schwann cells.`,
+                `Ciliary structures that propel extracellular fluid.`
+            ],
+            correct: `B`,
+            explanation: `External laminae are basal lamina-like sleeves that surround certain cells, including skeletal muscle fibers, peripheral nerves, and adipocytes. They are similar in composition to the basal lamina and regulate macromolecular exchange with the surrounding connective tissue. They also provide structural support and help organize the extracellular matrix. External laminae are not invaginations of the rough endoplasmic reticulum, stratified squamous coverings, desmosomal plaques, or ciliary structures. They are important for the function and integrity of muscle fibers, nerves, and adipocytes. Understanding external laminae is important for understanding the extracellular matrix and its roles in various tissues.`
+        },
+        {
+            q: `Beyond mechanical attachment, what role does the basement membrane play during epithelial wound healing?`,
+            options: [
+                `It dissolves completely so migrating cells can enter the bloodstream directly.`,
+                `It acts as a scaffold that guides repair, regeneration, and cell migration while helping preserve polarity.`,
+                `It converts neighboring fibroblasts into transit-amplifying goblet cells.`,
+                `It blocks all signal transduction between the basal pole and the nucleus.`,
+                `It prevents the formation of new blood vessels.`
+            ],
+            correct: `B`,
+            explanation: `Beyond mechanical attachment, the basement membrane plays an important role during epithelial wound healing. It acts as a scaffold that guides repair, regeneration, and cell migration. It helps preserve epithelial polarity and provides signals that regulate cell behavior. After injury, the basement membrane is often preserved, allowing epithelial cells to migrate across it to re-epithelialize the wound. If the basement membrane is destroyed, healing may be impaired, and scarring may occur. The basement membrane does not dissolve completely during healing, does not convert fibroblasts into goblet cells, does not block signal transduction, and does not prevent angiogenesis. Understanding the role of the basement membrane in wound healing is important for understanding tissue repair.`
+        },
+        {
+            q: `What is the primary physiological consequence of the fence function of epithelial tight junctions?`,
+            options: [
+                `It permits unrestricted lateral diffusion of apical enzymes into the basal lamina.`,
+                `It segregates apical and basolateral membrane domains so each surface can maintain distinct transporters and receptors.`,
+                `It couples action potentials synchronously across adjacent cardiac myocytes.`,
+                `It anchors keratin intermediate filaments directly to type IV collagen.`,
+                `It allows paracellular transport of large proteins.`
+            ],
+            correct: `B`,
+            explanation: `The fence function of epithelial tight junctions segregates the apical and basolateral membrane domains. This segregation allows each surface to maintain distinct transporters and receptors, which is essential for the polarized functions of epithelial cells. For example, in the intestinal epithelium, the apical membrane has transporters for nutrient absorption, while the basolateral membrane has transporters for nutrient export and the Na+/K+-ATPase. The tight junction prevents the lateral diffusion of membrane proteins between these domains, maintaining the cell's polarity. Tight junctions do not permit unrestricted lateral diffusion, do not couple cardiac myocytes (that is gap junctions), do not anchor keratin filaments to type IV collagen (that is hemidesmosomes), and do not allow paracellular transport of large proteins.`
+        },
+        {
+            q: `Compared with the epithelium of the proximal renal tubule, the lining of the urinary bladder exhibits:`,
+            options: [
+                `Fewer sealing strands, permitting rapid paracellular water reabsorption.`,
+                `More extensive fused sealing strands, restricting passive leakage of solutes and water.`,
+                `Absence of claudins and occludins along its apical border.`,
+                `Direct cytoplasmic continuity through wide gap junctions.`,
+                `A thinner basement membrane with no tight junctions.`
+            ],
+            correct: `B`,
+            explanation: `The epithelium of the urinary bladder (urothelium) has more extensive fused sealing strands in its tight junctions compared to the proximal renal tubule. These sealing strands restrict the passive leakage of solutes and water across the epithelium, which is essential for storing hypertonic urine without reabsorbing its contents. The proximal renal tubule, in contrast, has leaky tight junctions that allow paracellular reabsorption of water and solutes. The urothelium does contain claudins and occludins (they are components of tight junctions), does not have wide gap junctions, and has a basement membrane. Understanding the differences in tight junction permeability between epithelia is important for understanding their functions.`
+        },
+        {
+            q: `Exposure to Clostridium perfringens enterotoxin compromises intestinal barrier integrity primarily by:`,
+            options: [
+                `Cleaving type VII anchoring fibrils beneath the reticular lamina.`,
+                `Binding claudins and impairing tight junction maintenance, increasing paracellular fluid loss.`,
+                `Depolymerizing axonemal microtubules inside absorptive enterocytes.`,
+                `Triggering autoimmune destruction of hemidesmosomal integrins.`,
+                `Blocking aquaporin insertion into the apical membrane.`
+            ],
+            correct: `B`,
+            explanation: `Clostridium perfringens enterotoxin compromises intestinal barrier integrity primarily by binding to claudins, which are key components of tight junctions. The enterotoxin binds to claudins and impairs tight junction maintenance, leading to increased paracellular permeability and fluid loss. This contributes to the diarrhea associated with C. perfringens food poisoning. The enterotoxin does not cleave type VII anchoring fibrils, depolymerize microtubules, trigger autoimmune destruction of hemidesmosomes, or block aquaporin insertion. Understanding the effects of bacterial toxins on tight junctions is important for understanding intestinal disease.`
+        },
+        {
+            q: `Which cytoskeletal element directly associates with the cytoplasmic plaque of a zonula adherens?`,
+            options: [
+                `Actin filaments contributing to the terminal web`,
+                `Neurofilaments arranged in parallel bundles`,
+                `Axonemal 9+2 microtubule doublets`,
+                `Lamin nuclear intermediate filaments`,
+                `Microtubules of the mitotic spindle`
+            ],
+            correct: `A`,
+            explanation: `The zonula adherens (adherens junction) is associated with actin filaments that contribute to the terminal web. The cytoplasmic plaque of the zonula adherens contains proteins such as catenins that link the transmembrane cadherins to the actin cytoskeleton. This arrangement provides mechanical stability to the epithelial sheet and helps coordinate cell shape changes. Neurofilaments are found in neurons, axonemal microtubules are in cilia and flagella, lamin is in the nuclear envelope, and microtubules of the mitotic spindle are involved in cell division. The association of zonula adherens with actin is important for understanding epithelial mechanics and morphogenesis.`
+        },
+        {
+            q: `Why is loss of E-cadherin frequently observed during the progression of epithelial carcinomas?`,
+            options: [
+                `It increases basal lamina thickness and blocks angiogenesis.`,
+                `It weakens homophilic cell-cell adhesion, facilitating detachment and invasive behavior.`,
+                `It converts merocrine secretory granules into holocrine lipid droplets.`,
+                `It permanently closes connexon channels between adjacent cells.`,
+                `It increases keratinization and prevents metastasis.`
+            ],
+            correct: `B`,
+            explanation: `Loss of E-cadherin is frequently observed during the progression of epithelial carcinomas because E-cadherin mediates homophilic cell-cell adhesion in epithelial tissues. Loss of E-cadherin weakens cell-cell adhesion, facilitating detachment of tumor cells from the primary tumor and their invasive behavior. This is a key step in the epithelial-mesenchymal transition (EMT) and in metastasis. E-cadherin loss does not increase basal lamina thickness, convert secretory granules into lipid droplets, close connexon channels, or increase keratinization. Understanding the role of E-cadherin in tumor progression is important for understanding cancer biology and for developing therapeutic strategies.`
+        },
+        {
+            q: `How do desmosomes (maculae adherens) differ structurally from zonulae adherens?`,
+            options: [
+                `They form continuous circumferential belts linked to actin rather than spot-like attachments linked to intermediate filaments.`,
+                `They act as localized disc-shaped welds anchored to cytokeratin intermediate filaments via plaque proteins.`,
+                `They span the extracellular space using integrins bound to laminin.`,
+                `They consist of hexameric connexin channels permitting ion diffusion.`,
+                `They are anchored to actin filaments rather than intermediate filaments.`
+            ],
+            correct: `B`,
+            explanation: `Desmosomes (maculae adherens) differ structurally from zonulae adherens. Desmosomes act as localized, disc-shaped welds anchored to cytokeratin intermediate filaments via plaque proteins such as desmoplakin and plakoglobin. They are spot-like attachments that provide strong mechanical strength to tissues subjected to stress, such as the epidermis and cardiac muscle. Zonulae adherens form continuous circumferential belts linked to actin filaments. Desmosomes do not form continuous belts, do not use integrins bound to laminin (that is hemidesmosomes), do not consist of connexin channels (that is gap junctions), and are not anchored to actin filaments (that is zonulae adherens). Understanding the differences between desmosomes and zonulae adherens is important for understanding epithelial mechanics.`
+        },
+        {
+            q: `Autoantibodies directed against desmogleins are classically associated with which clinical finding?`,
+            options: [
+                `Loss of epidermal and mucosal cell cohesion leading to fragile intraepithelial blisters.`,
+                `Absent ciliary beating with chronic sinusitis and situs inversus.`,
+                `Selective failure of proximal tubular sodium reabsorption.`,
+                `Metaplastic replacement of urothelium by ciliated pseudostratified cells.`,
+                `Defective keratinization with ichthyosis.`
+            ],
+            correct: `A`,
+            explanation: `Autoantibodies directed against desmogleins are classically associated with pemphigus vulgaris, a blistering disease characterized by loss of epidermal and mucosal cell cohesion. Desmogleins are cadherin-like proteins that are key components of desmosomes. When autoantibodies bind to desmogleins, they disrupt desmosomal adhesion, leading to acantholysis (separation of epidermal cells) and the formation of fragile intraepithelial blisters. The oral and epidermal stratified epithelia are particularly vulnerable. Absent ciliary beating is associated with primary ciliary dyskinesia (Kartagener syndrome). Selective failure of proximal tubular sodium reabsorption is associated with renal tubular disorders. Metaplastic replacement of urothelium is not associated with desmoglein autoantibodies. Defective keratinization is associated with ichthyosis. Understanding the pathogenesis of pemphigus vulgaris is important for understanding autoimmune blistering diseases.`
+        },
+        {
+            q: `Each connexon forming a gap junction channel is assembled from:`,
+            options: [
+                `Four integrin heterodimers spanning one membrane.`,
+                `Six connexin subunits creating a central pore roughly 1.5 nm wide.`,
+                `Two cadherin dimers stabilized by extracellular calcium.`,
+                `Nine microtubule triplets anchored to a basal body.`,
+                `Two claudin molecules forming a tight junction strand.`
+            ],
+            correct: `B`,
+            explanation: `Each connexon forming a gap junction channel is assembled from six connexin subunits. These six subunits form a hexameric ring with a central pore roughly 1.5 nm wide. Two connexons from adjacent cells dock to form a complete gap junction channel, allowing the direct exchange of ions and small molecules between the cells. Gap junctions are important for coordinated tissue behavior, such as synchronized contraction of cardiac muscle and metabolic cooperation in epithelia. Integrins are involved in cell-matrix adhesion, cadherins in cell-cell adhesion, microtubule triplets in basal bodies, and claudins in tight junctions. Understanding the structure of gap junctions is important for understanding intercellular communication.`
+        },
+        {
+            q: `Which molecular feature distinguishes hemidesmosomes from desmosomes at the basal cell surface?`,
+            options: [
+                `Use of integrins binding laminin rather than cadherins linking to neighboring cells.`,
+                `Association with actin stress fibers instead of intermediate filaments.`,
+                `Direct formation of paracellular diffusion barriers across the basal lamina.`,
+                `Presence of voltage-gated sodium channels within the plaque.`,
+                `Anchoring to keratin filaments rather than actin filaments.`
+            ],
+            correct: `A`,
+            explanation: `Hemidesmosomes are distinguished from desmosomes by their use of integrins binding laminin rather than cadherins linking to neighboring cells. Hemidesmosomes are located at the basal surface of epithelial cells and anchor the cell to the basal lamina. They use integrins (such as α6β4 integrin) to bind to laminin in the basal lamina, and they are linked to keratin intermediate filaments inside the cell. Desmosomes, in contrast, use cadherins (desmogleins and desmocollins) to link neighboring cells and are also linked to keratin intermediate filaments. Hemidesmosomes do not associate with actin stress fibers (that is focal adhesions), do not form paracellular diffusion barriers, do not contain voltage-gated sodium channels, and are not anchored to actin filaments. Understanding the differences between hemidesmosomes and desmosomes is important for understanding epithelial attachment.`
+        },
+        {
+            q: `Focal adhesions (focal contacts) are especially prominent in migrating or remodeling cells because they:`,
+            options: [
+                `Link integrins to actin bundles and engage focal adhesion kinase signaling pathways.`,
+                `Fuse adjacent plasma membranes into impermeable occluding belts.`,
+                `Replace the basement membrane during terminal keratinization.`,
+                `Store secretory mucinogen granules beneath the basal pole.`,
+                `Anchor keratin filaments to the basal lamina.`
+            ],
+            correct: `A`,
+            explanation: `Focal adhesions (focal contacts) are especially prominent in migrating or remodeling cells because they link integrins to actin bundles and engage focal adhesion kinase (FAK) signaling pathways. Focal adhesions are dynamic structures that connect the extracellular matrix to the actin cytoskeleton and transmit signals that regulate cell migration, proliferation, and survival. They are important for cell movement during development, wound healing, and cancer metastasis. Focal adhesions do not fuse adjacent plasma membranes, replace the basement membrane, store secretory granules, or anchor keratin filaments (that is hemidesmosomes). Understanding focal adhesions is important for understanding cell migration and signaling.`
+        },
+        {
+            q: `How do microvilli on absorptive enterocytes maximize nutrient uptake?`,
+            options: [
+                `They beat rhythmically to propel chyme distally along the intestinal lumen.`,
+                `They greatly expand apical surface area and house digestive enzymes within their glycocalyx.`,
+                `They contain 9+2 microtubule cores driven by axonemal dynein.`,
+                `They detach periodically to release lipid-rich secretory vesicles.`,
+                `They are anchored to the basement membrane by type VII collagen.`
+            ],
+            correct: `B`,
+            explanation: `Microvilli on absorptive enterocytes maximize nutrient uptake by greatly expanding the apical surface area and by housing digestive enzymes within their glycocalyx. The microvilli form the brush border of the intestinal epithelium, which increases the surface area for absorption. The glycocalyx contains enzymes such as disaccharidases and peptidases that participate in terminal digestion. Microvilli do not beat rhythmically (that is cilia), do not contain 9+2 microtubule cores (they have actin cores), do not detach to release secretory vesicles, and are not anchored by type VII collagen. Understanding the structure and function of microvilli is important for understanding intestinal absorption.`
+        },
+        {
+            q: `Which cytoskeletal proteins cross-link and anchor the actin core of a typical microvillus?`,
+            options: [
+                `Nexin and radial spokes`,
+                `Villin, fimbrin, and myosin I`,
+                `Desmoplakin and plakoglobin`,
+                `Connexin and ZO-1`,
+                `Tubulin and dynein`
+            ],
+            correct: `B`,
+            explanation: `The actin core of a typical microvillus is cross-linked and anchored by proteins such as villin, fimbrin, and myosin I. Villin and fimbrin cross-link the actin filaments into a bundle, while myosin I anchors the bundle to the plasma membrane. These proteins are essential for maintaining the structure and function of microvilli. Nexin and radial spokes are components of cilia and flagella. Desmoplakin and plakoglobin are components of desmosomes. Connexin is a component of gap junctions, and ZO-1 is a component of tight junctions. Tubulin and dynein are components of microtubules and cilia. Understanding the cytoskeletal proteins of microvilli is important for understanding their structure and function.`
+        },
+        {
+            q: `In celiac disease (gluten-sensitive enteropathy), blunting or loss of the intestinal brush border primarily impairs:`,
+            options: [
+                `Terminal digestion and absorption across the apical membrane.`,
+                `Paracellular sealing by basal lamina type III collagen.`,
+                `Contractile expulsion of secretions by myoepithelial cells.`,
+                `Hormonal release into peritubular capillaries.`,
+                `Ciliary beating in the respiratory tract.`
+            ],
+            correct: `A`,
+            explanation: `In celiac disease, blunting or loss of the intestinal brush border primarily impairs terminal digestion and absorption across the apical membrane. The brush border is essential for the final stages of digestion and for the absorption of nutrients. When the brush border is damaged, patients develop malabsorption, diarrhea, and nutritional deficiencies. The disease is caused by an immune reaction to gluten in genetically susceptible individuals. Celiac disease does not primarily affect paracellular sealing by type III collagen, contractile expulsion by myoepithelial cells, hormonal release into capillaries, or ciliary beating in the respiratory tract. Understanding the pathophysiology of celiac disease is important for understanding intestinal function and malabsorption.`
+        },
+        {
+            q: `Which feature best differentiates stereocilia of the epididymis from typical intestinal microvilli?`,
+            options: [
+                `Stereocilia are actin-based projections that are markedly longer, less motile, and often distally branched.`,
+                `Stereocilia possess a motile 9+2 axoneme anchored to basal bodies.`,
+                `Stereocilia are restricted to stratified squamous keratinized epidermis.`,
+                `Stereocilia function exclusively as intercellular communicating channels.`,
+                `Stereocilia are shorter and more numerous than microvilli.`
+            ],
+            correct: `A`,
+            explanation: `Stereocilia of the epididymis are actin-based projections that are markedly longer, less motile, and often distally branched compared to typical intestinal microvilli. Despite their name, stereocilia are not true cilia—they have an actin core, not a microtubule axoneme. They are found in the epididymis and in the inner ear (where they are involved in hearing and balance). Stereocilia do not have a motile 9+2 axoneme, are not restricted to the epidermis, do not function as intercellular channels, and are not shorter than microvilli. Understanding the differences between microvilli, stereocilia, and cilia is important for understanding epithelial specializations.`
+        },
+        {
+            q: `What structural arrangement characterizes the core (axoneme) of a motile cilium?`,
+            options: [
+                `Nine peripheral microtubule triplets without central filaments.`,
+                `Nine peripheral microtubule doublets surrounding two central microtubules.`,
+                `Parallel bundles of F-actin cross-linked by fimbrin.`,
+                `Concentric rings of cytokeratin intermediate filaments.`,
+                `Six connexin subunits forming a central pore.`
+            ],
+            correct: `B`,
+            explanation: `The core (axoneme) of a motile cilium is characterized by nine peripheral microtubule doublets surrounding two central microtubules—the classic 9+2 arrangement. This arrangement is essential for ciliary motility. The peripheral doublets are connected by nexin links and have dynein arms that generate sliding forces. The central microtubules are connected by radial spokes to the peripheral doublets. Basal bodies, which have nine microtubule triplets, anchor the cilium to the cell. Parallel bundles of F-actin are found in microvilli, cytokeratin intermediate filaments are found in epithelial cells, and connexin subunits form gap junctions. Understanding the structure of the ciliary axoneme is important for understanding ciliary motility and ciliopathies.`
+        },
+        {
+            q: `Within a ciliary axoneme, ATP-dependent sliding between adjacent microtubule doublets is converted into bending largely because:`,
+            options: [
+                `Nexin cross-links restrict unrestricted sliding of the doublets.`,
+                `Basal bodies retract into the nucleus during each power stroke.`,
+                `Actin filaments depolymerize at the distal tip.`,
+                `Gap junctions open to admit extracellular calcium ions.`,
+                `Radial spokes contract like sarcomeres.`
+            ],
+            correct: `A`,
+            explanation: `Within a ciliary axoneme, ATP-dependent sliding between adjacent microtubule doublets is converted into bending largely because nexin cross-links restrict unrestricted sliding of the doublets. The dynein arms on the doublets generate sliding forces, but because the doublets are cross-linked by nexin and connected to the central apparatus by radial spokes, the sliding is converted into bending. This is the sliding-microtubule mechanism of ciliary motility. Basal bodies do not retract into the nucleus, actin filaments do not depolymerize at the tip during bending, gap junctions do not open to admit calcium, and radial spokes do not contract like sarcomeres. Understanding the mechanism of ciliary motility is important for understanding ciliary function and ciliopathies.`
+        },
+        {
+            q: `Which motor proteins mediate intraflagellar/ciliary transport of structural precursors along peripheral microtubules?`,
+            options: [
+                `Myosin II and troponin`,
+                `Kinesin II and cytoplasmic dynein`,
+                `Spectrin and ankyrin`,
+                `Dynamin and clathrin`,
+                `Actin and fimbrin`
+            ],
+            correct: `B`,
+            explanation: `Kinesin II and cytoplasmic dynein mediate intraflagellar/ciliary transport of structural precursors along peripheral microtubules. Kinesin II is responsible for anterograde transport (toward the tip of the cilium), while cytoplasmic dynein is responsible for retrograde transport (toward the base). This transport is essential for the assembly and maintenance of cilia and flagella. Myosin II and troponin are involved in muscle contraction. Spectrin and ankyrin are involved in membrane-cytoskeleton interactions. Dynamin and clathrin are involved in endocytosis. Actin and fimbrin are components of microvilli. Understanding intraflagellar transport is important for understanding ciliary function and ciliopathies.`
+        },
+        {
+            q: `Mutations affecting axonemal dynein arms commonly produce a clinical syndrome characterized by:`,
+            options: [
+                `Recurrent respiratory infections and male infertility due to immotile cilia and flagella.`,
+                `Bullous skin detachment with a positive Nikolsky sign.`,
+                `Hypercalcemia and loss of thyroid follicular colloid.`,
+                `Severe malabsorption with intact respiratory clearance.`,
+                `Excessive keratinization of the skin.`
+            ],
+            correct: `A`,
+            explanation: `Mutations affecting axonemal dynein arms commonly produce primary ciliary dyskinesia (Kartagener syndrome), which is characterized by recurrent respiratory infections and male infertility due to immotile cilia and flagella. The dynein arms are essential for ciliary motility, and their dysfunction leads to impaired mucociliary clearance in the respiratory tract and immotile sperm flagella. Kartagener syndrome also includes situs inversus in about 50% of cases. Bullous skin detachment is associated with pemphigus vulgaris. Hypercalcemia and loss of thyroid colloid are not associated with dynein mutations. Severe malabsorption with intact respiratory clearance is not typical. Excessive keratinization is associated with ichthyosis. Understanding primary ciliary dyskinesia is important for understanding ciliary function and ciliopathies.`
+        },
+        {
+            q: `Primary (nonmotile) cilia found on many cells are best described as:`,
+            options: [
+                `Sensory antennae enriched with receptors and signaling complexes.`,
+                `Dense tufts of keratinized squames preventing dehydration.`,
+                `Phagocytic projections that engulf bacteria in the airway lumen.`,
+                `Contractile filaments that compress exocrine acini.`,
+                `Motile structures that propel fluid across the cell surface.`
+            ],
+            correct: `A`,
+            explanation: `Primary (nonmotile) cilia found on many cells are best described as sensory antennae enriched with receptors and signaling complexes. Unlike motile cilia, primary cilia have a 9+0 axoneme (lacking the central pair of microtubules) and are not motile. They are involved in sensing the extracellular environment and in signaling pathways such as the Hedgehog pathway. Primary cilia are found on many cell types, including renal tubular cells and chondrocytes. They are not keratinized squames, phagocytic projections, contractile filaments, or motile structures. Understanding primary cilia is important for understanding cell signaling and ciliopathies.`
+        },
+        {
+            q: `Which morphological criterion is primarily used to name covering or lining epithelia?`,
+            options: [
+                `Presence of myoepithelial cells and nuclear diameter`,
+                `Number of cell layers and the shape of cells in the superficial layer`,
+                `Secretory mechanism and staining affinity for PAS`,
+                `Thickness of the reticular lamina and capillary density`,
+                `Presence of cilia and microvilli`
+            ],
+            correct: `B`,
+            explanation: `Covering or lining epithelia are primarily named according to the number of cell layers and the shape of the cells in the superficial layer. The number of layers distinguishes simple (one layer), stratified (multiple layers), and pseudostratified (all cells contact the basement membrane but nuclei are at different levels). The shape of the superficial cells distinguishes squamous (flat), cuboidal (cube-shaped), and columnar (tall) epithelia. This classification system is fundamental to histology and is used to describe epithelia throughout the body. Myoepithelial cells, secretory mechanism, reticular lamina thickness, and cilia are not the primary criteria for naming covering epithelia. Understanding this classification is important for identifying and describing epithelia.`
+        },
+        {
+            q: `Endothelium lining blood vessels and mesothelium lining serous cavities are both examples of:`,
+            options: [
+                `Pseudostratified columnar epithelium`,
+                `Simple squamous epithelium`,
+                `Transitional epithelium`,
+                `Stratified cuboidal epithelium`,
+                `Stratified squamous epithelium`
+            ],
+            correct: `B`,
+            explanation: `Endothelium lining blood vessels and mesothelium lining serous cavities are both examples of simple squamous epithelium. Simple squamous epithelium consists of a single layer of flat, scale-like cells. Endothelium is the simple squamous epithelium that lines blood and lymphatic vessels. Mesothelium is the simple squamous epithelium that lines the pleural, pericardial, and peritoneal cavities. Simple squamous epithelium is specialized for diffusion, filtration, and lubrication. It is not pseudostratified columnar, transitional, stratified cuboidal, or stratified squamous. Understanding the distribution of simple squamous epithelium is important for understanding its functions in the body.`
+        },
+        {
+            q: `Why do simple cuboidal cells in sites such as renal collecting tubules or thyroid follicles often show prominent organelle staining?`,
+            options: [
+                `Their height-to-width ratio accommodates abundant mitochondria and synthetic machinery for transport or secretion.`,
+                `Their nuclei are flattened into anuclear squames that concentrate eosin.`,
+                `They lack a basement membrane, allowing direct nuclear exposure to lumenal fluid.`,
+                `They undergo holocrine lysis with every secretory cycle.`,
+                `They are filled with keratin tonofilaments.`
+            ],
+            correct: `A`,
+            explanation: `Simple cuboidal cells in sites such as renal collecting tubules or thyroid follicles often show prominent organelle staining because their height-to-width ratio accommodates abundant mitochondria and synthetic machinery for transport or secretion. These cells are metabolically active and require abundant organelles to perform their functions. For example, renal collecting tubule cells have abundant mitochondria to power ion transport, and thyroid follicular cells have abundant rough endoplasmic reticulum and Golgi apparatus for synthesizing and secreting thyroid hormones. Their nuclei are round, not flattened. They have a basement membrane, do not undergo holocrine lysis, and are not filled with keratin tonofilaments. Understanding the structure-function relationship of simple cuboidal cells is important for understanding their roles in transport and secretion.`
+        },
+        {
+            q: `Which feature distinguishes keratinized stratified squamous epithelium of the skin from nonkeratinized stratified squamous epithelium of the esophagus?`,
+            options: [
+                `Superficial cells in keratinized epithelium lose nuclei and organelles to form protective squames that limit water loss.`,
+                `Nonkeratinized epithelium rests on a reticular lamina without type IV collagen.`,
+                `Keratinized epithelium consists of a single layer of tall columnar cells.`,
+                `Nonkeratinized epithelium relies on umbrella cells for distension.`,
+                `Keratinized epithelium lacks a basement membrane.`
+            ],
+            correct: `A`,
+            explanation: `Keratinized stratified squamous epithelium of the skin is distinguished from nonkeratinized stratified squamous epithelium of the esophagus by the presence of superficial cells that lose nuclei and organelles to form protective squames (stratum corneum) that limit water loss. This keratinized layer is essential for preventing desiccation in the dry environment of the skin. Nonkeratinized stratified squamous epithelium retains nuclei in the superficial cells and is found on moist surfaces such as the esophagus, oral cavity, and vagina. Nonkeratinized epithelium does rest on a basal lamina containing type IV collagen. Keratinized epithelium is stratified, not a single layer of columnar cells. Umbrella cells are found in transitional epithelium (urothelium). Keratinized epithelium has a basement membrane. Understanding the differences between keratinized and nonkeratinized epithelia is important for understanding their functions.`
+        },
+        {
+            q: `Where is stratified cuboidal epithelium characteristically encountered?`,
+            options: [
+                `Alveolar walls of the lung parenchyma`,
+                `Excretory ducts of sweat and salivary glands`,
+                `Glomerular filtration slits`,
+                `Proximal convoluted tubules`,
+                `Endothelium of blood vessels`
+            ],
+            correct: `B`,
+            explanation: `Stratified cuboidal epithelium is characteristically encountered in the excretory ducts of sweat and salivary glands. It consists of two or more layers of cuboidal cells and is relatively rare in the body. It provides a stronger lining than simple cuboidal epithelium and is found in ducts that require more structural support. The alveolar walls of the lung are lined by simple squamous epithelium (type I pneumocytes). Glomerular filtration slits are formed by podocytes. Proximal convoluted tubules are lined by simple cuboidal epithelium with a brush border. Endothelium of blood vessels is simple squamous epithelium. Understanding the distribution of stratified cuboidal epithelium is important for understanding epithelial classification and function.`
+        },
+        {
+            q: `Why is respiratory epithelium classified as pseudostratified columnar epithelium?`,
+            options: [
+                `All cells contact the basal lamina, but nuclei sit at varying levels and not all cells reach the free surface.`,
+                `Superficial cells are squamous while basal cells are cuboidal with no contact to the lamina.`,
+                `It contains multiple distinct basement membranes separating secretory tiers.`,
+                `Its cells lack apical specializations and undergo continuous keratinization.`,
+                `It consists of multiple layers of columnar cells.`
+            ],
+            correct: `A`,
+            explanation: `Respiratory epithelium is classified as pseudostratified columnar epithelium because all cells contact the basal lamina, but the nuclei sit at varying levels and not all cells reach the free surface. This gives the appearance of stratification (multiple layers) even though it is a single layer of cells. The cells that reach the free surface are typically ciliated columnar cells, while the basal cells are small and do not reach the surface. Goblet cells are also present. This epithelium is found in the respiratory tract and is important for mucociliary clearance. It is not stratified squamous, does not have multiple basement membranes, does not undergo continuous keratinization, and is not a true stratified epithelium. Understanding pseudostratified epithelium is important for understanding respiratory function.`
+        },
+        {
+            q: `Transitional epithelium (urothelium) accommodates urinary bladder filling largely because:`,
+            options: [
+                `Its superficial dome-shaped umbrella cells and layered architecture allow distension while resisting hypertonic urine.`,
+                `It sheds its entire basal layer during each micturition cycle.`,
+                `It lacks tight junctions so urine can equilibrate across intercellular spaces.`,
+                `It is composed of ciliated goblet cells that sweep solutes outward.`,
+                `It is keratinized to prevent water loss.`
+            ],
+            correct: `A`,
+            explanation: `Transitional epithelium (urothelium) accommodates urinary bladder filling largely because its superficial dome-shaped umbrella cells and layered architecture allow distension while resisting hypertonic urine. The umbrella cells can change shape and the epithelium can stretch as the bladder fills. The tight junctions between umbrella cells prevent the leakage of urine into the underlying tissues. The urothelium is not shed during micturition, does not lack tight junctions (it has extensive tight junctions), is not composed of ciliated goblet cells, and is not keratinized. Understanding the structure and function of transitional epithelium is important for understanding urinary tract function.`
+        },
+        {
+            q: `Chronic vitamin A deficiency can induce which epithelial alteration in the respiratory or urinary tracts?`,
+            options: [
+                `Reversible metaplasia toward stratified squamous epithelium`,
+                `Conversion of simple squamous endothelium into striated muscle`,
+                `Loss of all basement membrane laminin with immediate necrosis`,
+                `Transformation of holocrine sebaceous glands into endocrine islets`,
+                `Hypertrophy of goblet cells with excessive mucus secretion`
+            ],
+            correct: `A`,
+            explanation: `Chronic vitamin A deficiency can induce reversible metaplasia toward stratified squamous epithelium in the respiratory or urinary tracts. Vitamin A is essential for the normal differentiation of epithelia, and its deficiency leads to keratinizing squamous metaplasia. This metaplasia is reversible with vitamin A supplementation. Vitamin A deficiency does not convert endothelium into striated muscle, cause loss of all basement membrane laminin, transform sebaceous glands into endocrine islets, or cause hypertrophy of goblet cells. Understanding the effects of vitamin A deficiency is important for understanding epithelial differentiation and nutritional disorders.`
+        },
+        {
+            q: `In heavy cigarette smokers, chronic bronchitis is frequently accompanied by:`,
+            options: [
+                `Goblet cell hyperplasia and metaplasia of ciliated pseudostratified airway epithelium into stratified squamous epithelium.`,
+                `Replacement of bronchial goblet cells by renin-secreting juxtaglomerular cells.`,
+                `Disappearance of all subepithelial connective tissue stroma.`,
+                `Conversion of merocrine sweat glands into stereocilia-bearing ducts.`,
+                `Atrophy of the epithelium with loss of goblet cells.`
+            ],
+            correct: `A`,
+            explanation: `In heavy cigarette smokers, chronic bronchitis is frequently accompanied by goblet cell hyperplasia and metaplasia of ciliated pseudostratified airway epithelium into stratified squamous epithelium. The irritants in cigarette smoke cause chronic inflammation and damage to the ciliated epithelium. The epithelium undergoes metaplasia to a more resistant stratified squamous type, and goblet cells increase in number (hyperplasia), leading to excessive mucus production. This impairs mucociliary clearance and contributes to chronic bronchitis. The other options are not typical changes in chronic bronchitis. Understanding the effects of smoking on airway epithelium is important for understanding respiratory disease.`
+        },
+        {
+            q: `Which statement accurately contrasts exocrine and endocrine glands during embryological development?`,
+            options: [
+                `Exocrine glands retain a ductal connection to the surface epithelium, whereas endocrine glands lose that connection and release hormones into adjacent capillaries.`,
+                `Endocrine glands always discharge through branched compound ducts, whereas exocrine glands lack lumens.`,
+                `Exocrine glands develop from mesoderm only, whereas endocrine glands lack a stroma.`,
+                `Both gland types secrete exclusively via holocrine cell disruption.`,
+                `Endocrine glands develop from ectoderm only, whereas exocrine glands develop from mesoderm.`
+            ],
+            correct: `A`,
+            explanation: `During embryological development, exocrine glands retain a ductal connection to the surface epithelium, whereas endocrine glands lose that connection and release hormones into adjacent capillaries. Exocrine glands develop as invaginations of the surface epithelium that retain their connection to the surface, forming a duct. Endocrine glands develop as invaginations that lose their connection to the surface, becoming ductless and vascularized. This fundamental difference in development underlies the different modes of secretion of exocrine and endocrine glands. Endocrine glands do not have ducts, exocrine glands are not exclusively mesodermal, endocrine glands have a stroma, and not all glands secrete via holocrine disruption. Understanding the development of glands is important for understanding their structure and function.`
+        },
+        {
+            q: `Within a lobulated exocrine gland, connective tissue septa and the capsule primarily constitute the:`,
+            options: [
+                `Parenchyma`,
+                `Stroma`,
+                `Axoneme`,
+                `Glycocalyx`,
+                `Basal lamina`
+            ],
+            correct: `B`,
+            explanation: `Within a lobulated exocrine gland, connective tissue septa and the capsule primarily constitute the stroma. The stroma is the supporting framework of the gland, composed of connective tissue, blood vessels, and nerves. It divides the gland into lobes and lobules. The parenchyma consists of the secretory cells and ducts that perform the gland's functions. The axoneme is the core of a cilium, the glycocalyx is the carbohydrate-rich layer on the cell surface, and the basal lamina is the extracellular matrix underlying epithelial cells. Understanding the distinction between parenchyma and stroma is important for understanding glandular organization and pathology.`
+        },
+        {
+            q: `An exocrine gland whose unbranched duct receives several elongated, coiled, or branched secretory tubules is classified as:`,
+            options: [
+                `Compound acinar`,
+                `Simple branched/coiled tubular`,
+                `Compound tubuloacinar`,
+                `Endocrine follicular`,
+                `Simple acinar`
+            ],
+            correct: `B`,
+            explanation: `An exocrine gland whose unbranched duct receives several elongated, coiled, or branched secretory tubules is classified as a simple branched/coiled tubular gland. The term "simple" refers to the unbranched duct, and "branched/coiled tubular" refers to the shape of the secretory units. Examples include the gastric glands and some sweat glands. Compound glands have branched ducts. Acinar glands have sac-like secretory units. Tubuloacinar glands have both tubular and acinar secretory units. Endocrine glands are ductless. Understanding the classification of exocrine glands is important for understanding their structure and function.`
+        },
+        {
+            q: `Which secretory mechanism is exemplified by most enzyme-producing exocrine glands, such as the exocrine pancreas?`,
+            options: [
+                `Holocrine secretion`,
+                `Apocrine secretion`,
+                `Merocrine secretion`,
+                `Cytolytic secretion`,
+                `Endocrine secretion`
+            ],
+            correct: `C`,
+            explanation: `Most enzyme-producing exocrine glands, such as the exocrine pancreas, exemplify merocrine secretion. In merocrine secretion, secretory vesicles fuse with the apical membrane and release their contents by exocytosis, without loss of cell cytoplasm. This is the most common mode of secretion in the body. Holocrine secretion involves the complete disintegration of the cell (e.g., sebaceous glands). Apocrine secretion involves the pinching off of the apical portion of the cell (e.g., mammary glands). Cytolytic secretion is not a standard term. Endocrine secretion is the release of hormones into the blood. Understanding the modes of secretion is important for understanding glandular function.`
+        },
+        {
+            q: `Sebaceous glands produce sebum via holocrine secretion, meaning that:`,
+            options: [
+                `Lipid droplets pinch off with a thin rim of apical cytoplasm while the nucleus remains intact.`,
+                `Cells accumulate lipid until terminal differentiation and complete disintegration release product and debris.`,
+                `Secretory granules fuse with the basolateral membrane to enter fenestrated capillaries.`,
+                `Myoepithelial cells contract to squeeze proteins through tight junctions.`,
+                `Secretory vesicles are released by exocytosis without loss of cytoplasm.`
+            ],
+            correct: `B`,
+            explanation: `Sebaceous glands produce sebum via holocrine secretion, meaning that cells accumulate lipid until terminal differentiation and complete disintegration release the product and debris. The entire cell is destroyed during secretion. This is in contrast to merocrine secretion (exocytosis without loss of cytoplasm) and apocrine secretion (pinching off of apical cytoplasm). Sebaceous glands are found in the skin and are associated with hair follicles. The sebum lubricates and waterproofs the skin. Holocrine secretion is a destructive process that requires continuous cell renewal. Understanding holocrine secretion is important for understanding sebaceous gland function and pathology.`
+        },
+        {
+            q: `Why do mucous cells such as intestinal goblet cells often appear pale or vacuolated on routine H&E sections yet stain vividly with PAS?`,
+            options: [
+                `Water-soluble mucins are largely extracted during processing, whereas residual oligosaccharides react with PAS.`,
+                `Mucous cells contain no rough endoplasmic reticulum or Golgi apparatus.`,
+                `Routine stains only bind lipid droplets found in apocrine glands.`,
+                `Goblet cells lack nuclei at their basal poles.`,
+                `Mucous cells are filled with keratin tonofilaments.`
+            ],
+            correct: `A`,
+            explanation: `Mucous cells such as intestinal goblet cells often appear pale or vacuolated on routine H&E sections because water-soluble mucins are largely extracted during processing. However, residual oligosaccharides react with PAS (periodic acid-Schiff), staining them vividly. Mucous cells do contain rough endoplasmic reticulum and Golgi apparatus (for synthesizing and glycosylating mucins), do not lack nuclei at their basal poles (they have basal nuclei), and are not filled with keratin tonofilaments. Routine stains do not only bind lipid droplets. Understanding the staining properties of mucous cells is important for identifying them in histological sections.`
+        },
+        {
+            q: `Serous acinar cells typically exhibit basophilic basal cytoplasm and eosinophilic apical granules because:`,
+            options: [
+                `Basal rough endoplasmic reticulum synthesizes export proteins, while apical zymogen granules accumulate acidophilic proteins.`,
+                `Glycogen fills the basal pole and melanin concentrates at the apex.`,
+                `Hemidesmosomes occupy the base while cilia cover the lumenal surface.`,
+                `Lipid vacuoles displace the nucleus toward the lumen.`,
+                `The basal cytoplasm contains abundant smooth endoplasmic reticulum for lipid synthesis.`
+            ],
+            correct: `A`,
+            explanation: `Serous acinar cells typically exhibit basophilic basal cytoplasm and eosinophilic apical granules because the basal rough endoplasmic reticulum synthesizes export proteins, while apical zymogen granules accumulate acidophilic proteins. The basophilic staining of the basal cytoplasm is due to the abundant rough endoplasmic reticulum, which is rich in RNA. The eosinophilic staining of the apical granules is due to the proteins they contain. Serous cells are found in the exocrine pancreas, parotid gland, and other glands. They secrete enzymes and other proteins. The other options do not describe the typical features of serous acinar cells. Understanding the staining properties of serous cells is important for identifying them in histological sections.`
+        },
+        {
+            q: `How do myoepithelial cells assist glandular secretion?`,
+            options: [
+                `They contract around secretory units, linked by desmosomes, gap junctions, and hemidesmosomes, to propel product into ducts.`,
+                `They synthesize steroid hormones and diffuse them across fenestrated endothelia.`,
+                `They form the keratinized squames lining large excretory ducts.`,
+                `They replace apoptotic goblet cells during transcellular transport.`,
+                `They secrete digestive enzymes into the lumen.`
+            ],
+            correct: `A`,
+            explanation: `Myoepithelial cells assist glandular secretion by contracting around secretory units, linked by desmosomes, gap junctions, and hemidesmosomes, to propel product into ducts. They are contractile cells of epithelial origin that are found around the secretory acini and ducts of many glands, including salivary glands, sweat glands, and mammary glands. Their contraction helps to expel secretions from the gland. Myoepithelial cells do not synthesize steroid hormones, form keratinized squames, replace apoptotic goblet cells, or secrete digestive enzymes. Understanding the role of myoepithelial cells is important for understanding glandular function and for diagnosing certain glandular tumors.`
+        },
+        {
+            q: `Which signaling mode describes a hormone acting on the very same cell that secreted it?`,
+            options: [
+                `Endocrine`,
+                `Paracrine`,
+                `Autocrine`,
+                `Neurocrine`,
+                `Juxtacrine`
+            ],
+            correct: `C`,
+            explanation: `Autocrine signaling describes a hormone acting on the very same cell that secreted it. The hormone binds to receptors on the surface of the secreting cell, regulating its own activity. This is in contrast to endocrine signaling (hormone acts on distant target cells via the bloodstream), paracrine signaling (hormone acts on nearby cells), neurocrine signaling (neurotransmitter acts on target cells), and juxtacrine signaling (cell-cell contact-dependent signaling). Autocrine signaling is important for regulating cell growth, differentiation, and immune responses. Understanding the modes of cell signaling is important for understanding hormonal regulation and disease.`
+        },
+        {
+            q: `In proximal renal tubule cells specialized for transcellular transport, what functional role do basal membrane infoldings packed with mitochondria serve?`,
+            options: [
+                `They supply ATP to power basolateral Na+/K+-ATPase pumps driving ion and water reabsorption.`,
+                `They prevent paracellular diffusion of glucose between adjacent cells.`,
+                `They generate ciliary waves that move filtrate toward the glomerulus.`,
+                `They secrete digestive zymogens into the Bowman capsule.`,
+                `They store glycogen for future energy needs.`
+            ],
+            correct: `A`,
+            explanation: `In proximal renal tubule cells specialized for transcellular transport, basal membrane infoldings packed with mitochondria serve to supply ATP to power basolateral Na+/K+-ATPase pumps driving ion and water reabsorption. The infoldings increase the surface area for the pumps, and the mitochondria provide the energy required for active transport. This is a classic example of structure-function relationship in epithelial cells. The basal infoldings do not prevent paracellular diffusion, generate ciliary waves, secrete digestive zymogens, or store glycogen. Understanding the structural specializations of proximal renal tubule cells is important for understanding renal physiology.`
+        },
+        {
+            q: `Bidirectional vesicular transport across thin endothelial or mesothelial cells—uptake by pinocytosis on one side and exocytosis on the opposite side—is termed:`,
+            options: [
+                `Keratinization`,
+                `Transcytosis`,
+                `Holocrine extrusion`,
+                `Dysplasia`,
+                `Phagocytosis`
+            ],
+            correct: `B`,
+            explanation: `Bidirectional vesicular transport across thin endothelial or mesothelial cells—uptake by pinocytosis on one side and exocytosis on the opposite side—is termed transcytosis. Transcytosis is important for the transport of macromolecules across cells that are too large to pass through tight junctions or membranes. It is found in endothelial cells, mesothelial cells, and some polarized epithelia. Keratinization is the formation of keratin in the epidermis, holocrine extrusion is a mode of secretion, dysplasia is disordered growth, and phagocytosis is the engulfment of large particles. Understanding transcytosis is important for understanding macromolecular transport across epithelia and endothelia.`
+        },
+        {
+            q: `Which sequence correctly pairs a renewal concept with its malignant epithelial counterpart?`,
+            options: [
+                `Metaplasia — benign lipoma`,
+                `Dysplasia/neoplasia — carcinoma (or adenocarcinoma in glandular epithelium)`,
+                `Apocrine extrusion — sarcoma`,
+                `Pinocytosis — mesothelioma of striated muscle`,
+                `Hypertrophy — lymphoma`
+            ],
+            correct: `B`,
+            explanation: `The sequence that correctly pairs a renewal concept with its malignant epithelial counterpart is dysplasia/neoplasia — carcinoma (or adenocarcinoma in glandular epithelium). Dysplasia is disordered growth that can progress to neoplasia (autonomous proliferation), which can become malignant as carcinoma or adenocarcinoma in epithelial tissues. Metaplasia is not paired with lipoma (a benign tumor of fat). Apocrine extrusion is not paired with sarcoma (a malignant tumor of connective tissue). Pinocytosis is not paired with mesothelioma of striated muscle. Hypertrophy is not paired with lymphoma. Understanding the relationship between epithelial renewal and malignancy is important for understanding cancer biology.`
+        }
+    ];
+
+    /* =====================================================================
+       FULL RESERVOIR — SECTION B (25 SAQs) — RICH MODEL ANSWERS
+       ===================================================================== */
+    const sectionBPool = [
+        {
+            question: `Explain how the structural organization of epithelial sheets—including cell packing, polarity, and reliance on adjacent connective tissue—supports their major physiological roles in covering, absorption, and secretion.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Epithelial tissue is one of the four basic tissue types and is characterized by several defining structural features that directly support its physiological roles:</p>
+            <h5>1. Cell Packing and Minimal Extracellular Matrix</h5>
+            <p>Epithelial cells are tightly packed together with very little intervening extracellular matrix. They are bound by specialized intercellular junctions (tight junctions, adherens junctions, desmosomes, and gap junctions) that provide mechanical strength and barrier function. This tight packing allows epithelia to form continuous, selective barriers that cover body surfaces, line cavities, and separate compartments. The minimal extracellular space ensures that substances must pass through the cells (transcellularly) or between them (paracellularly) under tight regulation, rather than diffusing freely through the tissue.</p>
+            <h5>2. Apical-Basal Polarity</h5>
+            <p>Epithelial cells exhibit pronounced polarity, with structurally and functionally distinct domains. The <strong>apical surface</strong> faces the lumen or external environment and may have specializations such as microvilli (for absorption), cilia (for movement), or stereocilia. The <strong>basal surface</strong> rests on the basement membrane and is specialized for attachment and transport. The <strong>lateral surface</strong> mediates cell-cell adhesion and communication. This polarity allows epithelial cells to perform directional functions—for example, absorbing nutrients from the lumen at the apical surface and exporting them into the blood at the basolateral surface. The tight junction's "fence" function maintains this polarity by preventing the lateral diffusion of membrane proteins between domains.</p>
+            <h5>3. Avascularity and Reliance on Connective Tissue</h5>
+            <p>Epithelia are avascular—they contain no blood vessels. Therefore, they rely entirely on diffusion from vessels in the adjacent connective tissue across the basement membrane for oxygen and nutrients. This arrangement limits the thickness of epithelial sheets but ensures that epithelial cells are nourished. The connective tissue papillae increase the surface area for diffusion in thick epithelia subjected to mechanical stress. The basement membrane not only provides structural support but also acts as a selective filter for macromolecules.</p>
+            <h5>4. Functional Roles</h5>
+            <ul>
+                <li><strong>Covering and protection:</strong> Epithelia form the external covering of the body (skin) and line internal cavities and organs. They protect underlying tissues from mechanical injury, chemical damage, pathogens, and desiccation. Stratified epithelia are specialized for protection, while simple epithelia are specialized for exchange.</li>
+                <li><strong>Absorption:</strong> Simple columnar epithelia with microvilli (e.g., intestinal lining) maximize surface area for nutrient absorption. The polarized distribution of transporters allows directional transport from the lumen to the blood.</li>
+                <li><strong>Secretion:</strong> Glandular epithelia are specialized for the synthesis and release of products such as enzymes, hormones, mucus, and sweat. The polarity of secretory cells ensures that products are released at the apical surface into a duct or lumen, while nutrients and signals are received at the basolateral surface.</li>
+            </ul>
+            <p>In summary, the structural organization of epithelial sheets—tight cell packing, apical-basal polarity, avascularity, and reliance on connective tissue—directly supports their roles in covering, absorption, and secretion. These features are essential for the barrier, transport, and secretory functions that are fundamental to the physiology of the body.</p>`
+        },
+        {
+            question: `Compare and contrast the basal lamina and reticular lamina in terms of cellular origin, key extracellular matrix macromolecules, anchoring mechanisms, and filtration functions.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The basement membrane is a specialized extracellular matrix that underlies all epithelia. It is divided into two main layers: the basal lamina and the reticular lamina. These layers differ in their cellular origin, molecular composition, and functions.</p>
+            <h5>1. Basal Lamina</h5>
+            <ul>
+                <li><strong>Cellular origin:</strong> The basal lamina is secreted primarily by the epithelial cells themselves. It is a product of the epithelial cells that rest on it.</li>
+                <li><strong>Key macromolecules:</strong> The basal lamina is composed of <strong>type IV collagen</strong>, which forms a non-fibrillar, flexible network; <strong>laminin</strong>, a glycoprotein that mediates cell attachment and organizes the basal lamina; <strong>nidogen</strong> (entactin), which cross-links laminin to the collagen network; and <strong>perlecan</strong>, a heparan sulfate proteoglycan that contributes to the charge-selective barrier and regulates molecular filtration.</li>
+                <li><strong>Structure:</strong> Under the electron microscope, the basal lamina appears as a fine, electron-dense layer (the lamina densa) and a less dense layer (the lamina lucida) immediately beneath the epithelial cells.</li>
+                <li><strong>Filtration function:</strong> The basal lamina acts as a selective filter, regulating the exchange of macromolecules between the epithelium and the underlying connective tissue. The negatively charged heparan sulfate proteoglycans (perlecan) contribute to the charge-selective barrier, which is important in the glomerular filtration barrier of the kidney.</li>
+            </ul>
+            <h5>2. Reticular Lamina</h5>
+            <ul>
+                <li><strong>Cellular origin:</strong> The reticular lamina is secreted by <strong>fibroblasts</strong> in the underlying connective tissue. It is not produced by the epithelial cells.</li>
+                <li><strong>Key macromolecules:</strong> The reticular lamina is composed primarily of <strong>type III collagen</strong> (reticular fibers), along with other connective tissue components such as fibronectin and proteoglycans. It is a more fibrous layer than the basal lamina.</li>
+                <li><strong>Structure:</strong> Under the electron microscope, the reticular lamina appears as a fibrous layer beneath the basal lamina, blending with the collagen fibers of the connective tissue.</li>
+                <li><strong>Function:</strong> The reticular lamina provides structural support and anchors the basal lamina to the underlying connective tissue. It also contributes to the mechanical strength of the basement membrane.</li>
+            </ul>
+            <h5>3. Anchoring Mechanisms</h5>
+            <p>The basal lamina and reticular lamina are linked by <strong>anchoring fibrils</strong>, which are composed of <strong>type VII collagen</strong>. These fibrils extend from the basal lamina into the reticular lamina, where they form loops around collagen fibers, firmly anchoring the two layers together. In addition, <strong>anchoring plaques</strong> (composed of type IV collagen) and <strong>hemidesmosomes</strong> (which use integrins to bind laminin) anchor the epithelial cells to the basal lamina.</p>
+            <h5>4. Filtration Functions</h5>
+            <p>Together, the basal lamina and reticular lamina form a selective barrier. The basal lamina, with its type IV collagen network and negatively charged proteoglycans, acts as a molecular sieve that restricts the passage of large or negatively charged molecules. This filtration function is critical in the kidney, where the glomerular basement membrane filters blood plasma to form urine. The reticular lamina provides additional structural support and contributes to the overall permeability of the basement membrane.</p>
+            <h5>Summary Table</h5>
+            <ul>
+                <li><strong>Basal lamina:</strong> Epithelial origin; type IV collagen, laminin, nidogen, perlecan; fine, electron-dense; filtration and cell attachment.</li>
+                <li><strong>Reticular lamina:</strong> Fibroblast origin; type III collagen; fibrous; structural support and anchoring.</li>
+                <li><strong>Anchoring:</strong> Type VII collagen anchoring fibrils link the two layers.</li>
+            </ul>`
+        },
+        {
+            question: `Describe the sequential arrangement of the apical junctional complex (tight junction, adherens junction, and desmosome) in columnar epithelium, explaining how each component contributes to barrier integrity and mechanical strength.`,
+            answer: `<h4>Model Answer</h4>
+            <p>In columnar epithelia, the apical junctional complex is a specialized arrangement of intercellular junctions located near the apical surface of the cell. It consists of three main components arranged in a specific sequence from apical to basal: the tight junction (zonula occludens), the adherens junction (zonula adherens), and the desmosome (macula adherens). Each component has distinct structural and functional roles.</p>
+            <h5>1. Tight Junction (Zonula Occludens)</h5>
+            <ul>
+                <li><strong>Location:</strong> The most apical component of the junctional complex, located just below the apical surface.</li>
+                <li><strong>Structure:</strong> It is formed by the fusion of the outer leaflets of adjacent plasma membranes, creating a series of sealing strands. The strands are composed of transmembrane proteins including <strong>claudins</strong>, <strong>occludins</strong>, and junctional adhesion molecules (JAMs). These proteins are linked to the actin cytoskeleton via cytoplasmic plaque proteins such as <strong>ZO-1, ZO-2, and ZO-3</strong>.</li>
+                <li><strong>Function:</strong> The tight junction has two main functions:
+                    <ul>
+                        <li><strong>Barrier function:</strong> It restricts the paracellular passage of ions, water, and macromolecules between adjacent cells, forcing substances to pass through the cells (transcellularly) under regulated conditions.</li>
+                        <li><strong>Fence function:</strong> It segregates the apical and basolateral membrane domains, preventing the lateral diffusion of membrane proteins and lipids. This maintains the polarity of the epithelial cell, allowing distinct transporters and receptors to be localized to each domain.</li>
+                    </ul>
+                </li>
+            </ul>
+            <h5>2. Adherens Junction (Zonula Adherens)</h5>
+            <ul>
+                <li><strong>Location:</strong> Immediately basal to the tight junction.</li>
+                <li><strong>Structure:</strong> It forms a continuous circumferential belt around the cell. The transmembrane adhesion molecules are <strong>cadherins</strong> (primarily E-cadherin), which mediate calcium-dependent homophilic cell-cell adhesion. The cytoplasmic tails of cadherins are linked to <strong>actin filaments</strong> via catenins (α-catenin, β-catenin, and p120-catenin). The actin filaments form a contractile ring that is continuous with the terminal web.</li>
+                <li><strong>Function:</strong> The adherens junction provides mechanical stability to the epithelial sheet by linking the actin cytoskeletons of adjacent cells. It also plays a role in cell signaling and morphogenesis, and it helps coordinate cell shape changes during development.</li>
+            </ul>
+            <h5>3. Desmosome (Macula Adherens)</h5>
+            <ul>
+                <li><strong>Location:</strong> Basal to the adherens junction, though desmosomes are also found elsewhere along the lateral membranes.</li>
+                <li><strong>Structure:</strong> Desmosomes are localized, disc-shaped attachments (spot welds) rather than continuous belts. The transmembrane adhesion molecules are <strong>desmogleins</strong> and <strong>desmocollins</strong>, which are cadherin-like proteins that mediate calcium-dependent adhesion. The cytoplasmic plaques contain <strong>desmoplakin</strong>, <strong>plakoglobin</strong>, and <strong>plakophilin</strong>, which link the cadherins to <strong>intermediate filaments</strong> (cytokeratins in epithelial cells).</li>
+                <li><strong>Function:</strong> Desmosomes provide strong mechanical strength to tissues subjected to stress, such as the epidermis and cardiac muscle. They anchor the intermediate filament network of one cell to that of its neighbor, distributing mechanical forces across the tissue and preventing cell separation under tension.</li>
+            </ul>
+            <h5>Contribution to Barrier Integrity and Mechanical Strength</h5>
+            <ul>
+                <li><strong>Barrier integrity:</strong> The tight junction is the primary determinant of barrier integrity, restricting paracellular flow. The adherens junction and desmosome contribute indirectly by maintaining the structural integrity of the epithelial sheet.</li>
+                <li><strong>Mechanical strength:</strong> The adherens junction, linked to actin, provides dynamic mechanical support and coordinates cell shape changes. The desmosome, linked to intermediate filaments, provides strong, stable mechanical strength that resists shearing forces.</li>
+            </ul>
+            <p>In summary, the apical junctional complex is a highly organized structure that integrates barrier function (tight junction) with mechanical strength (adherens junction and desmosome). This arrangement is essential for the integrity and function of columnar epithelia.</p>`
+        },
+        {
+            question: `Discuss the dual roles of tight junctions (barrier and fence functions) and explain how disruption of specific junctional proteins can cause gastrointestinal or neurological pathology.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Tight junctions (zonulae occludentes) are the most apical intercellular junctions in epithelial and endothelial cells. They play two fundamental roles: the barrier function and the fence function. Disruption of tight junction proteins can lead to a variety of diseases, including gastrointestinal and neurological disorders.</p>
+            <h5>1. Barrier Function</h5>
+            <p>The barrier function of tight junctions refers to their ability to restrict the paracellular passage of ions, water, and macromolecules between adjacent cells. This forces substances to pass through the cells (transcellularly) under regulated conditions. The barrier is formed by a network of sealing strands composed of transmembrane proteins, primarily <strong>claudins</strong> and <strong>occludins</strong>, which are linked to the actin cytoskeleton via cytoplasmic plaque proteins such as <strong>ZO-1, ZO-2, and ZO-3</strong>.</p>
+            <ul>
+                <li><strong>Selective permeability:</strong> Different claudin isoforms determine the permeability properties of the tight junction. Some claudins form channels for specific ions (e.g., claudin-2 for Na+), while others (e.g., claudin-1, claudin-3) seal the paracellular space.</li>
+                <li><strong>Physiological importance:</strong> The barrier function is essential for maintaining the composition of the internal environment. For example, in the intestine, tight junctions prevent the paracellular leakage of bacteria and toxins from the lumen into the bloodstream. In the blood-brain barrier, tight junctions between endothelial cells restrict the entry of substances into the brain.</li>
+            </ul>
+            <h5>2. Fence Function</h5>
+            <p>The fence function of tight junctions refers to their ability to segregate the apical and basolateral membrane domains. The tight junction acts as a physical barrier to the lateral diffusion of membrane proteins and lipids, maintaining the polarity of the epithelial cell.</p>
+            <ul>
+                <li><strong>Maintenance of polarity:</strong> The fence function ensures that apical transporters (e.g., nutrient transporters in the intestine) remain in the apical membrane, while basolateral transporters (e.g., Na+/K+-ATPase) remain in the basolateral membrane. This polarity is essential for directional transport.</li>
+                <li><strong>Significance:</strong> Without the fence function, the cell would lose its ability to transport substances directionally, and the specialized functions of the apical and basolateral membranes would be compromised.</li>
+            </ul>
+            <h5>3. Disruption of Tight Junction Proteins and Disease</h5>
+            <p>Disruption of tight junction proteins can cause a variety of diseases:</p>
+            <ul>
+                <li><strong>Gastrointestinal pathology:</strong>
+                    <ul>
+                        <li><strong>Clostridium perfringens enterotoxin:</strong> This toxin binds to claudins (particularly claudin-3 and claudin-4) and impairs tight junction maintenance, leading to increased paracellular permeability and fluid loss (diarrhea).</li>
+                        <li><strong>Inflammatory bowel disease (IBD):</strong> In Crohn's disease and ulcerative colitis, there is increased expression of pore-forming claudin-2 and decreased expression of sealing claudins, leading to increased paracellular permeability and inflammation.</li>
+                        <li><strong>Celiac disease:</strong> Gliadin (from gluten) can increase intestinal permeability by disrupting tight junctions, contributing to the pathogenesis of celiac disease.</li>
+                    </ul>
+                </li>
+                <li><strong>Neurological pathology:</strong>
+                    <ul>
+                        <li><strong>Blood-brain barrier (BBB) disruption:</strong> Tight junctions between brain endothelial cells are essential for the BBB. Disruption of these junctions (e.g., by trauma, inflammation, or ischemia) can lead to vasogenic edema and neurological dysfunction.</li>
+                        <li><strong>Mutations in claudin-5:</strong> Claudin-5 is a key component of the BBB. Mutations or dysregulation of claudin-5 can lead to increased BBB permeability and neurological disorders.</li>
+                    </ul>
+                </li>
+            </ul>
+            <h5>Summary</h5>
+            <p>Tight junctions have dual roles: the barrier function restricts paracellular flow, and the fence function maintains apical-basal polarity. Disruption of specific tight junction proteins, such as claudins and occludins, can lead to gastrointestinal diseases (e.g., diarrhea, IBD) and neurological disorders (e.g., BBB disruption). Understanding the molecular composition and function of tight junctions is essential for understanding these pathologies and for developing therapeutic strategies.</p>`
+        },
+        {
+            question: `Contrast desmosomes, hemidesmosomes, and focal adhesions with respect to transmembrane adhesion molecules, intracellular cytoskeletal linkages, and physiological contexts.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Desmosomes, hemidesmosomes, and focal adhesions are specialized cell junctions that mediate adhesion to other cells or to the extracellular matrix. They differ in their transmembrane adhesion molecules, intracellular cytoskeletal linkages, and physiological contexts.</p>
+            <h5>1. Desmosomes (Maculae Adherentes)</h5>
+            <ul>
+                <li><strong>Transmembrane adhesion molecules:</strong> Desmosomes use <strong>cadherins</strong>, specifically <strong>desmogleins</strong> and <strong>desmocollins</strong>, which are calcium-dependent homophilic adhesion molecules. These proteins extend into the extracellular space and bind to corresponding cadherins on adjacent cells.</li>
+                <li><strong>Intracellular cytoskeletal linkages:</strong> The cytoplasmic tails of desmogleins and desmocollins bind to plaque proteins, including <strong>desmoplakin</strong>, <strong>plakoglobin</strong>, and <strong>plakophilin</strong>. These plaque proteins link the cadherins to <strong>intermediate filaments</strong> (cytokeratins in epithelial cells).</li>
+                <li><strong>Physiological contexts:</strong> Desmosomes are found in tissues subjected to mechanical stress, such as the epidermis (skin), cardiac muscle, and the mucosa of the oral cavity and esophagus. They provide strong spot-like mechanical strength, anchoring the intermediate filament networks of adjacent cells together and preventing cell separation under tension. Autoantibodies against desmogleins cause pemphigus vulgaris, a blistering disease.</li>
+            </ul>
+            <h5>2. Hemidesmosomes</h5>
+            <ul>
+                <li><strong>Transmembrane adhesion molecules:</strong> Hemidesmosomes use <strong>integrins</strong>, particularly <strong>α6β4 integrin</strong>, which binds to <strong>laminin</strong> in the basal lamina. They do not use cadherins because they mediate cell-matrix adhesion rather than cell-cell adhesion.</li>
+                <li><strong>Intracellular cytoskeletal linkages:</strong> The cytoplasmic tails of integrins bind to plaque proteins such as <strong>plectin</strong> and <strong>BP230</strong> (bullous pemphigoid antigen 230), which link the integrins to <strong>keratin intermediate filaments</strong>. This is similar to desmosomes in that both are linked to intermediate filaments, but hemidesmosomes anchor the cell to the extracellular matrix rather than to another cell.</li>
+                <li><strong>Physiological contexts:</strong> Hemidesmosomes are located at the basal surface of epithelial cells, where they anchor the epithelium to the underlying basal lamina. They are important for maintaining the integrity of the skin and other epithelia. Autoantibodies against hemidesmosomal proteins (e.g., BP180, BP230) cause bullous pemphigoid, a blistering disease characterized by subepidermal blisters.</li>
+            </ul>
+            <h5>3. Focal Adhesions (Focal Contacts)</h5>
+            <ul>
+                <li><strong>Transmembrane adhesion molecules:</strong> Focal adhesions use <strong>integrins</strong> (e.g., α5β1, αvβ3) that bind to extracellular matrix proteins such as <strong>fibronectin</strong>, <strong>vitronectin</strong>, and <strong>collagen</strong>.</li>
+                <li><strong>Intracellular cytoskeletal linkages:</strong> The cytoplasmic tails of integrins bind to <strong>actin filaments</strong> via linker proteins such as <strong>talin</strong>, <strong>vinculin</strong>, <strong>paxillin</strong>, and <strong>α-actinin</strong>. Focal adhesions are also associated with signaling molecules such as <strong>focal adhesion kinase (FAK)</strong> and Src, which regulate cell migration, proliferation, and survival.</li>
+                <li><strong>Physiological contexts:</strong> Focal adhesions are dynamic structures that are prominent in migrating and remodeling cells. They are important for cell migration during development, wound healing, and cancer metastasis. They also play a role in mechanotransduction, transmitting mechanical signals from the extracellular matrix to the cell.</li>
+            </ul>
+            <h5>Comparison Table</h5>
+            <ul>
+                <li><strong>Desmosomes:</strong> Cadherins (desmogleins/desmocollins); intermediate filaments (keratins); cell-cell adhesion; mechanical strength in stress-bearing tissues.</li>
+                <li><strong>Hemidesmosomes:</strong> Integrins (α6β4); intermediate filaments (keratins); cell-matrix adhesion at the basal surface; anchoring epithelium to basal lamina.</li>
+                <li><strong>Focal adhesions:</strong> Integrins; actin filaments; cell-matrix adhesion; dynamic, involved in migration and signaling.</li>
+            </ul>
+            <p>In summary, desmosomes, hemidesmosomes, and focal adhesions are specialized junctions with distinct molecular compositions and functions. Desmosomes mediate cell-cell adhesion via cadherins and intermediate filaments, hemidesmosomes mediate cell-matrix adhesion via integrins and intermediate filaments, and focal adhesions mediate cell-matrix adhesion via integrins and actin filaments, with important roles in cell migration and signaling.</p>`
+        },
+        {
+            question: `Explain how gap junctions enable coordinated tissue behavior, including their subunit composition, pore dimensions, and functional importance outside purely epithelial sheets.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Gap junctions are specialized intercellular channels that allow the direct exchange of ions and small molecules between adjacent cells. They are essential for coordinated tissue behavior and are found in a wide variety of tissues, not just epithelia.</p>
+            <h5>1. Subunit Composition and Structure</h5>
+            <ul>
+                <li><strong>Connexins:</strong> Gap junctions are composed of proteins called <strong>connexins</strong>. Each connexon (hemichannel) is a hexameric ring assembled from <strong>six connexin subunits</strong>.</li>
+                <li><strong>Connexon:</strong> A connexon is a hemichannel located in the plasma membrane. It has a central pore with a diameter of approximately <strong>1.5 nm</strong>.</li>
+                <li><strong>Gap junction channel:</strong> When a connexon in one cell docks with a connexon in an adjacent cell, they form a complete gap junction channel. This channel allows the direct passage of ions and small molecules (up to about 1 kDa) between the cells, including <strong>cAMP, IP3, Ca2+, glucose, amino acids, and ATP</strong>.</li>
+                <li><strong>Pore dimensions:</strong> The pore is large enough to allow the passage of small molecules but excludes macromolecules such as proteins and nucleic acids. This selective permeability allows cells to share metabolic and electrical signals without losing their individual integrity.</li>
+            </ul>
+            <h5>2. Coordinated Tissue Behavior</h5>
+            <p>Gap junctions enable coordinated tissue behavior by allowing cells to communicate directly with each other. This communication can be electrical (ion flow) or metabolic (exchange of small molecules).</p>
+            <ul>
+                <li><strong>Electrical coupling:</strong> In cardiac muscle, gap junctions allow the rapid spread of action potentials from cell to cell, ensuring synchronized contraction of the heart. In smooth muscle, gap junctions allow coordinated contraction of the tissue.</li>
+                <li><strong>Metabolic cooperation:</strong> Gap junctions allow cells to share metabolites, second messengers, and nutrients. This is important in tissues where not all cells are equally active or well-nourished. For example, in the lens of the eye, gap junctions allow nutrients to pass from the outer cells to the inner cells, which are avascular.</li>
+                <li><strong>Signaling:</strong> Gap junctions allow the spread of second messengers such as cAMP and IP3, which can coordinate cellular responses across a tissue.</li>
+            </ul>
+            <h5>3. Functional Importance Outside Purely Epithelial Sheets</h5>
+            <p>Gap junctions are not restricted to epithelia; they are found in many other tissues:</p>
+            <ul>
+                <li><strong>Cardiac muscle:</strong> Gap junctions (located in intercalated discs) are essential for the synchronized contraction of cardiac myocytes. Disruption of gap junctions can lead to arrhythmias.</li>
+                <li><strong>Smooth muscle:</strong> Gap junctions allow coordinated contraction of smooth muscle in the uterus (during labor), the gastrointestinal tract (for peristalsis), and blood vessels.</li>
+                <li><strong>Nervous system:</strong> Gap junctions (electrical synapses) allow rapid communication between neurons and between glial cells. They are important in the retina, the cerebral cortex, and other regions of the brain.</li>
+                <li><strong>Bone and cartilage:</strong> Gap junctions (composed of connexin-43) connect osteocytes and chondrocytes, allowing them to coordinate responses to mechanical stress and hormonal signals.</li>
+                <li><strong>Liver:</strong> Gap junctions connect hepatocytes, allowing them to coordinate metabolic activities.</li>
+            </ul>
+            <h5>4. Clinical Significance</h5>
+            <p>Mutations in connexin genes can cause various diseases. For example:</p>
+            <ul>
+                <li><strong>Connexin-26 mutations:</strong> Cause congenital sensorineural hearing loss.</li>
+                <li><strong>Connexin-32 mutations:</strong> Cause X-linked Charcot-Marie-Tooth disease, a peripheral neuropathy.</li>
+                <li><strong>Connexin-43 mutations:</strong> Have been associated with cardiac arrhythmias and other disorders.</li>
+            </ul>
+            <p>In summary, gap junctions are essential for coordinated tissue behavior, allowing direct intercellular communication through channels composed of six connexin subunits with a pore diameter of about 1.5 nm. They are important not only in epithelia but also in cardiac muscle, smooth muscle, the nervous system, bone, cartilage, and liver.</p>`
+        },
+        {
+            question: `Describe the cytoskeletal architecture and functional specializations of microvilli, and explain how brush-border damage alters intestinal digestion and absorption.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Microvilli are microscopic, finger-like projections of the apical plasma membrane of many epithelial cells, especially those specialized for absorption. They are most prominent in the intestinal lining (forming the brush border) and in the proximal renal tubules. Their structure and function are closely linked.</p>
+            <h5>1. Cytoskeletal Architecture</h5>
+            <ul>
+                <li><strong>Actin core:</strong> Each microvillus contains a core of <strong>actin filaments</strong> arranged in a parallel bundle. These actin filaments are cross-linked by proteins such as <strong>villin</strong> and <strong>fimbrin</strong>, which stabilize the bundle.</li>
+                <li><strong>Anchoring:</strong> The actin bundle is anchored at its base to the <strong>terminal web</strong>, a network of actin filaments and spectrin that lies just beneath the apical membrane. <strong>Myosin I</strong> links the actin bundle to the plasma membrane of the microvillus.</li>
+                <li><strong>Dimensions:</strong> Microvilli are typically about <strong>1 µm in length and 0.1 µm in diameter</strong>. They are uniform in size and shape, and they are non-motile.</li>
+                <li><strong>Glycocalyx:</strong> The surface of the microvillus is covered by a <strong>glycocalyx</strong>, a carbohydrate-rich layer that contains digestive enzymes (e.g., disaccharidases, peptidases) and protects the membrane.</li>
+            </ul>
+            <h5>2. Functional Specializations</h5>
+            <ul>
+                <li><strong>Surface area amplification:</strong> Microvilli greatly increase the apical surface area of the cell, enhancing the capacity for absorption. In the intestine, the brush border increases the surface area by about 20-fold.</li>
+                <li><strong>Terminal digestion:</strong> The glycocalyx of the microvilli contains enzymes that complete the digestion of carbohydrates and proteins. For example, lactase, sucrase, and maltase are located on the microvilli of intestinal enterocytes.</li>
+                <li><strong>Transport:</strong> The apical membrane of the microvilli contains transporters for nutrients, such as the sodium-glucose cotransporter (SGLT1) and amino acid transporters.</li>
+                <li><strong>Protection:</strong> The glycocalyx protects the apical membrane from mechanical damage and enzymatic degradation.</li>
+            </ul>
+            <h5>3. Brush-Border Damage and Intestinal Digestion/Absorption</h5>
+            <p>Damage to the brush border can severely impair intestinal digestion and absorption. This is seen in conditions such as <strong>celiac disease</strong>, <strong>tropical sprue</strong>, and <strong>microvillus inclusion disease</strong>.</p>
+            <ul>
+                <li><strong>Celiac disease:</strong> In celiac disease, an immune reaction to gluten causes inflammation and damage to the intestinal mucosa. The brush border is blunted or lost, and the microvilli are shortened or absent. This impairs the activity of brush-border enzymes (e.g., lactase) and reduces the surface area for absorption, leading to malabsorption, diarrhea, and nutritional deficiencies.</li>
+                <li><strong>Microvillus inclusion disease:</strong> This is a rare genetic disorder caused by mutations in the MYO5B gene. It is characterized by the absence of microvilli on the apical surface of enterocytes and the presence of intracellular microvillus inclusions. Affected infants present with severe, intractable diarrhea and malabsorption.</li>
+                <li><strong>Consequences:</strong> Loss of the brush border leads to impaired terminal digestion (especially of carbohydrates and peptides), reduced absorption of nutrients, and increased osmotic load in the intestinal lumen, contributing to diarrhea.</li>
+            </ul>
+            <p>In summary, microvilli are actin-based projections that amplify the apical surface area and house digestive enzymes in their glycocalyx. Damage to the brush border, as seen in celiac disease and other conditions, impairs intestinal digestion and absorption, leading to malabsorption and diarrhea.</p>`
+        },
+        {
+            question: `Compare microvilli, stereocilia, and motile cilia in terms of core filaments, dimensions, motility mechanisms, and representative anatomical locations.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Microvilli, stereocilia, and motile cilia are three types of apical surface specializations found on epithelial cells. They differ in their core filaments, dimensions, motility mechanisms, and anatomical locations.</p>
+            <h5>1. Microvilli</h5>
+            <ul>
+                <li><strong>Core filaments:</strong> <strong>Actin filaments</strong> arranged in a parallel bundle, cross-linked by villin and fimbrin, and anchored to the terminal web by myosin I.</li>
+                <li><strong>Dimensions:</strong> Short (about 1 µm long, 0.1 µm in diameter), uniform in size and shape.</li>
+                <li><strong>Motility:</strong> Non-motile. They are structural specializations for absorption.</li>
+                <li><strong>Function:</strong> Increase apical surface area for absorption; the glycocalyx contains digestive enzymes.</li>
+                <li><strong>Locations:</strong> Intestinal brush border, proximal renal tubules, gallbladder.</li>
+            </ul>
+            <h5>2. Stereocilia</h5>
+            <ul>
+                <li><strong>Core filaments:</strong> <strong>Actin filaments</strong>, similar to microvilli, but much longer and often branched.</li>
+                <li><strong>Dimensions:</strong> Long (up to 50 µm or more), often distally branched.</li>
+                <li><strong>Motility:</strong> Non-motile (despite the name "cilia").</li>
+                <li><strong>Function:</strong> Absorption (epididymis) and mechanosensation (inner ear).</li>
+                <li><strong>Locations:</strong> Epididymis (absorption of fluid), inner ear (hair cells for hearing and balance).</li>
+            </ul>
+            <h5>3. Motile Cilia</h5>
+            <ul>
+                <li><strong>Core filaments:</strong> <strong>Microtubules</strong> arranged in a <strong>9+2 axoneme</strong> (nine peripheral doublets surrounding two central microtubules).</li>
+                <li><strong>Dimensions:</strong> Typically 5–10 µm long, 0.2 µm in diameter.</li>
+                <li><strong>Motility:</strong> Motile via the sliding-microtubule mechanism. Dynein arms generate sliding forces, which are converted into bending by nexin links and radial spokes.</li>
+                <li><strong>Function:</strong> Movement of fluid and mucus across the epithelial surface.</li>
+                <li><strong>Locations:</strong> Respiratory tract (mucociliary clearance), oviduct (movement of the ovum), ependymal cells of the brain (circulation of cerebrospinal fluid).</li>
+            </ul>
+            <h5>Summary Table</h5>
+            <ul>
+                <li><strong>Microvilli:</strong> Actin core; short, uniform; non-motile; absorption; intestine, kidney.</li>
+                <li><strong>Stereocilia:</strong> Actin core; long, branched; non-motile; absorption, mechanosensation; epididymis, inner ear.</li>
+                <li><strong>Motile cilia:</strong> Microtubule 9+2 axoneme; intermediate length; motile; movement of fluid; respiratory tract, oviduct.</li>
+            </ul>
+            <p>In summary, microvilli, stereocilia, and motile cilia are distinct apical specializations with different cytoskeletal cores, dimensions, motility mechanisms, and functions. Microvilli and stereocilia are actin-based and non-motile (with different lengths and functions), while motile cilia are microtubule-based and motile.</p>`
+        },
+        {
+            question: `Outline the sliding-microtubule mechanism of ciliary motility, specifying the roles of the 9+2 axoneme, radial spokes/nexin links, axonemal dynein, and basal bodies.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Ciliary motility is driven by the <strong>sliding-microtubule mechanism</strong>, a process in which ATP-dependent sliding forces between adjacent microtubule doublets are converted into bending of the cilium. This mechanism involves several key structural components: the 9+2 axoneme, radial spokes/nexin links, axonemal dynein, and basal bodies.</p>
+            <h5>1. The 9+2 Axoneme</h5>
+            <ul>
+                <li><strong>Structure:</strong> The core of a motile cilium is the axoneme, which consists of <strong>nine peripheral microtubule doublets</strong> surrounding <strong>two central microtubules</strong>. This arrangement is known as the <strong>9+2</strong> pattern.</li>
+                <li><strong>Microtubule doublets:</strong> Each doublet consists of a complete A tubule (13 protofilaments) and an incomplete B tubule (10 protofilaments) fused to it.</li>
+                <li><strong>Central pair:</strong> The two central microtubules are connected by a central bridge and are surrounded by a central sheath.</li>
+                <li><strong>Function:</strong> The axoneme provides the structural framework for ciliary motility. The peripheral doublets slide relative to each other to generate bending.</li>
+            </ul>
+            <h5>2. Axonemal Dynein</h5>
+            <ul>
+                <li><strong>Structure:</strong> Dynein is a large, ATP-dependent motor protein. Axonemal dynein arms are attached to the A tubule of each peripheral doublet and extend to the B tubule of the adjacent doublet.</li>
+                <li><strong>Function:</strong> Dynein arms hydrolyze ATP to generate sliding forces between adjacent microtubule doublets. The dynein arms walk along the B tubule toward its minus end, causing the doublets to slide past each other.</li>
+                <li><strong>Direction:</strong> The sliding forces generated by dynein are unidirectional, but because the doublets are cross-linked, the sliding is converted into bending.</li>
+            </ul>
+            <h5>3. Radial Spokes and Nexin Links</h5>
+            <ul>
+                <li><strong>Radial spokes:</strong> These are protein structures that extend from the peripheral doublets to the central sheath. They are involved in the regulation of ciliary motility and in the mechanochemical signal transduction that coordinates dynein activity.</li>
+                <li><strong>Nexin links:</strong> These are elastic protein links that connect adjacent peripheral doublets. They restrict the sliding of the doublets, converting the sliding forces into bending.</li>
+                <li><strong>Function:</strong> Together, radial spokes and nexin links convert the ATP-dependent sliding forces generated by dynein into the bending movement of the cilium. Without nexin, the doublets would slide apart without bending; without radial spokes, the motility would be uncoordinated.</li>
+            </ul>
+            <h5>4. Basal Bodies</h5>
+            <ul>
+                <li><strong>Structure:</strong> Basal bodies are located at the base of the cilium and are composed of <strong>nine microtubule triplets</strong> arranged in a cylinder (9+0 arrangement).</li>
+                <li><strong>Function:</strong> Basal bodies anchor the cilium to the cell and nucleate the growth of the axonemal microtubules. They are derived from centrioles and are essential for ciliogenesis.</li>
+                <li><strong>Transition zone:</strong> Between the basal body and the axoneme is a transition zone, which contains the transition fibers that anchor the cilium to the plasma membrane.</li>
+            </ul>
+            <h5>5. Mechanism of Ciliary Motility</h5>
+            <p>The sliding-microtubule mechanism can be summarized as follows:</p>
+            <ol>
+                <li>Dynein arms on the A tubule hydrolyze ATP and walk along the B tubule of the adjacent doublet, generating sliding forces.</li>
+                <li>Nexin links between adjacent doublets restrict this sliding, converting the sliding forces into bending of the cilium.</li>
+                <li>Radial spokes and the central apparatus regulate the activity of dynein arms, coordinating the bending movement.</li>
+                <li>The basal body anchors the cilium and provides the structural foundation for the axoneme.</li>
+            </ol>
+            <p>In summary, the sliding-microtubule mechanism of ciliary motility involves the 9+2 axoneme, axonemal dynein, radial spokes/nexin links, and basal bodies. Dynein generates sliding forces, which are converted into bending by nexin links, while radial spokes regulate the process. Mutations in dynein arms cause primary ciliary dyskinesia (Kartagener syndrome), characterized by immotile cilia and flagella.</p>`
+        },
+        {
+            question: `Explain the morphological classification of covering epithelia using cell layers and surface cell shape, and give one functional example for simple squamous, simple cuboidal, and simple columnar epithelia.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Covering and lining epithelia are classified according to two main morphological criteria: the number of cell layers and the shape of the cells in the superficial (apical) layer. This classification system is fundamental to histology and helps predict the function of the epithelium.</p>
+            <h5>1. Number of Cell Layers</h5>
+            <ul>
+                <li><strong>Simple epithelium:</strong> Consists of a single layer of cells, all of which rest on the basement membrane. Simple epithelia are typically specialized for absorption, secretion, diffusion, and filtration.</li>
+                <li><strong>Stratified epithelium:</strong> Consists of two or more layers of cells, with only the basal layer resting on the basement membrane. Stratified epithelia are specialized for protection against mechanical and chemical stress.</li>
+                <li><strong>Pseudostratified epithelium:</strong> Consists of a single layer of cells, but the nuclei are at different levels, giving the appearance of stratification. All cells rest on the basement membrane, but not all reach the apical surface. This epithelium is typically ciliated and is found in the respiratory tract.</li>
+            </ul>
+            <h5>2. Shape of Superficial Cells</h5>
+            <ul>
+                <li><strong>Squamous:</strong> Cells are flat and scale-like, with flattened nuclei. Squamous epithelia are specialized for diffusion and filtration.</li>
+                <li><strong>Cuboidal:</strong> Cells are roughly cube-shaped, with round nuclei. Cuboidal epithelia are specialized for absorption and secretion.</li>
+                <li><strong>Columnar:</strong> Cells are tall and cylindrical, with oval nuclei. Columnar epithelia are specialized for absorption and secretion.</li>
+            </ul>
+            <h5>3. Functional Examples</h5>
+            <ul>
+                <li><strong>Simple squamous epithelium:</strong> Found in the endothelium of blood vessels and the mesothelium of serous cavities. Function: diffusion, filtration, and lubrication. For example, the thin walls of pulmonary alveoli (type I pneumocytes) allow efficient gas exchange.</li>
+                <li><strong>Simple cuboidal epithelium:</strong> Found in the renal tubules and thyroid follicles. Function: absorption and secretion. For example, the proximal convoluted tubules of the kidney are lined by simple cuboidal epithelium with a brush border, which is specialized for the reabsorption of water, ions, and nutrients.</li>
+                <li><strong>Simple columnar epithelium:</strong> Found in the lining of the stomach, intestines, and gallbladder. Function: absorption and secretion. For example, the intestinal lining is composed of simple columnar epithelium with microvilli (brush border) and goblet cells, specialized for nutrient absorption and mucus secretion.</li>
+            </ul>
+            <p>In summary, covering epithelia are classified by the number of cell layers (simple, stratified, pseudostratified) and the shape of the superficial cells (squamous, cuboidal, columnar). This classification helps predict the function of the epithelium, with simple epithelia being specialized for absorption, secretion, and diffusion, and stratified epithelia being specialized for protection.</p>`
+        },
+        {
+            question: `Contrast keratinized and nonkeratinized stratified squamous epithelia histologically and functionally, relating their surface features to local environmental demands.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Keratinized and nonkeratinized stratified squamous epithelia are both specialized for protection against mechanical stress, but they differ histologically and functionally in ways that reflect the environmental demands of their locations.</p>
+            <h5>1. Keratinized Stratified Squamous Epithelium</h5>
+            <ul>
+                <li><strong>Histology:</strong> The epithelium consists of multiple layers of cells. The basal cells are cuboidal or columnar and are mitotically active. As cells move toward the surface, they become flattened and accumulate <strong>keratin</strong> (a tough, fibrous protein). The superficial cells (squames) lose their nuclei and organelles and are filled with keratin. The outermost layer is the <strong>stratum corneum</strong>, a layer of dead, anucleate, keratinized squames.</li>
+                <li><strong>Function:</strong> The keratinized layer provides a tough, waterproof barrier that protects against mechanical abrasion, chemical damage, and desiccation (water loss). It is essential for survival in a dry, terrestrial environment.</li>
+                <li><strong>Locations:</strong> The epidermis of the skin is the classic example of keratinized stratified squamous epithelium.</li>
+                <li><strong>Environmental demands:</strong> The skin is exposed to the external environment, which is dry and subject to mechanical stress. The keratinized layer prevents water loss and protects against abrasion.</li>
+            </ul>
+            <h5>2. Nonkeratinized Stratified Squamous Epithelium</h5>
+            <ul>
+                <li><strong>Histology:</strong> The epithelium also consists of multiple layers of cells, with basal cells that are cuboidal or columnar and superficial cells that are flattened. However, the superficial cells <strong>retain their nuclei and organelles</strong> and do not accumulate keratin. There is no stratum corneum.</li>
+                <li><strong>Function:</strong> The nonkeratinized epithelium provides protection against mechanical stress but is kept moist by secretions from underlying glands. It is not waterproof, as it is not exposed to a dry environment.</li>
+                <li><strong>Locations:</strong> The lining of the oral cavity, esophagus, vagina, and anal canal are examples of nonkeratinized stratified squamous epithelium.</li>
+                <li><strong>Environmental demands:</strong> These surfaces are moist and are subject to mechanical stress (e.g., from food passage in the esophagus). The nonkeratinized epithelium provides protection without the need for a waterproof barrier.</li>
+            </ul>
+            <h5>3. Comparison</h5>
+            <ul>
+                <li><strong>Keratinized:</strong> Has a stratum corneum of anucleate squames; waterproof; protects against desiccation; found in the skin.</li>
+                <li><strong>Nonkeratinized:</strong> Retains nuclei in superficial cells; not waterproof; kept moist; found in the oral cavity, esophagus, vagina.</li>
+            </ul>
+            <p>In summary, keratinized and nonkeratinized stratified squamous epithelia differ in the presence of a keratinized layer and in their functional adaptations. Keratinized epithelium is adapted for a dry, external environment and provides a waterproof barrier, while nonkeratinized epithelium is adapted for moist, internal surfaces and provides protection without desiccation resistance.</p>`
+        },
+        {
+            question: `Describe the distinctive features of transitional epithelium (urothelium) and explain how its structural adaptations protect underlying tissues from urine while permitting bladder distension.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Transitional epithelium, also known as urothelium, is a specialized type of stratified epithelium that lines the urinary tract, including the renal pelvis, ureters, urinary bladder, and part of the urethra. It has distinctive structural features that allow it to accommodate changes in volume and protect underlying tissues from the hypertonic and potentially toxic contents of urine.</p>
+            <h5>1. Distinctive Features</h5>
+            <ul>
+                <li><strong>Layers:</strong> Transitional epithelium is a stratified epithelium, typically consisting of three to six layers of cells, depending on the degree of distension of the organ.</li>
+                <li><strong>Umbrella cells:</strong> The superficial layer consists of large, dome-shaped cells called <strong>umbrella cells</strong> (or facet cells). These cells often have two nuclei and a specialized apical membrane.</li>
+                <li><strong>Apical membrane:</strong> The apical membrane of umbrella cells contains <strong>uroplakins</strong>, which form rigid plaques that are impermeable to water and solutes. These plaques are separated by hinge regions that allow the cells to unfold during distension.</li>
+                <li><strong>Tight junctions:</strong> Umbrella cells have extensive <strong>tight junctions</strong> that prevent the paracellular leakage of urine into the underlying tissues.</li>
+                <li><strong>Shape changes:</strong> When the bladder is empty, the epithelium is thick and the umbrella cells are dome-shaped. When the bladder is filled, the epithelium stretches and becomes thinner, and the umbrella cells flatten.</li>
+            </ul>
+            <h5>2. Structural Adaptations for Protection and Distension</h5>
+            <ul>
+                <li><strong>Protection from urine:</strong> The uroplakin plaques and tight junctions form a barrier that prevents the diffusion of water, ions, and toxic substances from the urine into the underlying tissues. This is essential because urine is hypertonic and contains waste products that could damage the tissues.</li>
+                <li><strong>Distension:</strong> The folded apical membrane and the ability of umbrella cells to change shape allow the epithelium to stretch as the bladder fills. The hinge regions between the uroplakin plaques unfold, and the umbrella cells flatten, allowing the epithelium to accommodate large volumes of urine without damage.</li>
+                <li><strong>Recycling:</strong> During distension, some umbrella cells are stretched, and the epithelium may undergo remodeling. After micturition, the epithelium returns to its thick, folded state.</li>
+            </ul>
+            <h5>3. Clinical Significance</h5>
+            <p>Transitional epithelium is important clinically because it is the site of origin of <strong>urothelial carcinoma</strong> (transitional cell carcinoma), the most common type of bladder cancer. The uroplakins and tight junctions are also important for understanding the pathogenesis of urinary tract infections and other disorders.</p>
+            <p>In summary, transitional epithelium (urothelium) is a specialized stratified epithelium with umbrella cells, uroplakin plaques, and extensive tight junctions. These features protect underlying tissues from the hypertonic and toxic contents of urine while allowing the bladder to distend as it fills.</p>`
+        },
+        {
+            question: `Explain how exocrine and endocrine glands diverge during fetal development and compare their modes of product delivery and vascular relationships.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Exocrine and endocrine glands are both derived from epithelial cells, but they diverge during fetal development and have different modes of product delivery and vascular relationships.</p>
+            <h5>1. Embryological Development</h5>
+            <ul>
+                <li><strong>Exocrine glands:</strong> During development, exocrine glands form as invaginations of the surface epithelium into the underlying connective tissue. These invaginations retain their connection to the surface, forming a <strong>duct</strong>. The secretory cells remain connected to the surface via the duct, and their products are delivered through the duct to the surface or lumen.</li>
+                <li><strong>Endocrine glands:</strong> Endocrine glands also form as invaginations of the surface epithelium, but they <strong>lose their connection to the surface</strong> during development. The duct regresses, and the secretory cells become isolated in the connective tissue. They are then vascularized by a rich network of capillaries, into which they release their products (hormones).</li>
+            </ul>
+            <h5>2. Modes of Product Delivery</h5>
+            <ul>
+                <li><strong>Exocrine glands:</strong> Products (e.g., enzymes, mucus, sweat, saliva) are delivered through <strong>ducts</strong> to the surface of the body or to the lumen of an organ. The delivery is localized and directed.</li>
+                <li><strong>Endocrine glands:</strong> Products (hormones) are released into the <strong>bloodstream</strong> and carried to distant target cells. The delivery is systemic and not localized.</li>
+            </ul>
+            <h5>3. Vascular Relationships</h5>
+            <ul>
+                <li><strong>Exocrine glands:</strong> Exocrine glands are vascularized, but the blood vessels are primarily for the nourishment of the gland. The products are not released into the blood.</li>
+                <li><strong>Endocrine glands:</strong> Endocrine glands are highly vascularized, with a rich network of <strong>fenestrated capillaries</strong>. The hormones are released into the blood and carried to target cells throughout the body. This vascular relationship is essential for the function of endocrine glands.</li>
+            </ul>
+            <h5>4. Examples</h5>
+            <ul>
+                <li><strong>Exocrine glands:</strong> Salivary glands, sweat glands, exocrine pancreas, sebaceous glands.</li>
+                <li><strong>Endocrine glands:</strong> Thyroid gland, adrenal gland, pituitary gland, pancreatic islets (Langerhans).</li>
+            </ul>
+            <h5>5. Mixed Glands</h5>
+            <p>Some glands, such as the pancreas, have both exocrine and endocrine components. The exocrine pancreas secretes digestive enzymes into ducts, while the endocrine pancreas (islets of Langerhans) secretes hormones (insulin, glucagon) into the blood.</p>
+            <p>In summary, exocrine and endocrine glands diverge during fetal development: exocrine glands retain a ductal connection to the surface, while endocrine glands lose this connection and become vascularized. Exocrine glands deliver products through ducts, while endocrine glands release hormones into the bloodstream.</p>`
+        },
+        {
+            question: `Define the terms simple, compound, tubular, and acinar (alveolar) as applied to exocrine gland classification, and note how connective tissue organizes larger glands into lobes and lobules.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Exocrine glands are classified based on the structure of their ducts and secretory units. The terms simple, compound, tubular, and acinar (alveolar) describe these structural features.</p>
+            <h5>1. Simple vs. Compound</h5>
+            <ul>
+                <li><strong>Simple gland:</strong> Has an <strong>unbranched duct</strong>. The duct does not divide, and all secretory units drain into a single duct.</li>
+                <li><strong>Compound gland:</strong> Has a <strong>branched duct</strong>. The duct divides into two or more branches, and each branch receives secretions from multiple secretory units.</li>
+            </ul>
+            <h5>2. Tubular vs. Acinar (Alveolar)</h5>
+            <ul>
+                <li><strong>Tubular gland:</strong> The secretory units are <strong>tube-shaped</strong>. The secretory cells form a tubular structure, and the lumen is continuous with the duct. Examples include the gastric glands and the crypts of Lieberkühn in the intestine.</li>
+                <li><strong>Acinar (alveolar) gland:</strong> The secretory units are <strong>sac-like</strong> or <strong>flask-shaped</strong>. The secretory cells are arranged around a small lumen, and the acinus drains into a duct. Examples include the exocrine pancreas and the parotid salivary gland.</li>
+                <li><strong>Tubuloacinar gland:</strong> Has both tubular and acinar secretory units. Examples include the submandibular and sublingual salivary glands.</li>
+            </ul>
+            <h5>3. Connective Tissue Organization</h5>
+            <p>Larger exocrine glands are organized into <strong>lobes</strong> and <strong>lobules</strong> by connective tissue septa.</p>
+            <ul>
+                <li><strong>Capsule:</strong> A dense connective tissue capsule surrounds the entire gland.</li>
+                <li><strong>Septa:</strong> Connective tissue septa extend from the capsule into the gland, dividing it into lobes and lobules. The septa carry blood vessels, nerves, and ducts.</li>
+                <li><strong>Stroma:</strong> The connective tissue framework (capsule and septa) is called the stroma. It provides structural support and organizes the gland.</li>
+                <li><strong>Parenchyma:</strong> The functional secretory cells and ducts are called the parenchyma. The parenchyma is organized into lobes and lobules by the stroma.</li>
+            </ul>
+            <h5>4. Examples of Classification</h5>
+            <ul>
+                <li><strong>Simple tubular:</strong> Intestinal crypts (glands of Lieberkühn).</li>
+                <li><strong>Simple branched tubular:</strong> Gastric glands.</li>
+                <li><strong>Simple coiled tubular:</strong> Eccrine sweat glands.</li>
+                <li><strong>Simple acinar:</strong> Sebaceous glands (though they are holocrine).</li>
+                <li><strong>Compound acinar:</strong> Exocrine pancreas, parotid gland.</li>
+                <li><strong>Compound tubuloacinar:</strong> Submandibular gland.</li>
+            </ul>
+            <p>In summary, exocrine glands are classified as simple (unbranched duct) or compound (branched duct), and their secretory units are tubular (tube-shaped) or acinar/alveolar (sac-like). Larger glands are organized into lobes and lobules by connective tissue septa, which form the stroma and support the parenchyma.</p>`
+        },
+        {
+            question: `Compare merocrine, apocrine, and holocrine secretion mechanisms, detailing cytoplasmic fate during release and naming a representative gland for each.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Exocrine glands release their products by three main mechanisms: merocrine, apocrine, and holocrine secretion. These mechanisms differ in the fate of the cytoplasmic contents during release and are characteristic of different types of glands.</p>
+            <h5>1. Merocrine Secretion</h5>
+            <ul>
+                <li><strong>Mechanism:</strong> In merocrine secretion, secretory vesicles fuse with the apical plasma membrane, and their contents are released by <strong>exocytosis</strong>. The cell membrane and cytoplasm remain intact, and the cell is not damaged.</li>
+                <li><strong>Cytoplasmic fate:</strong> The cell loses only the contents of the secretory vesicles; the cytoplasm and organelles are preserved. The cell can continue to secrete repeatedly.</li>
+                <li><strong>Representative gland:</strong> The <strong>exocrine pancreas</strong> (acinar cells secrete digestive enzymes), salivary glands, and eccrine sweat glands.</li>
+            </ul>
+            <h5>2. Apocrine Secretion</h5>
+            <ul>
+                <li><strong>Mechanism:</strong> In apocrine secretion, the apical portion of the cell, containing the secretory product, <strong>pinches off</strong> and is released. The basal portion of the cell, including the nucleus, remains intact and can regenerate the apical portion.</li>
+                <li><strong>Cytoplasmic fate:</strong> A portion of the apical cytoplasm is lost with the secretory product. The cell remains viable and can repeat the process.</li>
+                <li><strong>Representative gland:</strong> The <strong>mammary gland</strong> (lipid secretion in milk) and some sweat glands (apocrine sweat glands).</li>
+            </ul>
+            <h5>3. Holocrine Secretion</h5>
+            <ul>
+                <li><strong>Mechanism:</strong> In holocrine secretion, the entire cell <strong>disintegrates</strong> and is released as the secretory product. The cell accumulates product until it undergoes terminal differentiation and lysis.</li>
+                <li><strong>Cytoplasmic fate:</strong> The entire cell, including the nucleus and organelles, is destroyed and becomes part of the secretion. The gland must continuously produce new cells to replace those that are lost.</li>
+                <li><strong>Representative gland:</strong> <strong>Sebaceous glands</strong> of the skin (sebum secretion).</li>
+            </ul>
+            <h5>Comparison Table</h5>
+            <ul>
+                <li><strong>Merocrine:</strong> Exocytosis; no loss of cytoplasm; cell remains intact; pancreas, salivary glands.</li>
+                <li><strong>Apocrine:</strong> Apical pinching off; loss of apical cytoplasm; cell remains viable; mammary gland.</li>
+                <li><strong>Holocrine:</strong> Cell disintegration; loss of entire cell; cell destroyed; sebaceous glands.</li>
+            </ul>
+            <p>In summary, merocrine, apocrine, and holocrine secretion differ in the fate of the cell during release. Merocrine secretion involves exocytosis without loss of cytoplasm, apocrine secretion involves the pinching off of the apical cytoplasm, and holocrine secretion involves the complete disintegration of the cell. Each mechanism is characteristic of specific glands and has different implications for gland function and renewal.</p>`
+        },
+        {
+            question: `Differentiate serous and mucous secretory cells using organelle content, product chemistry, staining behavior on H&E and PAS preparations, and ductal/acinar organization.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Serous and mucous secretory cells are two types of secretory cells found in exocrine glands. They differ in their organelle content, product chemistry, staining behavior, and organization within glands.</p>
+            <h5>1. Organelle Content</h5>
+            <ul>
+                <li><strong>Serous cells:</strong> Have abundant <strong>rough endoplasmic reticulum (RER)</strong> in the basal cytoplasm, which is responsible for synthesizing proteins. They also have a prominent <strong>Golgi apparatus</strong> and numerous <strong>apical zymogen granules</strong> containing digestive enzymes or other proteins.</li>
+                <li><strong>Mucous cells:</strong> Have abundant <strong>RER</strong> and <strong>Golgi apparatus</strong> for synthesizing and glycosylating mucins. They contain numerous <strong>mucinogen granules</strong> in the apical cytoplasm, which are filled with mucins (glycoproteins).</li>
+            </ul>
+            <h5>2. Product Chemistry</h5>
+            <ul>
+                <li><strong>Serous cells:</strong> Secrete <strong>proteins</strong> (e.g., digestive enzymes, lysozyme, lactoferrin) that are usually <strong>not glycosylated</strong> or are lightly glycosylated. The secretions are watery and protein-rich.</li>
+                <li><strong>Mucous cells:</strong> Secrete <strong>mucins</strong>, which are <strong>heavily glycosylated glycoproteins</strong>. Mucins are viscous and lubricating, and they protect and moisturize surfaces.</li>
+            </ul>
+            <h5>3. Staining Behavior</h5>
+            <ul>
+                <li><strong>Serous cells:</strong> On <strong>H&E</strong>, the basal cytoplasm stains <strong>basophilic</strong> (blue/purple) due to the abundant RER (RNA content). The apical zymogen granules stain <strong>eosinophilic</strong> (pink/red) due to their protein content.</li>
+                <li><strong>Mucous cells:</strong> On <strong>H&E</strong>, mucous cells often appear <strong>pale or vacuolated</strong> because the water-soluble mucins are largely extracted during tissue processing. On <strong>PAS</strong> (periodic acid-Schiff) staining, mucous cells stain <strong>vividly</strong> because the residual oligosaccharides react with PAS.</li>
+            </ul>
+            <h5>4. Ductal/Acinar Organization</h5>
+            <ul>
+                <li><strong>Serous cells:</strong> Typically organized into <strong>acini</strong> (sac-like secretory units). The acini are usually spherical, and the cells are pyramidal with their apices pointing toward the lumen.</li>
+                <li><strong>Mucous cells:</strong> Typically organized into <strong>tubules</strong> (tubular secretory units). The tubules are elongated, and the cells are columnar or cuboidal.</li>
+            </ul>
+            <h5>5. Examples</h5>
+            <ul>
+                <li><strong>Serous cells:</strong> Exocrine pancreas (acinar cells), parotid salivary gland.</li>
+                <li><strong>Mucous cells:</strong> Sublingual salivary gland, intestinal goblet cells, bronchial goblet cells.</li>
+                <li><strong>Mixed glands:</strong> Submandibular gland contains both serous and mucous cells. The serous cells often form <strong>serous demilunes</strong> that cap the mucous tubules.</li>
+            </ul>
+            <p>In summary, serous and mucous cells differ in their organelle content (RER and zymogen granules vs. mucinogen granules), product chemistry (proteins vs. glycosylated mucins), staining behavior (basophilic/eosinophilic vs. pale/PAS-positive), and organization (acini vs. tubules). These differences reflect their different functions in secretion and protection.</p>`
+        },
+        {
+            question: `Describe the structure, attachments, and physiological action of myoepithelial cells in exocrine glands, and explain why glands such as sebaceous glands do not rely on them.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Myoepithelial cells are specialized contractile cells of epithelial origin that are found in many exocrine glands. They play an important role in the expulsion of secretions from the gland.</p>
+            <h5>1. Structure</h5>
+            <ul>
+                <li><strong>Location:</strong> Myoepithelial cells are located between the secretory cells and the basement membrane of the acini and ducts. They are found in salivary glands, sweat glands, mammary glands, and other exocrine glands.</li>
+                <li><strong>Shape:</strong> They are typically <strong>spindle-shaped</strong> or <strong>star-shaped</strong> cells with long cytoplasmic processes that embrace the secretory acini and ducts.</li>
+                <li><strong>Contractile apparatus:</strong> They contain <strong>actin filaments</strong> and <strong>myosin</strong>, similar to smooth muscle cells, which enable them to contract. They are often referred to as "basket cells" because they form a basket-like network around the acini.</li>
+                <li><strong>Junctions:</strong> Myoepithelial cells are linked to each other and to the secretory cells by <strong>desmosomes</strong> and <strong>gap junctions</strong>. They are also anchored to the basement membrane by <strong>hemidesmosomes</strong>.</li>
+            </ul>
+            <h5>2. Attachments</h5>
+            <ul>
+                <li><strong>Basement membrane:</strong> Myoepithelial cells are attached to the basement membrane via hemidesmosomes, which anchor them to the extracellular matrix.</li>
+                <li><strong>Secretory cells:</strong> They are attached to the secretory cells via desmosomes, which provide mechanical coupling.</li>
+                <li><strong>Gap junctions:</strong> Gap junctions between myoepithelial cells allow them to coordinate their contraction.</li>
+            </ul>
+            <h5>3. Physiological Action</h5>
+            <ul>
+                <li><strong>Contraction:</strong> When stimulated (e.g., by neural or hormonal signals), myoepithelial cells contract. Their contraction compresses the secretory acini and ducts, expelling the secretory product into the duct system.</li>
+                <li><strong>Support:</strong> Myoepithelial cells also provide structural support to the secretory acini, helping to maintain their shape and integrity.</li>
+                <li><strong>Examples:</strong> In the mammary gland, myoepithelial cells contract in response to oxytocin, causing milk ejection. In salivary glands, they help expel saliva into the ducts.</li>
+            </ul>
+            <h5>4. Why Sebaceous Glands Do Not Rely on Myoepithelial Cells</h5>
+            <ul>
+                <li><strong>Holocrine secretion:</strong> Sebaceous glands secrete via <strong>holocrine</strong> secretion, in which the entire cell disintegrates to release its product (sebum). This process does not require active expulsion by myoepithelial cells.</li>
+                <li><strong>Continuous renewal:</strong> Sebaceous glands continuously produce new cells to replace those that are lost during holocrine secretion. The gland is surrounded by a dense capsule, and the secretion is released passively as cells disintegrate.</li>
+                <li><strong>Absence of myoepithelial cells:</strong> Sebaceous glands generally <strong>lack myoepithelial cells</strong>. Their secretion is driven by the continuous proliferation and disintegration of sebocytes, not by active contraction.</li>
+            </ul>
+            <p>In summary, myoepithelial cells are contractile cells of epithelial origin that surround secretory acini and ducts in many exocrine glands. They contract to expel secretions and provide structural support. Sebaceous glands do not rely on myoepithelial cells because they secrete via holocrine secretion, in which cell disintegration releases the product, and they continuously renew their cells.</p>`
+        },
+        {
+            question: `Explain the difference between transcellular and paracellular transport across epithelia, highlighting the roles of apical tight junctions, Na+/K+-ATPase, and aquaporins.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Epithelial cells transport substances across the epithelium by two main routes: transcellular (through the cells) and paracellular (between the cells). These routes are regulated by different mechanisms and are important for understanding epithelial function.</p>
+            <h5>1. Transcellular Transport</h5>
+            <ul>
+                <li><strong>Definition:</strong> Transcellular transport involves the movement of substances <strong>through the cell</strong>, crossing the apical and basolateral membranes. This requires transporters, channels, or vesicles.</li>
+                <li><strong>Mechanisms:</strong>
+                    <ul>
+                        <li><strong>Active transport:</strong> Substances are moved against their concentration gradient using energy (e.g., Na+/K+-ATPase, SGLT1).</li>
+                        <li><strong>Passive transport:</strong> Substances move down their concentration gradient through channels (e.g., aquaporins, ion channels) or by diffusion.</li>
+                        <li><strong>Vesicular transport:</strong> Substances are moved by endocytosis and exocytosis (e.g., transcytosis).</li>
+                    </ul>
+                </li>
+                <li><strong>Role of Na+/K+-ATPase:</strong> The Na+/K+-ATPase is located on the <strong>basolateral membrane</strong> of many epithelial cells. It pumps Na+ out of the cell and K+ into the cell, maintaining a low intracellular Na+ concentration and a negative membrane potential. This gradient drives the <strong>secondary active transport</strong> of nutrients (e.g., glucose, amino acids) across the apical membrane.</li>
+                <li><strong>Role of aquaporins:</strong> Aquaporins are water channels that facilitate the <strong>osmotic movement of water</strong> across the cell membrane. They are found on both the apical and basolateral membranes of water-transporting epithelia (e.g., proximal renal tubule, collecting duct).</li>
+            </ul>
+            <h5>2. Paracellular Transport</h5>
+            <ul>
+                <li><strong>Definition:</strong> Paracellular transport involves the movement of substances <strong>between the cells</strong>, through the intercellular space. This route is regulated by <strong>tight junctions</strong>.</li>
+                <li><strong>Role of apical tight junctions:</strong> Tight junctions form a barrier that restricts the paracellular passage of ions, water, and macromolecules. The permeability of tight junctions varies between epithelia:
+                    <ul>
+                        <li><strong>Leaky epithelia</strong> (e.g., proximal renal tubule, intestine) have tight junctions that allow the paracellular reabsorption of water and solutes.</li>
+                        <li><strong>Tight epithelia</strong> (e.g., urinary bladder, distal colon) have tight junctions that restrict paracellular flow, preventing the leakage of solutes and water.</li>
+                    </ul>
+                </li>
+                <li><strong>Mechanisms:</strong> Paracellular transport can be passive (diffusion) or driven by electrochemical gradients. It is important for the reabsorption of water and ions in the kidney and intestine.</li>
+            </ul>
+            <h5>3. Integration of Transcellular and Paracellular Transport</h5>
+            <p>In many epithelia, transcellular and paracellular transport work together to achieve efficient absorption or secretion. For example, in the proximal renal tubule:</p>
+            <ul>
+                <li>Na+ is actively transported across the basolateral membrane by Na+/K+-ATPase, creating a gradient that drives the apical entry of Na+ and nutrients (transcellular).</li>
+                <li>Water follows the osmotic gradient, moving through aquaporins (transcellular) and through leaky tight junctions (paracellular).</li>
+                <li>This coordinated transport allows the kidney to reabsorb large amounts of water and solutes.</li>
+            </ul>
+            <h5>4. Clinical Significance</h5>
+            <p>Disruption of transcellular or paracellular transport can lead to disease. For example:</p>
+            <ul>
+                <li>Mutations in aquaporins can cause nephrogenic diabetes insipidus (aquaporin-2) or other disorders.</li>
+                <li>Disruption of tight junctions (e.g., by bacterial toxins) can cause diarrhea.</li>
+                <li>Defects in Na+/K+-ATPase can affect ion transport and lead to disease.</li>
+            </ul>
+            <p>In summary, transcellular transport moves substances through the cell (requiring transporters, channels, and energy), while paracellular transport moves substances between the cells (regulated by tight junctions). Na+/K+-ATPase and aquaporins play key roles in transcellular transport, while tight junctions regulate paracellular transport. These two routes work together to achieve efficient epithelial transport.</p>`
+        },
+        {
+            question: `Detail the structural specializations of proximal renal tubule epithelial cells that support high-capacity ion and water reabsorption.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Proximal renal tubule epithelial cells are specialized for the high-capacity reabsorption of ions, water, and nutrients from the glomerular filtrate. They have several structural specializations that support this function.</p>
+            <h5>1. Brush Border (Microvilli)</h5>
+            <ul>
+                <li><strong>Structure:</strong> The apical surface of proximal tubule cells is covered by numerous <strong>microvilli</strong>, forming a brush border. The microvilli contain an actin core and are covered by a glycocalyx.</li>
+                <li><strong>Function:</strong> The brush border greatly increases the apical surface area (by about 20-fold), enhancing the capacity for reabsorption. The glycocalyx contains enzymes (e.g., carbonic anhydrase) and transporters that participate in reabsorption.</li>
+            </ul>
+            <h5>2. Lateral Interdigitations</h5>
+            <ul>
+                <li><strong>Structure:</strong> The lateral membranes of adjacent proximal tubule cells are extensively interdigitated. This increases the surface area of the lateral membrane and the space for transporters.</li>
+                <li><strong>Function:</strong> The interdigitations facilitate the transport of ions and water between cells and provide space for the Na+/K+-ATPase pumps.</li>
+            </ul>
+            <h5>3. Basal Infoldings and Mitochondria</h5>
+            <ul>
+                <li><strong>Structure:</strong> The basal membrane of proximal tubule cells is extensively infolded, forming <strong>basal infoldings</strong>. These infoldings are packed with <strong>mitochondria</strong>.</li>
+                <li><strong>Function:</strong> The basal infoldings increase the surface area for the Na+/K+-ATPase pumps, and the mitochondria provide the ATP required for active transport. This is a classic example of structure-function relationship in epithelial cells.</li>
+            </ul>
+            <h5>4. Na+/K+-ATPase</h5>
+            <ul>
+                <li><strong>Location:</strong> The Na+/K+-ATPase is located on the basolateral membrane of proximal tubule cells.</li>
+                <li><strong>Function:</strong> It pumps Na+ out of the cell and K+ into the cell, maintaining a low intracellular Na+ concentration. This gradient drives the secondary active transport of nutrients (e.g., glucose, amino acids) and ions across the apical membrane.</li>
+            </ul>
+            <h5>5. Aquaporins</h5>
+            <ul>
+                <li><strong>Location:</strong> Aquaporin-1 (AQP1) is abundant on both the apical and basolateral membranes of proximal tubule cells.</li>
+                <li><strong>Function:</strong> AQP1 facilitates the osmotic movement of water across the cell, allowing water to follow the reabsorption of solutes.</li>
+            </ul>
+            <h5>6. Tight Junctions</h5>
+            <ul>
+                <li><strong>Structure:</strong> The tight junctions of proximal tubule cells are <strong>leaky</strong>, allowing the paracellular reabsorption of water and solutes.</li>
+                <li><strong>Function:</strong> The leaky tight junctions allow the paracellular reabsorption of water and ions, contributing to the high-capacity reabsorption of the proximal tubule.</li>
+            </ul>
+            <h5>7. Endocytic Apparatus</h5>
+            <ul>
+                <li><strong>Structure:</strong> Proximal tubule cells have a well-developed <strong>endocytic apparatus</strong>, including coated pits and vesicles.</li>
+                <li><strong>Function:</strong> This apparatus is used to reabsorb filtered proteins and peptides by <strong>receptor-mediated endocytosis</strong>.</li>
+            </ul>
+            <h5>Summary</h5>
+            <p>In summary, proximal renal tubule epithelial cells have several structural specializations that support high-capacity ion and water reabsorption: a brush border of microvilli, lateral interdigitations, basal infoldings packed with mitochondria, Na+/K+-ATPase on the basolateral membrane, aquaporins, leaky tight junctions, and an endocytic apparatus. These specializations work together to allow the proximal tubule to reabsorb the majority of filtered water, ions, and nutrients.</p>`
+        },
+        {
+            question: `Discuss how transcytosis operates in simple squamous endothelia and mesothelia as well as in taller polarized epithelia.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Transcytosis is a process of vesicular transport in which macromolecules are taken up at one surface of a cell (by pinocytosis or receptor-mediated endocytosis) and transported across the cell to be released at the opposite surface (by exocytosis). It operates in simple squamous endothelia and mesothelia, as well as in taller polarized epithelia.</p>
+            <h5>1. Transcytosis in Simple Squamous Endothelia</h5>
+            <ul>
+                <li><strong>Location:</strong> Endothelial cells line blood vessels and are simple squamous cells.</li>
+                <li><strong>Mechanism:</strong> Endothelial cells take up macromolecules (e.g., albumin, LDL, transferrin) from the blood by <strong>pinocytosis</strong> or <strong>receptor-mediated endocytosis</strong> at the luminal surface. The vesicles are transported across the cell and released at the abluminal surface by <strong>exocytosis</strong>.</li>
+                <li><strong>Function:</strong> Transcytosis allows the transport of macromolecules across the endothelial barrier, which is important for the delivery of nutrients and hormones to the underlying tissues. It is also important in the blood-brain barrier, where it is tightly regulated.</li>
+            </ul>
+            <h5>2. Transcytosis in Mesothelia</h5>
+            <ul>
+                <li><strong>Location:</strong> Mesothelial cells line the pleural, pericardial, and peritoneal cavities and are simple squamous cells.</li>
+                <li><strong>Mechanism:</strong> Mesothelial cells take up macromolecules and particles from the serous fluid by pinocytosis and release them on the other side.</li>
+                <li><strong>Function:</strong> Transcytosis in mesothelia is important for the movement of fluid and macromolecules across the serous membranes. It may also play a role in inflammation and in the spread of tumor cells.</li>
+            </ul>
+            <h5>3. Transcytosis in Taller Polarized Epithelia</h5>
+            <ul>
+                <li><strong>Location:</strong> Polarized epithelia, such as the intestinal epithelium and the renal tubule, have distinct apical and basolateral domains.</li>
+                <li><strong>Mechanism:</strong> In these epithelia, transcytosis is used to transport specific macromolecules across the epithelium. For example, in the intestine, <strong>IgA</strong> is taken up by the basolateral surface of enterocytes and released at the apical surface into the lumen. In the renal tubule, filtered proteins are taken up by the apical surface and degraded or transported across the cell.</li>
+                <li><strong>Function:</strong> Transcytosis in polarized epithelia is important for the delivery of antibodies to mucosal surfaces, the reabsorption of proteins, and the transport of other macromolecules.</li>
+            </ul>
+            <h5>4. Mechanism of Transcytosis</h5>
+            <p>Transcytosis involves several steps:</p>
+            <ol>
+                <li><strong>Endocytosis:</strong> The macromolecule binds to a receptor or is taken up by pinocytosis at one surface.</li>
+                <li><strong>Vesicle formation:</strong> The membrane invaginates and forms a vesicle that contains the macromolecule.</li>
+                <li><strong>Transport:</strong> The vesicle is transported across the cell along cytoskeletal elements (e.g., microtubules).</li>
+                <li><strong>Exocytosis:</strong> The vesicle fuses with the opposite membrane, releasing the macromolecule.</li>
+            </ol>
+            <h5>5. Clinical Significance</h5>
+            <p>Transcytosis is important in several clinical contexts:</p>
+            <ul>
+                <li><strong>Drug delivery:</strong> Transcytosis can be exploited for drug delivery across the blood-brain barrier or intestinal epithelium.</li>
+                <li><strong>Infections:</strong> Some pathogens use transcytosis to cross epithelial barriers.</li>
+                <li><strong>Immunity:</strong> Transcytosis of IgA across mucosal epithelia is important for mucosal immunity.</li>
+            </ul>
+            <p>In summary, transcytosis is a vesicular transport process that operates in simple squamous endothelia, mesothelia, and taller polarized epithelia. It allows the movement of macromolecules across cells and is important for nutrient delivery, immune function, and drug delivery.</p>`
+        },
+        {
+            question: `Describe the distribution and renewal dynamics of epithelial stem cell niches in rapidly renewing surfaces (such as intestinal crypts or epidermis) versus large glands with normally low mitotic rates.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Epithelial tissues vary widely in their rates of cell renewal. Rapidly renewing surfaces, such as the intestinal epithelium and epidermis, have active stem cell niches that continuously produce new cells. In contrast, large glands, such as the liver and pancreas, have low baseline mitotic rates but retain robust regenerative capacity.</p>
+            <h5>1. Rapidly Renewing Surfaces</h5>
+            <ul>
+                <li><strong>Intestinal crypts:</strong> The intestinal epithelium is renewed every 3–5 days. Stem cells are located at the base of the <strong>crypts of Lieberkühn</strong>. These stem cells divide to produce transit-amplifying cells, which migrate upward along the crypt-villus axis and differentiate into absorptive enterocytes, goblet cells, enteroendocrine cells, and Paneth cells. The cells are shed at the tip of the villus.</li>
+                <li><strong>Epidermis:</strong> The epidermis is renewed every 2–4 weeks. Stem cells are located in the <strong>basal layer</strong> of the epidermis and in the <strong>hair follicle bulge</strong>. These stem cells divide to produce cells that migrate upward through the strata of the epidermis and eventually shed as keratinized squames.</li>
+            </ul>
+            <h5>2. Large Glands with Low Mitotic Rates</h5>
+            <ul>
+                <li><strong>Liver:</strong> Hepatocytes have a low baseline mitotic rate but retain a remarkable capacity for regeneration. After partial hepatectomy or injury, hepatocytes re-enter the cell cycle and proliferate to restore liver mass. Stem cells (oval cells) may also contribute to regeneration in some contexts.</li>
+                <li><strong>Pancreas:</strong> The exocrine pancreas has a low mitotic rate. However, acinar cells can proliferate in response to injury. The endocrine pancreas (islets of Langerhans) has a low rate of beta-cell turnover in adults, but beta cells can proliferate under certain conditions.</li>
+                <li><strong>Salivary glands:</strong> Have a low mitotic rate but can regenerate after injury.</li>
+            </ul>
+            <h5>3. Stem Cell Niches</h5>
+            <p>Stem cell niches provide a specialized microenvironment that regulates stem cell behavior. Key features include:</p>
+            <ul>
+                <li><strong>Physical location:</strong> Stem cells are located in a protected niche (e.g., crypt base, hair follicle bulge).</li>
+                <li><strong>Signaling molecules:</strong> The niche provides signals (e.g., Wnt, Notch, BMP) that regulate stem cell self-renewal and differentiation.</li>
+                <li><strong>Extracellular matrix:</strong> The niche provides ECM components that support stem cell adhesion and signaling.</li>
+                <li><strong>Vascular supply:</strong> The niche is often close to blood vessels, which provide nutrients and signals.</li>
+            </ul>
+            <h5>4. Clinical Significance</h5>
+            <p>Understanding epithelial stem cell niches is important for regenerative medicine and cancer biology. For example:</p>
+            <ul>
+                <li>Stem cells in the intestinal crypts are the cells of origin for colorectal cancer.</li>
+                <li>Stem cells in the epidermis and hair follicles are important for wound healing and skin regeneration.</li>
+                <li>Liver regeneration is a model for studying tissue repair and stem cell biology.</li>
+            </ul>
+            <p>In summary, rapidly renewing surfaces (intestinal crypts, epidermis) have active stem cell niches that continuously produce new cells, while large glands (liver, pancreas) have low baseline mitotic rates but retain robust regenerative capacity. Understanding these differences is important for understanding tissue homeostasis, regeneration, and cancer.</p>`
+        },
+        {
+            question: `Define dysplasia, neoplasia, and metaplasia, explaining which changes are typically reversible and how they relate to epithelial malignancies.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Dysplasia, neoplasia, and metaplasia are terms used to describe abnormal changes in epithelial tissues. They differ in their reversibility and their relationship to epithelial malignancies.</p>
+            <h5>1. Metaplasia</h5>
+            <ul>
+                <li><strong>Definition:</strong> Metaplasia is the <strong>reversible</strong> change of one differentiated cell type to another differentiated cell type. It is an adaptive response to chronic irritation or stress.</li>
+                <li><strong>Example:</strong> In smokers, the ciliated pseudostratified columnar epithelium of the airways can undergo <strong>squamous metaplasia</strong>, changing to stratified squamous epithelium, which is more resistant to the irritants in smoke.</li>
+                <li><strong>Reversibility:</strong> Metaplasia is typically reversible if the stimulus is removed. However, if the stimulus persists, metaplasia can progress to dysplasia.</li>
+            </ul>
+            <h5>2. Dysplasia</h5>
+            <ul>
+                <li><strong>Definition:</strong> Dysplasia is <strong>disordered growth</strong> characterized by cellular atypia, including enlarged nuclei, increased mitotic activity, and loss of normal tissue architecture. It is a <strong>precancerous</strong> change.</li>
+                <li><strong>Example:</strong> Cervical dysplasia (detected by Pap smear) is a precancerous change in the cervical epithelium.</li>
+                <li><strong>Reversibility:</strong> Dysplasia is potentially reversible if the underlying cause is treated (e.g., removing the irritant, treating HPV infection). However, severe dysplasia can progress to carcinoma in situ and invasive carcinoma.</li>
+            </ul>
+            <h5>3. Neoplasia</h5>
+            <ul>
+                <li><strong>Definition:</strong> Neoplasia is <strong>autonomous, abnormal proliferation</strong> of cells that is not coordinated with normal tissue growth. Neoplasms can be <strong>benign</strong> or <strong>malignant</strong>.</li>
+                <li><strong>Example:</strong> A colorectal adenoma is a benign epithelial neoplasm that can progress to adenocarcinoma.</li>
+                <li><strong>Reversibility:</strong> Neoplasia is generally <strong>not reversible</strong>. Malignant neoplasms (cancers) can invade surrounding tissues and metastasize.</li>
+            </ul>
+            <h5>4. Relationship to Epithelial Malignancies</h5>
+            <p>Metaplasia, dysplasia, and neoplasia are part of a continuum that can lead to epithelial malignancies:</p>
+            <ul>
+                <li><strong>Metaplasia</strong> is an adaptive response that can progress to dysplasia if the stimulus persists.</li>
+                <li><strong>Dysplasia</strong> is a precancerous change that can progress to carcinoma in situ and invasive carcinoma.</li>
+                <li><strong>Neoplasia</strong> includes benign and malignant tumors. Malignant epithelial neoplasms are called <strong>carcinomas</strong> (or <strong>adenocarcinomas</strong> if glandular).</li>
+            </ul>
+            <h5>5. Clinical Significance</h5>
+            <p>Understanding these changes is important for cancer prevention and early detection. For example:</p>
+            <ul>
+                <li>Screening for cervical dysplasia (Pap smear) can detect precancerous changes before they become malignant.</li>
+                <li>Removing metaplastic or dysplastic lesions (e.g., colon polyps) can prevent cancer.</li>
+                <li>Recognizing metaplasia (e.g., Barrett's esophagus) can identify patients at risk for cancer.</li>
+            </ul>
+            <p>In summary, metaplasia is a reversible adaptive change, dysplasia is a potentially reversible precancerous change, and neoplasia is an autonomous proliferation that can be benign or malignant. These changes are related to epithelial malignancies and are important for cancer prevention and early detection.</p>`
+        },
+        {
+            question: `Why are carcinomas and adenocarcinomas so prevalent in adults, and how do alterations in cell-cell adhesion molecules influence tumor progression?`,
+            answer: `<h4>Model Answer</h4>
+            <p>Carcinomas and adenocarcinomas are the most common types of cancer in adults. Their prevalence is related to the high turnover of epithelial tissues and their exposure to carcinogens. Alterations in cell-cell adhesion molecules play a key role in tumor progression.</p>
+            <h5>1. Prevalence of Carcinomas and Adenocarcinomas</h5>
+            <ul>
+                <li><strong>High epithelial turnover:</strong> Epithelia such as the skin, intestine, and respiratory tract have high rates of cell division, which increases the risk of mutations and cancer.</li>
+                <li><strong>Exposure to carcinogens:</strong> Epithelia are exposed to environmental carcinogens (e.g., tobacco smoke, UV radiation, dietary carcinogens), which can damage DNA and initiate cancer.</li>
+                <li><strong>Stem cell niches:</strong> Epithelia contain stem cells that can accumulate mutations over time, leading to cancer.</li>
+                <li><strong>Hormonal influences:</strong> Some epithelia (e.g., breast, prostate) are influenced by hormones, which can promote cancer development.</li>
+            </ul>
+            <h5>2. Alterations in Cell-Cell Adhesion Molecules</h5>
+            <p>Cell-cell adhesion molecules, particularly <strong>E-cadherin</strong>, play a critical role in tumor progression.</p>
+            <ul>
+                <li><strong>E-cadherin:</strong> E-cadherin is a calcium-dependent adhesion molecule that mediates homophilic cell-cell adhesion in epithelial tissues. It is a key component of adherens junctions.</li>
+                <li><strong>Loss of E-cadherin:</strong> Loss of E-cadherin is a hallmark of the <strong>epithelial-mesenchymal transition (EMT)</strong>, a process in which epithelial cells lose their polarity and adhesion and acquire migratory and invasive properties. Loss of E-cadherin facilitates detachment of tumor cells from the primary tumor and invasion into surrounding tissues.</li>
+                <li><strong>Mechanisms of loss:</strong> E-cadherin can be lost through genetic mutations, epigenetic silencing (e.g., promoter methylation), or transcriptional repression (e.g., by Snail, Slug, Twist).</li>
+                <li><strong>Consequences:</strong> Loss of E-cadherin is associated with increased tumor grade, invasiveness, and metastasis. It is a poor prognostic factor in many carcinomas.</li>
+            </ul>
+            <h5>3. Other Adhesion Molecules</h5>
+            <ul>
+                <li><strong>Integrins:</strong> Alterations in integrins can affect cell-matrix adhesion and migration.</li>
+                <li><strong>CD44:</strong> CD44 is a cell-surface glycoprotein involved in cell-cell and cell-matrix interactions. It is often overexpressed in cancer stem cells and is associated with tumor progression.</li>
+                <li><strong>Selectins:</strong> Selectins mediate the adhesion of tumor cells to endothelial cells, facilitating metastasis.</li>
+            </ul>
+            <h5>4. Clinical Significance</h5>
+            <p>Understanding the role of cell-cell adhesion molecules in tumor progression is important for:</p>
+            <ul>
+                <li><strong>Diagnosis:</strong> E-cadherin loss can be used as a marker of EMT and tumor progression.</li>
+                <li><strong>Prognosis:</strong> Loss of E-cadherin is associated with poor prognosis in many cancers.</li>
+                <li><strong>Therapy:</strong> Targeting adhesion molecules and EMT pathways is a potential therapeutic strategy.</li>
+            </ul>
+            <p>In summary, carcinomas and adenocarcinomas are prevalent in adults due to high epithelial turnover and exposure to carcinogens. Alterations in cell-cell adhesion molecules, particularly loss of E-cadherin, facilitate tumor progression by promoting EMT, detachment, and invasion. Understanding these mechanisms is important for cancer diagnosis, prognosis, and therapy.</p>`
+        },
+        {
+            question: `Explain the pathogenesis of pemphigus vulgaris from molecular target to tissue-level lesion, noting why oral and epidermal stratified epithelia are particularly vulnerable.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Pemphigus vulgaris is an autoimmune blistering disease that affects the skin and mucous membranes. Its pathogenesis involves autoantibodies against desmogleins, leading to loss of cell-cell adhesion and blister formation.</p>
+            <h5>1. Molecular Target</h5>
+            <ul>
+                <li><strong>Desmogleins:</strong> Desmogleins (especially desmoglein-3 and desmoglein-1) are cadherin-like transmembrane proteins that are key components of <strong>desmosomes</strong>. Desmosomes are intercellular junctions that provide strong mechanical strength to epithelia, particularly in tissues subjected to stress.</li>
+                <li><strong>Autoantibodies:</strong> In pemphigus vulgaris, the immune system produces <strong>IgG autoantibodies</strong> against desmoglein-3 (and often desmoglein-1). These autoantibodies bind to the extracellular domains of desmogleins and disrupt their function.</li>
+            </ul>
+            <h5>2. Mechanism of Blister Formation</h5>
+            <ul>
+                <li><strong>Disruption of desmosomal adhesion:</strong> The autoantibodies interfere with the homophilic binding of desmogleins, weakening desmosomal adhesion between adjacent epithelial cells.</li>
+                <li><strong>Acantholysis:</strong> The loss of desmosomal adhesion leads to <strong>acantholysis</strong>, the separation of epidermal cells from each other. This results in the formation of <strong>intraepithelial blisters</strong>.</li>
+                <li><strong>Blister formation:</strong> The blisters are fragile and can rupture easily, leading to erosions and ulcers.</li>
+            </ul>
+            <h5>3. Tissue-Level Lesion</h5>
+            <ul>
+                <li><strong>Skin:</strong> In the skin, pemphigus vulgaris causes flaccid blisters that rupture easily, leaving painful erosions. The blisters are intraepidermal (suprabasal).</li>
+                <li><strong>Mucous membranes:</strong> Oral mucosal lesions are often the first manifestation of pemphigus vulgaris. They present as painful erosions and ulcers.</li>
+                <li><strong>Nikolsky sign:</strong> The Nikolsky sign is positive in pemphigus vulgaris—gentle lateral pressure on the skin causes the superficial layers to shear off.</li>
+            </ul>
+            <h5>4. Why Oral and Epidermal Stratified Epithelia Are Particularly Vulnerable</h5>
+            <ul>
+                <li><strong>Mechanical stress:</strong> The oral mucosa and epidermis are subjected to mechanical stress (e.g., chewing, friction). Desmosomes are essential for withstanding this stress, so their disruption has severe consequences.</li>
+                <li><strong>Desmoglein expression:</strong> Desmoglein-3 is the predominant desmoglein in the oral mucosa, while desmoglein-1 is predominant in the superficial epidermis. Pemphigus vulgaris autoantibodies primarily target desmoglein-3, explaining the early and severe oral involvement.</li>
+                <li><strong>Stratified epithelium:</strong> The stratified nature of these epithelia means that the loss of desmosomal adhesion leads to separation of the layers, resulting in blisters.</li>
+            </ul>
+            <h5>5. Clinical Significance</h5>
+            <p>Pemphigus vulgaris is a serious disease that requires immunosuppressive therapy. Understanding its pathogenesis has led to improved diagnostic tests (e.g., detection of anti-desmoglein antibodies) and targeted therapies.</p>
+            <p>In summary, pemphigus vulgaris is caused by autoantibodies against desmogleins, which disrupt desmosomal adhesion and cause acantholysis and intraepithelial blistering. The oral and epidermal stratified epithelia are particularly vulnerable because they are subject to mechanical stress and rely heavily on desmosomes for cohesion.</p>`
+        },
+        {
+            question: `Discuss how environmental stressors such as chronic cigarette smoking alter airway epithelium histologically and explain the functional consequences for mucociliary clearance.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Chronic cigarette smoking is a major environmental stressor that causes significant histological changes in the airway epithelium and impairs mucociliary clearance.</p>
+            <h5>1. Histological Changes</h5>
+            <ul>
+                <li><strong>Goblet cell hyperplasia:</strong> Chronic irritation from cigarette smoke causes an increase in the number of goblet cells in the airway epithelium. This leads to excessive mucus production.</li>
+                <li><strong>Squamous metaplasia:</strong> The ciliated pseudostratified columnar epithelium undergoes <strong>squamous metaplasia</strong>, changing to stratified squamous epithelium. This is an adaptive response to chronic irritation, as stratified squamous epithelium is more resistant to mechanical and chemical stress.</li>
+                <li><strong>Loss of cilia:</strong> The number of ciliated cells decreases, and the remaining cilia may be shortened or dysfunctional.</li>
+                <li><strong>Inflammation:</strong> Chronic smoking causes inflammation of the airway, with infiltration of inflammatory cells (e.g., macrophages, neutrophils) and thickening of the basement membrane.</li>
+            </ul>
+            <h5>2. Functional Consequences for Mucociliary Clearance</h5>
+            <ul>
+                <li><strong>Impaired mucus transport:</strong> The loss of ciliated cells and the dysfunction of remaining cilia impair the mucociliary escalator, which normally moves mucus and trapped particles out of the airways.</li>
+                <li><strong>Mucus hypersecretion:</strong> Goblet cell hyperplasia leads to excessive mucus production, which can overwhelm the impaired clearance mechanism.</li>
+                <li><strong>Mucus retention:</strong> The combination of increased mucus production and impaired clearance leads to mucus retention in the airways, contributing to airway obstruction and recurrent infections.</li>
+                <li><strong>Chronic bronchitis:</strong> These changes are characteristic of chronic bronchitis, a component of chronic obstructive pulmonary disease (COPD). Patients present with chronic cough and sputum production.</li>
+            </ul>
+            <h5>3. Clinical Significance</h5>
+            <p>The histological changes caused by smoking are reversible in the early stages but can become irreversible with continued exposure. Smoking cessation can lead to partial recovery of the epithelium and improvement in mucociliary clearance. Understanding these changes is important for understanding the pathogenesis of smoking-related lung diseases and for motivating smoking cessation.</p>
+            <p>In summary, chronic cigarette smoking causes goblet cell hyperplasia and squamous metaplasia of the airway epithelium, leading to impaired mucociliary clearance and mucus retention. These changes contribute to chronic bronchitis and other smoking-related lung diseases.</p>`
+        }
+    ];
+
+    /* =====================================================================
+       RANDOM SELECTION UTILITIES
+       ===================================================================== */
+    function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function pickRandom(arr, n) {
+        return shuffleArray(arr).slice(0, Math.min(n, arr.length));
+    }
+
+    /* =====================================================================
+       RANDOMIZED SECTIONS
+       ===================================================================== */
+    const MCQS_TO_SHOW = 15;
+    const SAQS_TO_SHOW = 5;
+
+    const sectionA = pickRandom(sectionAPool, MCQS_TO_SHOW);
+    const sectionB = pickRandom(sectionBPool, SAQS_TO_SHOW);
+
+    /* =====================================================================
+       RENDERING FUNCTIONS
+       ===================================================================== */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        let html = '';
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            html += '<div class="question" id="q-' + qid + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span> ' + q.q + '</p>';
+            html += '<div class="options">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                html += '<label><input type="radio" name="' + qid + '" value="' + L + '"> <strong>' + L + ')</strong> ' + opt + '</label>';
+            });
+            html += '</div>';
+            html += '<div class="question-feedback" id="fb-' + qid + '"></div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-A').textContent = sectionA.length;
+    }
+
+    function submitSectionA() {
+        let score = 0;
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            const radios = document.getElementsByName(qid);
+            let selected = null;
+            for (let r = 0; r < radios.length; r++) {
+                if (radios[r].checked) { selected = radios[r]; break; }
+            }
+            const correct = q.correct.toUpperCase();
+            if (selected && selected.value === correct) score++;
+
+            let html = '<div class="answer-block"><div class="answer-list">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                let cls = 'answer-item';
+                if (L === correct) cls += ' answer-correct';
+                if (selected && selected.value === L) {
+                    cls += ' user-choice';
+                    if (L !== correct) cls += ' answer-wrong';
+                }
+                const mark = (selected && selected.value === L) ? ' ◀ your answer' : '';
+                html += '<div class="' + cls + '">' + L + ') ' + opt + mark + '</div>';
+            });
+            html += '</div>';
+
+            const correctIdx = correct.charCodeAt(0) - 65;
+            const correctText = (correctIdx >= 0 && correctIdx < q.options.length) ? q.options[correctIdx] : '';
+
+            if (!selected) {
+                html += '<div class="explanation wrong">No answer selected. Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            } else if (selected.value === correct) {
+                html += '<div class="explanation">✅ <strong>Correct.</strong><br><br>' + q.explanation + '</div>';
+            } else {
+                html += '<div class="explanation wrong">❌ <strong>Incorrect.</strong> Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            }
+
+            const fb = document.getElementById('fb-' + qid);
+            if (fb) fb.innerHTML = html;
+        });
+
+        const total = sectionA.length;
+        const pct = Math.round((score / total) * 100);
+        const box = document.getElementById('result-A');
+        box.style.display = 'block';
+        document.getElementById('score-A').innerText = score + ' / ' + total + '  (' + pct + '%)';
+
+        document.querySelectorAll('#panel-A input[type="radio"]').forEach(r => r.disabled = true);
+    }
+
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        let html = '';
+        sectionB.forEach((item, i) => {
+            const sqid = 'B-saq' + (i + 1);
+            html += '<div class="saq-block">';
+            html += '<div class="saq-title">Question ' + (i + 1) + '</div>';
+            html += '<div class="saq-text">' + item.question + '</div>';
+            html += '<button type="button" class="btn btn-sm" onclick="toggleAnswer(\'' + sqid + '\')"><i class="fas fa-eye"></i> Show Answer</button>';
+            html += '<div class="essay-answer" id="ans-' + sqid + '">' + item.answer + '</div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-B').textContent = sectionB.length;
+    }
+
+    function toggleAnswer(qid) {
+        const el = document.getElementById('ans-' + qid);
+        if (el) el.classList.toggle('show');
+    }
+
+    /* ─── INIT ─── */
+    renderSectionA();
+    renderSectionB();
+
+    /* ─── TAB SWITCHING ─── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.dataset.target;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + target).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+    </script>
+
+</body>
+</html>
