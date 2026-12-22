@@ -44,10 +44,8 @@
                <!-- Step 3: Serial Number -->
                 <div class="auth-step hidden" id="stepSerial">
                     <label class="auth-label"><i class="fas fa-hashtag"></i> What Is Your Serial Number?</label>
-                    <p class="auth-hint">Select your 4-digit serial number in the correct order.</p>
+                    <p class="auth-hint">Select your 2-digit serial number in the correct order.</p>
                     <div class="pin-display" id="pinDisplay">
-                        <span class="pin-box"></span>
-                        <span class="pin-box"></span>
                         <span class="pin-box"></span>
                         <span class="pin-box"></span>
                     </div>
@@ -1739,21 +1737,30 @@ function applyYearTheme(year) {
             2: {
                 display: '2nd Year',
                 users: {
-                    'ezron':    { name: 'Dr. Malambo🩺',   serial: '7115' },
-                    'edson':    { name: 'Dr. Matoka ⚕️',   serial: '0295' },
-                    'mercy':    { name: 'Dr. Mercy 🦋',    serial: '9534' },
-                    'i-love':   { name: 'Dr. Champie 🤍',  serial: '0404' },
-                    'bristol':  { name: 'Dr. Mweemba 💉',  serial: '3160' },
-                    'doc-toto': { name: 'Doc Toto',        serial: '0022'  }
+                    'something':    { name: 'Dr. Stephen 🩺',   serial: '01' },
+                    'Emmanuel':    { name: 'Dr. Kahilu🩺',   serial: '02' },
+                    'Faith':    { name: 'Dr. Lilamono🩺',   serial: '03' },
+                    'Somethin':    { name: 'Dr. Glory🩺',   serial: '04' },
+                    'ezron':    { name: 'Dr. Malambo🩺',   serial: '05' },
+                    'edson':    { name: 'Dr. Matoka ⚕️',   serial: '06' },
+                    'mercy':    { name: 'Dr. Mercy 🦋',    serial: '07' },
+                    'i-love':   { name: 'Dr. Champie 🤍',  serial: '08' },
+                    'bristol':  { name: 'Dr. Mweemba 💉',  serial: '09' },
+                    'doc-toto': { name: 'Doc Toto',        serial: '10'  },
+                    'Mercy': { name: 'Dr. Nyirenda',        serial: '11'  },
+                    'Pearless': { name: 'Dr. Kabaye',        serial: '12'  },
+                    'Regina': { name: 'Dr. Mukelabai',        serial: '13'  },
+                    'Patrick': { name: 'Dr. Patrick',        serial: '14'  },
+                    'Regina': { name: 'Dr. Monica',        serial: '15'  },
                 }
             },
             3: {
                 display: '3rd Year',
                 users: {
-                    'doc-toto3': { name: 'Doc Toto', serial: '0001' },
-                    'i-love':   { name: 'Dr. Champie 🤍',  serial: '0404' },
-                    'toto3': { name: 'Jog', serial: '1010' },
-                    'doc': { name: 'Doc', serial: '9356' },
+                    'doc-toto3': { name: 'Doc Toto', serial: '01' },
+                    'i-love':   { name: 'Dr. Champie 🤍',  serial: '04' },
+                    'kondwani': { name: 'Dr. Hamweemba', serial: '02' },
+                    'doc': { name: 'Doc', serial: '56' },
                 }
             },
             4: {
@@ -2946,12 +2953,12 @@ function renderSerialOptions(yearKey, usernameKey) {
 }
 
 function handlePinDigit(digit) {
-    if (pinBuffer.length >= 4) return;
+    if (pinBuffer.length >= 2) return;
     pinBuffer.push(digit);
     updatePinDisplay();
 
     // Auto-check once 4 digits are entered
-    if (pinBuffer.length === 4) {
+    if (pinBuffer.length === 2) {
         checkPin();
     }
 }
