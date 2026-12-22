@@ -73,16 +73,16 @@
             ],
             
             'Introduction to Physiology': [
-                { title: 'ToToZ MCQ & SAQ', url: 'medquiz/intro-physio-quiz.html' },
+                { title: 'ToToZ MCQ & SAQ', url: 'med-quiz/intro-physio-quiz.html' },
             ], 
             'Cells and its Components': [
-                { title: 'ToToZ MCQ & SAQ', url: 'medquiz/cells-comp-quiz.html' },
+                { title: 'ToToZ MCQ & SAQ', url: 'med-quiz/cells-comp-quiz.html' },
             ], 
             'Histological Techniques': [
-                { title: 'ToToZ MCQ & SAQ', url: 'medquiz/intro-hist-quiz.html' },
+                { title: 'ToToZ MCQ & SAQ', url: 'med-quiz/intro-hist-quiz.html' },
             ],
             'Epithelial Tissue': [
-                { title: 'ToToZ MCQ & SAQ', url: 'medquiz/epithelial-quiz.html' },
+                { title: 'ToToZ MCQ & SAQ', url: 'med-quiz/epithelial-quiz.html' },
             ],
             'Synapse': [
                 { title: 'Synapse Quiz', url: 'synapse.html' },
