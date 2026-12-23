@@ -16,6 +16,9 @@
 
         // ---- NEW: MULTIPLE QUIZZES PER TOPIC ----
         const quizData = {
+            'Glycogen metabolism': [
+                { title: 'ToToZ Quiz', url: 'med-quiz/glycogen.html' },
+            ],
             'Stomach': [
                 { title: 'ToToZ Quiz', url: 'med-quiz/stomach.html' },
             ],
