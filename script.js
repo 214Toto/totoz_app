@@ -16,9 +16,25 @@
 
         // ---- NEW: MULTIPLE QUIZZES PER TOPIC ----
         const quizData = {
+            'Stomach': [
+                { title: 'ToToZ Quiz', url: 'med-quiz/stomach.html' },
+            ],
+            'GIT Histology': [
+                { title: 'ToToZ Quiz', url: 'med-quiz/git-hist.html' },
+            ],
+            'Liver & Gall Bladder': [
+                { title: 'ToToZ Quiz', url: 'med-quiz/liver.html' },
+            ],
+            'Rectum And Anal Canal': [
+                { title: 'ToToZ Quiz', url: 'med-quiz/rectum.html' },
+            ],
+            'Anterior Abdominal Wall': [
+                { title: 'ToToZ Quiz', url: 'med-quiz/abdominal-wall.html' },
+            ],
+
             'Carbohydrate metabolism: Glycolysis': [
                 { title: 'ToToZ Quiz', url: 'med-quiz/glycolysis.html' },
-            ],
+            ], 
             'Pentose phosphate pathway': [
                 { title: 'ToToZ Quiz', url: 'med-quiz/hmp.html' },
             ],
