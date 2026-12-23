@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gastrointestinal Tract Histology – ToToZ Quiz</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer h5 { color: var(--primary); margin: 0.6rem 0 0.2rem 0; font-size: 0.9rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.3rem; }
+        .essay-answer p { margin-bottom: 0.4rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-microscope"></i>
+                <h1>Gastrointestinal Tract Histology – ToToZ Quiz</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Random selection:</strong> Each refresh picks <strong>15 MCQs</strong> and <strong>5 SAQs</strong> from the full reservoir. Reload the page to get a new set.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Section B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Circle the most appropriate answer. Select an option for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Section B – Short Answer Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       FULL RESERVOIR — SECTION A (50 MCQs)
+       ===================================================================== */
+    const sectionAPool = [
+        {
+            q: `Which layer of the alimentary canal wall is directly responsible for generating local mucosal grooves and ridges that enhance contact between luminal contents and the epithelium?`,
+            options: [
+                `Lamina propria`,
+                `Muscularis mucosae`,
+                `Submucosa`,
+                `Inner circular muscularis externa`
+            ],
+            correct: `B`,
+            explanation: `The muscularis mucosae is a thin layer of smooth muscle in the mucosa. Its contraction produces local movements of the mucosal folds and villi, which enhance contact between luminal contents and the epithelium, improving absorption and secretion. The lamina propria is connective tissue; the submucosa is a larger connective tissue layer; the inner circular muscularis externa is part of the muscularis externa and produces peristalsis and segmentation.`
+        },
+        {
+            q: `A biopsy from the mid-esophagus reveals skeletal muscle bundles intermingled with smooth muscle fascicles in the muscularis externa. This transition reflects:`,
+            options: [
+                `Autonomic denervation`,
+                `Normal regional specialization`,
+                `Achalasia-induced hypertrophy`,
+                `Ectopic rhabdomyolysis`
+            ],
+            correct: `B`,
+            explanation: `The muscularis externa of the esophagus shows a gradual transition: the upper third is predominantly skeletal muscle, the middle third contains a mixture of skeletal and smooth muscle, and the lower third is predominantly smooth muscle. This is normal regional specialization, reflecting the shift from voluntary control of swallowing to involuntary peristalsis.`
+        },
+        {
+            q: `Which feature most reliably distinguishes the serosa from the adventitia on routine light microscopy?`,
+            options: [
+                `Presence of dense irregular collagen`,
+                `Covering of simple squamous mesothelium`,
+                `Absence of lymphatic capillaries`,
+                `Thickness exceeding the muscularis externa`
+            ],
+            correct: `B`,
+            explanation: `The serosa is a visceral peritoneum covering, composed of a simple squamous mesothelium plus underlying connective tissue. The adventitia is connective tissue only, without a mesothelial covering, and anchors the organ to surrounding structures. The mesothelial covering is the most reliable distinguishing feature.`
+        },
+        {
+            q: `Chronic gastroesophageal reflux can induce replacement of non-keratinized stratified squamous epithelium at the gastroesophageal junction with columnar epithelium. In histopathology, this adaptation is termed:`,
+            options: [
+                `Dysplasia`,
+                `Metaplasia`,
+                `Hyperplasia`,
+                `Anaplasia`
+            ],
+            correct: `B`,
+            explanation: `Metaplasia is the reversible replacement of one differentiated cell type by another, often in response to chronic irritation. In Barrett esophagus, chronic acid reflux causes the non-keratinized stratified squamous epithelium of the distal esophagus to be replaced by columnar epithelium (often with goblet cells). Dysplasia refers to disordered growth; hyperplasia is an increase in cell number; anaplasia is a loss of differentiation.`
+        },
+        {
+            q: `Esophageal cardiac glands are located in which specific compartment of the distal esophagus?`,
+            options: [
+                `Submucosa`,
+                `Lamina propria`,
+                `Inner circular muscle`,
+                `Adventitia`
+            ],
+            correct: `B`,
+            explanation: `Esophageal cardiac glands are located in the lamina propria (and sometimes the submucosa) of the distal esophagus near the gastroesophageal junction. They are mucus-secreting glands that help protect the distal esophagus.`
+        },
+        {
+            q: `Which cell type in the oxyntic (fundic) glands possesses an extensive tubulovesicular system and abundant mitochondria to support proton secretion?`,
+            options: [
+                `Chief cell`,
+                `Mucous neck cell`,
+                `Parietal cell`,
+                `Enterochromaffin-like cell`
+            ],
+            correct: `C`,
+            explanation: `Parietal cells are characterized by an extensive tubulovesicular system (which fuses with the apical membrane to form canaliculi during acid secretion) and abundant mitochondria (to supply ATP for the H+/K+-ATPase). They secrete hydrochloric acid and intrinsic factor. Chief cells secrete pepsinogen; mucous neck cells secrete mucus; enterochromaffin-like cells secrete histamine.`
+        },
+        {
+            q: `Pernicious anemia resulting from autoimmune destruction of gastric parietal cells is directly linked to impaired absorption of which substance in the distal ileum?`,
+            options: [
+                `Vitamin K`,
+                `Intrinsic factor–bound vitamin B12`,
+                `Bile salts`,
+                `Iron chelates`
+            ],
+            correct: `B`,
+            explanation: `Parietal cells secrete intrinsic factor, which is required for the absorption of vitamin B12 in the terminal ileum. Autoimmune destruction of parietal cells leads to intrinsic factor deficiency, causing pernicious anemia due to impaired B12 absorption. Vitamin K, bile salts, and iron are absorbed by different mechanisms.`
+        },
+        {
+            q: `Which gastric gland cell population predominates in the cardiac and pyloric regions rather than the body/fundus?`,
+            options: [
+                `Parietal cells`,
+                `Zymogenic chief cells`,
+                `Mucus-secreting cells`,
+                `Paneth cells`
+            ],
+            correct: `C`,
+            explanation: `The cardiac and pyloric glands are predominantly mucus-secreting. They have shallow pits and coiled, branched glands rich in mucus cells. Parietal and chief cells predominate in the oxyntic (fundic) glands of the body and fundus. Paneth cells are found in the small intestine, not the stomach.`
+        },
+        {
+            q: `Rapid epithelial turnover in the gastric mucosa depends primarily on stem/progenitor cells located in the isthmus/neck that migrate:`,
+            options: [
+                `Exclusively toward the muscularis mucosae`,
+                `Bidirectionally to surface pits and deep glands`,
+                `Only into the lamina propria`,
+                `Lateral to the submucosal plexus`
+            ],
+            correct: `B`,
+            explanation: `Gastric stem cells in the isthmus/neck region migrate bidirectionally: upward to replace surface mucous cells in the pits and downward to replace glandular cells (parietal, chief, enteroendocrine, mucous neck cells). This bidirectional renewal maintains the gastric epithelium.`
+        },
+        {
+            q: `Which hormone secreted by G cells in the pyloric antrum primarily stimulates acid and enzyme secretion from gastric exocrine glands?`,
+            options: [
+                `Secretin`,
+                `Cholecystokinin`,
+                `Gastrin`,
+                `Motilin`
+            ],
+            correct: `C`,
+            explanation: `Gastrin is secreted by G cells in the pyloric antrum and stimulates acid secretion (directly via parietal cells and indirectly via histamine release from ECL cells) and enzyme secretion. Secretin and cholecystokinin are secreted by the small intestine; motilin is involved in migrating motor complex.`
+        },
+        {
+            q: `Compared with gastric rugae, plicae circulares of the small intestine are best characterized as:`,
+            options: [
+                `Temporary mucosal folds that flatten upon distension`,
+                `Permanent folds involving mucosa and a core of submucosa`,
+                `Restricted solely to the terminal ileum`,
+                `Composed exclusively of muscularis mucosae`
+            ],
+            correct: `B`,
+            explanation: `Plicae circulares (valves of Kerckring) are permanent transverse folds of the small intestine that involve both the mucosa and a core of submucosa. They do not flatten upon distension. Gastric rugae are temporary folds of mucosa and submucosa that flatten as the stomach distends.`
+        },
+        {
+            q: `Which structural feature is absent in the jejunum under normal histological examination?`,
+            options: [
+                `Finger-like villi`,
+                `Crypts of Lieberkühn`,
+                `Brunner glands and Peyer patches`,
+                `Brush border microvilli`
+            ],
+            correct: `C`,
+            explanation: `The jejunum lacks Brunner glands (which are characteristic of the duodenum) and Peyer patches (which are characteristic of the ileum). It has tall finger-like villi, crypts of Lieberkühn, and a brush border.`
+        },
+        {
+            q: `Submucosal Brunner glands are most characteristic of which segment and drain primarily into:`,
+            options: [
+                `Jejunum; lacteals`,
+                `Duodenum; crypts of Lieberkühn`,
+                `Ileum; Peyer patches`,
+                `Ascending colon; haustra`
+            ],
+            correct: `B`,
+            explanation: `Brunner glands are located in the submucosa of the duodenum and drain into the crypts of Lieberkühn. They secrete alkaline mucus that helps neutralize gastric acid.`
+        },
+        {
+            q: `Acidophilic apical granules in cells at the base of intestinal crypts contain antibacterial peptides and enzymes, including:`,
+            options: [
+                `Pepsinogen and chymosin`,
+                `Lysozyme and defensins`,
+                `Secretin and GIP`,
+                `Mucinogen and bicarbonate`
+            ],
+            correct: `B`,
+            explanation: `Paneth cells at the base of intestinal crypts contain acidophilic apical granules rich in lysozyme, α-defensins (cryptdins), and other antimicrobial peptides. They play a key role in innate immunity and host-microbe homeostasis.`
+        },
+        {
+            q: `Which enteroendocrine cell type in the small intestine releases cholecystokinin in response to luminal lipids and proteins?`,
+            options: [
+                `S cell`,
+                `I/CCK cell`,
+                `K cell`,
+                `D cell`
+            ],
+            correct: `B`,
+            explanation: `I cells (CCK cells) in the small intestine secrete cholecystokinin in response to luminal lipids and proteins. S cells secrete secretin; K cells secrete GIP; D cells secrete somatostatin.`
+        },
+        {
+            q: `The central lymphatic capillary within the lamina propria core of an intestinal villus is called a:`,
+            options: [
+                `Fenestrated sinusoid`,
+                `Lacteal`,
+                `Vasa vasorum`,
+                `Pericryptal venule`
+            ],
+            correct: `B`,
+            explanation: `The lacteal is the central lymphatic capillary in the lamina propria core of an intestinal villus. It absorbs chylomicrons and lipid-soluble substances.`
+        },
+        {
+            q: `Antigen-sampling M (microfold) cells are most classically associated with the follicle-associated epithelium overlying:`,
+            options: [
+                `Brunner glands`,
+                `Peyer patches`,
+                `Esophageal glands`,
+                `Cardiac glands`
+            ],
+            correct: `B`,
+            explanation: `M cells are specialized epithelial cells in the follicle-associated epithelium overlying Peyer patches (and other MALT). They transcytose antigens from the lumen to underlying immune cells.`
+        },
+        {
+            q: `Which trend is observed along the proximal-to-distal axis of the small intestine?`,
+            options: [
+                `Progressive decrease in goblet cell density`,
+                `Progressive increase in goblet cell proportion`,
+                `Disappearance of crypts of Lieberkühn in the ileum`,
+                `Replacement of simple columnar epithelium by stratified squamous`
+            ],
+            correct: `B`,
+            explanation: `Along the small intestine, the proportion of goblet cells progressively increases from duodenum to ileum. Villi become shorter and less numerous, and Peyer patches become more prominent. Crypts persist throughout.`
+        },
+        {
+            q: `Which enteric plexus lies between the inner circular and outer longitudinal layers of the muscularis externa?`,
+            options: [
+                `Meissner plexus`,
+                `Auerbach plexus`,
+                `Prevertebral plexus`,
+                `Pelvic splanchnic plexus`
+            ],
+            correct: `B`,
+            explanation: `Auerbach plexus (myenteric plexus) lies between the inner circular and outer longitudinal layers of the muscularis externa. Meissner plexus (submucosal plexus) lies in the submucosa.`
+        },
+        {
+            q: `Enteric ganglia contain multipolar neurons accompanied by supporting cells that closely resemble central astrocytes. These supporting cells are:`,
+            options: [
+                `Schwann cells`,
+                `Enteric glial cells`,
+                `Satellite cells`,
+                `Telocytes`
+            ],
+            correct: `B`,
+            explanation: `Enteric glial cells are the supporting cells of enteric ganglia. They resemble astrocytes and provide support, nutrition, and signaling to enteric neurons.`
+        },
+        {
+            q: `Sensory neurons of the submucosal plexus primarily receive chemical and mechanical signals from the epithelium and send motor output to:`,
+            options: [
+                `Epiploic appendices`,
+                `Muscularis mucosae and glands`,
+                `External anal sphincter`,
+                `Mesothelial serosa`
+            ],
+            correct: `B`,
+            explanation: `Sensory neurons of the submucosal (Meissner) plexus receive signals from the epithelium and send motor output to the muscularis mucosae and glands, regulating local secretion and mucosal movement.`
+        },
+        {
+            q: `The pacemaker cells that generate slow waves in the muscularis externa of the GIT are:`,
+            options: [
+                `Paneth cells`,
+                `Interstitial cells of Cajal`,
+                `Myofibroblasts`,
+                `Kupffer cells`
+            ],
+            correct: `B`,
+            explanation: `Interstitial cells of Cajal (ICC) are the pacemaker cells of the GIT. They generate slow waves that set the basal rhythm of contraction in the muscularis externa.`
+        },
+        {
+            q: `In the colon, condensation of the outer longitudinal smooth muscle into three longitudinal bands forms the:`,
+            options: [
+                `Haustra`,
+                `Teniae coli`,
+                `Plicae semilunares`,
+                `Anal columns`
+            ],
+            correct: `B`,
+            explanation: `The teniae coli are three longitudinal bands formed by condensation of the outer longitudinal smooth muscle of the colon. They contribute to the formation of haustra.`
+        },
+        {
+            q: `Epiploic (omental) appendices observed on the exterior of the colon represent:`,
+            options: [
+                `Invaginations of the muscularis mucosae`,
+                `Visceral peritoneum-covered pouches of adipose tissue`,
+                `Accessory exocrine salivary lobules`,
+                `Lymphoid aggregates penetrating the serosa`
+            ],
+            correct: `B`,
+            explanation: `Epiploic appendices are small pouches of adipose tissue covered by visceral peritoneum, attached to the external surface of the colon.`
+        },
+        {
+            q: `Which feature is typical of the mucosal architecture of the colon?`,
+            options: [
+                `Tall leaf-like villi`,
+                `Absence of villi with deep tubular crypts rich in goblet cells`,
+                `Submucosal mucous glands throughout`,
+                `Stratified squamous lining`
+            ],
+            correct: `B`,
+            explanation: `The colon lacks villi and has deep tubular crypts of Lieberkühn rich in goblet cells. This is typical of the colon.`
+        },
+        {
+            q: `A histological section of a blind-ended tubular organ shows a narrow irregular lumen, crypts of Lieberkühn, and circumferential lymphoid follicles extending across the muscularis mucosae. The specimen is most likely the:`,
+            options: [
+                `Duodenum`,
+                `Vermiform appendix`,
+                `Rectum proper`,
+                `Esophagus`
+            ],
+            correct: `B`,
+            explanation: `The vermiform appendix has a narrow, irregular lumen, crypts of Lieberkühn, and abundant lymphoid follicles in the mucosa and submucosa that often extend across the muscularis mucosae.`
+        },
+        {
+            q: `At the anorectal junction, the transition from the rectum proper to the upper anal canal is marked histologically by:`,
+            options: [
+                `Appearance of Brunner glands`,
+                `Loss of crypts of Lieberkühn and formation of longitudinal anal columns`,
+                `Emergence of skeletal muscle in the lamina propria`,
+                `Presence of parietal cells`
+            ],
+            correct: `B`,
+            explanation: `At the anorectal junction, the simple columnar epithelium with crypts of Lieberkühn of the rectum transitions to the anal canal, where crypts are lost and longitudinal anal columns (of Morgagni) are formed.`
+        },
+        {
+            q: `Lubricating anal mucous glands typically open into which structures?`,
+            options: [
+                `Anal sinuses behind the valves`,
+                `Peyer patch domes`,
+                `Lacteal termini`,
+                `Gastric pits`
+            ],
+            correct: `A`,
+            explanation: `Anal mucous glands open into the anal sinuses, which are recesses behind the anal valves at the base of the anal columns.`
+        },
+        {
+            q: `Which epithelial transition occurs moving distally from the pectinate line to the perianal skin?`,
+            options: [
+                `Simple columnar to pseudostratified ciliated`,
+                `Low-keratinized stratified squamous to heavily keratinized stratified squamous`,
+                `Transitional urothelium to simple cuboidal`,
+                `Keratinized squamous to simple columnar`
+            ],
+            correct: `B`,
+            explanation: `Distal to the pectinate line, the anal canal is lined by low-keratinized stratified squamous epithelium, which transitions to heavily keratinized stratified squamous epithelium (skin) at the perianal region.`
+        },
+        {
+            q: `The internal anal sphincter represents a specialization of which muscular component?`,
+            options: [
+                `Skeletal levator ani`,
+                `Thickened inner circular smooth muscle`,
+                `Outer longitudinal striated muscle`,
+                `Muscularis mucosae`
+            ],
+            correct: `B`,
+            explanation: `The internal anal sphincter is a thickening of the inner circular smooth muscle layer of the muscularis externa.`
+        },
+        {
+            q: `Which lingual papillae lack taste buds and provide mechanical friction during mastication?`,
+            options: [
+                `Fungiform`,
+                `Foliate`,
+                `Circumvallate`,
+                `Filiform`
+            ],
+            correct: `D`,
+            explanation: `Filiform papillae are the most numerous lingual papillae. They are conical, keratinized, lack taste buds, and provide mechanical friction during mastication.`
+        },
+        {
+            q: `Serous demilunes surrounding mucous acini are a classic histological feature of which major salivary gland?`,
+            options: [
+                `Parotid gland`,
+                `Submandibular gland`,
+                `Sublingual gland`,
+                `Von Ebner gland`
+            ],
+            correct: `B`,
+            explanation: `Serous demilunes are classic features of the submandibular gland (and sublingual gland), which is a mixed serous-mucous gland. The parotid is purely serous.`
+        },
+        {
+            q: `Striated (intralobular) ducts in salivary glands are primarily involved in:`,
+            options: [
+                `Zymogen exocytosis`,
+                `Ion reabsorption and secretion modifying saliva osmolarity`,
+                `Mucin glycosylation`,
+                `Lipid emulsification`
+            ],
+            correct: `B`,
+            explanation: `Striated ducts are intralobular ducts lined by cells with basal infoldings and mitochondria. They reabsorb Na+ and Cl- and secrete K+ and HCO3-, modifying the osmolarity of saliva.`
+        },
+        {
+            q: `Which oral structure is lined by orthokeratinized or parakeratinized stratified squamous epithelium adapted for mastication?`,
+            options: [
+                `Floor of the mouth`,
+                `Hard palate and gingiva`,
+                `Soft palate ventral surface`,
+                `Alveolar mucosa`
+            ],
+            correct: `B`,
+            explanation: `The hard palate and gingiva are lined by masticatory mucosa, which is orthokeratinized or parakeratinized stratified squamous epithelium adapted for the mechanical stresses of mastication.`
+        },
+        {
+            q: `Von Ebner serous glands open into the troughs surrounding circumvallate papillae and aid taste perception by:`,
+            options: [
+                `Secreting intrinsic factor`,
+                `Flushing tastants and secreting lingual lipase`,
+                `Producing secretory IgA exclusively`,
+                `Anchoring taste receptor axons`
+            ],
+            correct: `B`,
+            explanation: `Von Ebner glands are serous glands that open into the troughs around circumvallate papillae. They secrete a watery fluid that flushes tastants from the troughs and contains lingual lipase, aiding taste perception and lipid digestion.`
+        },
+        {
+            q: `In the stomach, the third (innermost) smooth muscle layer of the muscularis externa is oriented:`,
+            options: [
+                `Longitudinally`,
+                `Obliquely`,
+                `Circumferentially around the serosa`,
+                `Radially across the submucosa`
+            ],
+            correct: `B`,
+            explanation: `The stomach has a third, innermost layer of the muscularis externa, the oblique layer. This layer is oriented obliquely and aids in the churning and mixing of gastric contents.`
+        },
+        {
+            q: `Which staining characteristic helps differentiate chief cells from parietal cells in H&E-stained fundic mucosa?`,
+            options: [
+                `Chief cells are strongly eosinophilic; parietal cells are basophilic`,
+                `Chief cells are basophilic (RER-rich); parietal cells are eosinophilic`,
+                `Both are unstained in standard H&E`,
+                `Parietal cells contain PAS-positive goblet droplets`
+            ],
+            correct: `B`,
+            explanation: `Chief cells are basophilic due to abundant rough endoplasmic reticulum (for protein synthesis), while parietal cells are eosinophilic due to abundant mitochondria.`
+        },
+        {
+            q: `Surface mucous cells of the stomach secrete a protective layer rich in mucin and bicarbonate primarily to:`,
+            options: [
+                `Activate pepsinogen`,
+                `Buffer luminal acid against epithelial autodigestion`,
+                `Facilitate chylomicron exocytosis`,
+                `Stimulate cholecystokinin release`
+            ],
+            correct: `B`,
+            explanation: `Surface mucous cells secrete an insoluble mucus gel rich in bicarbonate that adheres to the epithelial surface, forming a barrier that buffers acid and protects the epithelium from autodigestion.`
+        },
+        {
+            q: `Which cell type in the small intestine acts as a gatekeeper for paracellular permeability and regulates tight junction remodeling?`,
+            options: [
+                `Submucosal fibroblast`,
+                `Intestinal epithelial/stem niche interaction (with myofibroblasts)`,
+                `Parietal cell`,
+                `Mesothelial cell`
+            ],
+            correct: `B`,
+            explanation: `Intestinal epithelial cells, together with subepithelial myofibroblasts in the stem cell niche, regulate tight junction remodeling and paracellular permeability. Myofibroblasts are key regulators of barrier function.`
+        },
+        {
+            q: `Which characteristic best distinguishes celiac disease histologically from normal jejunal mucosa?`,
+            options: [
+                `Hypertrophy of Brunner glands`,
+                `Villous blunting/atrophy with crypt hyperplasia and intraepithelial lymphocytosis`,
+                `Replacement of lamina propria by adipose tissue`,
+                `Absence of the muscularis mucosae`
+            ],
+            correct: `B`,
+            explanation: `Celiac disease is characterized by villous blunting/atrophy, crypt hyperplasia, and increased intraepithelial lymphocytes (IELs). These changes are most prominent in the proximal small intestine.`
+        },
+        {
+            q: `In Hirschsprung disease, congenital absence of ganglion cells in both submucosal and myenteric plexuses results from failure of migration of:`,
+            options: [
+                `Mesodermal somites`,
+                `Neural crest cells`,
+                `Endodermal pouch cells`,
+                `Ectodermal placodes`
+            ],
+            correct: `B`,
+            explanation: `Hirschsprung disease (congenital aganglionic megacolon) results from failure of neural crest cells to migrate into the distal colon, leading to absence of ganglion cells in the submucosal and myenteric plexuses.`
+        },
+        {
+            q: `Which vascular arrangement in the lamina propria of intestinal villi predisposes the villous tips to ischemic injury during systemic hypotension?`,
+            options: [
+                `Dual portal venous supply`,
+                `Countercurrent arteriolar–capillary–venular architecture`,
+                `Direct arteriovenous shunts bypassing the submucosa`,
+                `Absence of endothelial tight junctions`
+            ],
+            correct: `B`,
+            explanation: `The villous microvasculature has a countercurrent arrangement: arterial blood flows up the villus and venous blood flows down, allowing oxygen to diffuse from arteriole to venule before reaching the tip. This predisposes the villous tips to ischemic injury during systemic hypotension.`
+        },
+        {
+            q: `Goblet cells are classified histologically as:`,
+            options: [
+                `Merocrine compound acinar glands`,
+                `Unicellular intraepithelial exocrine glands`,
+                `Holocrine sebaceous derivatives`,
+                `Apocrine neuroendocrine cells`
+            ],
+            correct: `B`,
+            explanation: `Goblet cells are unicellular intraepithelial exocrine glands that secrete mucus via merocrine secretion.`
+        },
+        {
+            q: `Which component of the GIT wall contains the densest network of large elastic fibers enabling recoil after passage of a bolus?`,
+            options: [
+                `Lamina propria`,
+                `Submucosa`,
+                `Muscularis mucosae`,
+                `Mesothelium`
+            ],
+            correct: `B`,
+            explanation: `The submucosa contains the densest network of large elastic fibers, which allow the GIT wall to recoil after distension by a bolus.`
+        },
+        {
+            q: `In the upper anal canal above the pectinate line, venous drainage communicates primarily with the:`,
+            options: [
+                `Systemic iliac system`,
+                `Portal venous system`,
+                `Azygos system`,
+                `Pulmonary venous system`
+            ],
+            correct: `B`,
+            explanation: `Above the pectinate line, venous drainage of the anal canal communicates primarily with the portal venous system (via the superior rectal vein). Below the pectinate line, drainage is to the systemic system (via inferior rectal veins).`
+        },
+        {
+            q: `Which histologic finding is most typical of ulcerative colitis relative to normal colonic mucosa?`,
+            options: [
+                `Transmural skip lesions with non-caseating granulomas`,
+                `Diffuse mucosal inflammation, crypt architectural distortion, and crypt abscesses`,
+                `Villous atrophy restricted to the duodenum`,
+                `Submucosal Brunner gland hyperplasia`
+            ],
+            correct: `B`,
+            explanation: `Ulcerative colitis is characterized by diffuse mucosal inflammation (limited to mucosa and submucosa), crypt architectural distortion, crypt abscesses, and goblet cell depletion. Crohn disease features transmural inflammation, skip lesions, and granulomas.`
+        },
+        {
+            q: `K cells located in the intestinal crypts primarily secrete:`,
+            options: [
+                `Gastrin`,
+                `Glucose-dependent insulinotropic peptide (GIP)`,
+                `Somatostatin`,
+                `Secretin`
+            ],
+            correct: `B`,
+            explanation: `K cells in the small intestine secrete glucose-dependent insulinotropic peptide (GIP), which stimulates insulin release from pancreatic beta cells.`
+        },
+        {
+            q: `Which muscle layer of the esophagus is under voluntary somatic control during initiation of swallowing?`,
+            options: [
+                `Inferior smooth muscle circular layer`,
+                `Superior skeletal muscle layers`,
+                `Muscularis mucosae`,
+                `Internal sphincter fibers`
+            ],
+            correct: `B`,
+            explanation: `The superior third of the esophageal muscularis externa is skeletal muscle, which is under voluntary somatic control during the initiation of swallowing.`
+        },
+        {
+            q: `Why are individual microvilli on enterocytes typically unresolved as discrete rods under standard bright-field light microscopy?`,
+            options: [
+                `They are inverted into the basal lamina`,
+                `Their dimensions (~1 µm length, narrow diameter) approach/fall below resolving power, appearing as a striated/brush border`,
+                `They are masked by thick keratin layers`,
+                `They stain exclusively with silver impregnation`
+            ],
+            correct: `B`,
+            explanation: `Individual microvilli are about 1 µm long and 0.1 µm in diameter, which is at or below the resolution limit of standard light microscopy. They appear collectively as a striated or brush border.`
+        },
+        {
+            q: `Which region of the GIT demonstrates the most prominent submucosal lymphoid follicles forming continuous aggregates in healthy adults?`,
+            options: [
+                `Upper esophagus`,
+                `Gastric fundus`,
+                `Terminal ileum`,
+                `Transverse colon`
+            ],
+            correct: `C`,
+            explanation: `The terminal ileum contains the most prominent aggregated lymphoid follicles (Peyer patches) in the submucosa and lamina propria.`
+        }
+    ];
+
+    /* =====================================================================
+       FULL RESERVOIR — SECTION B (25 SAQs) — RICH MODEL ANSWERS
+       ===================================================================== */
+    const sectionBPool = [
+        {
+            question: `Outline the four concentric layers of the tubular GIT wall from lumen to exterior and explain how each layer contributes to mechanical or physiological function.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The tubular GIT wall is organized into four concentric layers: mucosa, submucosa, muscularis externa, and serosa/adventitia.</p>
+            <h5>1. Mucosa</h5>
+            <p>Composed of epithelium, lamina propria (loose connective tissue with MALT, capillaries, and lymphatics), and muscularis mucosae (thin smooth muscle). The epithelium is the primary site of absorption, secretion, and barrier function. The lamina propria supports the epithelium, provides immune defense, and contains the microvasculature. The muscularis mucosae produces local movements of the mucosal folds and villi, enhancing contact with luminal contents and aiding glandular secretion.</p>
+            <h5>2. Submucosa</h5>
+            <p>Dense irregular connective tissue containing larger blood vessels, lymphatics, elastic fibers, and the submucosal (Meissner) plexus. It provides structural support and elasticity (recoil after bolus passage). In some regions, it contains glands (Brunner glands in the duodenum, esophageal glands). The Meissner plexus regulates local secretion and blood flow and controls the muscularis mucosae.</p>
+            <h5>3. Muscularis Externa</h5>
+            <p>Typically composed of an inner circular and an outer longitudinal layer of smooth muscle, with the myenteric (Auerbach) plexus between them. In the stomach, a third oblique layer is present. Contraction of the inner circular layer constricts the lumen; contraction of the outer longitudinal layer shortens the tube. Together they produce peristalsis and segmentation. The Auerbach plexus coordinates motility.</p>
+            <h5>4. Serosa / Adventitia</h5>
+            <p>The serosa is a visceral peritoneum covering composed of simple squamous mesothelium and underlying connective tissue. The adventitia is connective tissue only, anchoring the organ to surrounding structures. The serosa provides a frictionless surface and allows movement of the gut; the adventitia provides structural support and anchors retroperitoneal or mediastinal segments.</p>
+            <p>Each layer contributes to the integrated function of the GIT: the mucosa handles absorption/secretion/barrier; the submucosa provides support and local control; the muscularis externa produces motility; and the serosa/adventitia anchors and protects the tube.</p>`
+        },
+        {
+            question: `Contrast the histological organization of the serosa and adventitia, naming representative GIT segments that possess one, the other, or both.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The serosa and adventitia are the outermost layers of the GIT wall. They differ in structure and distribution.</p>
+            <h5>Serosa</h5>
+            <p>Consists of a simple squamous mesothelium (visceral peritoneum) supported by a thin layer of loose connective tissue. It is found on intraperitoneal organs and provides a smooth, lubricated surface that reduces friction during peristalsis. Segments with a serosa include the stomach, jejunum, ileum, transverse colon, and sigmoid colon.</p>
+            <h5>Adventitia</h5>
+            <p>Consists of connective tissue only, without a mesothelial covering. It blends with surrounding connective tissue and anchors the organ. It is found on retroperitoneal or mediastinal segments, such as the thoracic esophagus, duodenum (parts), ascending and descending colon, and rectum.</p>
+            <h5>Both serosa and adventitia</h5>
+            <p>Some segments have both a serosa and an adventitia in different regions. For example, the esophagus has an adventitia in the thorax and a short serosa below the diaphragm. The duodenum has both a serosa (anterior surface) and an adventitia (posterior surface, where it is retroperitoneal). The rectum has a serosa on its upper part and an adventitia on its lower part.</p>
+            <p>Histologically, the presence of mesothelium is the key distinguishing feature of the serosa.</p>`
+        },
+        {
+            question: `Describe the regional transition of the muscularis externa and epithelium along the esophagus, including the clinical significance of metaplasia at the esophagogastric junction.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The esophagus exhibits regional specializations along its length.</p>
+            <h5>Muscularis Externa</h5>
+            <p>The upper third is predominantly skeletal muscle, the middle third contains a mixture of skeletal and smooth muscle, and the lower third is predominantly smooth muscle. This transition reflects the shift from voluntary control of swallowing to involuntary peristalsis. The upper esophageal sphincter is skeletal muscle; the lower esophageal sphincter is smooth muscle.</p>
+            <h5>Epithelium</h5>
+            <p>The esophagus is lined by non-keratinized stratified squamous epithelium throughout most of its length, providing protection against mechanical abrasion from food. At the gastroesophageal junction (GEJ), this epithelium abruptly transitions to the simple columnar epithelium of the gastric cardia.</p>
+            <h5>Clinical Significance of Metaplasia</h5>
+            <p>Chronic gastroesophageal reflux disease (GERD) exposes the distal esophageal squamous epithelium to gastric acid and bile. This can induce metaplasia to columnar epithelium with goblet cells (Barrett esophagus). Barrett esophagus is a premalignant condition that increases the risk of esophageal adenocarcinoma. The metaplasia is an adaptive response but carries a risk of dysplasia and malignancy, requiring endoscopic surveillance.</p>`
+        },
+        {
+            question: `Compare the histological composition of cardiac, oxyntic (fundic), and pyloric glands in the stomach.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The stomach contains three types of gastric glands, each with distinct histological features and cell populations.</p>
+            <h5>1. Cardiac Glands</h5>
+            <ul>
+                <li>Located in the cardia (around the gastroesophageal junction).</li>
+                <li>Composed predominantly of <strong>mucus-secreting cells</strong>.</li>
+                <li>Shallow pits; coiled, branched tubular glands.</li>
+                <li>Few parietal or chief cells; occasional enteroendocrine cells.</li>
+                <li>Function: secrete mucus and bicarbonate to protect the distal esophagus and cardia.</li>
+            </ul>
+            <h5>2. Oxyntic (Fundic) Glands</h5>
+            <ul>
+                <li>Located in the body and fundus.</li>
+                <li>Long, straight tubular glands with deep pits.</li>
+                <li>Cell types: <strong>parietal cells</strong> (eosinophilic, abundant mitochondria, tubulovesicular system, secrete HCl and intrinsic factor), <strong>chief cells</strong> (basophilic, RER-rich, secrete pepsinogen), <strong>mucous neck cells</strong>, and <strong>enteroendocrine cells</strong> (ECL cells, D cells).</li>
+                <li>Function: acid and enzyme secretion; intrinsic factor for B12 absorption.</li>
+            </ul>
+            <h5>3. Pyloric Glands</h5>
+            <ul>
+                <li>Located in the pyloric antrum.</li>
+                <li>Deep pits; coiled, branched tubular glands.</li>
+                <li>Composed predominantly of <strong>mucus-secreting cells</strong>; also contain <strong>G cells</strong> (gastrin), D cells (somatostatin), and some parietal cells.</li>
+                <li>Function: mucus secretion; gastrin release for acid regulation.</li>
+            </ul>
+            <p>In summary, cardiac and pyloric glands are mucus-predominant, while oxyntic glands are rich in parietal and chief cells for acid and enzyme secretion.</p>`
+        },
+        {
+            question: `Explain the cellular basis of the gastric mucosal barrier against acid-peptic injury.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The gastric mucosal barrier protects the stomach from autodigestion by acid and pepsin. It has several cellular and molecular components.</p>
+            <h5>1. Mucus-Bicarbonate Layer</h5>
+            <p>Surface mucous cells secrete an insoluble mucus gel that adheres to the epithelium. This gel is rich in bicarbonate ions (secreted by surface cells), which neutralize acid at the epithelial surface, maintaining a near-neutral pH (around 7) despite a luminal pH of 1–2. The mucus also traps growth factors and antimicrobial peptides.</p>
+            <h5>2. Apical Tight Junctions</h5>
+            <p>Surface mucous cells have tight junctions that prevent the paracellular back-diffusion of H+ ions into the mucosa. These junctions are reinforced by the mucus gel.</p>
+            <h5>3. Rapid Epithelial Restitution</h5>
+            <p>When the surface epithelium is damaged, neighboring cells rapidly migrate to cover the defect (restitution), a process that occurs within minutes to hours and does not require cell division. This maintains barrier integrity.</p>
+            <h5>4. Prostaglandins and Mucosal Blood Flow</h5>
+            <p>Prostaglandins (especially PGE2 and PGI2) stimulate mucus and bicarbonate secretion, inhibit acid secretion, and maintain mucosal blood flow. Adequate blood flow is essential for removing back-diffused acid and providing nutrients for repair.</p>
+            <h5>5. Epithelial Renewal</h5>
+            <p>Stem cells in the isthmus/neck continuously renew the epithelium, replacing damaged cells. The entire surface epithelium is renewed every few days.</p>
+            <p>Disruption of any of these components (e.g., by NSAIDs, H. pylori infection, or ischemia) can lead to gastritis and peptic ulcer disease.</p>`
+        },
+        {
+            question: `Detail the roles of chief cells and parietal cells in gastric digestion and systemic hematopoiesis.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Chief cells and parietal cells are the major secretory cells of the oxyntic glands.</p>
+            <h5>Chief Cells</h5>
+            <ul>
+                <li>Located at the base of oxyntic glands; basophilic due to abundant RER.</li>
+                <li>Secrete <strong>pepsinogen</strong>, an inactive zymogen that is converted to active pepsin in the acidic gastric lumen. Pepsin initiates protein digestion.</li>
+                <li>In infants, chief cells also secrete <strong>chymosin</strong> (rennin) and <strong>gastric lipase</strong>, which aid in milk digestion.</li>
+            </ul>
+            <h5>Parietal Cells</h5>
+            <ul>
+                <li>Located in the neck and isthmus of oxyntic glands; eosinophilic due to abundant mitochondria.</li>
+                <li>Secrete <strong>hydrochloric acid (HCl)</strong> via the H+/K+-ATPase. Acid denatures proteins, activates pepsinogen, and has bacteriostatic effects.</li>
+                <li>Secrete <strong>intrinsic factor</strong>, a glycoprotein required for the absorption of vitamin B12 in the terminal ileum. Intrinsic factor binds dietary B12 and protects it from digestion, facilitating its uptake by ileal enterocytes.</li>
+            </ul>
+            <h5>Systemic Hematopoiesis</h5>
+            <p>Vitamin B12 is essential for DNA synthesis and erythropoiesis. Deficiency of intrinsic factor (due to autoimmune destruction of parietal cells or gastrectomy) leads to pernicious anemia, characterized by megaloblastic anemia and neurological symptoms. Thus, parietal cells indirectly support systemic hematopoiesis through intrinsic factor secretion.</p>`
+        },
+        {
+            question: `Discuss the bidirectional renewal hypothesis of the gastric epithelium and its relevance to carcinogenesis.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The gastric epithelium undergoes rapid and continuous renewal. The <strong>bidirectional renewal hypothesis</strong> proposes that stem cells located in the isthmus/neck region of the gastric glands migrate both upward and downward to replenish the epithelium.</p>
+            <h5>1. Upward Migration</h5>
+            <p>Stem cells migrate upward to the surface pits, differentiating into surface mucous cells. These cells are continuously shed into the lumen and replaced.</p>
+            <h5>2. Downward Migration</h5>
+            <p>Stem cells migrate downward into the gland, differentiating into mucous neck cells, parietal cells, chief cells, and enteroendocrine cells.</p>
+            <h5>3. Turnover Rates</h5>
+            <p>Surface mucous cells turn over rapidly (every 3–5 days), while parietal and chief cells turn over more slowly (weeks to months).</p>
+            <h5>4. Relevance to Carcinogenesis</h5>
+            <p>Chronic inflammation (e.g., H. pylori gastritis, autoimmune gastritis) disrupts the normal renewal process. Persistent injury leads to:</p>
+            <ul>
+                <li><strong>Atrophic gastritis:</strong> Loss of parietal and chief cells, leading to hypochlorhydria and hypergastrinemia.</li>
+                <li><strong>Intestinal metaplasia:</strong> Replacement of gastric mucosa by intestinal-type epithelium (with goblet cells), a premalignant change.</li>
+                <li><strong>Dysplasia and adenocarcinoma:</strong> Accumulation of genetic and epigenetic alterations in stem/progenitor cells can lead to dysplasia and eventually gastric adenocarcinoma.</li>
+            </ul>
+            <p>Understanding the renewal dynamics is important for understanding gastric homeostasis and the pathogenesis of gastric cancer.</p>`
+        },
+        {
+            question: `Differentiate plicae circulares, villi, and microvilli in terms of tissue composition, permanence, and contribution to absorptive surface area.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Plicae circulares, villi, and microvilli are three levels of folding that amplify the absorptive surface area of the small intestine. They differ in structure, permanence, and scale.</p>
+            <h5>1. Plicae Circulares (Valves of Kerckring)</h5>
+            <ul>
+                <li><strong>Tissue composition:</strong> Folds of mucosa and submucosa.</li>
+                <li><strong>Permanence:</strong> Permanent; do not flatten upon distension.</li>
+                <li><strong>Contribution:</strong> Increase surface area by about 3-fold. Most prominent in the jejunum and duodenum; less prominent in the ileum.</li>
+            </ul>
+            <h5>2. Villi</h5>
+            <ul>
+                <li><strong>Tissue composition:</strong> Finger-like projections of the mucosa only (epithelium + lamina propria core with lacteal and capillaries).</li>
+                <li><strong>Permanence:</strong> Permanent structures; their shape and height vary by region (tall in jejunum, shorter in ileum).</li>
+                <li><strong>Contribution:</strong> Increase surface area by about 10-fold.</li>
+            </ul>
+            <h5>3. Microvilli</h5>
+            <ul>
+                <li><strong>Tissue composition:</strong> Apical membrane specializations of individual enterocytes, with an actin core and glycocalyx.</li>
+                <li><strong>Permanence:</strong> Permanent; form the brush border.</li>
+                <li><strong>Contribution:</strong> Increase surface area by about 20-fold.</li>
+            </ul>
+            <p>Together, these three levels of folding increase the absorptive surface area of the small intestine by approximately 600-fold. This amplification is essential for efficient nutrient absorption.</p>`
+        },
+        {
+            question: `Provide a comparative histological summary of the duodenum, jejunum, and ileum (villus shape, submucosal glands, lymphoid tissue).`,
+            answer: `<h4>Model Answer</h4>
+            <p>The three segments of the small intestine share the general structure of villi and crypts but differ in specific histological features.</p>
+            <h5>1. Duodenum</h5>
+            <ul>
+                <li><strong>Villi:</strong> Leaf-like or broad, tall.</li>
+                <li><strong>Submucosal glands:</strong> Brunner glands are abundant in the submucosa; they secrete alkaline mucus.</li>
+                <li><strong>Lymphoid tissue:</strong> Scattered lymphoid nodules; Peyer patches are absent.</li>
+                <li><strong>Other:</strong> Plicae circulares are prominent.</li>
+            </ul>
+            <h5>2. Jejunum</h5>
+            <ul>
+                <li><strong>Villi:</strong> Tall, finger-like, numerous.</li>
+                <li><strong>Submucosal glands:</strong> Absent (no Brunner glands).</li>
+                <li><strong>Lymphoid tissue:</strong> Scattered lymphoid nodules; Peyer patches are absent.</li>
+                <li><strong>Other:</strong> Plicae circulares are most prominent; goblet cells are present but less numerous than in ileum.</li>
+            </ul>
+            <h5>3. Ileum</h5>
+            <ul>
+                <li><strong>Villi:</strong> Shorter, fewer, club-shaped.</li>
+                <li><strong>Submucosal glands:</strong> Absent.</li>
+                <li><strong>Lymphoid tissue:</strong> Peyer patches are prominent (aggregated lymphoid follicles in lamina propria and submucosa, often extending across the muscularis mucosae).</li>
+                <li><strong>Other:</strong> Goblet cells are more numerous than in duodenum/jejunum; plicae circulares are less prominent.</li>
+            </ul>
+            <p>These differences are useful for identifying segments in histological sections.</p>`
+        },
+        {
+            question: `Describe the ultrastructure and secretory products of Paneth cells, emphasizing their role in host–microbe homeostasis.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Paneth cells are specialized epithelial cells located at the base of the crypts of Lieberkühn in the small intestine (and occasionally in the colon).</p>
+            <h5>1. Ultrastructure</h5>
+            <ul>
+                <li><strong>Apical granules:</strong> Large, eosinophilic (acidophilic) secretory granules containing antimicrobial peptides and enzymes.</li>
+                <li><strong>RER and Golgi:</strong> Abundant rough endoplasmic reticulum and Golgi apparatus for protein synthesis.</li>
+                <li><strong>Basal nucleus:</strong> Round nucleus located at the base of the cell.</li>
+            </ul>
+            <h5>2. Secretory Products</h5>
+            <ul>
+                <li><strong>Lysozyme:</strong> An enzyme that degrades bacterial cell walls.</li>
+                <li><strong>α-Defensins (cryptdins):</strong> Antimicrobial peptides that disrupt microbial membranes.</li>
+                <li><strong>Other antimicrobial peptides:</strong> Including sPLA2 (secretory phospholipase A2), REG3γ, and TNF.</li>
+            </ul>
+            <h5>3. Role in Host–Microbe Homeostasis</h5>
+            <p>Paneth cells play a key role in innate immunity by secreting antimicrobial peptides into the crypt lumen, where they shape the composition of the microbiota and protect the stem cell niche. They help maintain the balance between commensal microbes and pathogens. Dysfunction of Paneth cells has been implicated in inflammatory bowel disease (especially Crohn disease) and other intestinal disorders.</p>`
+        },
+        {
+            question: `Explain the anatomical relationship between lacteals, blood capillaries, and enterocytes within an intestinal villus during lipid absorption.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Within an intestinal villus, the lamina propria core contains a central lacteal (lymphatic capillary) surrounded by a network of fenestrated blood capillaries, all beneath the epithelial layer of enterocytes.</p>
+            <h5>1. Lipid Absorption</h5>
+            <p>Dietary lipids (triglycerides) are digested in the lumen and absorbed by enterocytes. Within the enterocytes, fatty acids and monoglycerides are re-esterified into triglycerides and packaged into chylomicrons (large lipoprotein particles).</p>
+            <h5>2. Route of Chylomicrons</h5>
+            <p>Chylomicrons are too large to enter blood capillaries. They are exocytosed from the basolateral membrane of enterocytes and enter the lacteal, which has a wider lumen and more permeable wall than blood capillaries. The lacteal transports chylomicrons to the lymphatic system and eventually to the systemic circulation via the thoracic duct.</p>
+            <h5>3. Water-Soluble Nutrients</h5>
+            <p>Water-soluble nutrients (monosaccharides, amino acids, small peptides) enter the fenestrated blood capillaries and are transported via the hepatic portal vein to the liver.</p>
+            <p>Thus, the anatomical arrangement—lacteal for lipids, capillaries for water-soluble nutrients—is essential for efficient absorption and transport of nutrients.</p>`
+        },
+        {
+            question: `Compare the structural organization and functional innervation targets of the submucosal (Meissner) and myenteric (Auerbach) plexuses.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The enteric nervous system contains two major plexuses: the submucosal (Meissner) plexus and the myenteric (Auerbach) plexus.</p>
+            <h5>1. Submucosal (Meissner) Plexus</h5>
+            <ul>
+                <li><strong>Location:</strong> In the submucosa, adjacent to the muscularis mucosae.</li>
+                <li><strong>Structure:</strong> Ganglia containing sensory neurons, interneurons, and motor neurons; supporting enteric glial cells.</li>
+                <li><strong>Function:</strong> Regulates local secretion by glands, contraction of the muscularis mucosae, and local blood flow. Receives sensory input from the epithelium and sends motor output to the muscularis mucosae and glands.</li>
+            </ul>
+            <h5>2. Myenteric (Auerbach) Plexus</h5>
+            <ul>
+                <li><strong>Location:</strong> Between the inner circular and outer longitudinal layers of the muscularis externa.</li>
+                <li><strong>Structure:</strong> Ganglia containing motor neurons, interneurons, and sensory neurons; supporting enteric glial cells.</li>
+                <li><strong>Function:</strong> Coordinates motility of the muscularis externa, including peristalsis and segmentation. Receives input from the submucosal plexus and extrinsic nerves and sends motor output to both muscle layers.</li>
+            </ul>
+            <p>In summary, Meissner plexus controls mucosal secretion and local blood flow, while Auerbach plexus controls gut motility. Both plexuses are interconnected and can function autonomously but are modulated by extrinsic autonomic nerves.</p>`
+        },
+        {
+            question: `Explain the histological basis of segmentation and peristalsis, noting the role of pacemaker cells.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Segmentation and peristalsis are the two major patterns of motility in the GIT, each with a distinct histological and physiological basis.</p>
+            <h5>1. Pacemaker Cells</h5>
+            <p><strong>Interstitial cells of Cajal (ICC)</strong> are the pacemaker cells of the GIT. They are located in the muscularis externa (around the myenteric plexus) and generate slow waves—spontaneous, rhythmic depolarizations of the smooth muscle membrane. These slow waves set the basal rhythm of contraction.</p>
+            <h5>2. Segmentation</h5>
+            <p>Segmentation is a pattern of motility that mixes luminal contents. It involves localized contractions of the inner circular muscle layer, which divide the intestine into segments. These contractions are rhythmic and occur at the frequency of the slow waves. Segmentation does not propel contents forward but mixes them with digestive enzymes and increases contact with the absorptive epithelium. It is coordinated by the myenteric plexus and pacemaker cells.</p>
+            <h5>3. Peristalsis</h5>
+            <p>Peristalsis is the propulsive movement of the GIT. It involves coordinated contraction of the circular muscle behind the bolus (propulsion) and relaxation ahead of the bolus. The myenteric plexus coordinates this reflex. Peristalsis is initiated by distension of the gut wall, which activates sensory neurons in the enteric nervous system, leading to a reflex contraction of the circular muscle and relaxation of the longitudinal muscle (or vice versa, depending on the segment).</p>
+            <p>In summary, segmentation mixes, while peristalsis propels. Both depend on the pacemaker activity of interstitial cells of Cajal and the coordinating activity of the myenteric plexus.</p>`
+        },
+        {
+            question: `Describe the three hallmark gross-histological specializations of the colon (teniae coli, haustra, epiploic appendices).`,
+            answer: `<h4>Model Answer</h4>
+            <p>The colon has three distinctive gross and histological specializations that distinguish it from the small intestine:</p>
+            <h5>1. Teniae Coli</h5>
+            <p>The outer longitudinal smooth muscle layer of the muscularis externa is condensed into three thick longitudinal bands called teniae coli. These bands run along the length of the colon and are shorter than the colon itself, causing the colon to bunch up into sacculations.</p>
+            <h5>2. Haustra</h5>
+            <p>Haustra are sacculations or pouches of the colon wall, formed because the teniae coli are shorter than the rest of the colon wall. They are separated by plicae semilunares (semilunar folds). Haustra are dynamic structures that change with contraction.</p>
+            <h5>3. Epiploic Appendices</h5>
+            <p>Epiploic appendices (omental appendices) are small pouches of adipose tissue covered by visceral peritoneum, attached to the external surface of the colon. They are most prominent on the sigmoid colon and are absent on the rectum.</p>
+            <p>These three features—teniae coli, haustra, and epiploic appendices—are characteristic of the colon and are useful for identifying it in gross and histological examination.</p>`
+        },
+        {
+            question: `Explain why the vermiform appendix is prone to luminal obstruction and acute inflammation based on its wall architecture.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The vermiform appendix is a blind-ended tubular diverticulum of the cecum. Its wall architecture predisposes it to luminal obstruction and acute inflammation (appendicitis).</p>
+            <h5>1. Narrow Lumen</h5>
+            <p>The appendix has a very narrow, irregular lumen. This makes it easily obstructed by fecaliths (hardened feces), lymphoid hyperplasia, or foreign bodies.</p>
+            <h5>2. Abundant Lymphoid Tissue</h5>
+            <p>The appendix contains abundant lymphoid follicles in the lamina propria and submucosa. These follicles can undergo hyperplasia in response to infection (especially in children and young adults), narrowing the lumen further.</p>
+            <h5>3. Blind-Ended Structure</h5>
+            <p>Because the appendix is blind-ended, any obstruction leads to accumulation of secretions, increased intraluminal pressure, and compromise of venous drainage. This leads to ischemia, bacterial overgrowth, and acute inflammation.</p>
+            <h5>4. Vascular Compromise</h5>
+            <p>The appendix is supplied by the appendicular artery, a branch of the ileocolic artery. Increased intraluminal pressure can compress the vessels, leading to ischemia and necrosis. This can progress to perforation and peritonitis.</p>
+            <p>Thus, the combination of a narrow lumen, abundant lymphoid tissue, and blind-ended structure makes the appendix prone to obstruction and acute appendicitis.</p>`
+        },
+        {
+            question: `Trace the epithelial and muscular transitions across the anorectal junction, pectinate line, anal canal, and perianal skin.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The anorectal junction marks the transition from the rectum to the anal canal. Moving distally, there are distinct epithelial and muscular transitions.</p>
+            <h5>1. Rectum Proper</h5>
+            <p>Lined by simple columnar epithelium with crypts of Lieberkühn rich in goblet cells. The muscularis externa has inner circular and outer longitudinal layers.</p>
+            <h5>2. Upper Anal Canal (Above Pectinate Line)</h5>
+            <p>The simple columnar epithelium transitions to a zone of stratified cuboidal/columnar epithelium, then to non-keratinized stratified squamous epithelium. The mucosa forms longitudinal folds called anal columns (of Morgagni). The internal anal sphincter is a thickening of the inner circular smooth muscle.</p>
+            <h5>3. Pectinate (Dentate) Line</h5>
+            <p>This is the landmark at the base of the anal columns. It marks the transition from the visceral (endodermal) to the somatic (ectodermal) anal canal. Below the pectinate line, the epithelium becomes low-keratinized stratified squamous.</p>
+            <h5>4. Lower Anal Canal (Below Pectinate Line)</h5>
+            <p>Lined by low-keratinized stratified squamous epithelium. Anal mucous glands open into the anal sinuses. The external anal sphincter is composed of skeletal muscle (voluntary).</p>
+            <h5>5. Perianal Skin</h5>
+            <p>The epithelium transitions to heavily keratinized stratified squamous epithelium (skin) with hair follicles, sebaceous glands, and sweat glands.</p>
+            <p>Muscular transitions: The internal anal sphincter (smooth muscle) is involuntary; the external anal sphincter (skeletal muscle) is voluntary. The puborectalis muscle (part of levator ani) forms a sling around the anorectal junction.</p>`
+        },
+        {
+            question: `Explain the clinical/histological basis of internal versus external hemorrhoids using vascular and epithelial landmarks.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Hemorrhoids are dilated veins in the anal canal. They are classified as internal or external based on their location relative to the pectinate line, which determines their epithelial covering, vascular drainage, and clinical presentation.</p>
+            <h5>Internal Hemorrhoids</h5>
+            <ul>
+                <li><strong>Location:</strong> Above the pectinate line.</li>
+                <li><strong>Epithelial covering:</strong> Non-keratinized stratified squamous (or columnar) epithelium, innervated by visceral sensory fibers (insensitive to pain).</li>
+                <li><strong>Vascular drainage:</strong> Superior rectal vein → portal venous system.</li>
+                <li><strong>Clinical presentation:</strong> Typically painless bleeding (bright red blood per rectum) and prolapse. They may become painful if thrombosed or strangulated.</li>
+            </ul>
+            <h5>External Hemorrhoids</h5>
+            <ul>
+                <li><strong>Location:</strong> Below the pectinate line.</li>
+                <li><strong>Epithelial covering:</strong> Low-keratinized to heavily keratinized stratified squamous epithelium (skin), innervated by somatic sensory fibers (pain-sensitive).</li>
+                <li><strong>Vascular drainage:</strong> Inferior rectal vein → systemic venous system (internal iliac).</li>
+                <li><strong>Clinical presentation:</strong> Painful, especially if thrombosed; palpable mass at the anal verge.</li>
+            </ul>
+            <p>Understanding the anatomical landmarks is essential for diagnosis and treatment.</p>`
+        },
+        {
+            question: `Contrast masticatory, lining, and specialized oral mucosa with examples of each.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The oral mucosa is classified into three types based on structure and function.</p>
+            <h5>1. Masticatory Mucosa</h5>
+            <ul>
+                <li><strong>Structure:</strong> Orthokeratinized or parakeratinized stratified squamous epithelium; tightly bound to underlying bone or connective tissue.</li>
+                <li><strong>Function:</strong> Resists mechanical stress during mastication.</li>
+                <li><strong>Examples:</strong> Hard palate, gingiva.</li>
+            </ul>
+            <h5>2. Lining Mucosa</h5>
+            <ul>
+                <li><strong>Structure:</strong> Non-keratinized stratified squamous epithelium; flexible, distensible.</li>
+                <li><strong>Function:</strong> Covers surfaces that need to stretch and move; lines the oral cavity proper.</li>
+                <li><strong>Examples:</strong> Buccal mucosa, labial mucosa, floor of the mouth, ventral surface of the tongue, soft palate.</li>
+            </ul>
+            <h5>3. Specialized Mucosa</h5>
+            <ul>
+                <li><strong>Structure:</strong> Contains taste buds and lingual papillae; varies in keratinization.</li>
+                <li><strong>Function:</strong> Taste perception and mechanical processing of food.</li>
+                <li><strong>Examples:</strong> Dorsum of the tongue (filiform, fungiform, circumvallate, foliate papillae).</li>
+            </ul>
+            <p>Each type is adapted to its specific function in the oral cavity.</p>`
+        },
+        {
+            question: `Compare the acinar and ductal histology of the parotid, submandibular, and sublingual salivary glands.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The three major salivary glands differ in their acinar composition and ductal histology.</p>
+            <h5>1. Parotid Gland</h5>
+            <ul>
+                <li><strong>Acinar histology:</strong> Purely serous acini; basophilic with apical zymogen granules.</li>
+                <li><strong>Ductal histology:</strong> Prominent intercalated and striated ducts; striated ducts are numerous and well-developed.</li>
+            </ul>
+            <h5>2. Submandibular Gland</h5>
+            <ul>
+                <li><strong>Acinar histology:</strong> Mixed serous and mucous acini, with serous cells predominating; serous demilunes are classic.</li>
+                <li><strong>Ductal histology:</strong> Intercalated and striated ducts are present but less prominent than in parotid.</li>
+            </ul>
+            <h5>3. Sublingual Gland</h5>
+            <ul>
+                <li><strong>Acinar histology:</strong> Mixed, but mucous acini predominate; serous demilunes may be present.</li>
+                <li><strong>Ductal histology:</strong> Few intercalated and striated ducts; ducts are short and less developed.</li>
+            </ul>
+            <p>These differences reflect the different secretory products and functions of the glands.</p>`
+        },
+        {
+            question: `Describe the histological features of enteroendocrine cells in the GIT and contrast paracrine versus endocrine signaling.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Enteroendocrine cells are specialized epithelial cells scattered throughout the GIT that secrete hormones and signaling molecules.</p>
+            <h5>1. Histological Features</h5>
+            <ul>
+                <li>Typically located in the basal portion of the epithelium, resting on the basement membrane.</li>
+                <li>Have basal secretory granules (often small and eosinophilic).</li>
+                <li>Can be "open" (with apical microvilli sensing luminal contents) or "closed" (without apical processes).</li>
+                <li>Stain with silver stains (argentaffin/argyrophil) and immunohistochemical markers (chromogranin A, synaptophysin).</li>
+            </ul>
+            <h5>2. Paracrine Signaling</h5>
+            <p>In paracrine signaling, the secreted substance acts locally on neighboring cells by diffusion through the interstitial fluid. Example: somatostatin from D cells acts on adjacent G cells and parietal cells to inhibit secretion.</p>
+            <h5>3. Endocrine Signaling</h5>
+            <p>In endocrine signaling, the secreted substance enters the bloodstream and acts on distant target cells. Example: gastrin from G cells travels via the blood to stimulate parietal cells in the gastric body.</p>
+            <p>Enteroendocrine cells use both modes of signaling to coordinate digestion and motility.</p>`
+        },
+        {
+            question: `Explain the histological changes seen in atrophic gastritis and predict the resulting metabolic consequences.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Atrophic gastritis is characterized by chronic inflammation and loss of gastric glandular cells, leading to thinning of the mucosa.</p>
+            <h5>1. Histological Changes</h5>
+            <ul>
+                <li>Loss of parietal and chief cells in the oxyntic glands.</li>
+                <li>Glandular atrophy and fibrosis.</li>
+                <li>Intestinal metaplasia (replacement of gastric epithelium by intestinal-type epithelium with goblet cells).</li>
+                <li>Inflammatory infiltrate (lymphocytes, plasma cells) in the lamina propria.</li>
+            </ul>
+            <h5>2. Metabolic Consequences</h5>
+            <ul>
+                <li><strong>Hypochlorhydria/achlorhydria:</strong> Loss of parietal cells leads to decreased acid secretion, impairing protein digestion and increasing risk of enteric infections.</li>
+                <li><strong>Hypergastrinemia:</strong> Loss of acid feedback inhibition leads to increased gastrin secretion by G cells.</li>
+                <li><strong>Vitamin B12 deficiency:</strong> Loss of intrinsic factor impairs B12 absorption, leading to pernicious anemia and neurological symptoms.</li>
+                <li><strong>Iron deficiency:</strong> Decreased acid impairs iron absorption, leading to anemia.</li>
+                <li><strong>Increased risk of gastric adenocarcinoma:</strong> Intestinal metaplasia is a premalignant change.</li>
+            </ul>
+            <p>Atrophic gastritis can be autoimmune (type A, affecting body/fundus) or environmental (type B, often H. pylori-associated, affecting antrum).</p>`
+        },
+        {
+            question: `Compare the typical biopsy findings of Crohn disease and ulcerative colitis across wall depth and distribution.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Crohn disease and ulcerative colitis are the two major forms of inflammatory bowel disease (IBD). They have distinct histological features.</p>
+            <h5>Crohn Disease</h5>
+            <ul>
+                <li><strong>Distribution:</strong> Skip lesions (discontinuous involvement); any part of the GIT from mouth to anus, most commonly terminal ileum and colon.</li>
+                <li><strong>Wall depth:</strong> Transmural inflammation (involves all layers from mucosa to serosa).</li>
+                <li><strong>Histological features:</strong> Non-caseating granulomas (in about 50% of cases), fissures, fistulas, lymphoid aggregates, and neural hyperplasia. Mucosa may show aphthous ulcers.</li>
+            </ul>
+            <h5>Ulcerative Colitis</h5>
+            <ul>
+                <li><strong>Distribution:</strong> Continuous involvement starting from the rectum and extending proximally; limited to the colon (except for backwash ileitis).</li>
+                <li><strong>Wall depth:</strong> Mucosal and submucosal inflammation only (not transmural).</li>
+                <li><strong>Histological features:</strong> Diffuse mucosal inflammation, crypt architectural distortion, crypt abscesses (neutrophils in crypt lumens), goblet cell depletion, and pseudopolyps. Granulomas are absent.</li>
+            </ul>
+            <p>These differences are important for diagnosis and management.</p>`
+        },
+        {
+            question: `Discuss the histological basis of malabsorption in sprue/celiac enteropathy.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Celiac disease (gluten-sensitive enteropathy) is an immune-mediated disorder triggered by gluten ingestion in genetically susceptible individuals. It causes malabsorption through several histological mechanisms.</p>
+            <h5>1. Villous Atrophy</h5>
+            <p>The hallmark histological finding is villous blunting or atrophy, which reduces the absorptive surface area of the small intestine. This leads to impaired absorption of nutrients.</p>
+            <h5>2. Crypt Hyperplasia</h5>
+            <p>Crypts of Lieberkühn become hyperplastic (elongated) as a compensatory response to increased cell loss. This contributes to the malabsorptive state.</p>
+            <h5>3. Intraepithelial Lymphocytosis</h5>
+            <p>Increased numbers of intraepithelial lymphocytes (IELs) are present in the surface epithelium, reflecting immune activation.</p>
+            <h5>4. Loss of Brush Border Enzymes</h5>
+            <p>Damage to the brush border leads to reduced activity of disaccharidases and peptidases, impairing terminal digestion.</p>
+            <h5>5. Consequences</h5>
+            <p>Malabsorption of carbohydrates, fats, proteins, vitamins, and minerals leads to steatorrhea, weight loss, anemia, and nutritional deficiencies. The histological changes are most severe in the proximal small intestine (duodenum and jejunum) and improve with a gluten-free diet.</p>`
+        },
+        {
+            question: `Explain how M cells and Peyer patches cooperate in mucosal immune surveillance without triggering excessive inflammation.`,
+            answer: `<h4>Model Answer</h4>
+            <p>M (microfold) cells and Peyer patches are key components of the gut-associated lymphoid tissue (GALT) and cooperate in mucosal immune surveillance.</p>
+            <h5>1. M Cells</h5>
+            <p>M cells are specialized epithelial cells in the follicle-associated epithelium overlying Peyer patches. They lack a brush border and have a basolateral pocket containing lymphocytes and antigen-presenting cells. They transcytose antigens from the intestinal lumen to the underlying immune cells.</p>
+            <h5>2. Peyer Patches</h5>
+            <p>Peyer patches are aggregated lymphoid follicles in the lamina propria and submucosa of the ileum. They contain B cells, T cells, dendritic cells, and macrophages. They are sites of antigen presentation and immune induction.</p>
+            <h5>3. Cooperation</h5>
+            <p>M cells sample luminal antigens and deliver them to dendritic cells in the subepithelial dome of Peyer patches. Dendritic cells process and present antigens to T cells, leading to B cell activation and IgA class switching. This generates secretory IgA, which is transported across the epithelium to neutralize pathogens in the lumen.</p>
+            <h5>4. Avoiding Excessive Inflammation</h5>
+            <p>The mucosal immune system is tolerant to commensal microbiota and dietary antigens. This tolerance is maintained by regulatory T cells (Tregs), anti-inflammatory cytokines (IL-10, TGF-β), and the physical barrier of the epithelium. M cells and Peyer patches are constantly sampling but do not trigger inflammation unless pathogens are detected. This balanced response is essential for mucosal homeostasis.</p>`
+        },
+        {
+            question: `Describe the role of lamina propria connective tissue (reticular fibers, vasculature, MALT) in supporting epithelial defense and transport.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The lamina propria is a layer of loose connective tissue beneath the epithelium of the mucosa. It plays a crucial role in supporting epithelial defense and transport.</p>
+            <h5>1. Reticular Fibers</h5>
+            <p>Reticular fibers (type III collagen) form a delicate meshwork that supports the epithelium and provides a scaffold for immune cells and capillaries. They allow flexibility and distension.</p>
+            <h5>2. Vasculature</h5>
+            <p>The lamina propria contains a rich network of fenestrated blood capillaries and central lacteals (lymphatic capillaries). These vessels absorb nutrients from the epithelium and transport them to the portal circulation and lymphatic system.</p>
+            <h5>3. MALT (Mucosa-Associated Lymphoid Tissue)</h5>
+            <p>The lamina propria contains abundant immune cells, including plasma cells (secreting IgA), macrophages, dendritic cells, and lymphocytes. This immune network provides defense against pathogens while maintaining tolerance to commensals. Secretory IgA is transported across the epithelium to neutralize antigens in the lumen.</p>
+            <h5>4. Support of Epithelial Defense</h5>
+            <p>Lamina propria cells secrete cytokines and growth factors that support epithelial renewal and barrier function. They also contain myofibroblasts that regulate tight junction permeability.</p>
+            <p>In summary, the lamina propria provides structural support, vascular transport, and immune defense, all essential for epithelial function.</p>`
+        }
+    ];
+
+    /* =====================================================================
+       RANDOM SELECTION & RENDERING
+       ===================================================================== */
+    function shuffle(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    const SELECTED_MCQ_COUNT = 15;
+    const SELECTED_SAQ_COUNT = 5;
+
+    let selectedMCQs = shuffle([...sectionAPool]).slice(0, SELECTED_MCQ_COUNT);
+    let selectedSAQs = shuffle([...sectionBPool]).slice(0, SELECTED_SAQ_COUNT);
+
+    /* Render Section A */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        container.innerHTML = '';
+        document.getElementById('count-A').textContent = selectedMCQs.length;
+
+        selectedMCQs.forEach((item, idx) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question';
+            qDiv.dataset.qIndex = idx;
+
+            let html = `<span class="q-badge">Q${idx + 1}</span><p>${item.q}</p><div class="options">`;
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            item.options.forEach((opt, oIdx) => {
+                const letter = letters[oIdx];
+                html += `<label><input type="radio" name="q${idx}" value="${letter}"> ${letter}. ${opt}</label>`;
+            });
+            html += `</div><div class="question-feedback" id="fb-${idx}"></div>`;
+            qDiv.innerHTML = html;
+            container.appendChild(qDiv);
+        });
+    }
+
+    /* Render Section B */
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        container.innerHTML = '';
+        document.getElementById('count-B').textContent = selectedSAQs.length;
+
+        selectedSAQs.forEach((item, idx) => {
+            const block = document.createElement('div');
+            block.className = 'saq-block';
+            block.innerHTML = `
+                <div class="saq-title">SAQ ${idx + 1}</div>
+                <div class="saq-text">${item.question}</div>
+                <button class="btn btn-sm" onclick="toggleEssay(${idx})">
+                    <i class="fas fa-eye"></i> Show Answer
+                </button>
+                <div class="essay-answer" id="essay-${idx}">
+                    ${item.answer}
+                </div>
+            `;
+            container.appendChild(block);
+        });
+    }
+
+    /* Toggle essay answer */
+    window.toggleEssay = function(idx) {
+        const el = document.getElementById('essay-' + idx);
+        if (el) el.classList.toggle('show');
+    };
+
+    /* Submit Section A */
+    window.submitSectionA = function() {
+        let score = 0;
+        selectedMCQs.forEach((item, idx) => {
+            const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+            const userAnswer = selected ? selected.value : null;
+            const correct = item.correct;
+            const fbDiv = document.getElementById('fb-' + idx);
+
+            let feedbackHTML = '';
+            if (userAnswer === correct) {
+                score++;
+                feedbackHTML = `
+                    <div class="answer-block">
+                        <strong>Correct</strong>
+                        <div class="answer-list">
+                            <div class="answer-item answer-correct user-choice">${correct}. ${item.options[correct.charCodeAt(0) - 65]}</div>
+                        </div>
+                    </div>
+                    <div class="explanation">${item.explanation}</div>
+                `;
+            } else {
+                const correctText = `${correct}. ${item.options[correct.charCodeAt(0) - 65]}`;
+                let userText = 'Not answered';
+                if (userAnswer) {
+                    userText = `${userAnswer}. ${item.options[userAnswer.charCodeAt(0) - 65]}`;
+                }
+                feedbackHTML = `
+                    <div class="answer-block">
+                        <strong>Your answer</strong>
+                        <div class="answer-list">
+                            <div class="answer-item answer-wrong user-choice">${userText}</div>
+                        </div>
+                        <strong style="margin-top:6px;">Correct answer</strong>
+                        <div class="answer-list">
+                            <div class="answer-item answer-correct">${correctText}</div>
+                        </div>
+                    </div>
+                    <div class="explanation wrong">${item.explanation}</div>
+                `;
+            }
+            fbDiv.innerHTML = feedbackHTML;
+        });
+
+        const resultDiv = document.getElementById('result-A');
+        resultDiv.style.display = 'block';
+        document.getElementById('score-A').textContent = `${score} / ${selectedMCQs.length}`;
+        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    /* Tab switching */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            const target = document.getElementById('panel-' + btn.dataset.target);
+            target.classList.remove('hidden');
+        });
+    });
+
+    /* Initialize */
+    renderSectionA();
+    renderSectionB();
+    </script>
+</body>
+</html>

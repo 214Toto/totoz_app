@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToToZ · Glycogen Metabolism Question Bank</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --theme-primary: #2d7b9e;
+            --theme-primary-dark: #1f5f7a;
+            --theme-primary-deep: #0a2b4a;
+            --theme-primary-light: rgba(45, 123, 158, 0.12);
+            --theme-primary-glow: rgba(45, 123, 158, 0.3);
+            --theme-primary-soft: rgba(45, 123, 158, 0.08);
+            --theme-gradient-start: #0a2b4a;
+            --theme-gradient-end: #2d7b9e;
+            --theme-card-border: #b4d2e8;
+            --theme-chip-bg: #eef4fa;
+            --theme-chip-border: #dce6ef;
+            --theme-btn-bg: #2d7b9e;
+            --theme-btn-hover: #1f5f7a;
+            --theme-btn-shadow: rgba(45, 123, 158, 0.3);
+            --theme-bg-gradient-start: #e4edf5;
+            --theme-bg-gradient-end: #d2e1f0;
+        }
+
+        body {
+            background: linear-gradient(145deg, var(--theme-bg-gradient-start) 0%, var(--theme-bg-gradient-end) 100%);
+            font-family: 'Inter', sans-serif;
+            color: #1a3b4e;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 2rem 1.5rem;
+            background-attachment: fixed;
+        }
+
+        .app-container {
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+        }
+
+        .gold-accent {
+            color: var(--theme-primary);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            background: var(--theme-primary-soft);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid var(--theme-card-border);
+            display: inline-block;
+            margin-bottom: 1.2rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--theme-gradient-start) 0%, var(--theme-gradient-end) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(45, 123, 158, 0.15);
+            margin-bottom: 0.8rem;
+        }
+
+        .header p {
+            color: #3a5a70;
+            max-width: 600px;
+            font-weight: 400;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--theme-card-border);
+            padding-bottom: 1.5rem;
+        }
+
+        .topic-section {
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s 0.1s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: var(--theme-primary-dark);
+            margin-bottom: 1.2rem;
+        }
+
+        .section-label i {
+            font-size: 1rem;
+            color: var(--theme-primary);
+        }
+
+        .topic-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+
+        .topic-btn {
+            background: white;
+            border: 1px solid var(--theme-chip-border);
+            color: var(--theme-primary-deep);
+            padding: 0.75rem 1.8rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 2px 8px rgba(10, 43, 74, 0.04);
+        }
+
+        .topic-btn i {
+            color: var(--theme-primary);
+            font-size: 0.9rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .topic-btn:hover {
+            background: var(--theme-primary-light);
+            border-color: var(--theme-primary);
+            color: var(--theme-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -6px var(--theme-btn-shadow);
+        }
+
+        .topic-btn.active {
+            background: linear-gradient(145deg, var(--theme-primary), var(--theme-primary-dark));
+            border-color: var(--theme-primary-dark);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 20px var(--theme-primary-glow);
+        }
+
+        .topic-btn.active i {
+            color: white;
+            opacity: 1;
+        }
+
+        .questions-panel {
+            animation: fadeInUp 0.9s 0.2s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .year-group {
+            margin-bottom: 2.5rem;
+            border-left: 3px solid var(--theme-primary-light);
+            padding-left: 1.5rem;
+        }
+
+        .year-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .year-badge {
+            background: var(--theme-primary-soft);
+            border: 1px solid var(--theme-card-border);
+            color: var(--theme-primary-dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.3rem 1rem;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .year-badge i {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            color: var(--theme-primary);
+        }
+
+        .year-header .line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--theme-card-border), transparent);
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--theme-card-border);
+            border-radius: 18px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 1.2rem;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+            box-shadow: 0 10px 25px -12px rgba(10, 43, 74, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--theme-primary), var(--theme-primary-dark));
+            opacity: 0;
+            transition: opacity 0.35s;
+        }
+
+        .question-card:hover {
+            border-color: var(--theme-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -15px rgba(10, 43, 74, 0.15), 0 0 20px var(--theme-primary-soft);
+        }
+
+        .question-card:hover::before {
+            opacity: 1;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #1a3b4e;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 0.75rem;
+            line-height: 1.6;
+        }
+
+        .question-number {
+            color: var(--theme-primary);
+            font-weight: 600;
+            font-size: 1rem;
+            opacity: 0.9;
+            min-width: 2rem;
+            font-feature-settings: "tnum";
+        }
+
+        .case-banner {
+            background: var(--theme-primary-soft);
+            border-left: 3px solid var(--theme-primary);
+            border-radius: 8px;
+            padding: 0.85rem 1.1rem;
+            margin-bottom: 0.9rem;
+            font-size: 0.95rem;
+            color: #1f445c;
+            line-height: 1.55;
+        }
+
+        .case-banner strong {
+            color: var(--theme-primary-dark);
+        }
+
+        .sub-questions {
+            margin: 0.5rem 0 0.75rem 2rem;
+            color: #2a4a60;
+            font-size: 0.96rem;
+        }
+
+        .sub-questions div {
+            margin-bottom: 0.45rem;
+            line-height: 1.55;
+        }
+
+        .sub-questions span.sub-label {
+            color: var(--theme-primary);
+            font-weight: 600;
+            margin-right: 6px;
+        }
+
+        .explanation-btn {
+            background: transparent;
+            border: 1px solid var(--theme-primary);
+            color: var(--theme-primary-dark);
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.5px;
+            font-family: 'Inter', sans-serif;
+            margin-top: 0.25rem;
+        }
+
+        .explanation-btn i {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .explanation-btn:hover {
+            background: var(--theme-primary);
+            color: white;
+            border-color: var(--theme-primary);
+            box-shadow: 0 0 18px var(--theme-primary-glow);
+        }
+
+        .explanation-btn:hover i {
+            transform: rotate(90deg);
+        }
+
+        .explanation-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.55s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.4s ease, margin 0.3s ease;
+            margin-top: 0;
+            background: var(--theme-chip-bg);
+            border-radius: 12px;
+            border-left: 2px solid var(--theme-primary);
+            padding: 0 1.5rem;
+        }
+
+        .explanation-content.show {
+            max-height: 2500px;
+            opacity: 1;
+            margin-top: 1.2rem;
+            padding: 1.2rem 1.5rem;
+        }
+
+        .explanation-content p {
+            color: #2a4a60;
+            font-size: 0.98rem;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .explanation-content p strong {
+            color: var(--theme-primary-dark);
+            font-weight: 600;
+        }
+
+        .empty-state {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px dashed var(--theme-card-border);
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            text-align: center;
+            color: #3a5a70;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--theme-primary);
+            opacity: 0.4;
+        }
+
+        .empty-state h3 {
+            color: #3a5a70;
+            font-weight: 400;
+            font-size: 1.4rem;
+        }
+
+        .footer-note {
+            margin-top: 3rem;
+            text-align: center;
+            color: #5a7a90;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            border-top: 1px solid var(--theme-card-border);
+            padding-top: 1.5rem;
+            animation: fadeIn 1.5s 0.6s forwards;
+            opacity: 0;
+        }
+
+        .footer-note i {
+            color: var(--theme-primary);
+            opacity: 0.7;
+            margin: 0 4px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 1.5rem 1rem;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+            .header p {
+                font-size: 0.95rem;
+            }
+            .topic-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.85rem;
+            }
+            .question-card {
+                padding: 1.3rem 1.2rem;
+            }
+            .question-text {
+                font-size: 1.05rem;
+            }
+            .year-group {
+                padding-left: 1rem;
+            }
+            .sub-questions {
+                margin-left: 1rem;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--theme-bg-gradient-start);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--theme-primary);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--theme-primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <div class="gold-accent"><i class="fas fa-dna"></i> MBS330 · Biochemistry II</div>
+            <h1>Glycogen Metabolism</h1>
+            <p>Glycogenolysis · Glycogenesis · Glycogen Storage Diseases · Hormonal & Covalent Regulation</p>
+        </div>
+
+        <section class="topic-section">
+            <div class="section-label">
+                <i class="fas fa-layer-group"></i> Filter by topic
+            </div>
+            <div class="topic-pills" id="topicPills">
+                <!-- Topics injected via JS -->
+            </div>
+        </section>
+
+        <section class="questions-panel" id="questionsPanel">
+            <!-- Content rendered here -->
+        </section>
+
+        <div class="footer-note">
+            <i class="fas fa-crown"></i> ToToZ Collection · Glycogen Metabolism · 2017–2026 <i class="fas fa-crown"></i>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ------------------------------------------------------------
+            // 1. DATA – Glycogen Metabolism topics
+            // ------------------------------------------------------------
+            const topics = [
+                { id: 'all', name: 'All Questions', icon: 'fa-layer-group' },
+                { id: 'glycogenolysis', name: 'Glycogenolysis & Glycogenesis', icon: 'fa-bolt' },
+                { id: 'gsd', name: 'Glycogen Storage Diseases', icon: 'fa-dna' },
+                { id: 'regulation', name: 'Hormonal & Covalent Regulation', icon: 'fa-fire' }
+            ];
+
+            // Glycogen metabolism questions from 2017–2026 MBS330 Test 1 papers
+            const questionBank = {
+                2017: [
+                    {
+                        id: 'gly2017_8',
+                        category: 'regulation',
+                        text: 'During fasting, insulin levels decrease, and glucagon levels increase. These hormonal changes promote glycogenolysis and gluconeogenesis in the liver so that blood glucose levels are maintained.',
+                        options: null,
+                        subQuestions: [
+                            { label: 'I)', text: 'Which one of the following occurs in an individual who is rested and has fasted for 12 hours?' },
+                            { label: '', text: '(A) Gluconeogenesis is the major process by which blood glucose is maintained.' },
+                            { label: '', text: '(B) Adenylate cyclase has been inactivated in liver.' },
+                            { label: '', text: '(C) Liver glycogen stores have been depleted.' },
+                            { label: '', text: '(D) Glycogen phosphorylase, pyruvate kinase, and glycogen synthase are phosphorylated in the liver.' },
+                            { label: '', text: '(E) Glycogen synthase has been activated in liver.' },
+                            { label: 'II)', text: 'Explain your answer on biochemical basis as why is it?' }
+                        ],
+                        explanation: '<strong>Correct answer: (D) Glycogen phosphorylase, pyruvate kinase, and glycogen synthase are phosphorylated in the liver.</strong><br><br>' +
+                            'After a 12-hour fast, glucagon (and epinephrine) signaling activates adenylate cyclase → cAMP → protein kinase A (PKA). PKA phosphorylates and activates glycogen phosphorylase (via phosphorylase kinase), promoting glycogenolysis. PKA also phosphorylates pyruvate kinase and glycogen synthase, <strong>inactivating</strong> them, which conserves glucose and prevents futile cycling. Liver glycogen stores are not yet depleted at 12 hours, and gluconeogenesis contributes but is not the sole major process yet.'
+                    },
+                    {
+                        id: 'gly2017_secB_2',
+                        category: 'gsd',
+                        text: 'A two year old boy was taken to emergency room at Arthur Davison Children\'s Hospital (ADH), suffering from severe fasting hypoglycaemia. On physical examination, hepatomegaly was revealed. Laboratory tests indicated that he also had hyperlacticacidemia and hyperuricemia. A liver biopsy indicated the hepatocytes contained greater than normal amounts of glycogen that was of normal structure.',
+                        options: null,
+                        subQuestions: [
+                            { label: 'a)', text: 'State the enzyme deficiency that would lead to severe hypoglycaemia, hyperlacticacidemia and hyperuricemia that have been observed in the patient (5 Marks)' },
+                            { label: 'b)', text: 'Which enzyme deficiency would only lead to fasting hypoglycaemia excluding the rest of the signs mentioned above? (5 Marks)' },
+                            { label: 'c)', text: 'What is the name of the disease that the enzyme deficiency mentioned in (a) will produce? (3 Marks)' },
+                            { label: 'd)', text: 'Briefly explain the regulation of the enzyme mentioned in (b) (5 Marks)' },
+                            { label: 'e)', text: 'What is the effect of Ca²⁺ on phosphorylase kinase (2 Marks)' }
+                        ],
+                        explanation: '<strong>Answers:</strong><br><br>' +
+                            '<strong>a) Enzyme deficiency:</strong> <strong>Glucose-6-phosphatase</strong> deficiency (von Gierke disease, GSD I). This leads to severe fasting hypoglycemia, hyperlacticacidemia, and hyperuricemia, with normal-structured glycogen accumulation in hepatocytes.<br><br>' +
+                            '<strong>b) Enzyme deficiency causing only fasting hypoglycemia:</strong> <strong>Glycogen phosphorylase (liver isoform)</strong> deficiency (Hers disease, GSD VI) or <strong>debranching enzyme</strong> deficiency (Cori disease, GSD III) — classically, liver glycogen phosphorylase deficiency presents with fasting hypoglycemia and hepatomegaly but without lactic acidosis or hyperuricemia.<br><br>' +
+                            '<strong>c) Disease name:</strong> <strong>von Gierke disease (Glycogen Storage Disease Type I)</strong>.<br><br>' +
+                            '<strong>d) Regulation of the enzyme in (b):</strong> Liver glycogen phosphorylase is regulated by covalent modification (phosphorylation by phosphorylase kinase activates it; dephosphorylation by protein phosphatase 1 inactivates it) and allosterically (AMP activates, ATP and glucose-6-phosphate inhibit; glucose inhibits the phosphorylated form).<br><br>' +
+                            '<strong>e) Effect of Ca²⁺ on phosphorylase kinase:</strong> Ca²⁺ binds to the calmodulin subunit of phosphorylase kinase, <strong>activating</strong> it and thereby promoting glycogenolysis (especially in muscle during contraction).'
+                    }
+                ],
+                2026: [
+                    {
+                        id: 'gly2026_secB_3',
+                        category: 'gsd',
+                        text: 'A 3-month-old infant presents with irritability, tremors, and poor feeding, especially between feeds. The infant has a protuberant abdomen, hepatomegaly, fasting hypoglycemia, lactic acidosis, hyperuricemia, and hyperlipidemia but no ketosis despite prolonged fasting. Symptoms improve rapidly after feeding and no response to glucagon administration.',
+                        options: null,
+                        subQuestions: [
+                            { label: 'a.', text: 'What is the most likely metabolic defect in this case? (1 mark)' },
+                            { label: 'b.', text: 'Why do symptoms worsen during fasting in this case? (1 mark)' },
+                            { label: 'c.', text: 'Why is lactic acidosis present in this case? (1 mark)' },
+                            { label: 'd.', text: 'Why is ketogenesis suppressed in this case? (1 mark)' },
+                            { label: 'e.', text: 'What is the biochemical basis for hyperuricemia in this case? (1 mark)' },
+                            { label: 'f.', text: 'Why does hyperlipidemia occur in this case? (1 mark)' },
+                            { label: 'g.', text: 'Why is glucagon ineffective in this case? (1 mark)' },
+                            { label: 'h.', text: 'What is the key distinguishing metabolic feature of this condition? (1 mark)' },
+                            { label: 'i.', text: 'Why does hepatomegaly occur in this condition? (1 mark)' },
+                            { label: 'j.', text: 'What dietary intervention is most critical for this case? (1 mark)' }
+                        ],
+                        explanation: '<strong>Answers:</strong><br><br>' +
+                            '<strong>a) Most likely metabolic defect:</strong> <strong>Glucose-6-phosphatase deficiency (von Gierke disease, GSD I)</strong>.<br><br>' +
+                            '<strong>b) Symptoms worsen during fasting:</strong> In the fasted state, liver glycogenolysis and gluconeogenesis cannot release free glucose due to the block at glucose-6-phosphatase, causing severe hypoglycemia.<br><br>' +
+                            '<strong>c) Lactic acidosis:</strong> Accumulated glucose-6-phosphate is shunted into glycolysis, producing excess pyruvate and lactate.<br><br>' +
+                            '<strong>d) Ketogenesis suppressed:</strong> Excess lactate and glycerol-3-phosphate drive malonyl-CoA production, inhibiting carnitine palmitoyltransferase I (CPT-I) and fatty acid oxidation, so ketogenesis is suppressed.<br><br>' +
+                            '<strong>e) Hyperuricemia:</strong> Increased glucose-6-phosphate shunts into the pentose phosphate pathway, increasing purine synthesis and uric acid production; also, lactic acidosis competes with urate for renal tubular secretion.<br><br>' +
+                            '<strong>f) Hyperlipidemia:</strong> Increased acetyl-CoA and NADPH from glycolysis/PPP drive de novo lipogenesis and VLDL secretion.<br><br>' +
+                            '<strong>g) Glucagon ineffective:</strong> Glucagon cannot release glucose because the terminal enzyme (glucose-6-phosphatase) is deficient; glycogenolysis is stimulated but glucose-6-phosphate cannot be converted to free glucose.<br><br>' +
+                            '<strong>h) Key distinguishing feature:</strong> <strong>Normal-structured glycogen accumulation</strong> in liver with fasting hypoglycemia, lactic acidosis, hyperuricemia, and hyperlipidemia (without ketosis).<br><br>' +
+                            '<strong>i) Hepatomegaly:</strong> Accumulation of glycogen and lipid in hepatocytes enlarges the liver.<br><br>' +
+                            '<strong>j) Dietary intervention:</strong> <strong>Frequent feedings with uncooked cornstarch</strong> to provide a slow-release source of glucose and prevent fasting hypoglycemia.'
+                    }
+                ],
+                2025: [
+                    {
+                        id: 'gly2025_12',
+                        category: 'gsd',
+                        text: 'A 6-month-old infant was brought to the pediatrician due to fussiness and a tender abdomen. The child seemed to do well until the time between feeding was increased to more than 3 h. The baby always seemed hungry and irritable if not fed frequently. Upon examination, hepatomegaly and enlarged kidneys were noted, and blood work showed fasting hypoglycemia. Subsequent laboratory analysis demonstrated that in response to a glucagon challenge, only about 10% of the normal amount of glucose was released into circulation, which significantly contributed to the fasting hypoglycemia. Which enzyme is most likely deficient in this case?',
+                        options: [
+                            'Glucose-6-Phosphatase',
+                            'Phosphofructokinase',
+                            'Branching enzyme',
+                            'Glycogen phosphorylase',
+                            'Glycogen synthase'
+                        ],
+                        explanation: '<strong>Correct answer: Glucose-6-Phosphatase</strong> (von Gierke disease, GSD I).<br><br>' +
+                            'Glucose-6-phosphatase deficiency prevents the final step of both glycogenolysis and gluconeogenesis (conversion of glucose-6-phosphate to free glucose), causing fasting hypoglycemia, hepatomegaly, and enlarged kidneys. Glucagon challenge releases only ~10% of normal glucose because the terminal release step is blocked.'
+                    },
+                    {
+                        id: 'gly2025_13',
+                        category: 'gsd',
+                        text: 'Which enzyme is responsible for the release of 10% of the normal amount of glucose in this case?',
+                        options: [
+                            'Glucose-6-Phosphatase',
+                            'Phosphofructokinase',
+                            'Branching enzyme',
+                            'Glycogen phosphorylase',
+                            'Glycogen synthase'
+                        ],
+                        explanation: '<strong>Correct answer: Glycogen phosphorylase</strong> (and debranching enzyme).<br><br>' +
+                            'In glucose-6-phosphatase deficiency, glucagon still activates glycogen phosphorylase, which releases glucose-1-phosphate (converted to glucose-6-phosphate). The small amount of free glucose (~10%) comes from the residual activity of debranching enzyme (which releases a small amount of free glucose at branch points) and/or limited glucose-6-phosphatase activity.'
+                    },
+                    {
+                        id: 'gly2025_14',
+                        category: 'gsd',
+                        text: 'A 3-month-old infant presents with hepatosplenomegaly and failure to thrive. A liver biopsy reveals glycogen with an abnormal, amylopectin-like structure with long outer chains and missing branches. Which enzyme would most likely be deficient?',
+                        options: [
+                            'Glucose-6-Phosphatase',
+                            'Phosphofructokinase',
+                            'Branching enzyme',
+                            'Glycogen phosphorylase',
+                            'Glycogen synthase'
+                        ],
+                        explanation: '<strong>Correct answer: Branching enzyme</strong> (Andersen disease, GSD IV).<br><br>' +
+                            'Branching enzyme (amylo-1,4→1,6-transglucosidase) deficiency leads to glycogen with long unbranched outer chains and fewer branch points (amylopectin-like), causing hepatosplenomegaly and failure to thrive.'
+                    },
+                    {
+                        id: 'gly2025_22',
+                        category: 'glycogenolysis',
+                        text: 'An individual has been eating a large number of oranges during the winter months to protect against getting a cold. The excess carbons of citrate can be used to produce glycogen in the liver. Which one of the following liver enzymes is not required for this conversion to occur?',
+                        options: [
+                            'α-Ketoglutarate dehydrogenase',
+                            'Succinate dehydrogenase',
+                            'Malate dehydrogenase',
+                            'Pyruvate carboxylase',
+                            'Isocitrate dehydrogenase'
+                        ],
+                        explanation: '<strong>Correct answer: Succinate dehydrogenase</strong>.<br><br>' +
+                            'Citrate can be converted to oxaloacetate via the TCA cycle enzymes (isocitrate dehydrogenase, α-ketoglutarate dehydrogenase, succinate dehydrogenase, malate dehydrogenase). However, for gluconeogenesis from citrate, oxaloacetate is converted to phosphoenolpyruvate via PEPCK (not pyruvate carboxylase, which is used for the reverse direction). Succinate dehydrogenase is required in the TCA cycle but is not directly required for the conversion of citrate carbons to glycogen — the carbon can leave the cycle as malate or oxaloacetate before reaching succinate dehydrogenase.'
+                    },
+                    {
+                        id: 'gly2025_secB_5',
+                        category: 'gsd',
+                        text: 'A 2-year-old boy presents with hepatomegaly, hypoglycemia, xanthomas, and lactic acidosis. Laboratory tests reveal low blood glucose levels, elevated lactate and uric acid levels, and accumulation of normal glycogen in hepatic tissue. The treatment options include frequent feedings with uncooked cornstarch.',
+                        options: null,
+                        subQuestions: [
+                            { label: 'a)', text: 'What is the most likely diagnosis and what is the biochemical basis for your diagnosis? (1 mark)' },
+                            { label: 'b)', text: 'What are the pathways that are affected in this condition? Write the normal reaction of these pathways that is affected in this case. (2 mark)' },
+                            { label: 'c)', text: 'What are the tissues and cellular location of this reaction? (1 mark)' },
+                            { label: 'd)', text: 'Explain the biochemical basis of hepatomegaly in this case. (1 mark)' },
+                            { label: 'e)', text: 'Describe the biochemical basis of hypoglycemia in this case. (1 mark)' },
+                            { label: 'f)', text: 'Explain the biochemical basis of xanthomas in this case. (1 mark)' },
+                            { label: 'g)', text: 'Describe the biochemical basis of elevated lactate in this case. (1 mark)' },
+                            { label: 'h)', text: 'Explain the biochemical basis of elevated uric acid levels in this case. (1 mark)' },
+                            { label: 'i)', text: 'Explain the basis of frequent feedings of the patient with uncooked cornstarch in this case. (1 mark)' }
+                        ],
+                        explanation: '<strong>Answers:</strong><br><br>' +
+                            '<strong>a) Diagnosis:</strong> <strong>von Gierke disease (GSD I)</strong> — glucose-6-phosphatase deficiency, based on hepatomegaly, fasting hypoglycemia, lactic acidosis, hyperuricemia, hyperlipidemia, and normal glycogen accumulation.<br><br>' +
+                            '<strong>b) Affected pathways:</strong> <strong>Glycogenolysis</strong> (glucose-6-phosphate → glucose) and <strong>gluconeogenesis</strong> (glucose-6-phosphate → glucose). Normal reaction: Glucose-6-phosphate + H₂O → Glucose + Pᵢ (catalyzed by glucose-6-phosphatase).<br><br>' +
+                            '<strong>c) Tissue and cellular location:</strong> <strong>Liver</strong> (and kidney), <strong>endoplasmic reticulum membrane</strong>.<br><br>' +
+                            '<strong>d) Hepatomegaly:</strong> Accumulation of glycogen and lipid in hepatocytes.<br><br>' +
+                            '<strong>e) Hypoglycemia:</strong> Failure to release free glucose from glucose-6-phosphate during fasting.<br><br>' +
+                            '<strong>f) Xanthomas:</strong> Hyperlipidemia (elevated VLDL/LDL) leads to lipid deposition in skin/tendons.<br><br>' +
+                            '<strong>g) Elevated lactate:</strong> Glucose-6-phosphate shunted into glycolysis → excess pyruvate → lactate.<br><br>' +
+                            '<strong>h) Elevated uric acid:</strong> Increased PPP flux → purine synthesis; lactic acidosis competes with urate excretion.<br><br>' +
+                            '<strong>i) Uncooked cornstarch:</strong> Provides slow-release glucose to prevent fasting hypoglycemia and suppress counter-regulatory hormone surges.'
+                    },
+                    {
+                        id: 'gly2025_secB_6',
+                        category: 'gsd',
+                        text: '(Case from Section A Q12–13) A 6-month-old infant with hepatomegaly, enlarged kidneys, fasting hypoglycemia, and only ~10% glucose release on glucagon challenge.',
+                        options: null,
+                        subQuestions: [
+                            { label: 'a.', text: 'Which enzyme defect is most likely in the patient? (1 mark)' },
+                            { label: 'b.', text: 'Which are the tissue and cellular location of this enzyme? (1 mark)' },
+                            { label: 'c.', text: 'What is the normal catalysis of this enzyme? (1 mark)' },
+                            { label: 'd.', text: 'Which are the two pathways that would be disturbed due to deficiency of this enzyme? (1 mark)' },
+                            { label: 'e.', text: 'Which enzyme is responsible for the release of 10% of the normal amount of glucose into circulation during a glucagon challenge? (1 mark)' },
+                            { label: 'f.', text: 'What is the basis of fasting hypoglycemia in this case? (1 mark)' },
+                            { label: 'g.', text: 'What is the basis of hepatomegaly and enlarged kidneys and why only these organs are affected? (1 mark)' }
+                        ],
+                        explanation: '<strong>Answers:</strong><br><br>' +
+                            '<strong>a) Enzyme defect:</strong> <strong>Glucose-6-phosphatase</strong> deficiency.<br><br>' +
+                            '<strong>b) Tissue and cellular location:</strong> <strong>Liver and kidney</strong>; <strong>endoplasmic reticulum membrane</strong>.<br><br>' +
+                            '<strong>c) Normal catalysis:</strong> Glucose-6-phosphate + H₂O → Glucose + Pᵢ.<br><br>' +
+                            '<strong>d) Disturbed pathways:</strong> <strong>Glycogenolysis</strong> and <strong>gluconeogenesis</strong> (terminal glucose release).<br><br>' +
+                            '<strong>e) Enzyme responsible for ~10% glucose release:</strong> <strong>Debranching enzyme</strong> (releases a small amount of free glucose at branch points) and residual glucose-6-phosphatase activity.<br><br>' +
+                            '<strong>f) Fasting hypoglycemia:</strong> Inability to release free glucose from liver glycogen or gluconeogenesis during fasting.<br><br>' +
+                            '<strong>g) Hepatomegaly and enlarged kidneys:</strong> Glycogen and lipid accumulation in hepatocytes and renal tubular cells; only liver and kidney express significant glucose-6-phosphatase, so only these organs are affected.'
+                    }
+                ],
+                2024: [
+                    {
+                        id: 'gly2024_13',
+                        category: 'regulation',
+                        text: 'During fasting, which hormone stimulates glycogen breakdown in the liver to release glucose into the bloodstream?',
+                        options: [
+                            'Insulin',
+                            'Glucagon',
+                            'Cortisol',
+                            'Epinephrine',
+                            'Thyroxine'
+                        ],
+                        explanation: '<strong>Correct answer: Glucagon</strong>.<br><br>' +
+                            'Glucagon is the primary hormone that stimulates hepatic glycogenolysis during fasting, acting via cAMP/PKA signaling to activate glycogen phosphorylase and inhibit glycogen synthase.'
+                    },
+                    {
+                        id: 'gly2024_17',
+                        category: 'glycogenolysis',
+                        text: 'Which of the following statements is true concerning glycogen synthesis and utilization?',
+                        options: [
+                            'Glycogen is synthesized in the liver in the fed state, then exported to other tissues in low-density lipoproteins.',
+                            'Glycogen reserves in liver and muscle will meet energy requirements for several days in prolonged fasting.',
+                            'Liver synthesizes more glycogen when the hepatic portal blood concentration of glucose is high because of the activity of glucokinase in the liver.',
+                            'Muscle synthesizes glycogen in the fed state because glycogen phosphorylase is activated in response to insulin.',
+                            'The plasma concentration of glycogen increases in the fed state.'
+                        ],
+                        explanation: '<strong>Correct answer: Liver synthesizes more glycogen when the hepatic portal blood concentration of glucose is high because of the activity of glucokinase in the liver.</strong><br><br>' +
+                            'Glucokinase has a high Km for glucose and is not inhibited by glucose-6-phosphate, allowing the liver to take up glucose after meals and synthesize glycogen. Glycogen is not exported in lipoproteins, liver glycogen stores are depleted within ~24 hours of fasting, muscle glycogen does not respond to insulin via phosphorylase activation, and glycogen is not present in plasma.'
+                    },
+                    {
+                        id: 'gly2024_21',
+                        category: 'regulation',
+                        text: 'Which of the following statements is false concerning an individual who is rested and fasted for 12 hours?',
+                        options: [
+                            'Gluconeogenesis is the major process by which blood glucose is maintained.',
+                            'Adenylate cyclase has been activated in liver.',
+                            'Liver glycogen stores have not been depleted.',
+                            'Glycogen phosphorylase, pyruvate kinase, and glycogen synthase are phosphorylated in the liver.',
+                            'Glycogen synthase and pyruvate kinase have been inactivated.'
+                        ],
+                        explanation: '<strong>Correct answer (false statement): (A) Gluconeogenesis is the major process by which blood glucose is maintained.</strong><br><br>' +
+                            'After a 12-hour fast, <strong>glycogenolysis</strong> is still the major process maintaining blood glucose (liver glycogen stores are not yet depleted). Gluconeogenesis contributes but is not the major process at this time. The other statements are true: adenylate cyclase is activated by glucagon, glycogen stores are not depleted, and PKA phosphorylates glycogen phosphorylase (activating), pyruvate kinase (inactivating), and glycogen synthase (inactivating).'
+                    },
+                    {
+                        id: 'gly2024_34',
+                        category: 'glycogenolysis',
+                        text: 'Which enzyme is responsible for the hydrolysis of α(1→6) glycosidic bonds present at a branching point of glycogen molecules?',
+                        options: [
+                            'α-Glucosidase',
+                            'α-Glucosidase',
+                            'Glycosidase',
+                            'Phosphorylase',
+                            'Phosphatase'
+                        ],
+                        explanation: '<strong>Correct answer: α-Glucosidase (debranching enzyme)</strong>.<br><br>' +
+                            'The debranching enzyme (amylo-α-1,6-glucosidase) hydrolyzes α(1→6) glycosidic bonds at branch points, releasing free glucose. (The other activity of the bifunctional debranching enzyme is 4-α-glucanotransferase, which transfers three glucose residues from the branch to the main chain.)'
+                    },
+                    {
+                        id: 'gly2024_35',
+                        category: 'glycogenolysis',
+                        text: 'Liver glycogen contributes to glucose maintenance, but muscle glycogen does not. Which enzyme is absent in muscle?',
+                        options: [
+                            'Glycogen phosphorylase',
+                            'Hexokinase',
+                            'Glucose-6-phosphatase',
+                            'Debranching enzyme',
+                            'Glucose-6-phosphate Dehydrogenase'
+                        ],
+                        explanation: '<strong>Correct answer: Glucose-6-phosphatase</strong>.<br><br>' +
+                            'Muscle lacks glucose-6-phosphatase, so glucose-6-phosphate from glycogenolysis cannot be converted to free glucose and is instead used locally for glycolysis.'
+                    },
+                    {
+                        id: 'gly2024_36',
+                        category: 'regulation',
+                        text: 'In response to glucagon and epinephrine, cells undergo changes that phosphorylate and activate glycogen phosphorylase. Which enzyme is responsible for this covalent modification?',
+                        options: [
+                            'Protein kinase A',
+                            'Phosphorylase kinase',
+                            'Protein kinase C',
+                            'Protein kinase B',
+                            'Adenylyl cyclase'
+                        ],
+                        explanation: '<strong>Correct answer: Phosphorylase kinase</strong>.<br><br>' +
+                            'Phosphorylase kinase phosphorylates and activates glycogen phosphorylase. It is itself activated by PKA (via glucagon/epinephrine → cAMP → PKA) and by Ca²⁺/calmodulin.'
+                    },
+                    {
+                        id: 'gly2024_39',
+                        category: 'gsd',
+                        text: 'Which enzyme is deficient in McArdle disease (GSD V)?',
+                        options: [
+                            'Glucokinase',
+                            'Galactokinase',
+                            'Glycogen phosphorylase',
+                            'Glucose-6-phosphatase',
+                            'Phosphofructokinase'
+                        ],
+                        explanation: '<strong>Correct answer: Glycogen phosphorylase (muscle isoform)</strong>.<br><br>' +
+                            'McArdle disease (GSD V) is caused by deficiency of muscle glycogen phosphorylase, leading to exercise intolerance, cramps, and myoglobinuria.'
+                    },
+                    {
+                        id: 'gly2024_secB_5a',
+                        category: 'glycogenolysis',
+                        text: 'Outline the following pathways and list any two of their major biomedical importances.',
+                        options: null,
+                        subQuestions: [
+                            { label: 'a)', text: 'Leloir pathway (4 marks) (includes UDP-glucose as a precursor for glycogen synthesis)' }
+                        ],
+                        explanation: '<strong>Leloir pathway outline:</strong><br>' +
+                            'Galactose → Galactose-1-phosphate (via galactokinase) → UDP-galactose (via galactose-1-phosphate uridylyltransferase) → UDP-glucose (via UDP-galactose 4-epimerase). UDP-glucose is the direct precursor for glycogen synthesis.<br><br>' +
+                            '<strong>Biomedical importances:</strong><br>' +
+                            '1. Provides UDP-glucose for glycogen synthesis (glycogenesis) and for galactose metabolism.<br>' +
+                            '2. Deficiency of enzymes in this pathway causes galactosemia (e.g., galactokinase deficiency, classic galactosemia).'
+                    },
+                    {
+                        id: 'gly2024_secB_6',
+                        category: 'gsd',
+                        text: '(6-month-old infant with hepatomegaly, enlarged kidneys, fasting hypoglycemia, and ~10% glucose release on glucagon challenge.)',
+                        options: null,
+                        subQuestions: [
+                            { label: 'a.', text: 'Which enzyme defect is most likely in the patient? (1 mark)' },
+                            { label: 'b.', text: 'Which are the tissue and cellular location of this enzyme? (1 mark)' },
+                            { label: 'c.', text: 'What is the normal catalysis of this enzyme? (1 mark)' },
+                            { label: 'd.', text: 'Which are the two pathways that would be disturbed due to deficiency of this enzyme? (1 mark)' },
+                            { label: 'e.', text: 'Which enzyme is responsible for the release of 10% of the normal amount of glucose into circulation during a glucagon challenge? (1 mark)' },
+                            { label: 'f.', text: 'What is the basis of fasting hypoglycemia in this case? (1 mark)' },
+                            { label: 'g.', text: 'What is the basis of hepatomegaly and enlarged kidneys and why only these organs are affected? (1 mark)' }
+                        ],
+                        explanation: '<strong>Answers:</strong><br><br>' +
+                            '<strong>a) Enzyme defect:</strong> <strong>Glucose-6-phosphatase</strong> deficiency (von Gierke disease, GSD I).<br><br>' +
+                            '<strong>b) Tissue and cellular location:</strong> <strong>Liver and kidney</strong>; <strong>endoplasmic reticulum membrane</strong>.<br><br>' +
+                            '<strong>c) Normal catalysis:</strong> Glucose-6-phosphate + H₂O → Glucose + Pᵢ.<br><br>' +
+                            '<strong>d) Disturbed pathways:</strong> <strong>Glycogenolysis</strong> and <strong>gluconeogenesis</strong> (terminal glucose release).<br><br>' +
+                            '<strong>e) Enzyme for ~10% glucose release:</strong> <strong>Debranching enzyme</strong> (releases a small amount of free glucose at branch points) and residual glucose-6-phosphatase activity.<br><br>' +
+                            '<strong>f) Fasting hypoglycemia:</strong> Inability to release free glucose from liver glycogen or gluconeogenesis during fasting.<br><br>' +
+                            '<strong>g) Hepatomegaly and enlarged kidneys:</strong> Glycogen and lipid accumulation in hepatocytes and renal tubular cells; only liver and kidney express glucose-6-phosphatase, so only these organs are affected.'
+                    }
+                ],
+                2023: [
+                    {
+                        id: 'gly2023_3',
+                        category: 'gsd',
+                        text: 'Mutation in which of the following enzymes leads to a glycogen storage disease known as Tarui\'s disease?',
+                        options: [
+                            'Pyruvate Kinase',
+                            'Hexokinase',
+                            'Glucokinase',
+                            'Phosphofructokinase',
+                            'Phosphoglucomutase'
+                        ],
+                        explanation: '<strong>Correct answer: Phosphofructokinase (muscle isoform)</strong>.<br><br>' +
+                            'Tarui disease (GSD VII) is caused by deficiency of muscle phosphofructokinase-1 (PFK-1), leading to exercise intolerance, myopathy, and hemolytic anemia.'
+                    },
+                    {
+                        id: 'gly2023_8',
+                        category: 'glycogenolysis',
+                        text: 'During gluconeogenesis, the three irreversible steps of glycolysis have to be bypassed. The final step is the conversion of glucose-6-P to glucose, which is catalyzed by glucose-6-phosphatase. Which of the following statement is true about the reaction step?',
+                        options: [
+                            'Defect in glucose-6-phosphatase leads to abnormal accumulation of glycogen in the liver',
+                            'The reaction occurs in mitochondria',
+                            'Conversion of glucose-6-phosphate to glucose releases one ATP molecule',
+                            'It is a highly active enzyme in skeletal muscle',
+                            'None of these'
+                        ],
+                        explanation: '<strong>Correct answer: Defect in glucose-6-phosphatase leads to abnormal accumulation of glycogen in the liver</strong>.<br><br>' +
+                            'Glucose-6-phosphatase deficiency (von Gierke disease) causes glycogen accumulation in the liver. The reaction occurs in the endoplasmic reticulum (not mitochondria), it does not release ATP (it is a hydrolysis), and the enzyme is absent in skeletal muscle.'
+                    },
+                    {
+                        id: 'gly2023_25',
+                        category: 'regulation',
+                        text: 'Post-translational covalent modification is an important factor in the regulation of the enzymes\' activity. Choose the mechanism of regulation of glycogen phosphorylase and glycogen synthetase activities from the following:',
+                        options: [
+                            'Restricted proteolysis',
+                            'Phosphorylation-dephosphorylation',
+                            'ADP-ribosylation',
+                            'Methylation',
+                            'Adenylation'
+                        ],
+                        explanation: '<strong>Correct answer: Phosphorylation-dephosphorylation</strong>.<br><br>' +
+                            'Glycogen phosphorylase is activated by phosphorylation (via phosphorylase kinase) and inactivated by dephosphorylation (via protein phosphatase 1). Glycogen synthase is inactivated by phosphorylation and activated by dephosphorylation.'
+                    },
+                    {
+                        id: 'gly2023_26',
+                        category: 'gsd',
+                        text: 'A 3-month-old infant presents with hepatosplenomegaly and failure to thrive. A liver biopsy reveals glycogen with an abnormal, amylopectin-like structure with long outer chains and missing branches. Which enzyme would most likely be deficient?',
+                        options: [
+                            'Glycogen phosphorylase',
+                            'Glycogen synthase',
+                            'Glucose-6-Phosphatase',
+                            'Phosphofructokinase',
+                            'Branching enzyme'
+                        ],
+                        explanation: '<strong>Correct answer: Branching enzyme</strong> (Andersen disease, GSD IV).<br><br>' +
+                            'Branching enzyme deficiency leads to glycogen with long unbranched outer chains and fewer branch points (amylopectin-like), causing hepatosplenomegaly and failure to thrive.'
+                    },
+                    {
+                        id: 'gly2023_secB_5',
+                        category: 'gsd',
+                        text: 'A 6-month-old infant was brought to the pediatrician due to fussiness and a tender abdomen. The child seemed to do well until the time between feeding was increased to more than 3 h. The baby always seemed hungry and irritable if not fed frequently. Upon examination, hepatomegaly and enlarged kidneys were noted, and blood work showed fasting hypoglycemia. Subsequent laboratory analysis demonstrated that in response to a glucagon challenge, only about 10% of the normal amount of glucose was released into circulation, which significantly contributed to the fasting hypoglycemia.',
+                        options: null,
+                        subQuestions: [
+                            { label: 'a.', text: 'Which enzyme defect in the patient is the most likely? (0.5 mark)' },
+                            { label: 'b.', text: 'Describe the reaction, in details with structures, catalyzed by this enzyme. (2 marks)' },
+                            { label: 'c.', text: 'Name the two pathways that involve this enzyme. (1 mark)' },
+                            { label: 'd.', text: 'Which enzyme is responsible for the release of 10% of the normal amount of glucose into circulation during a glucagon challenge? (0.5 mark)' },
+                            { label: 'e.', text: 'What is the basis of hepatomegaly and enlarged kidneys and why only these organs are affected? (1 mark)' }
+                        ],
+                        explanation: '<strong>Answers:</strong><br><br>' +
+                            '<strong>a) Enzyme defect:</strong> <strong>Glucose-6-phosphatase</strong> deficiency (von Gierke disease, GSD I).<br><br>' +
+                            '<strong>b) Reaction:</strong> Glucose-6-phosphate + H₂O → Glucose + Pᵢ. The phosphate group at C6 is hydrolyzed, releasing free glucose and inorganic phosphate.<br><br>' +
+                            '<strong>c) Pathways:</strong> <strong>Glycogenolysis</strong> and <strong>gluconeogenesis</strong>.<br><br>' +
+                            '<strong>d) Enzyme for ~10% glucose release:</strong> <strong>Debranching enzyme</strong> (releases a small amount of free glucose at branch points) and residual glucose-6-phosphatase activity.<br><br>' +
+                            '<strong>e) Hepatomegaly and enlarged kidneys:</strong> Glycogen and lipid accumulation in hepatocytes and renal tubular cells; only liver and kidney express glucose-6-phosphatase, so only these organs are affected.'
+                    }
+                ],
+                2022: [
+                    {
+                        id: 'gly2022_3',
+                        category: 'gsd',
+                        text: 'A child was diagnosed with a "debrancher" enzyme deficiency that would imply accumulation of glycogen with which type of glucose linkages?',
+                        options: [
+                            'Linear α1→4 linkages with branching α1→6 linkages',
+                            'Linear α1→6 linkages with branching β1→4 linkages',
+                            'Linear β1→4 linkages only',
+                            'Linear β1→6 linkages only',
+                            'Branching β1→6 linkages only'
+                        ],
+                        explanation: '<strong>Correct answer: Linear α1→4 linkages with branching α1→6 linkages</strong>.<br><br>' +
+                            'Debranching enzyme deficiency (Cori disease, GSD III) leads to glycogen with abnormally short outer branches and increased branch points (limit dextrin-like), but the linkages are still α1→4 (linear) and α1→6 (branch points).'
+                    },
+                    {
+                        id: 'gly2022_7',
+                        category: 'gsd',
+                        text: 'To minimize synthesis of abnormal glycogen in a patient with deficiency of the α1→6 branching enzyme, which of the following molecules might be targeted?',
+                        options: [
+                            'UDP-glucose 1-phosphate',
+                            'UDP-glucose',
+                            'UDP-glucose 6-phosphate',
+                            'Glucose 6-phosphate',
+                            'Glucose 1-phosphate'
+                        ],
+                        explanation: '<strong>Correct answer: UDP-glucose</strong>.<br><br>' +
+                            'UDP-glucose is the direct glucose donor for glycogen synthesis (used by glycogen synthase and branching enzyme). Targeting UDP-glucose availability would reduce glycogen synthesis and minimize abnormal glycogen accumulation.'
+                    },
+                    {
+                        id: 'gly2022_9',
+                        category: 'gsd',
+                        text: 'A child with low blood glucose is unable to do glycogenolysis or gluconeogenesis. Which of the following enzymes is missing in the child?',
+                        options: [
+                            'Fructokinase',
+                            'Glucokinase',
+                            'Glucose 6 Phosphatase',
+                            'Transketolase',
+                            'Glucose 6 Phosphate Dehydrogenase'
+                        ],
+                        explanation: '<strong>Correct answer: Glucose-6-phosphatase</strong>.<br><br>' +
+                            'Glucose-6-phosphatase is the terminal enzyme for both glycogenolysis and gluconeogenesis (converting glucose-6-phosphate to free glucose). Its deficiency causes severe fasting hypoglycemia and prevents both pathways from releasing glucose.'
+                    },
+                    {
+                        id: 'gly2022_10',
+                        category: 'gsd',
+                        text: 'A 3-month-old Caucasian girl presents with low blood glucose (hypoglycemia), enlarged liver (hepatomegaly), and excess fat deposition in the cheeks (cherubic facies). A liver biopsy reveals excess glycogen in hepatocytes. Deficiency of which of the following enzymes best explains this phenotype?',
+                        options: [
+                            'α-1,1-glucosidase',
+                            'α-1,1-galactosidase',
+                            'α-1,4-glucosidase',
+                            'α-1,4-galactosidase',
+                            'α-1,6-galactosidase'
+                        ],
+                        explanation: '<strong>Correct answer: α-1,4-glucosidase (acid maltase)</strong>.<br><br>' +
+                            'Pompe disease (GSD II) is caused by deficiency of lysosomal α-1,4-glucosidase (acid maltase), leading to glycogen accumulation in lysosomes, hepatomegaly, hypoglycemia, and cherubic facies (though Pompe disease classically presents with cardiomegaly and hypotonia; in this question context, α-1,4-glucosidase is the best match).'
+                    },
+                    {
+                        id: 'gly2022_14',
+                        category: 'gsd',
+                        text: 'A 5-year-old boy presents with hepatomegaly, hypoglycaemia and ketosis. The diagnosis is:',
+                        options: [
+                            'Mucopolysaccharidosis',
+                            'Glycogen storage disorder',
+                            'Lipopolysaccharidosis',
+                            'Diabetes mellitus',
+                            'Liver cirrhosis'
+                        ],
+                        explanation: '<strong>Correct answer: Glycogen storage disorder</strong>.<br><br>' +
+                            'Hepatomegaly, hypoglycemia, and ketosis are classic features of glycogen storage diseases such as GSD VI (Hers disease) or GSD III (Cori disease).'
+                    },
+                    {
+                        id: 'gly2022_15',
+                        category: 'gsd',
+                        text: 'An infant has hepatosplenomegaly, hypoglycemia, hyperlipidemia, acidosis and normal structured glycogen deposition in liver. What is the diagnosis?',
+                        options: [
+                            'Her\'s disease',
+                            'von Gierke\'s disease',
+                            'Cori\'s disease',
+                            'Anderson\'s disease',
+                            'Pompe\'s disease'
+                        ],
+                        explanation: '<strong>Correct answer: von Gierke\'s disease (GSD I)</strong>.<br><br>' +
+                            'Von Gierke disease (glucose-6-phosphatase deficiency) presents with hepatosplenomegaly, hypoglycemia, hyperlipidemia, lactic acidosis, and normal-structured glycogen accumulation in the liver.'
+                    },
+                    {
+                        id: 'gly2022_secB_3',
+                        category: 'gsd',
+                        text: 'A chronically cranky, irritable and lethargic baby girl has an extended abdomen, resulting from an enlarged liver and was diagnosed of having von Gierke\'s disease.',
+                        options: null,
+                        subQuestions: [
+                            { label: 'a)', text: 'What is von Gierke\'s disease and what is the most likely cause of this disease? (1 mark)' },
+                            { label: 'b)', text: 'Which enzyme is deficient in von Gierke\'s disease and where is it located? (1 mark)' },
+                            { label: 'c)', text: 'Name the pathways where the above enzyme is required. Write the reaction in details (with structures). (2 marks)' },
+                            { label: 'd)', text: 'What are the biochemical manifestations of the disorder? (2 marks)' },
+                            { label: 'e)', text: 'What are your biochemical correlations for the reported symptoms of the patient? (2 marks)' },
+                            { label: 'f)', text: 'What are the possible diagnostic methods for these diseases? (2 marks)' }
+                        ],
+                        explanation: '<strong>Answers:</strong><br><br>' +
+                            '<strong>a) von Gierke disease:</strong> Glycogen Storage Disease Type I, caused by deficiency of glucose-6-phosphatase.<br><br>' +
+                            '<strong>b) Enzyme and location:</strong> <strong>Glucose-6-phosphatase</strong>, located in the <strong>endoplasmic reticulum membrane of liver and kidney</strong>.<br><br>' +
+                            '<strong>c) Pathways and reaction:</strong> <strong>Glycogenolysis</strong> and <strong>gluconeogenesis</strong>. Reaction: Glucose-6-phosphate + H₂O → Glucose + Pᵢ.<br><br>' +
+                            '<strong>d) Biochemical manifestations:</strong> Fasting hypoglycemia, lactic acidosis, hyperuricemia, hyperlipidemia, hepatomegaly, and normal-structured glycogen accumulation.<br><br>' +
+                            '<strong>e) Symptom correlations:</strong> Enlarged liver → glycogen/lipid accumulation; cranky/irritable/lethargic → hypoglycemia; extended abdomen → hepatomegaly.<br><br>' +
+                            '<strong>f) Diagnostic methods:</strong> Liver biopsy (enzyme assay, glycogen quantification), genetic testing, fasting tolerance tests, glucagon challenge, lactate/uric acid/lipid panels.'
+                    }
+                ],
+                2021: [
+                    {
+                        id: 'gly2021_3',
+                        category: 'gsd',
+                        text: 'Glucose-6-phosphatase is absent or deficient in:',
+                        options: [
+                            'McArdle\'s disease',
+                            'Her\'s disease',
+                            'von Gierke\'s disease',
+                            'Pompe\'s disease',
+                            'Cori\'s disease'
+                        ],
+                        explanation: '<strong>Correct answer: von Gierke\'s disease (GSD I)</strong>.<br><br>' +
+                            'Glucose-6-phosphatase deficiency causes von Gierke disease.'
+                    },
+                    {
+                        id: 'gly2021_4',
+                        category: 'gsd',
+                        text: 'Debranching enzyme is absent in:',
+                        options: [
+                            'Her\'s disease',
+                            'Tarui\'s disease',
+                            'Cori\'s disease',
+                            'Andersen\'s disease',
+                            'von Gierke\'s disease'
+                        ],
+                        explanation: '<strong>Correct answer: Cori\'s disease (GSD III)</strong>.<br><br>' +
+                            'Cori disease (GSD III) is caused by deficiency of the debranching enzyme (amylo-1,6-glucosidase/4-α-glucanotransferase).'
+                    },
+                    {
+                        id: 'gly2021_5',
+                        category: 'gsd',
+                        text: 'McArdle\'s disease is due to the deficiency of:',
+                        options: [
+                            'Muscle phosphorylase',
+                            'Phosphorylase kinase',
+                            'Glucose-6-phosphatase',
+                            'Phosphofructokinase',
+                            'Liver phosphorylase'
+                        ],
+                        explanation: '<strong>Correct answer: Muscle phosphorylase</strong>.<br><br>' +
+                            'McArdle disease (GSD V) is caused by deficiency of muscle glycogen phosphorylase.'
+                    },
+                    {
+                        id: 'gly2021_14',
+                        category: 'glycogenolysis',
+                        text: 'In muscle, under anaerobic conditions, the net synthesis of ATP starting from one mole of glucose derived from muscle glycogen is which one of the following?',
+                        options: [
+                            '4 moles of ATP',
+                            '5 moles of ATP',
+                            '1 mole of ATP',
+                            '2 moles of ATP',
+                            '3 moles of ATP'
+                        ],
+                        explanation: '<strong>Correct answer: 3 moles of ATP</strong>.<br><br>' +
+                            'Glycogenolysis of one glucose unit from glycogen yields glucose-6-phosphate without consuming ATP (unlike hexokinase in free glucose). Glycolysis then produces 4 ATP (2 from phosphoglycerate kinase, 2 from pyruvate kinase) but consumes 1 ATP at PFK-1, giving a net of 3 ATP per glucose unit from glycogen under anaerobic conditions (2 ATP from free glucose + 1 extra ATP saved from not using hexokinase).'
+                    },
+                    {
+                        id: 'gly2021_16',
+                        category: 'glycogenolysis',
+                        text: 'The hydrolysis of Glucose-6-Phosphate is catalyzed by a phosphatase that is not formed in which of the following?',
+                        options: [
+                            'Small intestine',
+                            'Liver',
+                            'Kidney',
+                            'Muscle',
+                            'None of these'
+                        ],
+                        explanation: '<strong>Correct answer: Muscle</strong>.<br><br>' +
+                            'Glucose-6-phosphatase is absent in skeletal muscle, so muscle cannot release free glucose from glycogen; glucose-6-phosphate is used locally in glycolysis.'
+                    },
+                    {
+                        id: 'gly2021_25',
+                        category: 'gsd',
+                        text: 'A 5-year-old boy presents with hepatomegaly, hypoglycaemia, ketosis. The diagnosis is:',
+                        options: [
+                            'Diabetes mellitus',
+                            'Fructose intolerance',
+                            'Mucopolysaccharidosis',
+                            'Glycogen storage disorder',
+                            'Lactose intolerance'
+                        ],
+                        explanation: '<strong>Correct answer: Glycogen storage disorder</strong>.<br><br>' +
+                            'Hepatomegaly, hypoglycemia, and ketosis are characteristic of glycogen storage diseases (e.g., GSD VI, GSD III).'
+                    },
+                    {
+                        id: 'gly2021_28',
+                        category: 'gsd',
+                        text: 'An infant has hepatosplenomegaly, hypoglycemia, hyperlipidemia, acidosis and normal structured glycogen deposition in liver. What is the diagnosis?',
+                        options: [
+                            'Anderson\'s disease',
+                            'Pompe\'s disease',
+                            'Her\'s disease',
+                            'von Gierke\'s disease',
+                            'Cori\'s disease'
+                        ],
+                        explanation: '<strong>Correct answer: von Gierke\'s disease (GSD I)</strong>.<br><br>' +
+                            'Von Gierke disease presents with hepatosplenomegaly, hypoglycemia, hyperlipidemia, lactic acidosis, and normal-structured glycogen accumulation in the liver.'
+                    },
+                    {
+                        id: 'gly2021_secB_45',
+                        category: 'regulation',
+                        text: 'What are the most important enzymes of liver metabolism (any five) and how are they affected in our body after high intake of alcohol? (5 marks)',
+                        options: null,
+                        explanation: '<strong>Key liver enzymes and effects of high alcohol intake:</strong><br><br>' +
+                            '1. <strong>Alcohol dehydrogenase</strong> — converts ethanol to acetaldehyde, producing excess NADH.<br>' +
+                            '2. <strong>Aldehyde dehydrogenase</strong> — converts acetaldehyde to acetate; overwhelmed at high alcohol intake.<br>' +
+                            '3. <strong>Lactate dehydrogenase</strong> — excess NADH shifts pyruvate to lactate, causing lactic acidosis.<br>' +
+                            '4. <strong>Glycerol-3-phosphate dehydrogenase</strong> — excess NADH drives glycerol-3-phosphate production, promoting triglyceride synthesis (fatty liver).<br>' +
+                            '5. <strong>Pyruvate dehydrogenase / TCA cycle enzymes</strong> — excess NADH inhibits TCA cycle and fatty acid oxidation; acetyl-CoA is shunted to ketogenesis and lipogenesis.<br><br>' +
+                            'High alcohol intake also inhibits gluconeogenesis (via excess NADH and pyruvate depletion), leading to hypoglycemia.'
+                    }
+                ]
+            };
+
+            // ------------------------------------------------------------
+            // 2. STATE
+            // ------------------------------------------------------------
+            let activeTopic = 'all';
+
+            // ------------------------------------------------------------
+            // 3. DOM ELEMENTS
+            // ------------------------------------------------------------
+            const topicPills = document.getElementById('topicPills');
+            const questionsPanel = document.getElementById('questionsPanel');
+
+            // ------------------------------------------------------------
+            // 4. RENDER TOPICS
+            // ------------------------------------------------------------
+            function renderTopics() {
+                topicPills.innerHTML = topics.map(topic => `
+                    <button class="topic-btn ${topic.id === activeTopic ? 'active' : ''}" data-topic="${topic.id}">
+                        <i class="fas ${topic.icon}"></i> ${topic.name}
+                    </button>
+                `).join('');
+
+                document.querySelectorAll('.topic-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const topicId = btn.dataset.topic;
+                        if (topicId === activeTopic) return;
+                        activeTopic = topicId;
+                        document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        renderQuestions();
+                    });
+                });
+            }
+
+            // ------------------------------------------------------------
+            // 5. RENDER QUESTIONS
+            // ------------------------------------------------------------
+            function renderQuestions() {
+                const years = Object.keys(questionBank).sort();
+                let html = '';
+                let totalShown = 0;
+
+                years.forEach(year => {
+                    const allYearQuestions = questionBank[year] || [];
+                    const filteredQuestions = activeTopic === 'all'
+                        ? allYearQuestions
+                        : allYearQuestions.filter(q => q.category === activeTopic);
+
+                    if (filteredQuestions.length === 0) return;
+                    totalShown += filteredQuestions.length;
+
+                    html += `
+                        <div class="year-group">
+                            <div class="year-header">
+                                <span class="year-badge"><i class="fas fa-calendar-alt"></i> ${year} Test 1</span>
+                                <span class="line"></span>
+                            </div>
+                            ${filteredQuestions.map((q, idx) => `
+                                <div class="question-card" data-question-id="${q.id}">
+                                    ${q.caseText ? `<div class="case-banner">${q.caseText}</div>` : ''}
+                                    <div class="question-text">
+                                        <span class="question-number">${idx + 1}.</span>
+                                        <span>${q.text}</span>
+                                    </div>
+                                    ${q.options ? `<div class="options-list" style="margin: 0.5rem 0 0.75rem 2rem; color: #2a4a60; font-size: 0.95rem;">
+                                        ${q.options.map((opt, oi) => `<div style="margin-bottom: 0.25rem;"><span style="color: var(--theme-primary); font-weight: 600; margin-right: 6px;">${String.fromCharCode(97 + oi)}.</span> ${opt}</div>`).join('')}
+                                    </div>` : ''}
+                                    ${q.subQuestions ? `<div class="sub-questions">
+                                        ${q.subQuestions.map(sq => `<div><span class="sub-label">${sq.label}</span> ${sq.text}</div>`).join('')}
+                                    </div>` : ''}
+                                    <button class="explanation-btn" data-target="exp-${q.id}">
+                                        <i class="fas fa-chevron-right"></i> See explanation
+                                    </button>
+                                    <div class="explanation-content" id="exp-${q.id}">
+                                        <p>${q.explanation}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                });
+
+                if (totalShown === 0) {
+                    html = `<div class="empty-state"><i class="fas fa-question-circle"></i><h3>No questions found for this topic.</h3></div>`;
+                }
+
+                questionsPanel.style.opacity = '0';
+                questionsPanel.style.transform = 'translateY(10px)';
+                setTimeout(() => {
+                    questionsPanel.innerHTML = html;
+                    questionsPanel.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                    questionsPanel.style.opacity = '1';
+                    questionsPanel.style.transform = 'translateY(0)';
+                    attachExplanationListeners();
+                }, 80);
+            }
+
+            // ------------------------------------------------------------
+            // 6. EXPLANATION TOGGLE
+            // ------------------------------------------------------------
+            function attachExplanationListeners() {
+                document.querySelectorAll('.explanation-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const targetId = this.dataset.target;
+                        const content = document.getElementById(targetId);
+                        if (!content) return;
+
+                        const isOpen = content.classList.contains('show');
+                        document.querySelectorAll('.explanation-content.show').forEach(openContent => {
+                            if (openContent.id !== targetId) {
+                                openContent.classList.remove('show');
+                                const otherBtn = document.querySelector(`.explanation-btn[data-target="${openContent.id}"]`);
+                                if (otherBtn) {
+                                    otherBtn.innerHTML = '<i class="fas fa-chevron-right"></i> See explanation';
+                                }
+                            }
+                        });
+
+                        if (isOpen) {
+                            content.classList.remove('show');
+                            this.innerHTML = '<i class="fas fa-chevron-right"></i> See explanation';
+                        } else {
+                            content.classList.add('show');
+                            this.innerHTML = '<i class="fas fa-chevron-down"></i> Hide explanation';
+                        }
+                    });
+                });
+            }
+
+            // ------------------------------------------------------------
+            // 7. INITIALISE
+            // ------------------------------------------------------------
+            function init() {
+                renderTopics();
+                renderQuestions();
+            }
+
+            init();
+        })();
+    </script>
+</body>
+</html>

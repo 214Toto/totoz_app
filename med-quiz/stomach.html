@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gross Anatomy of the Stomach – ToToZ Quiz</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer h5 { color: var(--primary); margin: 0.6rem 0 0.2rem 0; font-size: 0.9rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.3rem; }
+        .essay-answer p { margin-bottom: 0.4rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-stomach"></i>
+                <h1>Gross Anatomy of the Stomach – ToToZ Quiz</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Random selection:</strong> Each refresh picks <strong>15 MCQs</strong> and <strong>5 SAQs</strong> from the full reservoir. Reload the page to get a new set.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Section B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Circle the most appropriate answer. Select an option for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Section B – Short Answer Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       FULL RESERVOIR — SECTION A (50 MCQs)
+       ===================================================================== */
+    const sectionAPool = [
+        {
+            q: `A medical student is reviewing the surface anatomy of the stomach in a patient lying supine and notes that the organ spans across multiple abdominal quadrants. Which combination of regions and costal landmark best describes the typical position of the stomach beneath the left costal margin?`,
+            options: [
+                `Right hypochondriac, epigastric, and lumbar regions behind the 6th rib`,
+                `Left hypochondriac, epigastric, and umbilical regions beneath the left costal margin`,
+                `Epigastric, umbilical, and left iliac regions inferior to the transpyloric plane`,
+                `Left hypochondriac and hypogastric regions strictly medial to the midclavicular line`
+            ],
+            correct: `B`,
+            explanation: `The stomach typically occupies the left hypochondriac, epigastric, and umbilical regions. Its fundus lies beneath the left dome of the diaphragm, deep to the left costal margin. The body and pyloric region extend across the epigastric and umbilical regions.`
+        },
+        {
+            q: `During a thoracic examination, a clinician auscultates a resonant gas bubble in the superior dome of the stomach that projects above the cardiac notch. At approximately which thoracic landmark does this gas-filled dome reach, explaining why gastric distension can mimic angina pectoris?`,
+            options: [
+                `Left 3rd intercostal space along the parasternal border`,
+                `Left 5th intercostal space just inferior to the nipple`,
+                `Right 5th intercostal space at the midaxillary line`,
+                `Left 8th intercostal space along the posterior axillary line`
+            ],
+            correct: `B`,
+            explanation: `The gastric fundus (gas bubble) typically reaches the left 5th intercostal space in the midclavicular line, just inferior to the nipple. Distension of the fundus can irritate the diaphragm and share visceral afferent pathways with the heart, mimicking angina.`
+        },
+        {
+            q: `Surface projection of the gastroesophageal junction is critical when planning endoscopic or surgical interventions near the diaphragm. At which vertebral level and costal landmark is the cardiac orifice typically projected?`,
+            options: [
+                `Lower border of T9 behind the right 6th costal cartilage`,
+                `Border of T11 behind the left 7th costal cartilage, roughly 2.5 cm from the sternum`,
+                `Upper border of L1 behind the left 5th costal cartilage`,
+                `Mid-body of T12 behind the xiphisternal joint`
+            ],
+            correct: `B`,
+            explanation: `The cardiac orifice (gastroesophageal junction) is typically projected at the level of T11, behind the left 7th costal cartilage, about 2.5 cm from the sternum.`
+        },
+        {
+            q: `External inspection of a J-shaped stomach reveals a prominent indentation along the lesser curvature that separates the vertical and horizontal portions of the organ. Which anatomical line drawn from this landmark divides the stomach into its cardiac and pyloric parts?`,
+            options: [
+                `A horizontal plane through the cardiac notch to the greater curvature`,
+                `A line downward and to the left from the incisura angularis`,
+                `A vertical plane passing through the sulcus intermedius to the duodenum`,
+                `An oblique line connecting the cardiac orifice to the pyloric canal`
+            ],
+            correct: `B`,
+            explanation: `The incisura angularis is a notch on the lesser curvature. A line drawn downward and to the left from the incisura angularis divides the stomach into the cardiac part (fundus and body) and the pyloric part (antrum and canal).`
+        },
+        {
+            q: `The pyloric region of the stomach is subdivided into a proximal chamber resting on the pancreas and a narrower tubular distal segment. Which surface groove marks the junction between the pyloric antrum and the pyloric canal?`,
+            options: [
+                `Cardiac incisura`,
+                `Sulcus intermedius`,
+                `Incisura angularis`,
+                `Epiploic foramen`
+            ],
+            correct: `B`,
+            explanation: `The sulcus intermedius is a groove on the greater curvature that marks the junction between the pyloric antrum and the pyloric canal.`
+        },
+        {
+            q: `Peritoneal folds suspend the stomach and carry neurovascular bundles to its borders, while leaving a small region devoid of visceral peritoneum. Which attachment extends from the uppermost part of the fundus directly to the diaphragm?`,
+            options: [
+                `Gastrosplenic ligament`,
+                `Hepatoduodenal ligament`,
+                `Gastrophrenic ligament`,
+                `Transverse mesocolon`
+            ],
+            correct: `C`,
+            explanation: `The gastrophrenic ligament extends from the uppermost part of the fundus to the diaphragm. It is a peritoneal fold that attaches the fundus to the diaphragm.`
+        },
+        {
+            q: `A surgeon mobilizing the greater curvature must divide peritoneal reflections that vary along the left border of the stomach. Which ligament spans from the upper one-third of the greater curvature toward the hilum of the spleen?`,
+            options: [
+                `Hepatogastric ligament`,
+                `Gastrosplenic ligament`,
+                `Falciform ligament`,
+                `Lienorenal ligament`
+            ],
+            correct: `B`,
+            explanation: `The gastrosplenic ligament extends from the upper one-third of the greater curvature to the hilum of the spleen. It carries the short gastric and left gastroepiploic vessels.`
+        },
+        {
+            q: `Which subdivision of the lesser omentum transmits the portal triad—proper hepatic artery, common bile duct, and portal vein—forming the anterior boundary of the omental foramen?`,
+            options: [
+                `Gastrophrenic ligament`,
+                `Hepatogastric ligament`,
+                `Hepatoduodenal ligament`,
+                `Phrenicocolic ligament`
+            ],
+            correct: `C`,
+            explanation: `The hepatoduodenal ligament is the thickened free edge of the lesser omentum. It transmits the portal triad (proper hepatic artery, common bile duct, and portal vein) and forms the anterior boundary of the omental foramen of Winslow.`
+        },
+        {
+            q: `When examining the anterior surface of the stomach during laparoscopy, which triad of structures forms its principal anterior visceral relations?`,
+            options: [
+                `Pancreas, left kidney, and transverse mesocolon`,
+                `Liver, diaphragm, and anterior abdominal wall`,
+                `Spleen, left suprarenal gland, and descending colon`,
+                `Right kidney, gallbladder, and duodenum`
+            ],
+            correct: `B`,
+            explanation: `The anterior surface of the stomach is related to the liver (left lobe), the diaphragm, and the anterior abdominal wall.`
+        },
+        {
+            q: `Most structures forming the stomach bed are separated from the posterior gastric wall by the omental bursa, yet one organ contacts it across a different peritoneal compartment. Which structure is separated from the stomach by the greater sac rather than the lesser sac?`,
+            options: [
+                `Body of the pancreas`,
+                `Left suprarenal gland`,
+                `Spleen`,
+                `Transverse mesocolon`
+            ],
+            correct: `C`,
+            explanation: `The spleen is separated from the stomach by the greater sac (the general peritoneal cavity), whereas the pancreas, left suprarenal gland, and transverse mesocolon form the stomach bed and are separated from the stomach by the lesser sac (omental bursa).`
+        },
+        {
+            q: `An axial cross-section at the level of the twelfth thoracic vertebra demonstrates the relationship between the lesser sac and the main peritoneal cavity. Through which aperture does the omental bursa communicate with the greater sac?`,
+            options: [
+                `Esophageal hiatus`,
+                `Omental (epiploic) foramen of Winslow`,
+                `Aortic hiatus`,
+                `Femoral ring`
+            ],
+            correct: `B`,
+            explanation: `The omental bursa (lesser sac) communicates with the greater sac through the omental (epiploic) foramen of Winslow.`
+        },
+        {
+            q: `During foregut embryology, rotation of the primitive stomach around its longitudinal and anteroposterior axes repositions its surfaces and mesenteries. Which mechanism accounts for the formation of the omental bursa behind the stomach?`,
+            options: [
+                `Fusion of the dorsal mesentery with the anterior abdominal wall`,
+                `Clockwise rotation (viewed anteriorly) and expansion of the dorsal mesogastrium`,
+                `Invagination of the ventral mesentery into the retroperitoneum`,
+                `Regression of the vitelline duct and septum transversum`
+            ],
+            correct: `B`,
+            explanation: `During embryological development, the stomach rotates 90 degrees clockwise (viewed anteriorly) around its longitudinal axis. This rotation, along with expansion of the dorsal mesogastrium, creates the omental bursa (lesser sac) behind the stomach.`
+        },
+        {
+            q: `Arterial supply to the stomach derives entirely from branches of the celiac trunk, forming rich anastomotic arcades along both curvatures. Which gastric artery originates directly from the celiac trunk rather than an intermediate hepatic or splenic branch?`,
+            options: [
+                `Right gastric artery`,
+                `Left gastric artery`,
+                `Right gastroepiploic artery`,
+                `Short gastric arteries`
+            ],
+            correct: `B`,
+            explanation: `The left gastric artery arises directly from the celiac trunk. The right gastric artery arises from the hepatic artery proper; the right gastroepiploic from the gastroduodenal; and the short gastric arteries from the splenic artery.`
+        },
+        {
+            q: `Along the lesser curvature, two vessels meet to form a continuous arterial arcade that supplies the upper and lower right borders of the stomach. From which parent vessel does the right gastric artery typically arise?`,
+            options: [
+                `Splenic artery`,
+                `Hepatic artery proper`,
+                `Superior mesenteric artery`,
+                `Gastroduodenal artery`
+            ],
+            correct: `B`,
+            explanation: `The right gastric artery typically arises from the hepatic artery proper. It anastomoses with the left gastric artery along the lesser curvature.`
+        },
+        {
+            q: `Surgical dissection along the inferior aspect of the greater curvature requires identification of the right gastroepiploic artery before clamping. Which artery gives rise to the right gastroepiploic vessel?`,
+            options: [
+                `Left gastric artery`,
+                `Gastroduodenal artery`,
+                `Dorsal pancreatic artery`,
+                `Left hepatic artery`
+            ],
+            correct: `B`,
+            explanation: `The right gastroepiploic artery arises from the gastroduodenal artery. It runs along the greater curvature and anastomoses with the left gastroepiploic artery.`
+        },
+        {
+            q: `Mobilization of the gastric fundus near the splenic hilum risks hemorrhage from vessels that course within the gastrosplenic ligament. Which vessels arise from the splenic artery to supply the fundus and left greater curvature?`,
+            options: [
+                `Right gastric and supraduodenal arteries`,
+                `Short gastric and left gastroepiploic arteries`,
+                `Retroduodenal and cystic arteries`,
+                `Inferior phrenic and middle colic arteries`
+            ],
+            correct: `B`,
+            explanation: `The short gastric arteries and the left gastroepiploic artery arise from the splenic artery and course within the gastrosplenic ligament to supply the fundus and left greater curvature.`
+        },
+        {
+            q: `A pre-pyloric landmark vessel crosses the anterior surface of the pyloroduodenal junction and assists surgeons in locating the pyloric sphincter. What is the clinical name of this vein?`,
+            options: [
+                `Coronary vein`,
+                `Prepyloric vein of Mayo`,
+                `Paraumbilical vein`,
+                `Splenic vein`
+            ],
+            correct: `B`,
+            explanation: `The prepyloric vein of Mayo crosses the anterior surface of the pyloroduodenal junction. It is a useful surgical landmark for locating the pyloric sphincter.`
+        },
+        {
+            q: `Although venous drainage of the stomach generally parallels its arterial supply, tributaries empty into different components of the portal system. Which pair of gastric veins drains directly into the portal vein?`,
+            options: [
+                `Left and right gastroepiploic veins`,
+                `Right and left gastric veins`,
+                `Short gastric and left gastroepiploic veins`,
+                `Right gastroepiploic and prepyloric veins`
+            ],
+            correct: `B`,
+            explanation: `The right and left gastric veins drain directly into the portal vein. The left gastroepiploic vein drains into the splenic vein; the right gastroepiploic vein drains into the superior mesenteric vein.`
+        },
+        {
+            q: `Portal hypertension can cause retrograde flow through esophageal tributaries connected to the left gastric vein, creating portosystemic collateral pathways. With which systemic venous channel does the left gastric vein communicate near the gastroesophageal junction?`,
+            options: [
+                `Inferior vena cava`,
+                `Hemiazygos/azygos venous system`,
+                `Left gonadal vein`,
+                `Internal iliac vein`
+            ],
+            correct: `B`,
+            explanation: `Near the gastroesophageal junction, the left gastric vein communicates with the esophageal tributaries of the azygos/hemiazygos venous system. This portosystemic anastomosis is a site of variceal formation in portal hypertension.`
+        },
+        {
+            q: `Which venous drainage pattern is accurate for the gastroepiploic tributaries along the greater curvature of the stomach?`,
+            options: [
+                `Both drain directly into the splenic vein`,
+                `Right drains to the superior mesenteric vein; left drains to the splenic vein`,
+                `Both drain directly into the inferior vena cava`,
+                `Right drains to the portal vein; left drains to the superior mesenteric vein`
+            ],
+            correct: `B`,
+            explanation: `The right gastroepiploic vein drains into the superior mesenteric vein, while the left gastroepiploic vein drains into the splenic vein.`
+        },
+        {
+            q: `Gastric carcinoma spreads along predictable lymphatic pathways that parallel arterial arcades toward regional and central nodes. Lymph from the upper stomach along the lesser curvature drains primarily into which nodal group?`,
+            options: [
+                `Pyloric nodes`,
+                `Left gastric nodes`,
+                `Pancreaticosplenic nodes`,
+                `Right gastroepiploic nodes`
+            ],
+            correct: `B`,
+            explanation: `Lymph from the upper stomach along the lesser curvature drains primarily into the left gastric nodes. These nodes ultimately drain to the celiac nodes.`
+        },
+        {
+            q: `Lymphatic drainage from the fundus and superior greater curvature travels along the gastrosplenic ligament toward the hilum of the spleen. Which nodes receive this drainage before converging on the celiac trunk?`,
+            options: [
+                `Hepatic nodes`,
+                `Pancreaticosplenic (splenic) nodes`,
+                `Mesenteric nodes`,
+                `Iliac nodes`
+            ],
+            correct: `B`,
+            explanation: `Lymph from the fundus and superior greater curvature drains along the gastrosplenic ligament to the pancreaticosplenic (splenic) nodes, which then drain to the celiac nodes.`
+        },
+        {
+            q: `All primary lymphatic basins draining the stomach—including left gastric, hepatic, and pancreaticosplenic stations—ultimately converge on which central group?`,
+            options: [
+                `Superior mesenteric nodes`,
+                `Celiac nodes`,
+                `Para-aortic lumbar nodes`,
+                `Posterior mediastinal nodes`
+            ],
+            correct: `B`,
+            explanation: `All primary lymphatic basins draining the stomach ultimately converge on the celiac nodes, which are located around the celiac trunk.`
+        },
+        {
+            q: `Parasympathetic fibers to the stomach descend from the esophageal plexus as anterior and posterior vagal trunks that rotate with the gut. Which statement accurately describes their orientation and principal branches?`,
+            options: [
+                `Anterior trunk is mainly right vagus; posterior trunk is mainly left vagus`,
+                `Anterior trunk is mainly left vagus; posterior trunk is mainly right vagus`,
+                `Both trunks are purely motor with no sensory afferents`,
+                `Neither trunk contributes to the celiac plexus`
+            ],
+            correct: `B`,
+            explanation: `Due to the clockwise rotation of the stomach during development, the anterior vagal trunk is mainly derived from the left vagus nerve, and the posterior vagal trunk is mainly derived from the right vagus nerve.`
+        },
+        {
+            q: `Along the lesser curvature, the anterior and posterior vagal trunks give rise to nerves that course distally to innervate the body, antrum, and pylorus. What are these gastric branches classically called?`,
+            options: [
+                `Nerves of Latarjet`,
+                `Greater splanchnic nerves`,
+                `Phrenic rami`,
+                `Pelvic splanchnic nerves`
+            ],
+            correct: `A`,
+            explanation: `The nerves of Latarjet are the gastric branches of the anterior and posterior vagal trunks that course along the lesser curvature to innervate the body, antrum, and pylorus.`
+        },
+        {
+            q: `A surgeon performing a vagotomy for refractory peptic ulcer disease identifies a posterior fundic branch arising near the cardia. What is the eponym for this posterior vagal branch to the fundus?`,
+            options: [
+                `Nerve of Grassi`,
+                `Nerve of Rosenthal`,
+                `Nerve of Latarjet`,
+                `Ansa cervicalis`
+            ],
+            correct: `A`,
+            explanation: `The nerve of Grassi is the posterior vagal branch to the fundus. It arises near the cardia and must be identified during vagotomy to ensure complete denervation of the fundus.`
+        },
+        {
+            q: `Sympathetic innervation modulates gastric motility, sphincter tone, and visceral pain transmission from the upper abdomen. From which spinal cord segments do the sympathetic fibers supplying the stomach originate?`,
+            options: [
+                `T1–T4 via sympathetic chain ganglia`,
+                `T5/T6–T9/T10 via greater splanchnic nerves and celiac plexus`,
+                `L1–L3 via lumbar splanchnic nerves`,
+                `S2–S4 via pelvic splanchnic nerves`
+            ],
+            correct: `B`,
+            explanation: `Sympathetic fibers supplying the stomach originate from the T5/T6–T9/T10 spinal cord segments. They travel via the greater splanchnic nerves to the celiac plexus and then to the stomach.`
+        },
+        {
+            q: `Functional neuroanatomy indicates that the vagus nerve carries a predominant afferent component in addition to efferent fibers. Which approximate sensory-to-motor ratio characterizes the vagus nerves supplying the stomach?`,
+            options: [
+                `20% sensory, 80% motor`,
+                `80% sensory, 20% motor`,
+                `50% sensory, 50% motor`,
+                `95% sensory, 5% motor`
+            ],
+            correct: `B`,
+            explanation: `The vagus nerve is predominantly sensory: approximately 80% of its fibers are afferent (sensory) and 20% are efferent (motor/parasympathetic). This explains the significant role of vagal afferents in visceral sensation and reflexes.`
+        },
+        {
+            q: `A peptic ulcer surgeon wishes to reduce acid secretion from the fundus and body while preserving neural drive to the antral pump so gastric emptying remains intact. Which procedure best accomplishes this goal?`,
+            options: [
+                `Truncal vagotomy without drainage`,
+                `Highly selective (parietal cell) vagotomy`,
+                `Total gastrectomy with Roux-en-Y`,
+                `Splenectomy with omentectomy`
+            ],
+            correct: `B`,
+            explanation: `Highly selective (parietal cell) vagotomy divides only the branches to the acid-secreting fundus and body, preserving the nerves of Latarjet to the antrum and pylorus. This preserves antral pump function and gastric emptying, avoiding the need for a drainage procedure.`
+        },
+        {
+            q: `Truncal vagotomy divides both vagal trunks above the hepatic and celiac branches, which can impair gastric emptying due to loss of pyloric relaxation. Which additional step is traditionally paired with truncal vagotomy to prevent functional outlet obstruction?`,
+            options: [
+                `Appendectomy`,
+                `Drainage procedure (such as pyloroplasty or gastrojejunostomy)`,
+                `Cholecystectomy`,
+                `Fundoplication`
+            ],
+            correct: `B`,
+            explanation: `Truncal vagotomy denervates the pylorus, impairing its relaxation and causing functional outlet obstruction. Therefore, a drainage procedure (such as pyloroplasty or gastrojejunostomy) is traditionally performed with truncal vagotomy to prevent this complication.`
+        },
+        {
+            q: `In a patient with a perforated ulcer along the anterior wall of the pyloric antrum, free intraperitoneal air accumulates beneath the diaphragm. Which imaging finding is most characteristic on an upright chest radiograph?`,
+            options: [
+                `Bilateral pleural effusions`,
+                `Crescentic pneumoperitoneum under the hemidiaphragms`,
+                `Widened mediastinum with calcified aorta`,
+                `Ground-glass opacities in the lower lobes`
+            ],
+            correct: `B`,
+            explanation: `Free intraperitoneal air from a perforated anterior ulcer accumulates beneath the diaphragm, producing a crescentic radiolucency (pneumoperitoneum) under the hemidiaphragms on an upright chest radiograph.`
+        },
+        {
+            q: `Posterior perforation of a duodenal or gastric ulcer can erode into retroperitoneal structures forming the stomach bed. Which artery is most classically endangered by a posterior ulcer near the first part of the duodenum?`,
+            options: [
+                `Left gastric artery`,
+                `Gastroduodenal artery`,
+                `Inferior mesenteric artery`,
+                `Left colic artery`
+            ],
+            correct: `B`,
+            explanation: `A posterior ulcer in the first part of the duodenum can erode into the gastroduodenal artery, which lies posterior to the duodenal bulb. This can cause massive upper gastrointestinal hemorrhage.`
+        },
+        {
+            q: `Congenital hypertrophic pyloric stenosis presents in early infancy with projectile non-bilious vomiting and a palpable olive-like mass. Which anatomical structure is markedly thickened in this condition?`,
+            options: [
+                `External anal sphincter`,
+                `Pyloric circular smooth muscle`,
+                `Lower esophageal striated muscle`,
+                `Ileocecal valve`
+            ],
+            correct: `B`,
+            explanation: `Congenital hypertrophic pyloric stenosis is characterized by marked hypertrophy and hyperplasia of the circular smooth muscle of the pyloric sphincter, causing gastric outlet obstruction.`
+        },
+        {
+            q: `A sliding hiatal hernia alters the normal gastroesophageal junction relationship and predisposes patients to reflux esophagitis. What herniates superiorly through the esophageal hiatus of the diaphragm?`,
+            options: [
+                `Transverse colon and omentum`,
+                `Gastroesophageal junction and part of the gastric cardia/fundus`,
+                `Spleen and tail of the pancreas`,
+                `Cecum and terminal ileum`
+            ],
+            correct: `B`,
+            explanation: `In a sliding hiatal hernia, the gastroesophageal junction and part of the gastric cardia/fundus herniate superiorly through the esophageal hiatus into the thorax. This disrupts the anti-reflux barrier and predisposes to reflux esophagitis.`
+        },
+        {
+            q: `In contrast to a sliding hiatal hernia, a paraesophageal (rolling) hiatal hernia carries a higher risk of strangulation and volvulus. What defines its anatomical relationship?`,
+            options: [
+                `The GE junction remains below the diaphragm while the fundus rolls alongside the esophagus`,
+                `The entire stomach rotates 360 degrees around the celiac trunk`,
+                `The pylorus invaginates into the thoracic duct`,
+                `The liver herniates through the caval opening`
+            ],
+            correct: `A`,
+            explanation: `In a paraesophageal (rolling) hiatal hernia, the gastroesophageal junction remains below the diaphragm while the fundus rolls upward alongside the esophagus through the hiatus. This type carries a higher risk of strangulation and volvulus.`
+        },
+        {
+            q: `Which anatomical feature of the stomach wall allows it to expand dramatically after a large meal without a proportional surge in intraluminal pressure?`,
+            options: [
+                `Fixed cartilaginous rings`,
+                `Receptive relaxation and distensible rugae/muscular layers`,
+                `Absence of a submucosa`,
+                `Rigid retroperitoneal fixation`
+            ],
+            correct: `B`,
+            explanation: `The stomach expands after a meal due to receptive relaxation (a vagally mediated reflex) and the distensibility of its rugae and three-layered muscular wall. This allows large volume increases without a proportional rise in intraluminal pressure.`
+        },
+        {
+            q: `Along the lesser curvature, the hepatogastric ligament forms the left portion of the lesser omentum and lies adjacent to a recessed lobe of the liver. Which hepatic lobe is classically viewed through a window in the hepatogastric ligament?`,
+            options: [
+                `Quadrate lobe`,
+                `Caudate lobe`,
+                `Anterior segment of right lobe`,
+                `Lateral segment of right lobe`
+            ],
+            correct: `B`,
+            explanation: `The caudate lobe of the liver is classically viewed through a window in the hepatogastric ligament (part of the lesser omentum). It lies posterior to the lesser omentum and anterior to the inferior vena cava.`
+        },
+        {
+            q: `Which anatomical structure lies immediately inferior to the body of the pancreas and forms part of the lower posterior support of the stomach?`,
+            options: [
+                `Transverse mesocolon`,
+                `Falciform ligament`,
+                `Round ligament of the liver`,
+                `Gastrosplenic ligament`
+            ],
+            correct: `A`,
+            explanation: `The transverse mesocolon lies immediately inferior to the body of the pancreas and forms part of the lower posterior support (stomach bed) of the stomach.`
+        },
+        {
+            q: `A patient presents with upper gastrointestinal bleeding from a lesion along the lesser curvature that communicates with the left gastric artery. Which branch of the celiac trunk is directly involved?`,
+            options: [
+                `Common hepatic artery`,
+                `Left gastric artery`,
+                `Gastroduodenal artery`,
+                `Superior mesenteric artery`
+            ],
+            correct: `B`,
+            explanation: `The left gastric artery arises directly from the celiac trunk and supplies the lesser curvature of the stomach. A lesion along the lesser curvature communicating with this artery involves the left gastric artery.`
+        },
+        {
+            q: `During gastric resection for a distal antral tumor, ligation of the right gastroepiploic vessels must account for their collateral arcade. With which artery do they anastomose along the greater curvature?`,
+            options: [
+                `Right gastric artery`,
+                `Left gastroepiploic artery`,
+                `Supraduodenal artery`,
+                `Dorsal pancreatic artery`
+            ],
+            correct: `B`,
+            explanation: `The right gastroepiploic artery anastomoses with the left gastroepiploic artery along the greater curvature of the stomach.`
+        },
+        {
+            q: `Which statement accurately describes the relationship between the gastric fundus and the diaphragm on the left side?`,
+            options: [
+                `They are separated by the right lobe of the liver`,
+                `The fundus contacts the left dome of the diaphragm and is tethered by the gastrophrenic ligament`,
+                `The fundus lies strictly inferior to the transpyloric plane`,
+                `The fundus is retroperitoneal and lacks peritoneal covering`
+            ],
+            correct: `B`,
+            explanation: `The gastric fundus contacts the left dome of the diaphragm and is tethered to it by the gastrophrenic ligament.`
+        },
+        {
+            q: `Which clinical sign or symptom is directly explained by the shared visceral afferent pathways of the lower esophagus/stomach and thoracic structures?`,
+            options: [
+                `Painless jaundice`,
+                `Epigastric/fundic discomfort mimicking angina pectoris`,
+                `Alternating constipation and diarrhea`,
+                `Hematochezia from hemorrhoids`
+            ],
+            correct: `B`,
+            explanation: `Epigastric or fundic discomfort can mimic angina pectoris because the stomach and heart share visceral afferent pathways through the thoracic splanchnic nerves and vagus. Distension or irritation of the gastric fundus can be referred to the chest.`
+        },
+        {
+            q: `In the hepatoduodenal ligament, which structure typically lies most posteriorly (forming the anterior lip of the omental foramen)?`,
+            options: [
+                `Proper hepatic artery`,
+                `Portal vein`,
+                `Common bile duct`,
+                `Cystic duct`
+            ],
+            correct: `B`,
+            explanation: `In the hepatoduodenal ligament, the portal vein lies most posteriorly, the proper hepatic artery lies anteriorly and to the left, and the common bile duct lies anteriorly and to the right. The portal vein forms the anterior lip of the omental foramen.`
+        },
+        {
+            q: `Which region of the stomach is primarily responsible for grinding and propelling chyme through the pyloric canal into the duodenum?`,
+            options: [
+                `Cardia`,
+                `Pyloric antrum and pylorus`,
+                `Bare area of the fundus`,
+                `Gastroesophageal junction`
+            ],
+            correct: `B`,
+            explanation: `The pyloric antrum and pylorus are primarily responsible for grinding and propelling chyme through the pyloric canal into the duodenum.`
+        },
+        {
+            q: `During a total gastrectomy with lymphadenectomy for gastric adenocarcinoma, why must surgeons clear nodal stations along both curvatures and the celiac axis?`,
+            options: [
+                `Because gastric lymphatics drain exclusively into inguinal nodes`,
+                `Because overlapping drainage pathways allow tumor cells from any region to reach celiac nodes`,
+                `Because the stomach lacks submucosal lymphatic channels`,
+                `Because venous valves block retrograde lymphatic flow`
+            ],
+            correct: `B`,
+            explanation: `Gastric lymphatic drainage has overlapping pathways from all regions of the stomach to the celiac nodes. Therefore, surgeons must clear nodal stations along both curvatures and the celiac axis to ensure adequate staging and removal of potentially metastatic lymph nodes.`
+        },
+        {
+            q: `Which ligament contains the obliterated umbilical vein (ligamentum teres) on the anterior surface of the liver rather than attaching directly to the stomach?`,
+            options: [
+                `Hepatogastric ligament`,
+                `Falciform ligament`,
+                `Gastrosplenic ligament`,
+                `Gastrophrenic ligament`
+            ],
+            correct: `B`,
+            explanation: `The falciform ligament contains the ligamentum teres (obliterated umbilical vein) on the anterior surface of the liver. It does not attach directly to the stomach.`
+        },
+        {
+            q: `Which statement correctly contrasts the two curvatures of the stomach regarding their peritoneal attachments?`,
+            options: [
+                `Lesser curvature attaches to the greater omentum; greater curvature attaches to the lesser omentum`,
+                `Lesser curvature attaches to the lesser omentum; greater curvature attaches to the greater omentum, gastrosplenic, and gastrophrenic ligaments`,
+                `Both curvatures are completely bare of peritoneal attachments`,
+                `Neither curvature transmits blood vessels`
+            ],
+            correct: `B`,
+            explanation: `The lesser curvature attaches to the lesser omentum (hepatogastric and hepatoduodenal ligaments). The greater curvature attaches to the greater omentum (gastrocolic ligament), gastrosplenic ligament, and gastrophrenic ligament.`
+        },
+        {
+            q: `Which structure forms the posterior boundary of the omental (epiploic) foramen of Winslow?`,
+            options: [
+                `Portal vein`,
+                `Inferior vena cava (covered by peritoneum)`,
+                `Gallbladder neck`,
+                `First part of the duodenum`
+            ],
+            correct: `B`,
+            explanation: `The posterior boundary of the omental foramen of Winslow is formed by the inferior vena cava, covered by peritoneum. The anterior boundary is the hepatoduodenal ligament.`
+        },
+        {
+            q: `A clinician evaluating a patient with suspected gastric outlet obstruction notes persistent succussion splash and retention of food. Which region of the stomach is the primary site of mechanical narrowing in outlet obstruction?`,
+            options: [
+                `Fundus`,
+                `Pyloric canal/sphincter region`,
+                `Cardiac notch`,
+                `Bare area`
+            ],
+            correct: `B`,
+            explanation: `Gastric outlet obstruction typically occurs at the pyloric canal or pyloric sphincter due to conditions such as peptic ulcer disease, hypertrophic pyloric stenosis, or malignancy.`
+        },
+        {
+            q: `Which embryonic structure gives rise to the stomach and its associated ventral and dorsal mesenteries?`,
+            options: [
+                `Hindgut`,
+                `Midgut`,
+                `Foregut`,
+                `Cloaca`
+            ],
+            correct: `C`,
+            explanation: `The stomach develops from the foregut. It is suspended by the ventral and dorsal mesenteries, which give rise to the lesser and greater omenta.`
+        }
+    ];
+
+    /* =====================================================================
+       FULL RESERVOIR — SECTION B (25 SAQs) — RICH MODEL ANSWERS
+       ===================================================================== */
+    const sectionBPool = [
+        {
+            question: `Describe the surface projection, abdominal quadrant occupancy, and J-shaped subdivisions of the stomach, explaining how the incisura angularis and sulcus intermedius serve as anatomical landmarks.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The stomach is a J-shaped muscular organ occupying the left hypochondriac, epigastric, and umbilical regions of the abdomen.</p>
+            <h5>1. Surface Projection</h5>
+            <ul>
+                <li><strong>Cardiac orifice:</strong> Projects at the level of T11, behind the left 7th costal cartilage, about 2.5 cm from the sternum.</li>
+                <li><strong>Fundus:</strong> Reaches the left 5th intercostal space in the midclavicular line, just inferior to the nipple.</li>
+                <li><strong>Pylorus:</strong> Projects at the level of L1, about 1.5 cm to the right of the midline.</li>
+            </ul>
+            <h5>2. Abdominal Quadrant Occupancy</h5>
+            <p>The stomach occupies the left hypochondriac, epigastric, and umbilical regions. It extends from beneath the left dome of the diaphragm to the pylorus near the midline.</p>
+            <h5>3. J-Shaped Subdivisions</h5>
+            <ul>
+                <li><strong>Cardia:</strong> The region around the cardiac orifice.</li>
+                <li><strong>Fundus:</strong> The superior dome above the cardiac notch.</li>
+                <li><strong>Body:</strong> The large central portion between the fundus and the pyloric region.</li>
+                <li><strong>Pyloric antrum:</strong> The proximal chamber of the pyloric region, resting on the pancreas.</li>
+                <li><strong>Pyloric canal:</strong> The narrow tubular distal segment leading to the pylorus.</li>
+            </ul>
+            <h5>4. Anatomical Landmarks</h5>
+            <p><strong>Incisura angularis:</strong> A notch on the lesser curvature. A line drawn downward and to the left from the incisura angularis divides the stomach into the cardiac part (fundus and body) and the pyloric part (antrum and canal).</p>
+            <p><strong>Sulcus intermedius:</strong> A groove on the greater curvature that marks the junction between the pyloric antrum and the pyloric canal.</p>`
+        },
+        {
+            question: `Compare the lesser and greater curvatures of the stomach in terms of orientation, peritoneal attachments, and neurovascular arcades that course along their margins.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The lesser and greater curvatures are the two borders of the stomach. They differ in orientation, peritoneal attachments, and neurovascular arcades.</p>
+            <h5>1. Lesser Curvature</h5>
+            <ul>
+                <li><strong>Orientation:</strong> Forms the shorter, concave right border of the stomach.</li>
+                <li><strong>Peritoneal attachments:</strong> Attaches to the lesser omentum (hepatogastric and hepatoduodenal ligaments).</li>
+                <li><strong>Neurovascular arcade:</strong> Contains the anastomosis of the left gastric artery (from the celiac trunk) and the right gastric artery (from the hepatic artery proper). It also carries the nerves of Latarjet (vagal branches) and the left/right gastric veins.</li>
+            </ul>
+            <h5>2. Greater Curvature</h5>
+            <ul>
+                <li><strong>Orientation:</strong> Forms the longer, convex left and inferior border of the stomach.</li>
+                <li><strong>Peritoneal attachments:</strong> Attaches to the greater omentum (gastrocolic ligament), the gastrosplenic ligament (upper part), and the gastrophrenic ligament (uppermost part).</li>
+                <li><strong>Neurovascular arcade:</strong> Contains the anastomosis of the right gastroepiploic artery (from the gastroduodenal artery) and the left gastroepiploic artery (from the splenic artery). Short gastric arteries (from the splenic artery) supply the fundus. Veins include the right gastroepiploic vein (draining to the superior mesenteric vein) and the left gastroepiploic vein (draining to the splenic vein).</li>
+            </ul>
+            <p>In summary, the lesser curvature is concave, attached to the lesser omentum, and carries the left/right gastric vessels and nerves of Latarjet. The greater curvature is convex, attached to the greater omentum and gastrosplenic/gastrophrenic ligaments, and carries the gastroepiploic and short gastric vessels.</p>`
+        },
+        {
+            question: `Outline the peritoneal ligaments and omenta attached to the stomach, and explain the anatomical significance of the bare area of the stomach.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The stomach is suspended by several peritoneal ligaments and omenta.</p>
+            <h5>1. Lesser Omentum</h5>
+            <p>Attaches to the lesser curvature. It consists of:</p>
+            <ul>
+                <li><strong>Hepatogastric ligament:</strong> The membranous part between the liver and lesser curvature.</li>
+                <li><strong>Hepatoduodenal ligament:</strong> The thickened free edge containing the portal triad (proper hepatic artery, common bile duct, portal vein).</li>
+            </ul>
+            <h5>2. Greater Omentum</h5>
+            <p>Attaches to the greater curvature. It consists of:</p>
+            <ul>
+                <li><strong>Gastrocolic ligament:</strong> Connects the greater curvature to the transverse colon.</li>
+                <li><strong>Gastrosplenic ligament:</strong> Connects the upper greater curvature to the spleen, carrying short gastric and left gastroepiploic vessels.</li>
+                <li><strong>Gastrophrenic ligament:</strong> Connects the uppermost fundus to the diaphragm.</li>
+            </ul>
+            <h5>3. Bare Area of the Stomach</h5>
+            <p>The bare area is a small region on the posterior surface of the stomach, near the cardia, that is not covered by visceral peritoneum. It is in direct contact with the diaphragm. This area is clinically significant because it provides a route for direct spread of infection or tumor from the stomach to the diaphragm and mediastinum, bypassing the peritoneal cavity.</p>`
+        },
+        {
+            question: `Map the anterior visceral relations and posterior stomach bed of the stomach, distinguishing which structures are separated by the lesser sac versus the greater sac.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The stomach has distinct anterior and posterior visceral relations.</p>
+            <h5>1. Anterior Visceral Relations</h5>
+            <p>The anterior surface of the stomach is related to:</p>
+            <ul>
+                <li><strong>Liver:</strong> Specifically the left lobe.</li>
+                <li><strong>Diaphragm:</strong> Left dome.</li>
+                <li><strong>Anterior abdominal wall:</strong> Via the greater omentum and the peritoneal cavity.</li>
+            </ul>
+            <h5>2. Posterior Stomach Bed</h5>
+            <p>The posterior surface forms the anterior wall of the omental bursa (lesser sac). The structures forming the stomach bed (separated from the stomach by the lesser sac) include:</p>
+            <ul>
+                <li><strong>Pancreas:</strong> Body and tail.</li>
+                <li><strong>Left kidney and left suprarenal gland.</strong></li>
+                <li><strong>Transverse mesocolon.</strong></li>
+                <li><strong>Splenic artery.</strong></li>
+            </ul>
+            <p><strong>Spleen:</strong> The spleen is separated from the stomach by the <strong>greater sac</strong>, not the lesser sac. It lies to the left of the stomach and is connected to the greater curvature by the gastrosplenic ligament.</p>
+            <p>Thus, most of the stomach bed is separated from the stomach by the lesser sac, except the spleen, which is separated by the greater sac.</p>`
+        },
+        {
+            question: `Trace the complete arterial blood supply of the stomach from the celiac trunk, identifying the origin and territory of each major gastric and gastroepiploic vessel.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The stomach receives its arterial supply entirely from branches of the celiac trunk.</p>
+            <h5>1. Left Gastric Artery</h5>
+            <ul>
+                <li><strong>Origin:</strong> Directly from the celiac trunk.</li>
+                <li><strong>Territory:</strong> Lesser curvature and upper stomach; anastomoses with the right gastric artery.</li>
+            </ul>
+            <h5>2. Right Gastric Artery</h5>
+            <ul>
+                <li><strong>Origin:</strong> Hepatic artery proper (from the common hepatic artery).</li>
+                <li><strong>Territory:</strong> Lesser curvature; anastomoses with the left gastric artery.</li>
+            </ul>
+            <h5>3. Right Gastroepiploic Artery</h5>
+            <ul>
+                <li><strong>Origin:</strong> Gastroduodenal artery (from the common hepatic artery).</li>
+                <li><strong>Territory:</strong> Greater curvature; anastomoses with the left gastroepiploic artery.</li>
+            </ul>
+            <h5>4. Left Gastroepiploic Artery</h5>
+            <ul>
+                <li><strong>Origin:</strong> Splenic artery.</li>
+                <li><strong>Territory:</strong> Greater curvature; anastomoses with the right gastroepiploic artery.</li>
+            </ul>
+            <h5>5. Short Gastric Arteries</h5>
+            <ul>
+                <li><strong>Origin:</strong> Splenic artery.</li>
+                <li><strong>Territory:</strong> Fundus; course within the gastrosplenic ligament.</li>
+            </ul>
+            <p>These vessels form rich anastomotic arcades along both curvatures, ensuring collateral circulation.</p>`
+        },
+        {
+            question: `Contrast the venous drainage pathways of the lesser and greater curvatures of the stomach, highlighting clinically important portosystemic anastomoses.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The venous drainage of the stomach parallels its arterial supply but drains into different components of the portal system.</p>
+            <h5>1. Lesser Curvature</h5>
+            <ul>
+                <li><strong>Left gastric vein:</strong> Drains directly into the portal vein. Near the gastroesophageal junction, it communicates with esophageal tributaries of the azygos/hemiazygos system, forming a portosystemic anastomosis.</li>
+                <li><strong>Right gastric vein:</strong> Drains directly into the portal vein.</li>
+            </ul>
+            <h5>2. Greater Curvature</h5>
+            <ul>
+                <li><strong>Left gastroepiploic vein:</strong> Drains into the splenic vein.</li>
+                <li><strong>Right gastroepiploic vein:</strong> Drains into the superior mesenteric vein.</li>
+                <li><strong>Short gastric veins:</strong> Drain into the splenic vein.</li>
+            </ul>
+            <h5>3. Portosystemic Anastomosis</h5>
+            <p>The clinically important portosystemic anastomosis is at the gastroesophageal junction, where the left gastric vein (portal) communicates with the esophageal veins (systemic, draining to the azygos/hemiazygos). In portal hypertension, this anastomosis can dilate, forming esophageal varices, which are prone to rupture and hemorrhage.</p>`
+        },
+        {
+            question: `Summarize the regional lymphatic drainage of the stomach across its four quadrants/zones and explain why gastric cancer staging requires celiac-axis clearance.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The lymphatic drainage of the stomach is organized into four regional zones, all ultimately converging on the celiac nodes.</p>
+            <h5>1. Upper Lesser Curvature</h5>
+            <p>Drains to the <strong>left gastric nodes</strong>.</p>
+            <h5>2. Pyloric/Antral Region</h5>
+            <p>Drains to the <strong>right gastric, pyloric, and hepatic nodes</strong>.</p>
+            <h5>3. Greater Curvature and Fundus</h5>
+            <p>Drains to the <strong>gastroepiploic and pancreaticosplenic (splenic) nodes</strong>.</p>
+            <h5>4. Central Convergence</h5>
+            <p>All primary nodal basins ultimately drain to the <strong>celiac nodes</strong> around the celiac trunk.</p>
+            <h5>5. Clinical Significance</h5>
+            <p>Because lymphatic drainage from all regions of the stomach converges on the celiac nodes, gastric cancer staging requires clearance of nodal stations along both curvatures and the celiac axis. Overlapping drainage pathways allow tumor cells from any region to reach celiac nodes, so a systematic lymphadenectomy (D2 dissection) is essential for accurate staging and improved survival.</p>`
+        },
+        {
+            question: `Describe the parasympathetic and sympathetic innervation of the stomach, including spinal levels, vagal trunk rotation, and the nerves of Latarjet and Grassi.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The stomach receives both parasympathetic and sympathetic innervation.</p>
+            <h5>1. Parasympathetic Innervation</h5>
+            <ul>
+                <li><strong>Source:</strong> Vagus nerves (CN X).</li>
+                <li><strong>Vagal trunks:</strong> The anterior vagal trunk is mainly derived from the left vagus; the posterior vagal trunk is mainly from the right vagus. This orientation results from the clockwise rotation of the stomach during development.</li>
+                <li><strong>Nerves of Latarjet:</strong> Gastric branches of the anterior and posterior vagal trunks that course along the lesser curvature to innervate the body, antrum, and pylorus.</li>
+                <li><strong>Nerve of Grassi:</strong> A posterior vagal branch to the fundus, arising near the cardia.</li>
+                <li><strong>Function:</strong> Stimulates acid secretion, motility, and receptive relaxation.</li>
+            </ul>
+            <h5>2. Sympathetic Innervation</h5>
+            <ul>
+                <li><strong>Spinal levels:</strong> T5/T6–T9/T10.</li>
+                <li><strong>Pathway:</strong> Greater splanchnic nerves → celiac plexus → gastric branches.</li>
+                <li><strong>Function:</strong> Inhibits motility, constricts sphincters, and transmits visceral pain.</li>
+            </ul>
+            <p>The vagus nerve is predominantly sensory (approximately 80% afferent, 20% efferent), playing a major role in visceral sensation and reflexes.</p>`
+        },
+        {
+            question: `Explain the physiological and surgical rationale behind truncal, selective, and highly selective vagotomy, including why drainage procedures may be required.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Vagotomy is a surgical procedure used to reduce acid secretion in refractory peptic ulcer disease. There are three types.</p>
+            <h5>1. Truncal Vagotomy</h5>
+            <ul>
+                <li><strong>Procedure:</strong> Divides both vagal trunks above the hepatic and celiac branches.</li>
+                <li><strong>Effect:</strong> Denervates the entire stomach, including the pylorus, impairing pyloric relaxation and gastric emptying.</li>
+                <li><strong>Drainage procedure:</strong> Because of the risk of functional outlet obstruction, truncal vagotomy is traditionally paired with a drainage procedure (pyloroplasty or gastrojejunostomy).</li>
+            </ul>
+            <h5>2. Selective Vagotomy</h5>
+            <ul>
+                <li><strong>Procedure:</strong> Divides the vagal branches to the stomach while preserving the hepatic and celiac branches.</li>
+                <li><strong>Effect:</strong> Reduces acid secretion but still denervates the pylorus, so a drainage procedure is often still required.</li>
+            </ul>
+            <h5>3. Highly Selective (Parietal Cell) Vagotomy</h5>
+            <ul>
+                <li><strong>Procedure:</strong> Divides only the branches to the acid-secreting fundus and body, preserving the nerves of Latarjet to the antrum and pylorus.</li>
+                <li><strong>Effect:</strong> Reduces acid secretion while preserving antral pump function and gastric emptying. No drainage procedure is required.</li>
+            </ul>
+            <p>Thus, the choice of vagotomy depends on balancing acid reduction with preservation of gastric emptying.</p>`
+        },
+        {
+            question: `Define the boundaries of the omental (epiploic) foramen of Winslow and explain its surgical relevance during Pringle maneuvers or control of portal triad bleeding.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The omental (epiploic) foramen of Winslow is the communication between the greater sac and the lesser sac (omental bursa).</p>
+            <h5>1. Boundaries</h5>
+            <ul>
+                <li><strong>Anterior:</strong> Hepatoduodenal ligament (containing the portal triad: proper hepatic artery, common bile duct, portal vein).</li>
+                <li><strong>Posterior:</strong> Inferior vena cava (covered by peritoneum).</li>
+                <li><strong>Superior:</strong> Caudate lobe of the liver.</li>
+                <li><strong>Inferior:</strong> First part of the duodenum.</li>
+            </ul>
+            <h5>2. Surgical Relevance</h5>
+            <p>The foramen is clinically important because it provides access to the lesser sac and allows digital compression of the portal triad. During a <strong>Pringle maneuver</strong>, a surgeon inserts a finger through the foramen and compresses the hepatoduodenal ligament between the finger and thumb (or uses a vascular clamp) to control bleeding from the hepatic artery and portal vein during liver surgery or trauma. This maneuver temporarily occludes the inflow to the liver.</p>`
+        },
+        {
+            question: `Review the embryological rotation of the foregut stomach and explain how these rotations generate the lesser sac and reposition the vagal trunks.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The stomach develops from the foregut and undergoes complex rotations during embryogenesis.</p>
+            <h5>1. Rotation Around Longitudinal Axis</h5>
+            <p>The stomach rotates 90 degrees clockwise (viewed anteriorly) around its longitudinal axis. This rotation:</p>
+            <ul>
+                <li>Moves the original left side to the anterior surface and the original right side to the posterior surface.</li>
+                <li>Causes the left vagus nerve to become the anterior vagal trunk and the right vagus nerve to become the posterior vagal trunk.</li>
+            </ul>
+            <h5>2. Rotation Around Anteroposterior Axis</h5>
+            <p>The stomach also rotates around its anteroposterior axis, which moves the pylorus to the right and the fundus to the left and superiorly.</p>
+            <h5>3. Formation of the Lesser Sac</h5>
+            <p>The dorsal mesogastrium expands and balloons out to form the omental bursa (lesser sac) behind the stomach. The rotation of the stomach draws the dorsal mesogastrium to the left, creating the lesser sac. The ventral mesogastrium gives rise to the lesser omentum.</p>
+            <p>Thus, the embryological rotations of the stomach generate the lesser sac and reposition the vagal trunks, establishing the adult anatomical relationships.</p>`
+        },
+        {
+            question: `Explain the anatomical basis for referred thoracic pain from gastric fundus distension and the clinical overlap with angina pectoris.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Gastric fundus distension can cause referred pain to the chest that mimics angina pectoris. This is explained by shared visceral afferent pathways.</p>
+            <h5>1. Visceral Afferents</h5>
+            <p>The stomach receives visceral afferent fibers via the vagus nerves and the thoracic splanchnic nerves (T5–T10). These afferents transmit sensations of distension, ischemia, and inflammation.</p>
+            <h5>2. Shared Pathways with the Heart</h5>
+            <p>The heart receives visceral afferents via the sympathetic nerves from the same upper thoracic spinal cord segments (T1–T5). Because the stomach and heart share afferent pathways to the thoracic spinal cord, the brain can misinterpret gastric afferent signals as cardiac in origin.</p>
+            <h5>3. Diaphragmatic Irritation</h5>
+            <p>The gastric fundus contacts the left dome of the diaphragm. Distension of the fundus can irritate the diaphragm, which is innervated by the phrenic nerve (C3–C5). This can cause referred pain to the shoulder and chest, further mimicking cardiac pain.</p>
+            <h5>4. Clinical Significance</h5>
+            <p>This overlap explains why gastric distension, hiatal hernia, or gastroesophageal reflux can present with chest pain resembling angina. Clinicians must distinguish between cardiac and gastric causes of chest pain.</p>`
+        },
+        {
+            question: `Compare sliding and paraesophageal hiatal hernias in terms of anatomical displacement, reflux symptoms, and risk of strangulation or volvulus.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Hiatal hernias occur when part of the stomach herniates through the esophageal hiatus of the diaphragm. There are two main types.</p>
+            <h5>1. Sliding Hiatal Hernia</h5>
+            <ul>
+                <li><strong>Anatomical displacement:</strong> The gastroesophageal junction and part of the gastric cardia/fundus slide superiorly through the hiatus into the thorax.</li>
+                <li><strong>Reflux symptoms:</strong> Common, because the anti-reflux barrier is disrupted.</li>
+                <li><strong>Risk of strangulation/volvulus:</strong> Low.</li>
+            </ul>
+            <h5>2. Paraesophageal (Rolling) Hiatal Hernia</h5>
+            <ul>
+                <li><strong>Anatomical displacement:</strong> The gastroesophageal junction remains below the diaphragm while the fundus rolls upward alongside the esophagus through the hiatus.</li>
+                <li><strong>Reflux symptoms:</strong> Less common, because the GE junction remains competent.</li>
+                <li><strong>Risk of strangulation/volvulus:</strong> Higher, because the herniated fundus can become trapped and twisted.</li>
+            </ul>
+            <p>Thus, sliding hernias are associated with reflux, while paraesophageal hernias carry a higher risk of strangulation and volvulus.</p>`
+        },
+        {
+            question: `Describe the gross and clinical features of congenital hypertrophic pyloric stenosis, linking muscular hypertrophy to gastric outlet obstruction.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Congenital hypertrophic pyloric stenosis is a common cause of gastric outlet obstruction in infants.</p>
+            <h5>1. Gross Features</h5>
+            <ul>
+                <li>Marked hypertrophy and hyperplasia of the circular smooth muscle of the pyloric sphincter.</li>
+                <li>The pylorus becomes thickened and elongated, forming a palpable "olive-like" mass in the right upper quadrant or epigastrium.</li>
+                <li>The gastric antrum may be dilated.</li>
+            </ul>
+            <h5>2. Clinical Features</h5>
+            <ul>
+                <li>Projectile, non-bilious vomiting typically beginning at 2–6 weeks of age.</li>
+                <li>Palpable olive-like mass.</li>
+                <li>Metabolic alkalosis (due to loss of gastric HCl) and dehydration.</li>
+                <li>Visible gastric peristaltic waves.</li>
+            </ul>
+            <h5>3. Link to Gastric Outlet Obstruction</h5>
+            <p>The hypertrophied pyloric muscle narrows the pyloric canal, obstructing the passage of gastric contents into the duodenum. This leads to gastric distension, vomiting, and the clinical presentation described. Treatment is surgical (pyloromyotomy), which splits the hypertrophied muscle.</p>`
+        },
+        {
+            question: `Analyze the differences in clinical presentation and surgical urgency between anterior and posterior perforated peptic ulcers.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Perforated peptic ulcers present differently depending on whether they are on the anterior or posterior wall.</p>
+            <h5>1. Anterior Perforation</h5>
+            <ul>
+                <li><strong>Clinical presentation:</strong> Free perforation into the peritoneal cavity causes sudden, severe abdominal pain, board-like rigidity, and pneumoperitoneum (free air under the diaphragm on upright chest X-ray).</li>
+                <li><strong>Surgical urgency:</strong> Immediate surgical intervention is required to prevent diffuse peritonitis and sepsis.</li>
+            </ul>
+            <h5>2. Posterior Perforation</h5>
+            <ul>
+                <li><strong>Clinical presentation:</strong> Perforation into the lesser sac (omental bursa) or retroperitoneum. Symptoms may be less acute and localized. Posterior duodenal ulcers can erode into the gastroduodenal artery, causing massive hemorrhage.</li>
+                <li><strong>Surgical urgency:</strong> Also requires urgent intervention, but the presentation may be more insidious. Bleeding may be the dominant feature.</li>
+            </ul>
+            <p>Thus, anterior perforations typically present with acute peritonitis and pneumoperitoneum, while posterior perforations may present with lesser sac collections or hemorrhage.</p>`
+        },
+        {
+            question: `Explain how the three-layered muscular architecture of the stomach (oblique, circular, longitudinal) supports reservoir function, mixing, and controlled emptying.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The stomach has a unique three-layered muscularis externa: an inner oblique, a middle circular, and an outer longitudinal layer.</p>
+            <h5>1. Oblique Layer</h5>
+            <p>The innermost oblique layer is most prominent in the fundus and body. It aids in churning and mixing food, and contributes to the reservoir function of the fundus.</p>
+            <h5>2. Circular Layer</h5>
+            <p>The middle circular layer is continuous with the circular muscle of the esophagus and duodenum. It is thickened at the pylorus to form the pyloric sphincter. It produces constriction and mixing, and controls emptying through the pylorus.</p>
+            <h5>3. Longitudinal Layer</h5>
+            <p>The outer longitudinal layer is continuous with the longitudinal muscle of the esophagus and duodenum. It produces propulsion and shortening of the stomach.</p>
+            <h5>4. Functional Integration</h5>
+            <p>Together, these three layers allow the stomach to:</p>
+            <ul>
+                <li><strong>Store food:</strong> Receptive relaxation of the fundus and body.</li>
+                <li><strong>Mix food:</strong> Churning movements produced by the oblique and circular layers.</li>
+                <li><strong>Empty controlled:</strong> The pyloric sphincter regulates the passage of chyme into the duodenum.</li>
+            </ul>`
+        },
+        {
+            question: `Discuss the surgical anatomy of the gastroesophageal junction and how anti-reflux mechanisms maintain competence.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The gastroesophageal junction (GEJ) is the transition between the esophagus and the stomach. Several anatomical factors maintain its competence as an anti-reflux barrier.</p>
+            <h5>1. Lower Esophageal Sphincter (LES)</h5>
+            <p>A physiological sphincter at the distal esophagus, maintained by tonic contraction of smooth muscle. It relaxes during swallowing.</p>
+            <h5>2. Crural Sling</h5>
+            <p>The right crus of the diaphragm forms a sling around the esophageal hiatus, providing external compression to the LES.</p>
+            <h5>3. Angle of His</h5>
+            <p>The acute angle between the esophagus and the gastric fundus creates a flap valve that closes when the fundus distends.</p>
+            <h5>4. Phrenoesophageal Membrane</h5>
+            <p>A fibroelastic membrane that anchors the esophagus to the diaphragm and maintains the position of the GEJ.</p>
+            <h5>5. Mucosal Rosette</h5>
+            <p>The folded mucosa at the GEJ contributes to the seal.</p>
+            <p>Disruption of these mechanisms (e.g., sliding hiatal hernia) can lead to gastroesophageal reflux disease.</p>`
+        },
+        {
+            question: `Trace the collateral arterial pathways that maintain gastric perfusion after ligation of one or two named gastric arteries during subtotal gastrectomy.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The stomach has a rich collateral arterial supply that maintains perfusion even after ligation of one or two major arteries.</p>
+            <h5>1. Lesser Curvature Arcade</h5>
+            <p>The left gastric artery (from the celiac trunk) and the right gastric artery (from the hepatic artery proper) anastomose along the lesser curvature. Ligation of one is compensated by the other.</p>
+            <h5>2. Greater Curvature Arcade</h5>
+            <p>The right gastroepiploic artery (from the gastroduodenal artery) and the left gastroepiploic artery (from the splenic artery) anastomose along the greater curvature. Ligation of one is compensated by the other.</p>
+            <h5>3. Short Gastric Arteries</h5>
+            <p>The short gastric arteries (from the splenic artery) supply the fundus and anastomose with the left gastroepiploic artery.</p>
+            <h5>4. Intramural Collaterals</h5>
+            <p>Within the stomach wall, extensive submucosal and intramural anastomoses provide additional collateral flow.</p>
+            <p>During subtotal gastrectomy, ligation of the left gastric and right gastroepiploic arteries is often performed, but the remaining right gastric and left gastroepiploic arteries maintain perfusion to the gastric remnant.</p>`
+        },
+        {
+            question: `Describe the anatomical relationship between the stomach, spleen, and splenic vessels within the left upper quadrant during splenectomy.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The stomach, spleen, and splenic vessels have important anatomical relationships in the left upper quadrant.</p>
+            <h5>1. Gastrosplenic Ligament</h5>
+            <p>The gastrosplenic ligament connects the upper greater curvature of the stomach to the hilum of the spleen. It carries the short gastric arteries and the left gastroepiploic artery.</p>
+            <h5>2. Splenic Vessels</h5>
+            <p>The splenic artery and vein course along the superior border of the pancreas and enter the splenic hilum. The short gastric arteries arise from the splenic artery near the hilum and pass through the gastrosplenic ligament to the fundus.</p>
+            <h5>3. Splenectomy</h5>
+            <p>During splenectomy, the gastrosplenic ligament must be divided, and the short gastric and left gastroepiploic vessels must be ligated. Care must be taken to avoid injury to the stomach wall, which is closely related to these vessels.</p>
+            <h5>4. Clinical Significance</h5>
+            <p>The proximity of the stomach to the spleen and splenic vessels means that splenectomy can inadvertently devascularize part of the stomach or cause gastric perforation if the gastrosplenic ligament is not handled carefully.</p>`
+        },
+        {
+            question: `Explain the role of the prepyloric vein of Mayo and pyloric sphincter landmarks during operations for peptic ulcer disease or gastric tumors.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The prepyloric vein of Mayo is an important surgical landmark at the pyloroduodenal junction.</p>
+            <h5>1. Prepyloric Vein of Mayo</h5>
+            <p>This vein crosses the anterior surface of the pyloroduodenal junction. It drains into the right gastric vein. It is a reliable landmark for identifying the pyloric sphincter during surgery.</p>
+            <h5>2. Pyloric Sphincter Landmarks</h5>
+            <p>The pyloric sphincter is a thickening of the circular smooth muscle at the gastroduodenal junction. It can be identified by palpation and by the prepyloric vein of Mayo.</p>
+            <h5>3. Surgical Significance</h5>
+            <ul>
+                <li><strong>Peptic ulcer surgery:</strong> The prepyloric vein helps locate the pylorus for procedures such as pyloroplasty or gastrectomy.</li>
+                <li><strong>Gastric tumors:</strong> Accurate identification of the pylorus is essential for determining resection margins during distal gastrectomy.</li>
+            </ul>
+            <p>Thus, the prepyloric vein of Mayo is a key surgical landmark for locating the pyloric sphincter and planning operations on the stomach and duodenum.</p>`
+        },
+        {
+            question: `Discuss how portal hypertension alters gastric venous outflow and contributes to portal hypertensive gastropathy and variceal hemorrhage.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Portal hypertension increases pressure in the portal venous system, altering gastric venous outflow and leading to significant clinical consequences.</p>
+            <h5>1. Gastric Venous Outflow</h5>
+            <p>The stomach drains into the portal system via the left and right gastric veins, the gastroepiploic veins, and the short gastric veins. When portal pressure rises, outflow is impaired, causing congestion.</p>
+            <h5>2. Portal Hypertensive Gastropathy</h5>
+            <p>Chronic congestion leads to dilation of mucosal capillaries and veins, causing mucosal erythema and friability. This is known as portal hypertensive gastropathy and can cause chronic blood loss.</p>
+            <h5>3. Variceal Hemorrhage</h5>
+            <p>The left gastric vein communicates with the esophageal tributaries of the azygos/hemiazygos system. In portal hypertension, this portosystemic anastomosis dilates, forming esophageal and gastric fundal varices. These thin-walled vessels are prone to rupture, causing massive upper gastrointestinal hemorrhage.</p>
+            <h5>4. Clinical Significance</h5>
+            <p>Portal hypertensive gastropathy and variceal hemorrhage are major complications of cirrhosis and portal hypertension. Management includes portal pressure reduction (e.g., beta-blockers, TIPS) and endoscopic therapy.</p>`
+        },
+        {
+            question: `Compare the anatomical routes of peritoneal seeding versus lymphatic dissemination in advanced gastric adenocarcinoma.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Advanced gastric adenocarcinoma can spread via peritoneal seeding or lymphatic dissemination, each with distinct anatomical routes.</p>
+            <h5>1. Peritoneal Seeding</h5>
+            <p>Once the tumor penetrates the serosa (visceral peritoneum), cells can exfoliate into the peritoneal cavity and implant on other peritoneal surfaces. Common sites include:</p>
+            <ul>
+                <li><strong>Omentum:</strong> Omental cake.</li>
+                <li><strong>Peritoneum:</strong> Diffuse peritoneal carcinomatosis.</li>
+                <li><strong>Ovaries:</strong> Krukenberg tumors (transcoelomic spread).</li>
+                <li><strong>Douglas pouch:</strong> Drop metastases.</li>
+            </ul>
+            <h5>2. Lymphatic Dissemination</h5>
+            <p>Tumor cells enter the rich lymphatic network of the stomach and spread to regional nodes along the curvatures and then to the celiac nodes. Further spread can reach para-aortic nodes, the thoracic duct, and Virchow's node (left supraclavicular).</p>
+            <h5>3. Comparison</h5>
+            <p>Peritoneal seeding is a form of transcoelomic spread within the peritoneal cavity, while lymphatic dissemination follows lymphatic channels to regional and distant nodes. Both are important routes of metastasis in gastric cancer and influence staging and prognosis.</p>`
+        },
+        {
+            question: `Explain the imaging appearances of normal gastric gas bubbles, fluid levels, and free intraperitoneal air on plain abdominal and chest radiographs.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Plain radiographs can demonstrate normal gastric gas and abnormal free air.</p>
+            <h5>1. Normal Gastric Gas Bubble</h5>
+            <p>On an upright chest radiograph, the gastric fundus normally contains a gas bubble beneath the left hemidiaphragm. This appears as a radiolucent area. A fluid level may be seen within the stomach on upright abdominal radiographs.</p>
+            <h5>2. Fluid Levels</h5>
+            <p>In the stomach, a normal air-fluid level may be seen on upright abdominal radiographs. Multiple air-fluid levels in the small bowel suggest obstruction.</p>
+            <h5>3. Free Intraperitoneal Air (Pneumoperitoneum)</h5>
+            <p>Free air from a perforated viscus accumulates beneath the diaphragm on an upright chest radiograph, appearing as a crescentic radiolucency under the hemidiaphragms. This is a classic sign of perforation and requires urgent surgical evaluation.</p>
+            <h5>4. Clinical Significance</h5>
+            <p>Recognizing these appearances is important for diagnosing gastric perforation, obstruction, and other acute abdominal conditions.</p>`
+        },
+        {
+            question: `Describe the anatomical challenges of accessing the posterior wall of the stomach and lesser sac through the gastrocolic ligament.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Accessing the posterior wall of the stomach and the lesser sac requires careful surgical technique.</p>
+            <h5>1. Gastrocolic Ligament</h5>
+            <p>The gastrocolic ligament is part of the greater omentum, connecting the greater curvature of the stomach to the transverse colon. It forms the anterior wall of the lesser sac.</p>
+            <h5>2. Surgical Access</h5>
+            <p>To access the lesser sac, the gastrocolic ligament is divided along an avascular plane. This exposes the posterior wall of the stomach and the structures of the stomach bed (pancreas, transverse mesocolon).</p>
+            <h5>3. Anatomical Challenges</h5>
+            <ul>
+                <li><strong>Vascularity:</strong> The gastroepiploic vessels run within the gastrocolic ligament and must be preserved or ligated carefully.</li>
+                <li><strong>Adhesions:</strong> The lesser sac may be obliterated by adhesions from prior inflammation or surgery.</li>
+                <li><strong>Pancreatic injury:</strong> The pancreas lies immediately posterior to the lesser sac and can be injured during dissection.</li>
+                <li><strong>Transverse colon:</strong> The transverse colon and its mesocolon are closely related and must be protected.</li>
+            </ul>
+            <p>Thus, accessing the posterior stomach and lesser sac requires careful division of the gastrocolic ligament while preserving vessels and avoiding injury to adjacent structures.</p>`
+        },
+        {
+            question: `Summarize the key anatomical structures visible when viewing the hepatogastric and hepatoduodenal ligaments in situ during upper abdominal surgery.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The hepatogastric and hepatoduodenal ligaments are parts of the lesser omentum and are key surgical landmarks.</p>
+            <h5>1. Hepatogastric Ligament</h5>
+            <ul>
+                <li><strong>Location:</strong> Connects the liver to the lesser curvature of the stomach.</li>
+                <li><strong>Structures visible:</strong> The left and right gastric vessels, the nerves of Latarjet, and the caudate lobe of the liver (visible through a window).</li>
+            </ul>
+            <h5>2. Hepatoduodenal Ligament</h5>
+            <ul>
+                <li><strong>Location:</strong> The thickened free edge of the lesser omentum, connecting the liver to the duodenum.</li>
+                <li><strong>Structures visible (portal triad):</strong> Proper hepatic artery (anterior, left), common bile duct (anterior, right), and portal vein (posterior).</li>
+                <li><strong>Omental foramen:</strong> The ligament forms the anterior boundary of the omental foramen of Winslow.</li>
+            </ul>
+            <h5>3. Surgical Significance</h5>
+            <p>These ligaments are important for mobilizing the stomach, accessing the lesser sac, and performing the Pringle maneuver. Care must be taken to preserve the portal triad and vagal branches.</p>`
+        }
+    ];
+
+    /* =====================================================================
+       RANDOM SELECTION & RENDERING
+       ===================================================================== */
+    function shuffle(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    const SELECTED_MCQ_COUNT = 15;
+    const SELECTED_SAQ_COUNT = 5;
+
+    let selectedMCQs = shuffle([...sectionAPool]).slice(0, SELECTED_MCQ_COUNT);
+    let selectedSAQs = shuffle([...sectionBPool]).slice(0, SELECTED_SAQ_COUNT);
+
+    /* Render Section A */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        container.innerHTML = '';
+        document.getElementById('count-A').textContent = selectedMCQs.length;
+
+        selectedMCQs.forEach((item, idx) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question';
+            qDiv.dataset.qIndex = idx;
+
+            let html = `<span class="q-badge">Q${idx + 1}</span><p>${item.q}</p><div class="options">`;
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            item.options.forEach((opt, oIdx) => {
+                const letter = letters[oIdx];
+                html += `<label><input type="radio" name="q${idx}" value="${letter}"> ${letter}. ${opt}</label>`;
+            });
+            html += `</div><div class="question-feedback" id="fb-${idx}"></div>`;
+            qDiv.innerHTML = html;
+            container.appendChild(qDiv);
+        });
+    }
+
+    /* Render Section B */
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        container.innerHTML = '';
+        document.getElementById('count-B').textContent = selectedSAQs.length;
+
+        selectedSAQs.forEach((item, idx) => {
+            const block = document.createElement('div');
+            block.className = 'saq-block';
+            block.innerHTML = `
+                <div class="saq-title">SAQ ${idx + 1}</div>
+                <div class="saq-text">${item.question}</div>
+                <button class="btn btn-sm" onclick="toggleEssay(${idx})">
+                    <i class="fas fa-eye"></i> Show Answer
+                </button>
+                <div class="essay-answer" id="essay-${idx}">
+                    ${item.answer}
+                </div>
+            `;
+            container.appendChild(block);
+        });
+    }
+
+    /* Toggle essay answer */
+    window.toggleEssay = function(idx) {
+        const el = document.getElementById('essay-' + idx);
+        if (el) el.classList.toggle('show');
+    };
+
+    /* Submit Section A */
+    window.submitSectionA = function() {
+        let score = 0;
+        selectedMCQs.forEach((item, idx) => {
+            const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+            const userAnswer = selected ? selected.value : null;
+            const correct = item.correct;
+            const fbDiv = document.getElementById('fb-' + idx);
+
+            let feedbackHTML = '';
+            if (userAnswer === correct) {
+                score++;
+                feedbackHTML = `
+                    <div class="answer-block">
+                        <strong>Correct</strong>
+                        <div class="answer-list">
+                            <div class="answer-item answer-correct user-choice">${correct}. ${item.options[correct.charCodeAt(0) - 65]}</div>
+                        </div>
+                    </div>
+                    <div class="explanation">${item.explanation}</div>
+                `;
+            } else {
+                const correctText = `${correct}. ${item.options[correct.charCodeAt(0) - 65]}`;
+                let userText = 'Not answered';
+                if (userAnswer) {
+                    userText = `${userAnswer}. ${item.options[userAnswer.charCodeAt(0) - 65]}`;
+                }
+                feedbackHTML = `
+                    <div class="answer-block">
+                        <strong>Your answer</strong>
+                        <div class="answer-list">
+                            <div class="answer-item answer-wrong user-choice">${userText}</div>
+                        </div>
+                        <strong style="margin-top:6px;">Correct answer</strong>
+                        <div class="answer-list">
+                            <div class="answer-item answer-correct">${correctText}</div>
+                        </div>
+                    </div>
+                    <div class="explanation wrong">${item.explanation}</div>
+                `;
+            }
+            fbDiv.innerHTML = feedbackHTML;
+        });
+
+        const resultDiv = document.getElementById('result-A');
+        resultDiv.style.display = 'block';
+        document.getElementById('score-A').textContent = `${score} / ${selectedMCQs.length}`;
+        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    /* Tab switching */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            const target = document.getElementById('panel-' + btn.dataset.target);
+            target.classList.remove('hidden');
+        });
+    });
+
+    /* Initialize */
+    renderSectionA();
+    renderSectionB();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rectum and Anal Canal – ToToZ Quiz</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer h5 { color: var(--primary); margin: 0.6rem 0 0.2rem 0; font-size: 0.9rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.3rem; }
+        .essay-answer p { margin-bottom: 0.4rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-user-md"></i>
+                <h1>Rectum and Anal Canal – ToToZ Quiz</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Random selection:</strong> Each refresh picks <strong>15 MCQs</strong> and <strong>5 SAQs</strong> from the full reservoir. Reload the page to get a new set.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Section B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Circle the most appropriate answer. Select an option for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Section B – Short Answer Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       FULL RESERVOIR — SECTION A (50 MCQs)
+       ===================================================================== */
+    const sectionAPool = [
+        {
+            q: `A surgical resident reviewing the gross morphology of the distal large intestine notes that the rectum lacks three classic colonic features. Which set is absent from the rectum?`,
+            options: [
+                `Haustra, taenia coli, and epiploic appendices`,
+                `Circular smooth muscle, submucosa, and serosa`,
+                `Rectal ampulla, transverse valves, and ganglia`,
+                `Longitudinal fibers, myenteric plexus, and capillaries`
+            ],
+            correct: `A`,
+            explanation: `The rectum lacks the three classic features of the colon: haustra, taenia coli, and epiploic appendices. The longitudinal muscle layer of the rectum is continuous, not condensed into taeniae.`
+        },
+        {
+            q: `In a male patient undergoing a digital rectal examination ("PR"), the examiner palpates structures along the anterior wall from distal to proximal. Which sequence accurately reflects their ascending order?`,
+            options: [
+                `Base of bladder → seminal vesicles → prostate → bulb of penis`,
+                `Bulb of penis/membranous urethra → prostate → seminal vesicles → base of bladder`,
+                `Prostate → rectovesical pouch → pubic symphysis → coccyx`,
+                `Seminal vesicles → anal verge → levator ani → perineal body`
+            ],
+            correct: `B`,
+            explanation: `On digital rectal examination in the male, the anterior structures palpated from distal to proximal are the bulb of the penis/membranous urethra, prostate, seminal vesicles, and base of the bladder.`
+        },
+        {
+            q: `Which of the following statements is INCORRECT regarding the lateral curvatures of the rectum?`,
+            options: [
+                `There are three lateral curves with two right convexities and one left convexity`,
+                `The middle lateral curvature at the sacrococcygeal junction is usually the most prominent`,
+                `The upper lateral curvature is convex to the right near the S3–S4 junction`,
+                `All three lateral curves project anteriorly into the rectovesical pouch`
+            ],
+            correct: `D`,
+            explanation: `The lateral curvatures of the rectum are lateral, not anterior. They do not project into the rectovesical pouch. The rectum has three lateral curves: two convex to the right and one convex to the left.`
+        },
+        {
+            q: `Forward angulation of the anorectal junction (the perineal curvature) is actively maintained by which muscular sling derived from the levator ani?`,
+            options: [
+                `Coccygeus`,
+                `Puborectalis`,
+                `Piriformis`,
+                `Bulbospongiosus`
+            ],
+            correct: `B`,
+            explanation: `The puborectalis muscle, a part of the levator ani, forms a sling around the anorectal junction. Its tonic contraction maintains the forward angulation (anorectal angle) of the perineal curvature.`
+        },
+        {
+            q: `During a low anterior resection, a surgeon maps the peritoneal reflection across the three thirds of the rectum. Which distribution matches its normal covering?`,
+            options: [
+                `Upper 1/3 front & sides; middle 1/3 front only; lower 1/3 devoid of peritoneum`,
+                `Entire rectum completely wrapped in visceral mesentery`,
+                `Upper 1/3 bare; middle 1/3 front & sides; lower 1/3 in rectouterine pouch`,
+                `Lower 1/3 covered laterally; upper 1/3 strictly retroperitoneal`
+            ],
+            correct: `A`,
+            explanation: `The upper third of the rectum is covered by peritoneum on its front and sides, the middle third only on its front, and the lower third is devoid of peritoneum.`
+        },
+        {
+            q: `In the female pelvis, the peritoneal reflection descending from the anterior rectum onto the posterior vaginal wall forms which recess?`,
+            options: [
+                `Vesicouterine pouch`,
+                `Rectouterine pouch (of Douglas)`,
+                `Space of Retzius`,
+                `Pararectal fossa`
+            ],
+            correct: `B`,
+            explanation: `In the female, the peritoneal reflection from the anterior rectum onto the posterior vaginal wall forms the rectouterine pouch (of Douglas). It is the most dependent part of the peritoneal cavity in the female.`
+        },
+        {
+            q: `Which midline structures lie directly posterior to the rectum?`,
+            options: [
+                `Median sacral vessels, superior rectal artery, lower three sacral segments, coccyx, ganglion impar, and anococcygeal raphe`,
+                `Internal pudendal artery, obturator nerve, pubic symphysis, and urogenital diaphragm`,
+                `Iliolumbar vessels, femoral nerve, iliacus, and inguinal ligament`,
+                `Superior mesenteric vein, duodenum, pancreas, and aortic hiatus`
+            ],
+            correct: `A`,
+            explanation: `The midline structures posterior to the rectum include the median sacral vessels, superior rectal artery, lower three sacral segments, coccyx, ganglion impar, and anococcygeal raphe.`
+        },
+        {
+            q: `How do Houston's (transverse) rectal valves differ structurally from the temporary longitudinal folds of the lower rectum?`,
+            options: [
+                `They flatten completely when feces enter the rectal ampulla`,
+                `They are permanent semilunar folds incorporating mucosa, submucosa, and thickened circular muscle`,
+                `They consist exclusively of stratified squamous epithelium`,
+                `They are restricted to the ectodermal anal canal below Hilton's line`
+            ],
+            correct: `B`,
+            explanation: `Houston's valves are permanent semilunar folds that incorporate mucosa, submucosa, and thickened circular muscle. They are not temporary and do not flatten completely.`
+        },
+        {
+            q: `A patient presents with massive lower gastrointestinal bleeding from a high-pressure arterial source in the upper rectum. Which vessel is the chief arterial supply to the rectum?`,
+            options: [
+                `Middle rectal artery`,
+                `Superior rectal artery (continuation of the inferior mesenteric artery)`,
+                `Inferior vesical artery`,
+                `Obturator artery`
+            ],
+            correct: `B`,
+            explanation: `The superior rectal artery, the continuation of the inferior mesenteric artery, is the chief arterial supply to the rectum.`
+        },
+        {
+            q: `Paired middle rectal arteries typically branch from which parent trunk?`,
+            options: [
+                `Abdominal aorta directly`,
+                `Anterior division of the internal iliac artery`,
+                `Superior mesenteric artery`,
+                `External iliac artery`
+            ],
+            correct: `B`,
+            explanation: `The paired middle rectal arteries typically branch from the anterior division of the internal iliac artery.`
+        },
+        {
+            q: `Which arterial pair supplies the lower anal canal after arising from the internal pudendal artery?`,
+            options: [
+                `Superior rectal arteries`,
+                `Inferior rectal arteries`,
+                `Median sacral arteries`,
+                `Lateral sacral arteries`
+            ],
+            correct: `B`,
+            explanation: `The inferior rectal arteries arise from the internal pudendal artery and supply the lower anal canal.`
+        },
+        {
+            q: `Portal hypertension can engorge the annulus hemorrhoidalis because the superior rectal vein anastomoses with systemic veins at the mid-anal canal. Which vessels complete this portocaval connection?`,
+            options: [
+                `Middle and inferior rectal veins draining toward the inferior vena cava`,
+                `Ovarian and testicular veins draining into the renal veins`,
+                `Hepatic and phrenic veins draining into the azygos arch`,
+                `Deep circumflex iliac veins draining into the femoral vein`
+            ],
+            correct: `A`,
+            explanation: `The superior rectal vein (portal) anastomoses with the middle and inferior rectal veins (systemic), which drain toward the inferior vena cava. This portocaval connection can become engorged in portal hypertension.`
+        },
+        {
+            q: `A colorectal oncologist stages an adenocarcinoma of the upper half of the rectum. Along which primary nodal basin does lymph initially travel?`,
+            options: [
+                `Horizontal superficial inguinal nodes`,
+                `Pararectal and inferior mesenteric nodes`,
+                `Obturator and external iliac nodes`,
+                `Para-aortic celiac nodes`
+            ],
+            correct: `B`,
+            explanation: `Lymph from the upper half of the rectum drains initially to the pararectal and inferior mesenteric nodes.`
+        },
+        {
+            q: `Lymphatic vessels from the lower half of the rectum accompany the middle rectal vessels primarily toward which nodes?`,
+            options: [
+                `Internal iliac nodes`,
+                `Submandibular nodes`,
+                `Popliteal nodes`,
+                `Bronchomediastinal trunks`
+            ],
+            correct: `A`,
+            explanation: `Lymphatic vessels from the lower half of the rectum accompany the middle rectal vessels toward the internal iliac nodes.`
+        },
+        {
+            q: `Which spinal cord segments supply the sympathetic and parasympathetic outflow to the rectum, respectively?`,
+            options: [
+                `Sympathetic: L1–L2; Parasympathetic: S2–S4`,
+                `Sympathetic: T1–T4; Parasympathetic: C3–C5`,
+                `Sympathetic: S2–S4; Parasympathetic: L1–L2`,
+                `Sympathetic: T10–T12; Parasympathetic: Vagus (CN X)`
+            ],
+            correct: `A`,
+            explanation: `Sympathetic outflow to the rectum is from L1–L2, and parasympathetic outflow is from S2–S4 (pelvic splanchnic nerves).`
+        },
+        {
+            q: `Approximately how long is the adult anal canal, and in which direction does it course from the anorectal junction to the anal verge?`,
+            options: [
+                `~12 cm; upward and anteriorly`,
+                `~3.8 cm; downward and backward toward the natal cleft`,
+                `~8 cm; horizontally across the urogenital diaphragm`,
+                `~1.5 cm; strictly vertically without angulation`
+            ],
+            correct: `B`,
+            explanation: `The adult anal canal is approximately 3.8 cm long and courses downward and backward toward the natal cleft.`
+        },
+        {
+            q: `Fat-filled spaces flanking the anal canal laterally allow distension during defecation and serve as conduits for deep sepsis. What are these compartments called?`,
+            options: [
+                `Suprapubic spaces`,
+                `Ischiorectal (ischioanal) fossae`,
+                `Retromammary spaces`,
+                `Carotid sheaths`
+            ],
+            correct: `B`,
+            explanation: `The ischiorectal (ischioanal) fossae are fat-filled spaces flanking the anal canal laterally. They allow distension during defecation and can serve as conduits for deep sepsis.`
+        },
+        {
+            q: `In the male, which anterior relation lies immediately adjacent to the anal canal and is separated from the rectum superiorly by the perineal body?`,
+            options: [
+                `Uterus and posterior vaginal fornix`,
+                `Bulb of the penis and spongy urethra`,
+                `Sigmoid mesocolon and cecum`,
+                `Iliac crest and psoas major`
+            ],
+            correct: `B`,
+            explanation: `In the male, the bulb of the penis and spongy urethra lie immediately anterior to the anal canal, separated from the rectum superiorly by the perineal body.`
+        },
+        {
+            q: `Embryologically, the pectinate (dentate) line marks the junction between which two developmental domains of the anal canal?`,
+            options: [
+                `Foregut above and mesonephros below`,
+                `Hindgut (endoderm) above and proctodeum (ectoderm) below`,
+                `Notochord above and neural crest below`,
+                `Allantois above and vitelline duct below`
+            ],
+            correct: `B`,
+            explanation: `The pectinate (dentate) line marks the junction between the hindgut (endoderm) above and the proctodeum (ectoderm) below.`
+        },
+        {
+            q: `Permanent longitudinal mucosal folds in the upper anal canal (6–10 in number) house radicles of the superior rectal vein. What are they called?`,
+            options: [
+                `Haustral semilunar folds`,
+                `Anal columns (of Morgagni)`,
+                `Valves of Kerckring`,
+                `Rugae of Houston`
+            ],
+            correct: `B`,
+            explanation: `The anal columns (of Morgagni) are permanent longitudinal mucosal folds in the upper anal canal. They house radicles of the superior rectal vein.`
+        },
+        {
+            q: `Where do the ducts of tubular anal glands typically empty inside the upper anal canal?`,
+            options: [
+                `Directly onto the keratinized perianal skin`,
+                `Into the floor of the anal sinuses above the anal valves`,
+                `Into the rectovesical pouch`,
+                `Along the superior rectal valve`
+            ],
+            correct: `B`,
+            explanation: `The ducts of tubular anal glands typically empty into the floor of the anal sinuses above the anal valves.`
+        },
+        {
+            q: `The pecten (upper region of the lower anal canal) extends roughly 15 mm from the pectinate line to Hilton's line and is lined by:`,
+            options: [
+                `Simple columnar absorptive epithelium`,
+                `Non-keratinized stratified squamous epithelium with a bluish hue`,
+                `Pseudostratified ciliated epithelium`,
+                `Transitional urothelium`
+            ],
+            correct: `B`,
+            explanation: `The pecten is lined by non-keratinized stratified squamous epithelium with a bluish hue. It extends from the pectinate line to Hilton's line.`
+        },
+        {
+            q: `What marks the white line of Hilton (intersphincteric groove) on gross and anatomical inspection?`,
+            options: [
+                `The junction between the internal anal sphincter and the subcutaneous external anal sphincter`,
+                `The attachment of the rectouterine ligament to the cervix`,
+                `The entrance of the superior rectal artery into the sacrum`,
+                `The proximal border of the rectal ampulla`
+            ],
+            correct: `A`,
+            explanation: `The white line of Hilton (intersphincteric groove) marks the junction between the internal anal sphincter and the subcutaneous external anal sphincter.`
+        },
+        {
+            q: `Which anatomical description accurately characterizes the internal anal sphincter?`,
+            options: [
+                `Striated skeletal muscle under voluntary pudendal control`,
+                `Thickened circular smooth muscle surrounding the upper two-thirds of the canal`,
+                `A continuation of the pubococcygeus below the anal verge`,
+                `A fibrous septum devoid of autonomic innervation`
+            ],
+            correct: `B`,
+            explanation: `The internal anal sphincter is a thickening of the circular smooth muscle surrounding the upper two-thirds of the anal canal. It is under involuntary autonomic control.`
+        },
+        {
+            q: `Which three subdivisions compose the external anal sphincter surrounding the anal canal?`,
+            options: [
+                `Anterior, posterior, and lateral`,
+                `Deep, superficial, and subcutaneous`,
+                `Parietal, visceral, and diaphragmatic`,
+                `Superior, middle, and inferior`
+            ],
+            correct: `B`,
+            explanation: `The external anal sphincter has three subdivisions: deep, superficial, and subcutaneous.`
+        },
+        {
+            q: `Voluntary contraction of the external anal sphincter relies on which somatic nerve supply?`,
+            options: [
+                `Pelvic splanchnic nerves (S2–S4)`,
+                `Inferior rectal nerve and perineal branch of the 4th sacral nerve`,
+                `Lumbar splanchnic nerves (L1–L2)`,
+                `Obturator nerve (L2–L4)`
+            ],
+            correct: `B`,
+            explanation: `The external anal sphincter is supplied by the inferior rectal nerve and the perineal branch of the 4th sacral nerve.`
+        },
+        {
+            q: `Why is a perianal abscess typically intensely painful on palpation?`,
+            options: [
+                `It is confined within an insensate visceral serosa`,
+                `It occupies the perianal space rich in somatic inferior rectal nerve terminals and external plexus vessels`,
+                `It drains solely into the portal venous system without tissue tension`,
+                `It lies strictly superior to the pelvic diaphragm`
+            ],
+            correct: `B`,
+            explanation: `A perianal abscess is intensely painful because it occupies the perianal space, which is rich in somatic inferior rectal nerve terminals and external plexus vessels.`
+        },
+        {
+            q: `Above the pectinate line, autonomic visceral innervation via the inferior hypogastric plexus produces which functional effect on defecation?`,
+            options: [
+                `Sympathetic fibers (L1–L2) keep the internal sphincter contracted; parasympathetic fibers (S2–S4) relax it`,
+                `Parasympathetic fibers constrict the internal sphincter while somatic nerves dilate it`,
+                `Both sympathetic and parasympathetic fibers cause voluntary striated contraction`,
+                `Visceral afferents transmit sharp cutaneous pain and temperature`
+            ],
+            correct: `A`,
+            explanation: `Above the pectinate line, sympathetic fibers (L1–L2) keep the internal sphincter contracted, while parasympathetic fibers (S2–S4) relax it to facilitate defecation.`
+        },
+        {
+            q: `A patient with a squamous cell carcinoma arising below the pectinate line requires nodal evaluation. Which group is the primary lymphatic destination?`,
+            options: [
+                `Horizontal superficial inguinal lymph nodes`,
+                `Celiac and hepatic lymph nodes`,
+                `Posterior mediastinal nodes`,
+                `Para-aortic renal nodes`
+            ],
+            correct: `A`,
+            explanation: `Squamous cell carcinoma below the pectinate line drains primarily to the horizontal superficial inguinal lymph nodes.`
+        },
+        {
+            q: `Compare the sensory profile across the watershed pectinate line:`,
+            options: [
+                `Above is sensitive to pain/touch; below is sensitive only to stretch`,
+                `Above is sensitive mainly to stretch/distension; below is sensitive to pain, touch, pressure, and temperature`,
+                `Both zones are completely anesthetic to mechanical stimuli`,
+                `Both zones rely exclusively on vagal afferents`
+            ],
+            correct: `B`,
+            explanation: `Above the pectinate line, sensation is mainly to stretch/distension (visceral). Below the pectinate line, sensation is to pain, touch, pressure, and temperature (somatic).`
+        },
+        {
+            q: `Chronic infection of anal glands opening into the sinuses can burrow through tissue planes to create an abnormal epithelialized tract to the skin. What is this complication?`,
+            options: [
+                `Anal fissure`,
+                `Anal fistula`,
+                `Rectocele`,
+                `Intussusception`
+            ],
+            correct: `B`,
+            explanation: `Chronic infection of anal glands can burrow through tissue planes to create an abnormal epithelialized tract to the skin, known as an anal fistula.`
+        },
+        {
+            q: `Which abscess location sits between the internal and external sphincteric coats rather than in the lateral fat pad?`,
+            options: [
+                `Intersphincteric abscess`,
+                `Supralevator abscess`,
+                `Subcutaneous perianal abscess`,
+                `Retroperitoneal abscess`
+            ],
+            correct: `A`,
+            explanation: `An intersphincteric abscess sits between the internal and external sphincteric coats.`
+        },
+        {
+            q: `A patient with portal hypertension develops dilated submucosal veins above the pectinate line that bleed painlessly during defecation. These represent:`,
+            options: [
+                `Thrombosed external hemorrhoids`,
+                `Internal hemorrhoids`,
+                `Condylomata acuminata`,
+                `Rectal prolapse`
+            ],
+            correct: `B`,
+            explanation: `Dilated submucosal veins above the pectinate line are internal hemorrhoids. They typically bleed painlessly during defecation.`
+        },
+        {
+            q: `Which venous plexus resides in the submucous space above Hilton's line?`,
+            options: [
+                `External venous plexus`,
+                `Internal venous plexus`,
+                `Pampiniform plexus`,
+                `Vertebral venous plexus`
+            ],
+            correct: `B`,
+            explanation: `The internal venous plexus resides in the submucous space above Hilton's line.`
+        },
+        {
+            q: `At which vertebral level does the rectosigmoid junction conventionally transition into the rectum?`,
+            options: [
+                `L5`,
+                `S3`,
+                `Co1`,
+                `T12`
+            ],
+            correct: `B`,
+            explanation: `The rectosigmoid junction conventionally transitions into the rectum at the level of S3.`
+        },
+        {
+            q: `Which feature distinguishes the lower 8 mm of the anal canal (below Hilton's line) from the pecten?`,
+            options: [
+                `Absence of glands and hair follicles`,
+                `True pigmented skin with sweat and sebaceous glands (and coarse hairs in adult males)`,
+                `Simple columnar goblet-cell mucosa`,
+                `Direct attachment to the rectouterine pouch`
+            ],
+            correct: `B`,
+            explanation: `The lower 8 mm of the anal canal (below Hilton's line) is covered by true pigmented skin with sweat and sebaceous glands, and coarse hairs in adult males.`
+        },
+        {
+            q: `What is the function of the fibroelastic conjoint longitudinal coat intersecting the anal sphincters?`,
+            options: [
+                `Anchoring the anal canal and linking the longitudinal rectal coat to the perianal fascia/septa`,
+                `Secreting bile salts into the rectal ampulla`,
+                `Generating portal venous valves`,
+                `Forming the bony pelvic floor`
+            ],
+            correct: `A`,
+            explanation: `The conjoint longitudinal coat anchors the anal canal and links the longitudinal rectal coat to the perianal fascia/septa.`
+        },
+        {
+            q: `Which structure anchors the posterior aspect of the anal canal toward the coccyx?`,
+            options: [
+                `Anococcygeal raphe`,
+                `Broad ligament`,
+                `Inguinal ligament`,
+                `Falciform ligament`
+            ],
+            correct: `A`,
+            explanation: `The anococcygeal raphe anchors the posterior aspect of the anal canal toward the coccyx.`
+        },
+        {
+            q: `When the rectum distends with fecal matter, what physiological event is immediately initiated?`,
+            options: [
+                `Closure of the ileocecal valve`,
+                `Desire to defecate`,
+                `Cessation of colonic peristalsis`,
+                `Secretion of gastric intrinsic factor`
+            ],
+            correct: `B`,
+            explanation: `When the rectum distends with fecal matter, stretch receptors are stimulated, initiating the desire to defecate.`
+        },
+        {
+            q: `Which vessel drains the superior rectal vein on its path toward the portal venous system?`,
+            options: [
+                `Inferior mesenteric vein → splenic vein → portal vein`,
+                `Internal iliac vein → common iliac vein → IVC`,
+                `Azygos vein → superior vena cava`,
+                `Gonadal vein → left renal vein`
+            ],
+            correct: `A`,
+            explanation: `The superior rectal vein drains into the inferior mesenteric vein, which joins the splenic vein to form the portal vein.`
+        },
+        {
+            q: `Which statement best explains why ligation of hemorrhoids above the pectinate line is typically less painful than excision below it?`,
+            options: [
+                `Lack of blood vessels above the pectinate line`,
+                `Visceral (autonomic) innervation above versus somatic pudendal pain fibers below`,
+                `Absence of smooth muscle above the pectinate line`,
+                `Presence of keratinized epidermis above the pectinate line`
+            ],
+            correct: `B`,
+            explanation: `Above the pectinate line, innervation is visceral (autonomic), which is less sensitive to pain. Below the pectinate line, innervation is somatic (pudendal), which is sensitive to pain.`
+        },
+        {
+            q: `A collection of pus situated above the levator ani muscle adjacent to the rectum is classified as a:`,
+            options: [
+                `Supralevator abscess`,
+                `Perianal abscess`,
+                `Intersphincteric abscess`,
+                `Submucosal hemorrhoid`
+            ],
+            correct: `A`,
+            explanation: `A collection of pus above the levator ani muscle adjacent to the rectum is a supralevator abscess.`
+        },
+        {
+            q: `Which anatomical landmark represents the free upward-directed margins of the crescentic folds connecting adjacent anal columns?`,
+            options: [
+                `Anal valves (of Morgagni)`,
+                `Rectal ampulla`,
+                `Lateral flexures`,
+                `Sacral promontory`
+            ],
+            correct: `A`,
+            explanation: `The anal valves (of Morgagni) are the free upward-directed margins of the crescentic folds connecting adjacent anal columns.`
+        },
+        {
+            q: `Which structure lies immediately anterior to the perineal body in the female?`,
+            options: [
+                `Lower part of the vagina`,
+                `Prostate gland`,
+                `Seminal vesicles`,
+                `Coccyx`
+            ],
+            correct: `A`,
+            explanation: `In the female, the lower part of the vagina lies immediately anterior to the perineal body.`
+        },
+        {
+            q: `In a coronal view of the anorectal ring, which muscles blend functionally to reinforce continence at the anorectal junction?`,
+            options: [
+                `Puborectalis, deep external sphincter, internal sphincter, and longitudinal coat`,
+                `Iliopsoas, piriformis, and pectineus`,
+                `Rectus abdominis and pyramidalis`,
+                `Quadratus lumborum and psoas minor`
+            ],
+            correct: `A`,
+            explanation: `The anorectal ring is reinforced by the puborectalis, deep external sphincter, internal sphincter, and longitudinal coat.`
+        },
+        {
+            q: `Which statement is TRUE regarding the submucous space of the anal canal?`,
+            options: [
+                `It lies below Hilton's line between the epidermis and subcutaneous fat`,
+                `It lies above Hilton's line between the mucous membrane and internal anal sphincter, containing the internal plexus`,
+                `It is identical to the ischiorectal fossa`,
+                `It contains no venous channels`
+            ],
+            correct: `B`,
+            explanation: `The submucous space lies above Hilton's line between the mucous membrane and the internal anal sphincter. It contains the internal venous plexus.`
+        },
+        {
+            q: `Why is the anal canal described as having a "watershed line" at the pectinate line?`,
+            options: [
+                `It separates two distinct zones of arterial, venous, lymphatic, sensory, and embryological origin`,
+                `It is the only site where peristalsis occurs in the large intestine`,
+                `It marks the entry of the appendix into the cecum`,
+                `It divides the small intestine from the ascending colon`
+            ],
+            correct: `A`,
+            explanation: `The pectinate line is a watershed line because it separates two distinct zones of arterial supply, venous drainage, lymphatic drainage, sensory innervation, and embryological origin.`
+        },
+        {
+            q: `Which of the following is a posterior relation on each side of the midline of the rectum?`,
+            options: [
+                `Sympathetic chain, lateral sacral vessels, piriformis, S3–S5 rami, coccygeus, pelvic splanchnic nerve, Co1, levator ani`,
+                `Urinary bladder, seminal vesicles, and prostate`,
+                `Uterus, vagina, and broad ligament`,
+                `Pubic symphysis and pectinate ligament`
+            ],
+            correct: `A`,
+            explanation: `The posterior relations on each side of the midline of the rectum include the sympathetic chain, lateral sacral vessels, piriformis, S3–S5 rami, coccygeus, pelvic splanchnic nerve, Co1, and levator ani.`
+        },
+        {
+            q: `During a normal empty state, what is the configuration of the anterior and posterior walls of the rectum?`,
+            options: [
+                `Widely separated by gas`,
+                `In contact with one another`,
+                `Inverted into the sigmoid colon`,
+                `Separated by the urogenital diaphragm`
+            ],
+            correct: `B`,
+            explanation: `In the normal empty state, the anterior and posterior walls of the rectum are in contact with one another.`
+        },
+        {
+            q: `Which clinical complication most directly links portal venous hypertension to engorgement of the rectal venous plexuses?`,
+            options: [
+                `Formation of hemorrhoids (piles)`,
+                `Acute appendicitis`,
+                `Intussusception of the ileum`,
+                `Esophageal achalasia`
+            ],
+            correct: `A`,
+            explanation: `Portal hypertension can lead to engorgement of the rectal venous plexuses and the formation of hemorrhoids (piles).`
+        }
+    ];
+
+    /* =====================================================================
+       FULL RESERVOIR — SECTION B (25 SAQs) — RICH MODEL ANSWERS
+       ===================================================================== */
+    const sectionBPool = [
+        {
+            question: `Contrast the gross features of the rectum with the rest of the large intestine, and explain how the rectal ampulla and Houston's valves support reservoir function.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The rectum differs from the rest of the large intestine in several gross features.</p>
+            <h5>1. Absence of Colonic Features</h5>
+            <p>The rectum lacks the three classic features of the colon: <strong>taenia coli</strong> (the longitudinal muscle is continuous), <strong>haustra</strong> (no sacculations), and <strong>epiploic appendices</strong> (no fat tags).</p>
+            <h5>2. Rectal Ampulla</h5>
+            <p>The rectal ampulla is the dilated lower part of the rectum just above the anal canal. It acts as a reservoir for feces, storing stool until defecation is convenient.</p>
+            <h5>3. Houston's Valves</h5>
+            <p>Houston's valves are permanent semilunar transverse folds (typically three) that incorporate mucosa, submucosa, and thickened circular muscle. They support the weight of feces and help separate gas from solid stool. They also slow the passage of contents, supporting reservoir function.</p>
+            <h5>4. Reservoir Function</h5>
+            <p>Together, the rectal ampulla and Houston's valves allow the rectum to store feces and initiate the defecation reflex when distended. The ampulla's distensibility and the valves' support are essential for continence and controlled evacuation.</p>`
+        },
+        {
+            question: `Map the anteroposterior and lateral curvatures of the rectum, emphasizing the role of the puborectalis sling in maintaining the anorectal angle.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The rectum has both anteroposterior and lateral curvatures.</p>
+            <h5>1. Anteroposterior Curvatures</h5>
+            <ul>
+                <li><strong>Sacral curvature:</strong> The rectum follows the concavity of the sacrum and coccyx.</li>
+                <li><strong>Perineal curvature:</strong> At the anorectal junction, the rectum bends forward and downward. This forward angulation is maintained by the <strong>puborectalis sling</strong>.</li>
+            </ul>
+            <h5>2. Lateral Curvatures</h5>
+            <p>The rectum has three lateral curvatures: two convex to the right and one convex to the left. The middle lateral curvature (at the sacrococcygeal junction) is usually the most prominent. These curvatures correspond to the positions of Houston's valves.</p>
+            <h5>3. Puborectalis Sling</h5>
+            <p>The puborectalis muscle, part of the levator ani, forms a U-shaped sling around the anorectal junction. Its tonic contraction pulls the anorectal junction forward, maintaining the anorectal angle (approximately 90 degrees). This angle is crucial for fecal continence: it acts as a flap valve, preventing stool from entering the anal canal until voluntary relaxation occurs during defecation.</p>
+            <h5>4. Clinical Significance</h5>
+            <p>Damage to the puborectalis (e.g., during childbirth or surgery) can impair the anorectal angle and cause fecal incontinence.</p>`
+        },
+        {
+            question: `Diagram (in words) the peritoneal covering of the upper, middle, and lower thirds of the rectum, and explain the clinical significance of the rectovesical and rectouterine pouches.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The peritoneal covering of the rectum varies along its length.</p>
+            <h5>1. Upper Third</h5>
+            <p>Covered by peritoneum on its <strong>front and sides</strong>. The posterior surface is bare.</p>
+            <h5>2. Middle Third</h5>
+            <p>Covered by peritoneum on its <strong>front only</strong>. The sides and posterior surface are bare.</p>
+            <h5>3. Lower Third</h5>
+            <p><strong>Devoid of peritoneum</strong>; it is entirely extraperitoneal (subperitoneal).</p>
+            <h5>4. Rectovesical Pouch (Male)</h5>
+            <p>In the male, the peritoneum reflects from the anterior rectum onto the posterior bladder, forming the rectovesical pouch. It is the most dependent part of the peritoneal cavity in the supine male and a common site for fluid accumulation (ascites, blood, pus) and drop metastases.</p>
+            <h5>5. Rectouterine Pouch (Female)</h5>
+            <p>In the female, the peritoneum reflects from the anterior rectum onto the posterior vaginal wall, forming the rectouterine pouch (of Douglas). It is the most dependent part of the peritoneal cavity in the supine female. It is clinically important for culdocentesis, abscess drainage, and detection of drop metastases (e.g., from ovarian or gastric cancer).</p>`
+        },
+        {
+            question: `Compare the anterior visceral relations of the rectum in males and females, and detail the structures palpated during a digital rectal examination ("PR").`,
+            answer: `<h4>Model Answer</h4>
+            <p>The anterior visceral relations of the rectum differ between males and females.</p>
+            <h5>1. Male Anterior Relations</h5>
+            <p>From superior to inferior:</p>
+            <ul>
+                <li>Base of the bladder.</li>
+                <li>Seminal vesicles.</li>
+                <li>Prostate gland.</li>
+                <li>Bulb of the penis and membranous urethra (below the perineal body).</li>
+            </ul>
+            <h5>2. Female Anterior Relations</h5>
+            <p>From superior to inferior:</p>
+            <ul>
+                <li>Uterus (body and cervix).</li>
+                <li>Posterior vaginal fornix.</li>
+                <li>Lower part of the vagina (below the perineal body).</li>
+            </ul>
+            <h5>3. Digital Rectal Examination (Male)</h5>
+            <p>During a PR examination in the male, the examiner palpates from distal to proximal:</p>
+            <ul>
+                <li><strong>Bulb of the penis/membranous urethra:</strong> Immediately anterior to the anal canal.</li>
+                <li><strong>Prostate:</strong> A firm, walnut-sized structure with a median sulcus.</li>
+                <li><strong>Seminal vesicles:</strong> Palpable only if enlarged or indurated.</li>
+                <li><strong>Base of the bladder:</strong> Palpable if distended.</li>
+            </ul>
+            <h5>4. Digital Rectal Examination (Female)</h5>
+            <p>In the female, the examiner may palpate the cervix through the anterior rectal wall, and the rectouterine pouch may be assessed for tenderness or masses.</p>`
+        },
+        {
+            question: `List the midline and lateral posterior relations of the rectum and explain how posterior rectal pathology can involve sacral nerves or vessels.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The posterior relations of the rectum include midline and lateral structures.</p>
+            <h5>1. Midline Posterior Relations</h5>
+            <ul>
+                <li>Median sacral vessels.</li>
+                <li>Superior rectal artery.</li>
+                <li>Lower three sacral segments (S3–S5).</li>
+                <li>Coccyx.</li>
+                <li>Ganglion impar.</li>
+                <li>Anococcygeal raphe.</li>
+            </ul>
+            <h5>2. Lateral Posterior Relations</h5>
+            <ul>
+                <li>Sympathetic chain.</li>
+                <li>Lateral sacral vessels.</li>
+                <li>Piriformis muscle.</li>
+                <li>S3–S5 rami.</li>
+                <li>Coccygeus muscle.</li>
+                <li>Pelvic splanchnic nerves.</li>
+                <li>Co1 vertebra.</li>
+                <li>Levator ani.</li>
+            </ul>
+            <h5>3. Clinical Significance</h5>
+            <p>Posterior rectal pathology (e.g., abscess, tumor, or hematoma) can involve the sacral nerves (S3–S5) or vessels. This can lead to:</p>
+            <ul>
+                <li><strong>Neurological symptoms:</strong> Pain, numbness, or weakness in the perineum and lower limbs.</li>
+                <li><strong>Vascular complications:</strong> Bleeding from the median sacral or lateral sacral vessels.</li>
+                <li><strong>Spread of infection:</strong> Pus can track along the piriformis or levator ani into the retroperitoneum or sciatic foramen.</li>
+            </ul>
+            <p>Understanding these relations is important for diagnosing and treating posterior rectal pathology.</p>`
+        },
+        {
+            question: `Trace the four arterial sources supplying the rectum and anal canal, identifying the chief vessel and its parent trunk.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The rectum and anal canal receive arterial supply from four sources.</p>
+            <h5>1. Superior Rectal Artery</h5>
+            <ul>
+                <li><strong>Parent trunk:</strong> Inferior mesenteric artery.</li>
+                <li><strong>Role:</strong> Chief arterial supply to the rectum. It descends in the sigmoid mesocolon and bifurcates into right and left branches that supply the upper and middle rectum.</li>
+            </ul>
+            <h5>2. Middle Rectal Artery</h5>
+            <ul>
+                <li><strong>Parent trunk:</strong> Anterior division of the internal iliac artery.</li>
+                <li><strong>Role:</strong> Paired vessels that supply the lower rectum and anastomose with the superior rectal artery.</li>
+            </ul>
+            <h5>3. Inferior Rectal Artery</h5>
+            <ul>
+                <li><strong>Parent trunk:</strong> Internal pudendal artery.</li>
+                <li><strong>Role:</strong> Paired vessels that supply the lower anal canal and anastomose with the middle rectal artery.</li>
+            </ul>
+            <h5>4. Median Sacral Artery</h5>
+            <ul>
+                <li><strong>Parent trunk:</strong> Abdominal aorta.</li>
+                <li><strong>Role:</strong> A small vessel that supplies the posterior rectum and anastomoses with the superior rectal artery.</li>
+            </ul>
+            <p>The superior rectal artery is the chief vessel, providing the majority of the blood supply to the rectum.</p>`
+        },
+        {
+            question: `Explain the dual venous drainage of the rectum and anal canal, highlighting the annulus hemorrhoidalis and its role in portocaval anastomosis.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The rectum and anal canal have dual venous drainage, which is clinically important.</p>
+            <h5>1. Portal Drainage</h5>
+            <p>The <strong>superior rectal vein</strong> drains the upper rectum and upper anal canal. It continues as the inferior mesenteric vein, which joins the splenic vein to form the portal vein.</p>
+            <h5>2. Systemic Drainage</h5>
+            <p>The <strong>middle rectal veins</strong> drain the lower rectum into the internal iliac veins. The <strong>inferior rectal veins</strong> drain the lower anal canal into the internal pudendal veins, which drain into the internal iliac veins and then the inferior vena cava.</p>
+            <h5>3. Annulus Hemorrhoidalis</h5>
+            <p>The annulus hemorrhoidalis is the ring of anastomosis between the superior rectal vein (portal) and the middle/inferior rectal veins (systemic) at the mid-anal canal. This is a site of portocaval anastomosis.</p>
+            <h5>4. Clinical Significance</h5>
+            <p>In portal hypertension, the portocaval anastomosis at the annulus hemorrhoidalis can become engorged, leading to the formation of hemorrhoids. This is because the superior rectal vein (portal) is unable to drain efficiently, and blood is shunted to the systemic veins via the middle and inferior rectal veins.</p>`
+        },
+        {
+            question: `Compare the lymphatic drainage pathways of the upper rectum, lower rectum, upper anal canal, and lower anal canal in oncologic staging.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The lymphatic drainage of the rectum and anal canal varies by region, which is important for oncologic staging.</p>
+            <h5>1. Upper Rectum</h5>
+            <p>Drains to the <strong>pararectal nodes</strong> and then to the <strong>inferior mesenteric nodes</strong>.</p>
+            <h5>2. Lower Rectum</h5>
+            <p>Drains along the middle rectal vessels to the <strong>internal iliac nodes</strong>. Some drainage may also reach the inferior mesenteric nodes.</p>
+            <h5>3. Upper Anal Canal (Above Pectinate Line)</h5>
+            <p>Drains to the <strong>internal iliac nodes</strong> (via middle rectal vessels) and to the <strong>inferior mesenteric nodes</strong> (via superior rectal vessels).</p>
+            <h5>4. Lower Anal Canal (Below Pectinate Line)</h5>
+            <p>Drains to the <strong>horizontal superficial inguinal nodes</strong>.</p>
+            <h5>5. Oncologic Staging</h5>
+            <p>Understanding these pathways is essential for staging rectal and anal cancers. Upper rectal cancers spread to inferior mesenteric nodes, while lower rectal and anal cancers may spread to internal iliac or inguinal nodes. This influences surgical planning (e.g., total mesorectal excision) and radiation field design.</p>`
+        },
+        {
+            question: `Contrast the sympathetic and parasympathetic innervation of the rectum with the visceral and somatic innervation of the anal canal.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The innervation of the rectum and anal canal differs in sympathetic, parasympathetic, visceral, and somatic components.</p>
+            <h5>1. Rectum</h5>
+            <ul>
+                <li><strong>Sympathetic:</strong> L1–L2 via the inferior hypogastric plexus. Inhibits motility and maintains internal sphincter tone.</li>
+                <li><strong>Parasympathetic:</strong> S2–S4 via pelvic splanchnic nerves. Stimulates motility and relaxes the internal sphincter.</li>
+                <li><strong>Visceral afferents:</strong> Transmit stretch/distension sensations.</li>
+            </ul>
+            <h5>2. Anal Canal Above Pectinate Line</h5>
+            <ul>
+                <li><strong>Visceral innervation:</strong> Autonomic fibers from the inferior hypogastric plexus. Sensitive mainly to stretch/distension.</li>
+            </ul>
+            <h5>3. Anal Canal Below Pectinate Line</h5>
+            <ul>
+                <li><strong>Somatic innervation:</strong> Inferior rectal nerve (branch of pudendal nerve) and perineal branch of S4. Sensitive to pain, touch, pressure, and temperature.</li>
+            </ul>
+            <h5>4. Clinical Significance</h5>
+            <p>The difference in innervation explains why internal hemorrhoids (above the pectinate line) are painless, while external hemorrhoids (below the pectinate line) are painful. It also guides the choice of anesthesia for anorectal procedures.</p>`
+        },
+        {
+            question: `Construct a structured comparison of the upper (endodermal) and lower (ectodermal) anal canal across the pectinate line (epithelium, length, vessels, lymphatics, sensation).`,
+            answer: `<h4>Model Answer</h4>
+            <p>The pectinate line divides the anal canal into upper (endodermal) and lower (ectodermal) regions with distinct characteristics.</p>
+            <h5>1. Upper Anal Canal (Above Pectinate Line)</h5>
+            <ul>
+                <li><strong>Epithelium:</strong> Simple columnar (upper part) transitioning to stratified squamous non-keratinized (pecten).</li>
+                <li><strong>Length:</strong> Approximately 15 mm from the pectinate line to Hilton's line (pecten).</li>
+                <li><strong>Vessels:</strong> Superior rectal artery and vein (portal drainage); internal venous plexus.</li>
+                <li><strong>Lymphatics:</strong> Internal iliac and inferior mesenteric nodes.</li>
+                <li><strong>Sensation:</strong> Visceral (autonomic), sensitive mainly to stretch/distension.</li>
+            </ul>
+            <h5>2. Lower Anal Canal (Below Pectinate Line)</h5>
+            <ul>
+                <li><strong>Epithelium:</strong> Non-keratinized stratified squamous (pecten) transitioning to keratinized stratified squamous (skin).</li>
+                <li><strong>Length:</strong> Approximately 8 mm from Hilton's line to the anal verge.</li>
+                <li><strong>Vessels:</strong> Inferior rectal artery and vein (systemic drainage); external venous plexus.</li>
+                <li><strong>Lymphatics:</strong> Superficial inguinal nodes.</li>
+                <li><strong>Sensation:</strong> Somatic (pudendal), sensitive to pain, touch, pressure, and temperature.</li>
+            </ul>
+            <p>This watershed division is crucial for understanding anorectal pathology, including hemorrhoids, fistulas, and malignancies.</p>`
+        },
+        {
+            question: `Describe the interior landmarks of the upper anal canal—anal columns, anal valves, and anal sinuses—and explain how anal gland infection initiates sepsis.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The upper anal canal contains several important interior landmarks.</p>
+            <h5>1. Anal Columns (of Morgagni)</h5>
+            <p>These are 6–10 permanent longitudinal mucosal folds in the upper anal canal. They house radicles of the superior rectal vein and are covered by columnar epithelium.</p>
+            <h5>2. Anal Valves</h5>
+            <p>The anal valves are the free upward-directed margins of the crescentic folds connecting adjacent anal columns. They mark the pectinate (dentate) line.</p>
+            <h5>3. Anal Sinuses</h5>
+            <p>The anal sinuses are recesses behind the anal valves. The ducts of tubular anal glands open into the floor of these sinuses.</p>
+            <h5>4. Anal Gland Infection and Sepsis</h5>
+            <p>Infection of the anal glands (cryptoglandular infection) is the most common cause of anorectal sepsis. The infection begins in the anal gland, which opens into the anal sinus. Pus accumulates and can spread:</p>
+            <ul>
+                <li><strong>Intersphincteric:</strong> Between the internal and external sphincters.</li>
+                <li><strong>Perianal:</strong> Into the perianal space.</li>
+                <li><strong>Ischiorectal:</strong> Into the ischiorectal fossa.</li>
+                <li><strong>Supralevator:</strong> Above the levator ani.</li>
+            </ul>
+            <p>Chronic infection can lead to an anal fistula (an abnormal epithelialized tract to the skin).</p>`
+        },
+        {
+            question: `Differentiate the pecten and the lower cutaneous zone of the anal canal, including the anatomical basis of Hilton's (white) line.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The anal canal below the pectinate line is divided into the pecten and the lower cutaneous zone.</p>
+            <h5>1. Pecten</h5>
+            <ul>
+                <li><strong>Location:</strong> Extends from the pectinate line to Hilton's line (approximately 15 mm).</li>
+                <li><strong>Epithelium:</strong> Non-keratinized stratified squamous epithelium with a bluish hue.</li>
+                <li><strong>Features:</strong> Smooth, hairless, and glandless.</li>
+                <li><strong>Innervation:</strong> Somatic (inferior rectal nerve), sensitive to pain, touch, and temperature.</li>
+            </ul>
+            <h5>2. Lower Cutaneous Zone</h5>
+            <ul>
+                <li><strong>Location:</strong> Extends from Hilton's line to the anal verge (approximately 8 mm).</li>
+                <li><strong>Epithelium:</strong> True pigmented skin with keratinized stratified squamous epithelium.</li>
+                <li><strong>Features:</strong> Contains sweat and sebaceous glands, and coarse hairs in adult males.</li>
+                <li><strong>Innervation:</strong> Somatic (inferior rectal nerve), sensitive to pain, touch, and temperature.</li>
+            </ul>
+            <h5>3. Hilton's (White) Line</h5>
+            <p>Hilton's line (intersphincteric groove) marks the junction between the internal anal sphincter and the subcutaneous external anal sphincter. It is palpable on digital rectal examination and is an important landmark for surgical procedures (e.g., sphincterotomy).</p>`
+        },
+        {
+            question: `Compare the internal and external anal sphincters in muscle type, extent, nerve supply, and voluntary versus involuntary control.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The internal and external anal sphincters differ in muscle type, extent, nerve supply, and control.</p>
+            <h5>1. Internal Anal Sphincter</h5>
+            <ul>
+                <li><strong>Muscle type:</strong> Smooth muscle (thickened circular layer of the muscularis externa).</li>
+                <li><strong>Extent:</strong> Surrounds the upper two-thirds of the anal canal.</li>
+                <li><strong>Nerve supply:</strong> Autonomic (sympathetic L1–L2 and parasympathetic S2–S4).</li>
+                <li><strong>Control:</strong> Involuntary. Maintains resting tone; relaxes during defecation via parasympathetic stimulation.</li>
+            </ul>
+            <h5>2. External Anal Sphincter</h5>
+            <ul>
+                <li><strong>Muscle type:</strong> Striated skeletal muscle.</li>
+                <li><strong>Extent:</strong> Surrounds the entire anal canal; has deep, superficial, and subcutaneous parts.</li>
+                <li><strong>Nerve supply:</strong> Somatic (inferior rectal nerve and perineal branch of S4).</li>
+                <li><strong>Control:</strong> Voluntary. Can be contracted to delay defecation.</li>
+            </ul>
+            <h5>3. Clinical Significance</h5>
+            <p>The internal sphincter provides resting continence, while the external sphincter provides voluntary control. Injury to either sphincter (e.g., during childbirth or surgery) can cause fecal incontinence.</p>`
+        },
+        {
+            question: `Explain the composition and functional significance of the anorectal ring during defecation and continence.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The anorectal ring is a muscular ring at the anorectal junction that is crucial for continence.</p>
+            <h5>1. Composition</h5>
+            <p>The anorectal ring is formed by the fusion of:</p>
+            <ul>
+                <li><strong>Puborectalis muscle</strong> (part of the levator ani).</li>
+                <li><strong>Deep external anal sphincter.</strong></li>
+                <li><strong>Internal anal sphincter.</strong></li>
+                <li><strong>Conjoint longitudinal coat.</strong></li>
+            </ul>
+            <h5>2. Functional Significance</h5>
+            <ul>
+                <li><strong>Continence:</strong> The puborectalis sling maintains the anorectal angle, and the sphincters provide resting and voluntary tone. Together, they prevent the passage of feces until defecation is convenient.</li>
+                <li><strong>Defecation:</strong> During defecation, the puborectalis relaxes, the anorectal angle straightens, and the sphincters relax, allowing feces to pass.</li>
+            </ul>
+            <h5>3. Clinical Significance</h5>
+            <p>Damage to the anorectal ring (e.g., during surgery or trauma) can cause fecal incontinence. It is an important landmark during anorectal surgery.</p>`
+        },
+        {
+            question: `Map the surgical spaces related to the anal canal (ischiorectal fossae, perianal space, submucous space) and explain why perianal abscesses are severely painful.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The anal canal is surrounded by several surgical spaces.</p>
+            <h5>1. Ischiorectal (Ischioanal) Fossae</h5>
+            <p>Fat-filled spaces lateral to the anal canal. They allow distension during defecation and can be sites of deep abscesses.</p>
+            <h5>2. Perianal Space</h5>
+            <p>The space around the anal verge, below the subcutaneous external sphincter. It is rich in somatic nerve terminals (inferior rectal nerve) and external plexus vessels.</p>
+            <h5>3. Submucous Space</h5>
+            <p>Lies above Hilton's line between the mucous membrane and the internal anal sphincter. It contains the internal venous plexus.</p>
+            <h5>4. Why Perianal Abscesses Are Painful</h5>
+            <p>Perianal abscesses are severely painful because the perianal space is rich in somatic inferior rectal nerve terminals. The external plexus vessels are also present, and tissue tension from pus accumulation contributes to pain. This is in contrast to abscesses above the pectinate line, which are innervated by visceral fibers and are less painful.</p>`
+        },
+        {
+            question: `Trace the pathogenesis from anal gland infection to perianal abscess, intersphincteric/supralevator spread, and chronic anal fistula.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The pathogenesis of anorectal sepsis begins with anal gland infection.</p>
+            <h5>1. Anal Gland Infection</h5>
+            <p>Anal glands open into the anal sinuses above the anal valves. Obstruction of the gland duct leads to stasis and infection (cryptoglandular infection).</p>
+            <h5>2. Perianal Abscess</h5>
+            <p>Infection spreads into the perianal space, forming a perianal abscess. This is the most common type of anorectal abscess and is intensely painful due to somatic innervation.</p>
+            <h5>3. Intersphincteric and Supralevator Spread</h5>
+            <p>Infection can spread:</p>
+            <ul>
+                <li><strong>Intersphincteric:</strong> Between the internal and external sphincters.</li>
+                <li><strong>Ischiorectal:</strong> Into the ischiorectal fossa.</li>
+                <li><strong>Supralevator:</strong> Above the levator ani.</li>
+            </ul>
+            <h5>4. Chronic Anal Fistula</h5>
+            <p>If the abscess drains (spontaneously or surgically) but the infection persists, a chronic epithelialized tract (fistula) can form between the anal canal and the skin. Fistulas are classified by their course relative to the sphincters (intersphincteric, transsphincteric, suprasphincteric, extrasphincteric).</p>
+            <h5>5. Clinical Significance</h5>
+            <p>Early drainage of abscesses prevents fistula formation. Fistulas require surgical management (fistulotomy, seton placement) to avoid recurrence.</p>`
+        },
+        {
+            question: `Contrast internal and external hemorrhoids in anatomical position, venous plexus involved, pain characteristics, and association with portal hypertension.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Internal and external hemorrhoids differ in anatomical position, venous plexus, pain, and association with portal hypertension.</p>
+            <h5>1. Internal Hemorrhoids</h5>
+            <ul>
+                <li><strong>Position:</strong> Above the pectinate line.</li>
+                <li><strong>Venous plexus:</strong> Internal venous plexus (superior rectal vein, portal drainage).</li>
+                <li><strong>Pain:</strong> Typically painless bleeding, because innervation is visceral (autonomic).</li>
+                <li><strong>Portal hypertension:</strong> Associated with portal hypertension, which can cause engorgement of the internal plexus.</li>
+            </ul>
+            <h5>2. External Hemorrhoids</h5>
+            <ul>
+                <li><strong>Position:</strong> Below the pectinate line.</li>
+                <li><strong>Venous plexus:</strong> External venous plexus (inferior rectal vein, systemic drainage).</li>
+                <li><strong>Pain:</strong> Painful, especially if thrombosed, because innervation is somatic (pudendal).</li>
+                <li><strong>Portal hypertension:</strong> Not directly associated with portal hypertension; usually caused by straining or increased intra-abdominal pressure.</li>
+            </ul>
+            <h5>3. Clinical Significance</h5>
+            <p>Internal hemorrhoids are treated with rubber band ligation or sclerotherapy (painless), while external hemorrhoids may require excision (painful).</p>`
+        },
+        {
+            question: `Discuss the surgical implications of the watershed pectinate line during hemorrhoidectomy, fissure repair, or sphincterotomy.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The pectinate line is a critical watershed for surgical procedures in the anal canal.</p>
+            <h5>1. Hemorrhoidectomy</h5>
+            <p>Internal hemorrhoids (above the pectinate line) can be treated with rubber band ligation or sclerotherapy because they are innervated by visceral fibers and are insensitive to pain. External hemorrhoids (below the pectinate line) are innervated by somatic fibers and require excision under local or general anesthesia.</p>
+            <h5>2. Fissure Repair</h5>
+            <p>Anal fissures typically occur in the posterior midline below the pectinate line, where the anoderm is less supported. Sphincterotomy (lateral internal sphincterotomy) is performed below the pectinate line, where the internal sphincter is accessible and somatic innervation is present.</p>
+            <h5>3. Sphincterotomy</h5>
+            <p>Lateral internal sphincterotomy involves dividing the internal anal sphincter. The incision is made below the pectinate line to avoid injuring the somatic nerves above it. Care must be taken to avoid the external sphincter and the inferior rectal nerves.</p>
+            <h5>4. Surgical Implications</h5>
+            <p>Understanding the watershed line helps surgeons choose appropriate anesthesia and avoid injury to the sphincters and nerves. Procedures above the pectinate line are generally less painful and can be performed without anesthesia in some cases.</p>`
+        },
+        {
+            question: `Explain the role of the fat-filled ischiorectal fossae in accommodating luminal expansion and transmitting deep pelvic infections.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The ischiorectal fossae are fat-filled spaces lateral to the anal canal.</p>
+            <h5>1. Accommodating Luminal Expansion</h5>
+            <p>The fat in the ischiorectal fossae is soft and compressible, allowing the anal canal to distend during defecation. This accommodates the passage of feces without damaging the sphincters.</p>
+            <h5>2. Transmitting Deep Pelvic Infections</h5>
+            <p>The ischiorectal fossae are connected to the perianal space and the intersphincteric space. Infection can spread from the anal glands into the ischiorectal fossa, forming an ischiorectal abscess. Because the fossa is fat-filled and poorly vascularized, abscesses can grow large before causing symptoms. Infection can also spread across the midline to the contralateral fossa (horseshoe abscess).</p>
+            <h5>3. Clinical Significance</h5>
+            <p>Ischiorectal abscesses require surgical drainage. The fat-filled spaces also provide a route for the spread of infection to the supralevator space and pelvic cavity.</p>`
+        },
+        {
+            question: `Describe the anterior and posterior attachments of the external anal sphincter and anorectal sling (pubic symphysis, perineal body, anococcygeal raphe).`,
+            answer: `<h4>Model Answer</h4>
+            <p>The external anal sphincter and anorectal sling have important anterior and posterior attachments.</p>
+            <h5>1. Anterior Attachments</h5>
+            <ul>
+                <li><strong>Perineal body:</strong> The external anal sphincter attaches anteriorly to the perineal body, a fibromuscular node between the anal canal and the urogenital structures.</li>
+                <li><strong>Pubic symphysis:</strong> The puborectalis muscle (part of the anorectal sling) attaches anteriorly to the pubic symphysis.</li>
+            </ul>
+            <h5>2. Posterior Attachments</h5>
+            <ul>
+                <li><strong>Anococcygeal raphe:</strong> The external anal sphincter attaches posteriorly to the anococcygeal raphe, which anchors it to the coccyx.</li>
+                <li><strong>Coccyx:</strong> The puborectalis and levator ani attach posteriorly to the coccyx.</li>
+            </ul>
+            <h5>3. Functional Significance</h5>
+            <p>These attachments stabilize the anal canal and maintain the anorectal angle. Damage to these attachments (e.g., during childbirth) can cause fecal incontinence.</p>`
+        },
+        {
+            question: `Analyze why stretching/distension above the pectinate line is perceived differently from painful stimuli below it.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The perception of stimuli above and below the pectinate line differs because of their different innervation.</p>
+            <h5>1. Above the Pectinate Line</h5>
+            <p>The upper anal canal and rectum are innervated by visceral afferent fibers (autonomic). These fibers are sensitive mainly to stretch and distension, not to cutting, burning, or touch. Therefore, procedures above the pectinate line (e.g., rubber band ligation of internal hemorrhoids) are relatively painless.</p>
+            <h5>2. Below the Pectinate Line</h5>
+            <p>The lower anal canal is innervated by somatic afferent fibers (inferior rectal nerve, pudendal nerve). These fibers are sensitive to pain, touch, pressure, and temperature. Therefore, procedures below the pectinate line (e.g., excision of external hemorrhoids, anal fissure) are painful and require anesthesia.</p>
+            <h5>3. Clinical Significance</h5>
+            <p>Understanding this difference is essential for performing painless anorectal procedures. It also explains why patients with internal hemorrhoids may present with painless bleeding, while those with external hemorrhoids or anal fissures present with severe pain.</p>`
+        },
+        {
+            question: `Discuss how pelvic floor injuries during childbirth or trauma can compromise anterior relations (perineal body, vagina) and fecal continence.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Pelvic floor injuries during childbirth or trauma can compromise anterior relations and fecal continence.</p>
+            <h5>1. Perineal Body Injury</h5>
+            <p>The perineal body is a fibromuscular node between the anal canal and the vagina. It is the attachment point for the external anal sphincter, bulbospongiosus, and superficial transverse perineal muscles. Tears during childbirth (e.g., third- or fourth-degree perineal tears) can damage the perineal body and the external anal sphincter.</p>
+            <h5>2. Vaginal Injury</h5>
+            <p>The vagina lies immediately anterior to the perineal body. Severe tears can extend into the vaginal wall, causing rectovaginal fistula or compromising vaginal support.</p>
+            <h5>3. Fecal Continence</h5>
+            <p>Damage to the external anal sphincter or puborectalis can cause fecal incontinence. The anorectal angle may be lost, and voluntary control may be impaired.</p>
+            <h5>4. Clinical Significance</h5>
+            <p>Pelvic floor injuries require careful repair to restore continence and support. Episiotomy or perineal repair must identify and reapproximate the sphincter muscles.</p>`
+        },
+        {
+            question: `Outline the key structures visible on a coronal cross-section of the anal triangle and explain how sphincter layers relate to the intersphincteric groove.`,
+            answer: `<h4>Model Answer</h4>
+            <p>A coronal cross-section of the anal triangle reveals several key structures.</p>
+            <h5>1. Key Structures</h5>
+            <ul>
+                <li><strong>Anal canal:</strong> Lined by columnar, squamous, and cutaneous epithelium.</li>
+                <li><strong>Internal anal sphincter:</strong> Thickened circular smooth muscle.</li>
+                <li><strong>External anal sphincter:</strong> Deep, superficial, and subcutaneous parts (striated muscle).</li>
+                <li><strong>Conjoint longitudinal coat:</strong> Fibroelastic layer between the sphincters.</li>
+                <li><strong>Ischiorectal fossae:</strong> Fat-filled spaces lateral to the sphincters.</li>
+                <li><strong>Levator ani:</strong> Pelvic floor muscle above the sphincters.</li>
+                <li><strong>Perineal body:</strong> Anterior attachment.</li>
+                <li><strong>Anococcygeal raphe:</strong> Posterior attachment.</li>
+            </ul>
+            <h5>2. Intersphincteric Groove</h5>
+            <p>The intersphincteric groove (Hilton's line) is the palpable groove between the internal and external sphincters. It marks the lower border of the internal sphincter. It is an important surgical landmark for sphincterotomy and for identifying the plane between the sphincters.</p>
+            <h5>3. Clinical Significance</h5>
+            <p>Understanding the coronal anatomy is essential for performing anorectal surgery, draining abscesses, and repairing fistulas without damaging the sphincters.</p>`
+        },
+        {
+            question: `Evaluate how portal venous obstruction alters blood flow across the rectosigmoid and anorectal junctions.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Portal venous obstruction alters blood flow across the rectosigmoid and anorectal junctions.</p>
+            <h5>1. Normal Blood Flow</h5>
+            <p>The superior rectal vein drains the rectum and upper anal canal into the inferior mesenteric vein, which joins the splenic vein to form the portal vein. The middle and inferior rectal veins drain the lower rectum and anal canal into the internal iliac veins (systemic).</p>
+            <h5>2. Portal Obstruction</h5>
+            <p>In portal hypertension (e.g., cirrhosis), resistance to portal flow increases. Blood is shunted from the portal system to the systemic system via portosystemic anastomoses. At the anorectal junction, the superior rectal vein (portal) anastomoses with the middle and inferior rectal veins (systemic) at the annulus hemorrhoidalis.</p>
+            <h5>3. Consequences</h5>
+            <p>Engorgement of the internal venous plexus can lead to internal hemorrhoids. Rectal varices may also develop. These can bleed and are a source of lower gastrointestinal hemorrhage in portal hypertension.</p>
+            <h5>4. Clinical Significance</h5>
+            <p>Patients with portal hypertension may present with painless rectal bleeding from internal hemorrhoids or rectal varices. Treatment includes portal pressure reduction and local measures.</p>`
+        },
+        {
+            question: `Summarize a focused bedside checklist for interpreting findings on a digital rectal examination in both sexes.`,
+            answer: `<h4>Model Answer</h4>
+            <p>A focused bedside checklist for digital rectal examination (PR) includes the following:</p>
+            <h5>1. Inspection</h5>
+            <ul>
+                <li>Inspect the perianal skin for fissures, fistulas, hemorrhoids, and skin tags.</li>
+                <li>Check for blood, mucus, or stool on the glove.</li>
+            </ul>
+            <h5>2. Palpation</h5>
+            <ul>
+                <li><strong>Tone:</strong> Assess resting tone (internal sphincter) and voluntary squeeze (external sphincter).</li>
+                <li><strong>Masses:</strong> Palpate for tumors, polyps, or abscesses.</li>
+                <li><strong>Tenderness:</strong> Assess for pain, which may indicate fissure, abscess, or proctitis.</li>
+            </ul>
+            <h5>3. Anterior Structures (Male)</h5>
+            <ul>
+                <li>Palpate the prostate (size, consistency, median sulcus, tenderness).</li>
+                <li>Palpate the seminal vesicles if enlarged.</li>
+                <li>Palpate the base of the bladder if distended.</li>
+            </ul>
+            <h5>4. Anterior Structures (Female)</h5>
+            <ul>
+                <li>Palpate the cervix through the anterior rectal wall.</li>
+                <li>Assess the rectouterine pouch for tenderness or masses.</li>
+            </ul>
+            <h5>5. Posterior Structures</h5>
+            <ul>
+                <li>Palpate the sacrum and coccyx for tenderness or masses.</li>
+            </ul>
+            <h5>6. Withdrawal</h5>
+            <ul>
+                <li>Inspect the glove for blood, mucus, or stool.</li>
+            </ul>
+            <p>This checklist ensures a systematic and thorough digital rectal examination in both sexes.</p>`
+        }
+    ];
+
+    /* =====================================================================
+       RANDOM SELECTION & RENDERING
+       ===================================================================== */
+    function shuffle(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    const SELECTED_MCQ_COUNT = 15;
+    const SELECTED_SAQ_COUNT = 5;
+
+    let selectedMCQs = shuffle([...sectionAPool]).slice(0, SELECTED_MCQ_COUNT);
+    let selectedSAQs = shuffle([...sectionBPool]).slice(0, SELECTED_SAQ_COUNT);
+
+    /* Render Section A */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        container.innerHTML = '';
+        document.getElementById('count-A').textContent = selectedMCQs.length;
+
+        selectedMCQs.forEach((item, idx) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question';
+            qDiv.dataset.qIndex = idx;
+
+            let html = `<span class="q-badge">Q${idx + 1}</span><p>${item.q}</p><div class="options">`;
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            item.options.forEach((opt, oIdx) => {
+                const letter = letters[oIdx];
+                html += `<label><input type="radio" name="q${idx}" value="${letter}"> ${letter}. ${opt}</label>`;
+            });
+            html += `</div><div class="question-feedback" id="fb-${idx}"></div>`;
+            qDiv.innerHTML = html;
+            container.appendChild(qDiv);
+        });
+    }
+
+    /* Render Section B */
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        container.innerHTML = '';
+        document.getElementById('count-B').textContent = selectedSAQs.length;
+
+        selectedSAQs.forEach((item, idx) => {
+            const block = document.createElement('div');
+            block.className = 'saq-block';
+            block.innerHTML = `
+                <div class="saq-title">SAQ ${idx + 1}</div>
+                <div class="saq-text">${item.question}</div>
+                <button class="btn btn-sm" onclick="toggleEssay(${idx})">
+                    <i class="fas fa-eye"></i> Show Answer
+                </button>
+                <div class="essay-answer" id="essay-${idx}">
+                    ${item.answer}
+                </div>
+            `;
+            container.appendChild(block);
+        });
+    }
+
+    /* Toggle essay answer */
+    window.toggleEssay = function(idx) {
+        const el = document.getElementById('essay-' + idx);
+        if (el) el.classList.toggle('show');
+    };
+
+    /* Submit Section A */
+    window.submitSectionA = function() {
+        let score = 0;
+        selectedMCQs.forEach((item, idx) => {
+            const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+            const userAnswer = selected ? selected.value : null;
+            const correct = item.correct;
+            const fbDiv = document.getElementById('fb-' + idx);
+
+            let feedbackHTML = '';
+            if (userAnswer === correct) {
+                score++;
+                feedbackHTML = `
+                    <div class="answer-block">
+                        <strong>Correct</strong>
+                        <div class="answer-list">
+                            <div class="answer-item answer-correct user-choice">${correct}. ${item.options[correct.charCodeAt(0) - 65]}</div>
+                        </div>
+                    </div>
+                    <div class="explanation">${item.explanation}</div>
+                `;
+            } else {
+                const correctText = `${correct}. ${item.options[correct.charCodeAt(0) - 65]}`;
+                let userText = 'Not answered';
+                if (userAnswer) {
+                    userText = `${userAnswer}. ${item.options[userAnswer.charCodeAt(0) - 65]}`;
+                }
+                feedbackHTML = `
+                    <div class="answer-block">
+                        <strong>Your answer</strong>
+                        <div class="answer-list">
+                            <div class="answer-item answer-wrong user-choice">${userText}</div>
+                        </div>
+                        <strong style="margin-top:6px;">Correct answer</strong>
+                        <div class="answer-list">
+                            <div class="answer-item answer-correct">${correctText}</div>
+                        </div>
+                    </div>
+                    <div class="explanation wrong">${item.explanation}</div>
+                `;
+            }
+            fbDiv.innerHTML = feedbackHTML;
+        });
+
+        const resultDiv = document.getElementById('result-A');
+        resultDiv.style.display = 'block';
+        document.getElementById('score-A').textContent = `${score} / ${selectedMCQs.length}`;
+        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    /* Tab switching */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            const target = document.getElementById('panel-' + btn.dataset.target);
+            target.classList.remove('hidden');
+        });
+    });
+
+    /* Initialize */
+    renderSectionA();
+    renderSectionB();
+    </script>
+</body>
+</html>

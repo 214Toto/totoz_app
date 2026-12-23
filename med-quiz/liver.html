@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hepatobiliary System – ToToZ Quiz</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer h5 { color: var(--primary); margin: 0.6rem 0 0.2rem 0; font-size: 0.9rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.3rem; }
+        .essay-answer p { margin-bottom: 0.4rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-liver"></i>
+                <h1>Hepatobiliary System – ToToZ Quiz</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Random selection:</strong> Each refresh picks <strong>15 MCQs</strong> and <strong>5 SAQs</strong> from the full reservoir. Reload the page to get a new set.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Section B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Circle the most appropriate answer. Select an option for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Section B – Short Answer Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       FULL RESERVOIR — SECTION A (50 MCQs)
+       ===================================================================== */
+    const sectionAPool = [
+        {
+            q: `A student tracing the surface boundaries of the hepatic dome maps its superior extent across the thorax and abdomen. Which abdominal regions primarily house this organ, given that it is the largest gland in the body and extends slightly past the midline?`,
+            options: [
+                `Right hypochondrium and epigastric region, extending into the left hypochondrium`,
+                `Epigastric and umbilical regions, extending into the right lumbar fossa`,
+                `Right hypochondrium and right iliac fossa, remaining lateral to the midclavicular line`,
+                `Left hypochondrium and epigastric region, sparing the right subcostal plane`
+            ],
+            correct: `A`,
+            explanation: `The liver is the largest gland in the body and occupies the right hypochondrium and epigastric region, extending into the left hypochondrium. Its superior surface reaches the right dome of the diaphragm, and its inferior border extends slightly past the midline.`
+        },
+        {
+            q: `Why is the caudate lobe considered uniquely resilient to isolated vascular or biliary occlusion compared with many other hepatic territories?`,
+            options: [
+                `It drains solely into the azygos vein and receives arterial blood from the superior mesenteric artery`,
+                `It receives dual blood supply from both right and left hepatic branches and drains into both hepatic ducts`,
+                `It is entirely enclosed within the falciform ligament and lacks sinusoidal connections`,
+                `It lacks portal venous inflow and relies exclusively on the cystic artery`
+            ],
+            correct: `B`,
+            explanation: `The caudate lobe receives dual blood supply from both right and left hepatic branches and drains into both right and left hepatic ducts. This dual inflow and outflow makes it uniquely resilient to isolated vascular or biliary occlusion.`
+        },
+        {
+            q: `Which of the following statements is FALSE regarding the anatomical boundaries of the quadrate lobe on the visceral surface?`,
+            options: [
+                `The gallbladder fossa borders it on the right`,
+                `The fissure for the ligamentum teres borders it on the left`,
+                `The inferior border limits it anteriorly`,
+                `The groove for the inferior vena cava forms its posterior boundary`
+            ],
+            correct: `D`,
+            explanation: `The quadrate lobe is bounded by the gallbladder fossa on the right, the fissure for the ligamentum teres on the left, the inferior border anteriorly, and the porta hepatis posteriorly. The groove for the inferior vena cava is the posterior boundary of the caudate lobe, not the quadrate lobe.`
+        },
+        {
+            q: `A surgeon dissecting along the visceral surface identifies a deep transverse fissure roughly 5 cm long situated between the caudate and quadrate lobes. Which combination of structures enters or exits through this gateway?`,
+            options: [
+                `Hepatic veins enter; portal vein and cystic duct exit`,
+                `Portal vein, hepatic artery, and hepatic plexus enter; right/left hepatic ducts and lymphatics exit`,
+                `Inferior vena cava enters; falciform ligament and ligamentum venosum exit`,
+                `Splenic vein enters; gastroduodenal artery and pancreatic duct exit`
+            ],
+            correct: `B`,
+            explanation: `The porta hepatis is the transverse fissure between the caudate and quadrate lobes. The portal vein, hepatic artery proper, and hepatic plexus enter, while the right and left hepatic ducts and lymphatics exit.`
+        },
+        {
+            q: `Match the peritoneal reflection to its primary anatomical role: the bare area on the diaphragmatic surface is best characterized by which feature?`,
+            options: [
+                `A thick mesothelial fold suspending the left lobe from the xiphoid process`,
+                `A region devoid of visceral peritoneum bounded by layers of the coronary ligament`,
+                `A pouch of the lesser sac lying between the quadrate lobe and duodenum`,
+                `A fibrous cord representing the obliterated ductus venosus`
+            ],
+            correct: `B`,
+            explanation: `The bare area is a region on the diaphragmatic surface of the liver that is devoid of visceral peritoneum. It is bounded by the layers of the coronary ligament and is in direct contact with the diaphragm.`
+        },
+        {
+            q: `Which space lies between the diaphragmatic surface of the liver and the diaphragm itself, and is subdivided into right and left compartments by the falciform ligament?`,
+            options: [
+                `Hepatorenal recess (Morison pouch)`,
+                `Subphrenic recess`,
+                `Lesser omental bursa`,
+                `Paracolic gutter`
+            ],
+            correct: `B`,
+            explanation: `The subphrenic recess lies between the diaphragmatic surface of the liver and the diaphragm. It is subdivided into right and left compartments by the falciform ligament.`
+        },
+        {
+            q: `A trauma patient with blunt abdominal injury has free fluid pooling in the right subhepatic space between the liver and right kidney. What is the clinical eponym for this peritoneal recess?`,
+            options: [
+                `Douglas pouch`,
+                `Morison pouch (hepatorenal recess)`,
+                `Winslow recess`,
+                `Retzius space`
+            ],
+            correct: `B`,
+            explanation: `Morison pouch (hepatorenal recess) is the right subhepatic space between the liver and the right kidney. It is a common site for fluid accumulation in trauma.`
+        },
+        {
+            q: `During hepatic resection, segmental planning relies on vascular and biliary branching rather than surface fissures alone. Which statement best captures this principle?`,
+            options: [
+                `Functional segments strictly match the gross right and left lobes separated by the falciform ligament`,
+                `Segmental divisions follow ramifications of bile ducts and hepatic vessels and do not fully align with gross lobes`,
+                `Only the left lobe contains segmental pedicles; the right lobe is supplied by a single trunk`,
+                `Segmental boundaries are defined solely by the distribution of the hepatic veins`
+            ],
+            correct: `B`,
+            explanation: `Functional hepatic segments are based on the distribution of bile ducts and hepatic vessels (portal triads), not on the surface lobes. The segments do not fully align with the gross right and left lobes separated by the falciform ligament.`
+        },
+        {
+            q: `A patient presents with ascites and a caput medusae around the umbilicus due to portal hypertension. Which portosystemic anastomosis links the portal system to the anterior abdominal wall veins at this site?`,
+            options: [
+                `Esophageal branches of the left gastric vein with the azygos system`,
+                `Veins of the ligamentum teres (paraumbilical) with epigastric veins`,
+                `Superior rectal vein with middle and inferior rectal veins`,
+                `Colonic veins with retroperitoneal body-wall veins`
+            ],
+            correct: `B`,
+            explanation: `The caput medusae is caused by portosystemic anastomosis at the umbilicus, where the paraumbilical veins (in the ligamentum teres) communicate with the superior and inferior epigastric veins of the anterior abdominal wall.`
+        },
+        {
+            q: `Which pair of vessels represents a portosystemic communication located at the lower esophagus?`,
+            options: [
+                `Paraumbilical veins and inferior epigastric veins`,
+                `Esophageal branches of the left gastric vein and azygos veins`,
+                `Hepatic veins and left renal vein`,
+                `Splenic vein and ovarian/testicular vein`
+            ],
+            correct: `B`,
+            explanation: `At the lower esophagus, the esophageal branches of the left gastric vein (portal system) communicate with the azygos and hemiazygos veins (systemic system). This is a major site of portosystemic anastomosis and variceal formation in portal hypertension.`
+        },
+        {
+            q: `What percentage of total hepatic blood flow is normally delivered by the portal vein compared with the hepatic artery?`,
+            options: [
+                `20% portal vein; 80% hepatic artery`,
+                `80% portal vein; 20% hepatic artery`,
+                `50% portal vein; 50% hepatic artery`,
+                `95% portal vein; 5% hepatic artery`
+            ],
+            correct: `B`,
+            explanation: `The portal vein delivers approximately 80% of total hepatic blood flow, while the hepatic artery delivers approximately 20%. The portal vein provides nutrient-rich blood, and the hepatic artery provides oxygen-rich blood.`
+        },
+        {
+            q: `Trace the intrahepatic outflow pathway from the sinusoids to systemic circulation:`,
+            options: [
+                `Sinusoids → central/interlobular veins → sublobular veins → hepatic veins → inferior vena cava`,
+                `Sinusoids → portal venules → cystic vein → superior mesenteric vein → right atrium`,
+                `Sinusoids → hepatic artery proper → celiac trunk → inferior vena cava`,
+                `Sinusoids → bile canaliculi → common hepatic duct → thoracic duct`
+            ],
+            correct: `A`,
+            explanation: `The intrahepatic outflow pathway is: sinusoids → central (interlobular) veins → sublobular veins → hepatic veins → inferior vena cava.`
+        },
+        {
+            q: `A biopsy needle is inserted through the lower right intercostal space to sample liver parenchyma while avoiding the pleural recess. Which anatomical hazard must be avoided during a transthoracic liver biopsy?`,
+            options: [
+                `Left subclavian artery`,
+                `Costodiaphragmatic recess of the pleural cavity`,
+                `Splenic hilum`,
+                `Duodenojejunal flexure`
+            ],
+            correct: `B`,
+            explanation: `The costodiaphragmatic recess of the pleural cavity extends inferiorly into the right intercostal spaces. During a transthoracic liver biopsy, the needle must be inserted below this recess to avoid pneumothorax.`
+        },
+        {
+            q: `Which of the following is NOT a recognized metabolic or synthetic function of the liver?`,
+            options: [
+                `Glycogen storage and protein synthesis from amino acids`,
+                `Bile production and detoxification`,
+                `Erythropoiesis during fetal life`,
+                `Primary secretion of digestive pancreatic amylase`
+            ],
+            correct: `D`,
+            explanation: `The liver performs glycogen storage, protein synthesis, bile production, detoxification, and fetal erythropoiesis. It does not secrete pancreatic amylase, which is produced by the exocrine pancreas.`
+        },
+        {
+            q: `Inspecting the posterior aspect of the liver, you note the fissure for the ligamentum venosum. Which structure separates the right and left lobes posteriorly and inferiorly alongside this fissure?`,
+            options: [
+                `Groove for the gallbladder and transverse colon`,
+                `Groove for the inferior vena cava and fissure for the ligamentum teres`,
+                `Gastrosplenic ligament and omental foramen`,
+                `Cystohepatic triangle and Hartmann pouch`
+            ],
+            correct: `B`,
+            explanation: `Posteriorly and inferiorly, the right and left lobes are separated by the groove for the inferior vena cava and the fissure for the ligamentum teres. The fissure for the ligamentum venosum lies on the posterior surface of the left lobe.`
+        },
+        {
+            q: `On the visceral surface, which organs leave direct impressions adjacent to the right lobe and gallbladder fossa?`,
+            options: [
+                `Spleen, stomach fundus, and left suprarenal gland`,
+                `Right kidney, right suprarenal gland, duodenum, and right colic flexure`,
+                `Left kidney, sigmoid colon, and pancreas tail`,
+                `Jejunum, urinary bladder, and descending colon`
+            ],
+            correct: `B`,
+            explanation: `The visceral surface of the right lobe shows impressions from the right kidney, right suprarenal gland, duodenum, and right colic (hepatic) flexure. The gallbladder fossa lies between the right and quadrate lobes.`
+        },
+        {
+            q: `Where is the gallbladder typically positioned relative to the hepatic lobes and inferior border?`,
+            options: [
+                `Within the falciform ligament superior to the caudate lobe`,
+                `In a fossa between the right and quadrate lobes on the visceral surface`,
+                `Embedded inside the bare area posterior to the inferior vena cava`,
+                `Suspended along the left triangular ligament`
+            ],
+            correct: `B`,
+            explanation: `The gallbladder lies in a fossa on the visceral surface of the liver, between the right lobe and the quadrate lobe.`
+        },
+        {
+            q: `An outpouching near the gallbladder neck is a common site for gallstone impaction. What is this anatomical feature called?`,
+            options: [
+                `Meckel diverticulum`,
+                `Hartmann pouch`,
+                `Ampulla of Vater`,
+                `Foramen of Winslow`
+            ],
+            correct: `B`,
+            explanation: `Hartmann pouch is an outpouching near the gallbladder neck (infundibulum). It is a common site for gallstone impaction, which can lead to cholecystitis.`
+        },
+        {
+            q: `Which mucosal specialization inside the cystic duct helps regulate bile flow and resists collapse?`,
+            options: [
+                `Plicae circulares`,
+                `Spiral fold (spiral valve of Heister)`,
+                `Brunner glands`,
+                `Haustral semilunar folds`
+            ],
+            correct: `B`,
+            explanation: `The spiral fold (spiral valve of Heister) is a mucosal specialization in the cystic duct. It helps regulate bile flow and resists ductal collapse.`
+        },
+        {
+            q: `Which of the following correctly pairs the extrahepatic biliary ducts that unite to form the common bile duct?`,
+            options: [
+                `Cystic duct and main pancreatic duct`,
+                `Common hepatic duct and cystic duct`,
+                `Right hepatic duct and accessory pancreatic duct`,
+                `Left hepatic duct and hepaticopancreatic ampulla`
+            ],
+            correct: `B`,
+            explanation: `The common hepatic duct and the cystic duct unite to form the common bile duct.`
+        },
+        {
+            q: `From which artery does the cystic artery most commonly arise before crossing into the gallbladder wall?`,
+            options: [
+                `Left gastric artery`,
+                `Right hepatic artery`,
+                `Superior mesenteric artery`,
+                `Gastroduodenal artery`
+            ],
+            correct: `B`,
+            explanation: `The cystic artery most commonly arises from the right hepatic artery. It crosses the cystohepatic triangle of Calot to reach the gallbladder.`
+        },
+        {
+            q: `During laparoscopic cholecystectomy, a surgeon dissects the cystohepatic triangle (of Calot) to secure the cystic artery. Which three boundaries frame this triangle?`,
+            options: [
+                `Visceral liver surface superiorly, cystic duct inferior-laterally, common hepatic duct medially`,
+                `Diaphragm superiorly, portal vein laterally, duodenum medially`,
+                `Falciform ligament superiorly, stomach medially, spleen laterally`,
+                `Caudate lobe superiorly, IVC medially, transverse colon inferiorly`
+            ],
+            correct: `A`,
+            explanation: `The cystohepatic triangle of Calot is bounded by the visceral surface of the liver superiorly, the cystic duct inferior-laterally, and the common hepatic duct medially.`
+        },
+        {
+            q: `Which structure is typically found inside the cystohepatic triangle of Calot?`,
+            options: [
+                `Cystic lymph node (of Lund)`,
+                `Main pancreatic duct`,
+                `Inferior mesenteric vein`,
+                `Left gastroepiploic artery`
+            ],
+            correct: `A`,
+            explanation: `The cystohepatic triangle of Calot contains the cystic artery, the cystic lymph node (of Lund), and often the right hepatic artery.`
+        },
+        {
+            q: `Venous blood from the gallbladder takes two main routes. Which statement accurately describes this dual drainage?`,
+            options: [
+                `Entirely into the azygos vein via the esophageal plexus`,
+                `Via the cystic vein to the portal vein and small bed veins to hepatic veins`,
+                `Exclusively into the inferior vena cava via the renal vein`,
+                `Via the splenic vein to the superior mesenteric artery`
+            ],
+            correct: `B`,
+            explanation: `Venous blood from the gallbladder drains via the cystic vein to the portal vein and via small veins from the gallbladder bed to the hepatic veins.`
+        },
+        {
+            q: `A patient with acute cholecystitis reports referred pain at the right shoulder tip. Which afferent pathway accounts for somatic referred pain to the shoulder?`,
+            options: [
+                `Left vagus nerve`,
+                `Right phrenic nerve`,
+                `Pudendal nerve`,
+                `Ilioinguinal nerve`
+            ],
+            correct: `B`,
+            explanation: `Referred pain to the right shoulder tip in acute cholecystitis is mediated by the right phrenic nerve (C3–C5), which supplies the diaphragm. Irritation of the diaphragm by the inflamed gallbladder causes referred pain to the shoulder.`
+        },
+        {
+            q: `Which hormonal signal is the primary physiological trigger for gallbladder contraction and sphincter relaxation after a fatty meal?`,
+            options: [
+                `Gastrin`,
+                `Cholecystokinin (CCK)`,
+                `Glucagon`,
+                `Erythropoietin`
+            ],
+            correct: `B`,
+            explanation: `Cholecystokinin (CCK) is released by I cells in the small intestine in response to fatty acids and amino acids. It stimulates gallbladder contraction and relaxation of the sphincter of Oddi.`
+        },
+        {
+            q: `At the major duodenal papilla, the bile duct and main pancreatic duct commonly unite to form which structure?`,
+            options: [
+                `Minor duodenal papilla`,
+                `Hepatopancreatic ampulla (of Vater)`,
+                `Hartmann pouch`,
+                `Spiral valve of Heister`
+            ],
+            correct: `B`,
+            explanation: `The common bile duct and the main pancreatic duct unite to form the hepatopancreatic ampulla (of Vater), which opens at the major duodenal papilla.`
+        },
+        {
+            q: `Which muscular sphincter surrounds the hepatopancreatic ampulla and regulates bile and pancreatic juice entry into the duodenum?`,
+            options: [
+                `Pyloric sphincter`,
+                `Sphincter of Oddi`,
+                `Internal anal sphincter`,
+                `Ileocecal sphincter`
+            ],
+            correct: `B`,
+            explanation: `The sphincter of Oddi surrounds the hepatopancreatic ampulla and regulates the entry of bile and pancreatic juice into the duodenum.`
+        },
+        {
+            q: `A gallstone impacted at the hepatopancreatic ampulla can obstruct both biliary and pancreatic outflow, predisposing the patient to:`,
+            options: [
+                `Appendicitis`,
+                `Biliary pancreatitis`,
+                `Diverticulitis`,
+                `Achalasia`
+            ],
+            correct: `B`,
+            explanation: `A gallstone impacted at the hepatopancreatic ampulla can obstruct both the common bile duct and the main pancreatic duct, leading to biliary pancreatitis.`
+        },
+        {
+            q: `Match the clinical term to its anatomical site: stones residing within the common bile duct are termed:`,
+            options: [
+                `Cholelithiasis`,
+                `Choledocholithiasis`,
+                `Cholecystitis`,
+                `Cholangitis only`
+            ],
+            correct: `B`,
+            explanation: `Choledocholithiasis refers to stones within the common bile duct. Cholelithiasis refers to gallstones in the gallbladder.`
+        },
+        {
+            q: `Superficial lymphatic vessels of the liver travel beneath the peritoneum and terminate in which nodal groups?`,
+            options: [
+                `Inguinal and femoral nodes`,
+                `Caval, hepatic, paracardial, and celiac nodes`,
+                `Popliteal and iliac nodes`,
+                `Submandibular and jugulodigastric nodes`
+            ],
+            correct: `B`,
+            explanation: `Superficial lymphatic vessels of the liver travel beneath the peritoneum and terminate in the caval, hepatic, paracardial, and celiac nodes. Some may also drain to the thoracic duct.`
+        },
+        {
+            q: `Which statement is TRUE regarding the definition of a portal venous system?`,
+            options: [
+                `It connects two arteries without passing through a capillary bed`,
+                `It links one capillary bed to another capillary bed via veins without passing through the heart`,
+                `It drains exclusively systemic arterial blood into the right atrium`,
+                `It exists only in the lower extremities`
+            ],
+            correct: `B`,
+            explanation: `A portal venous system links one capillary bed to another capillary bed via veins, without passing through the heart. The hepatic portal system connects the capillaries of the gut and spleen to the hepatic sinusoids.`
+        },
+        {
+            q: `Which of the following is NOT one of the classic portosystemic anastomotic sites listed in hepatobiliary anatomy?`,
+            options: [
+                `Lower esophagus`,
+                `Upper anal canal`,
+                `Bare area of the liver`,
+                `Carotid sinus`
+            ],
+            correct: `D`,
+            explanation: `The classic portosystemic anastomotic sites include the lower esophagus, upper anal canal, umbilicus, retroperitoneum, and bare area of the liver. The carotid sinus is not a portosystemic anastomotic site.`
+        },
+        {
+            q: `Looking at the anterior surface of the liver, the inferior border separates which two surfaces?`,
+            options: [
+                `Posterior and medial surfaces`,
+                `Inferior (visceral) and anterior surfaces`,
+                `Left and lateral surfaces`,
+                `Parietal and mediastinal surfaces`
+            ],
+            correct: `B`,
+            explanation: `The inferior border of the liver separates the anterior surface from the inferior (visceral) surface. It is the sharp lower edge of the liver.`
+        },
+        {
+            q: `Approximately what fraction of the liver's gross mass is attributed to the right lobe versus the left lobe in standard descriptions?`,
+            options: [
+                `Right 1/6; left 5/6`,
+                `Right 5/6; left 1/6`,
+                `Right 1/2; left 1/2`,
+                `Right 3/4; left 1/4`
+            ],
+            correct: `B`,
+            explanation: `The right lobe accounts for approximately 5/6 of the liver's gross mass, while the left lobe accounts for approximately 1/6.`
+        },
+        {
+            q: `Which prominence is associated with the left lobe of the liver on its visceral aspect?`,
+            options: [
+                `Omental tuberosity (tuber omentale)`,
+                `McBurney tubercle`,
+                `Gerdy tubercle`,
+                `Lister tubercle`
+            ],
+            correct: `A`,
+            explanation: `The omental tuberosity (tuber omentale) is a prominence on the visceral aspect of the left lobe of the liver, related to the lesser omentum.`
+        },
+        {
+            q: `How are intrahepatic bile ducts initially organized before uniting near the porta hepatis?`,
+            options: [
+                `Bile canaliculi → segmental ducts → right and left hepatic ducts`,
+                `Cystic duct → hepatic veins → common bile duct`,
+                `Pancreatic duct → portal vein → right hepatic duct`,
+                `Sinusoids → central veins → common hepatic duct`
+            ],
+            correct: `A`,
+            explanation: `Intrahepatic bile ducts are organized as bile canaliculi → segmental ducts → right and left hepatic ducts, which unite near the porta hepatis to form the common hepatic duct.`
+        },
+        {
+            q: `Which anatomical segments of the common bile duct correspond to its course relative to the duodenum and pancreas?`,
+            options: [
+                `Supraduodenal, retroduodenal, and retropancreatic parts`,
+                `Pregastric, intrathoracic, and pelvic parts`,
+                `Cervical, mediastinal, and diaphragmatic parts`,
+                `Fundic, corporal, and antral parts`
+            ],
+            correct: `A`,
+            explanation: `The common bile duct has four parts: supraduodenal, retroduodenal, retropancreatic (intrapancreatic), and intramural (within the duodenal wall).`
+        },
+        {
+            q: `A surgeon identifying the left subhepatic space in a patient with a posterior gastric perforation is referring to which peritoneal compartment?`,
+            options: [
+                `Right paracolic gutter`,
+                `Lesser sac (omental bursa)`,
+                `Hepatorenal recess`,
+                `Rectouterine pouch`
+            ],
+            correct: `B`,
+            explanation: `The left subhepatic space is the lesser sac (omental bursa), which lies posterior to the stomach and lesser omentum. A posterior gastric perforation can lead to collection of fluid in the lesser sac.`
+        },
+        {
+            q: `Which fibers constitute the autonomic nerve supply to the liver via the hepatic plexus?`,
+            options: [
+                `Somatic motor fibers only`,
+                `Sympathetic and parasympathetic vagal fibers`,
+                `Olfactory and optic fibers`,
+                `Phrenic motor fibers only`
+            ],
+            correct: `B`,
+            explanation: `The hepatic plexus contains both sympathetic and parasympathetic (vagal) fibers. It supplies the liver, gallbladder, and biliary tree.`
+        },
+        {
+            q: `Some superficial hepatic lymphatics from the coronary ligament may bypass abdominal nodes to join which structure?`,
+            options: [
+                `Thoracic duct`,
+                `Portal vein`,
+                `Renal pelvis`,
+                `Internal jugular vein`
+            ],
+            correct: `A`,
+            explanation: `Some superficial hepatic lymphatics from the coronary ligament may bypass abdominal nodes and join the thoracic duct directly.`
+        },
+        {
+            q: `Which structure represents the obliterated umbilical vein along the free edge of the falciform ligament?`,
+            options: [
+                `Ligamentum venosum`,
+                `Ligamentum teres (round ligament)`,
+                `Gastrosplenic ligament`,
+                `Hepatoduodenal ligament`
+            ],
+            correct: `B`,
+            explanation: `The ligamentum teres (round ligament) is the obliterated umbilical vein. It runs in the free edge of the falciform ligament.`
+        },
+        {
+            q: `Why is the gallbladder described as concentrating bile before releasing it into the duodenum?`,
+            options: [
+                `It synthesizes bile acids de novo from cholesterol crystals`,
+                `It absorbs water and electrolytes across its mucosa while storing hepatic bile`,
+                `It converts bilirubin into hemoglobin`,
+                `It filters portal blood through hepatic sinusoids`
+            ],
+            correct: `B`,
+            explanation: `The gallbladder concentrates bile by absorbing water and electrolytes across its mucosa while storing hepatic bile. It does not synthesize bile acids.`
+        },
+        {
+            q: `When the sphincter of Oddi relaxes in response to CCK, where does bile directly enter?`,
+            options: [
+                `Stomach fundus`,
+                `Second part of the duodenum`,
+                `Transverse colon`,
+                `Esophagus`
+            ],
+            correct: `B`,
+            explanation: `When the sphincter of Oddi relaxes in response to CCK, bile enters the second part of the duodenum at the major duodenal papilla.`
+        },
+        {
+            q: `Which of the following structures is absent from the extrahepatic biliary tree definition?`,
+            options: [
+                `Right and left hepatic ducts`,
+                `Common hepatic duct`,
+                `Cystic duct and gallbladder`,
+                `Hepatic sinusoids`
+            ],
+            correct: `D`,
+            explanation: `The extrahepatic biliary tree includes the right and left hepatic ducts, common hepatic duct, cystic duct, gallbladder, and common bile duct. Hepatic sinusoids are intrahepatic structures.`
+        },
+        {
+            q: `In a patient with cirrhosis, increased resistance across the hepatic sinusoids most directly elevates pressure in which vessel?`,
+            options: [
+                `Pulmonary artery`,
+                `Portal vein`,
+                `Subclavian vein`,
+                `Coronary sinus`
+            ],
+            correct: `B`,
+            explanation: `Increased resistance across the hepatic sinusoids in cirrhosis elevates pressure in the portal vein, leading to portal hypertension.`
+        },
+        {
+            q: `Which vessel courses along the gallbladder bed to provide collateral/accessory venous drainage into the hepatic veins?`,
+            options: [
+                `Small veins from the superior surface of the gallbladder`,
+                `Inferior mesenteric vein`,
+                `Left gastric vein`,
+                `Gonadal vein`
+            ],
+            correct: `A`,
+            explanation: `Small veins from the superior surface (gallbladder bed) drain directly into the hepatic veins, providing collateral/accessory venous drainage.`
+        },
+        {
+            q: `What is the relationship of the right colic (hepatic) flexure to the inferior aspect of the liver?`,
+            options: [
+                `It lies superior to the diaphragm`,
+                `It indents the visceral surface of the right lobe`,
+                `It attaches directly to the left triangular ligament`,
+                `It occupies the bare area behind the IVC`
+            ],
+            correct: `B`,
+            explanation: `The right colic (hepatic) flexure indents the visceral surface of the right lobe of the liver.`
+        },
+        {
+            q: `Which nerve supplies visceral afferent (pain) fibers to the gallbladder and cystic duct alongside sympathetic fibers in the celiac plexus?`,
+            options: [
+                `Celiac plexus (sympathetic/visceral afferent)`,
+                `Facial nerve`,
+                `Hypoglossal nerve`,
+                `Femoral nerve`
+            ],
+            correct: `A`,
+            explanation: `Visceral afferent pain fibers from the gallbladder and cystic duct travel with sympathetic fibers in the celiac plexus.`
+        },
+        {
+            q: `Which clinical condition represents inflammation of the gallbladder wall, frequently associated with gallstones?`,
+            options: [
+                `Cholecystitis`,
+                `Cirrhosis`,
+                `Diverticulitis`,
+                `Esophagitis`
+            ],
+            correct: `A`,
+            explanation: `Cholecystitis is inflammation of the gallbladder wall, most commonly caused by gallstones obstructing the cystic duct.`
+        }
+    ];
+
+    /* =====================================================================
+       FULL RESERVOIR — SECTION B (25 SAQs) — RICH MODEL ANSWERS
+       ===================================================================== */
+    const sectionBPool = [
+        {
+            question: `Compare the diaphragmatic and visceral surfaces of the liver, detailing how peritoneal attachments create the bare area and define the right and left lobes.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The liver has two main surfaces: the diaphragmatic surface and the visceral surface.</p>
+            <h5>1. Diaphragmatic Surface</h5>
+            <p>The diaphragmatic surface is smooth and convex, fitting against the dome of the diaphragm. It is divided into right and left parts by the falciform ligament. The coronary ligament attaches the diaphragm to the liver and encloses the <strong>bare area</strong>—a region on the posterior diaphragmatic surface devoid of visceral peritoneum, where the liver is in direct contact with the diaphragm. The right and left triangular ligaments are formed by the coronary ligament.</p>
+            <h5>2. Visceral Surface</h5>
+            <p>The visceral surface is flat and faces inferiorly and posteriorly. It bears impressions from adjacent organs: the right kidney, right suprarenal gland, duodenum, and right colic flexure (right lobe); the stomach, esophagus, and left suprarenal gland (left lobe). It contains the porta hepatis, gallbladder fossa, fissure for the ligamentum teres, and fissure for the ligamentum venosum.</p>
+            <h5>3. Lobar Definition</h5>
+            <p>The right and left lobes are defined on the diaphragmatic surface by the falciform ligament. On the visceral surface, the right and left lobes are separated by the gallbladder fossa, the porta hepatis, the fissure for the ligamentum teres, and the groove for the inferior vena cava. The caudate and quadrate lobes are accessory lobes on the visceral surface.</p>
+            <h5>4. Bare Area Significance</h5>
+            <p>The bare area is clinically significant because it provides a route for direct spread of infection or tumor from the liver to the diaphragm and mediastinum, bypassing the peritoneal cavity.</p>`
+        },
+        {
+            question: `Map the boundaries and contents of the porta hepatis, explaining why injury in this region compromises both hepatic inflow and biliary outflow.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The porta hepatis is the transverse fissure on the visceral surface of the liver, located between the caudate and quadrate lobes.</p>
+            <h5>1. Boundaries</h5>
+            <ul>
+                <li><strong>Anterior:</strong> Quadrate lobe and fossa for the gallbladder.</li>
+                <li><strong>Posterior:</strong> Caudate lobe.</li>
+                <li><strong>Right:</strong> Gallbladder neck and cystic duct.</li>
+                <li><strong>Left:</strong> Fissure for the ligamentum venosum.</li>
+            </ul>
+            <h5>2. Contents</h5>
+            <p>Structures enter or exit through the porta hepatis:</p>
+            <ul>
+                <li><strong>Entering:</strong> Portal vein (posterior), hepatic artery proper (anterior, left), hepatic plexus (nerve fibers), and lymphatics.</li>
+                <li><strong>Exiting:</strong> Right and left hepatic ducts (anterior, right) and lymphatics.</li>
+            </ul>
+            <h5>3. Clinical Significance</h5>
+            <p>Because the porta hepatis transmits both the vascular inflow (portal vein and hepatic artery) and the biliary outflow (hepatic ducts), injury in this region can compromise both hepatic perfusion and bile drainage. This can lead to hepatic ischemia, necrosis, or biliary obstruction. Surgical procedures in this region (e.g., liver transplantation, biliary reconstruction) require careful identification and preservation of these structures. The Pringle maneuver (clamping the hepatoduodenal ligament) temporarily controls hepatic inflow during surgery.</p>`
+        },
+        {
+            question: `Explain the functional and clinical significance of the subphrenic and subhepatic recesses (including Morison pouch and the lesser sac) in intra-abdominal abscess formation.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The subphrenic and subhepatic recesses are peritoneal spaces that can accumulate fluid and form abscesses.</p>
+            <h5>1. Subphrenic Recess</h5>
+            <p>The subphrenic recess lies between the diaphragmatic surface of the liver and the diaphragm. It is divided into right and left compartments by the falciform ligament. These recesses are common sites for subphrenic abscesses following abdominal surgery or perforation.</p>
+            <h5>2. Subhepatic Recess</h5>
+            <p>The subhepatic recess lies between the inferior surface of the liver and the transverse colon/right kidney. It includes:</p>
+            <ul>
+                <li><strong>Morison pouch (hepatorenal recess):</strong> The right subhepatic space between the liver and right kidney. It is the most dependent part of the peritoneal cavity in the supine position and a common site for fluid accumulation in trauma.</li>
+                <li><strong>Lesser sac (omental bursa):</strong> The left subhepatic space, posterior to the stomach and lesser omentum. It communicates with the greater sac through the omental foramen of Winslow.</li>
+            </ul>
+            <h5>3. Clinical Significance</h5>
+            <p>These recesses are common sites for intra-abdominal abscess formation. Fluid (pus, blood, ascites) gravitates to dependent spaces, especially Morison pouch. Abscesses in these spaces may require percutaneous or surgical drainage. The lesser sac can accumulate fluid from posterior gastric or pancreatic perforations.</p>`
+        },
+        {
+            question: `Contrast the gross anatomical lobar division of the liver with functional segmental anatomy, and explain why the caudate lobe occupies a unique position.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The liver has both gross anatomical lobar divisions and functional segmental anatomy, which differ significantly.</p>
+            <h5>1. Gross Anatomical Lobes</h5>
+            <p>Grossly, the liver is divided into right and left lobes by the falciform ligament on the diaphragmatic surface. The right lobe is much larger (about 5/6 of the liver mass). The caudate and quadrate lobes are considered accessory lobes on the visceral surface.</p>
+            <h5>2. Functional Segmental Anatomy</h5>
+            <p>Functionally, the liver is divided into eight segments (Couinaud segments) based on the distribution of portal triads (portal vein, hepatic artery, bile duct) and hepatic veins. Each segment has its own vascular inflow and biliary drainage. The functional division between right and left hemilivers is along Cantlie's line (from the gallbladder fossa to the inferior vena cava), not the falciform ligament.</p>
+            <h5>3. Unique Position of the Caudate Lobe</h5>
+            <p>The caudate lobe (segment I) is unique because:</p>
+            <ul>
+                <li>It receives dual blood supply from both right and left hepatic branches.</li>
+                <li>It drains into both right and left hepatic ducts.</li>
+                <li>It has independent venous drainage directly into the inferior vena cava via small hepatic veins.</li>
+            </ul>
+            <p>Because of its dual inflow and independent outflow, the caudate lobe is often spared in conditions that affect the rest of the liver, such as Budd-Chiari syndrome (hepatic vein thrombosis).</p>`
+        },
+        {
+            question: `Trace the dual blood supply of the liver from extrahepatic trunks to the hepatic sinusoids, specifying the proportional contribution of each source.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The liver has a dual blood supply: the portal vein and the hepatic artery.</p>
+            <h5>1. Portal Vein</h5>
+            <ul>
+                <li><strong>Origin:</strong> Formed by the union of the superior mesenteric vein and splenic vein behind the neck of the pancreas.</li>
+                <li><strong>Contribution:</strong> Delivers approximately <strong>80%</strong> of total hepatic blood flow. It carries nutrient-rich, oxygen-poor blood from the gastrointestinal tract and spleen.</li>
+                <li><strong>Course:</strong> Ascends in the hepatoduodenal ligament (posterior to the hepatic artery and bile duct) and enters the porta hepatis, dividing into right and left branches.</li>
+            </ul>
+            <h5>2. Hepatic Artery</h5>
+            <ul>
+                <li><strong>Origin:</strong> Proper hepatic artery, a branch of the common hepatic artery from the celiac trunk.</li>
+                <li><strong>Contribution:</strong> Delivers approximately <strong>20%</strong> of total hepatic blood flow. It carries oxygen-rich blood.</li>
+                <li><strong>Course:</strong> Ascends in the hepatoduodenal ligament (anterior and to the left of the portal vein) and enters the porta hepatis, dividing into right and left branches.</li>
+            </ul>
+            <h5>3. Sinusoidal Mixing</h5>
+            <p>Both the portal vein and hepatic artery branches enter the hepatic sinusoids, where their blood mixes. The sinusoids are lined by fenestrated endothelial cells and contain Kupffer cells (macrophages). The mixed blood flows toward the central veins.</p>
+            <p>This dual supply ensures that the liver receives both oxygen and nutrients, and it provides collateral circulation if one source is compromised.</p>`
+        },
+        {
+            question: `Outline the venous outflow pathway of the liver from sinusoids to the inferior vena cava, noting how cirrhosis alters this circuit.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The venous outflow of the liver follows a specific pathway from the sinusoids to the inferior vena cava.</p>
+            <h5>1. Normal Outflow Pathway</h5>
+            <ol>
+                <li><strong>Sinusoids:</strong> Blood from the portal vein and hepatic artery mixes in the sinusoids.</li>
+                <li><strong>Central veins (interlobular veins):</strong> Blood drains from sinusoids into central veins at the center of each hepatic lobule.</li>
+                <li><strong>Sublobular veins:</strong> Central veins drain into sublobular veins.</li>
+                <li><strong>Hepatic veins:</strong> Sublobular veins drain into the right, middle, and left hepatic veins.</li>
+                <li><strong>Inferior vena cava:</strong> The hepatic veins empty into the inferior vena cava just below the diaphragm.</li>
+            </ol>
+            <h5>2. Cirrhosis</h5>
+            <p>In cirrhosis, fibrosis and nodular regeneration increase resistance to blood flow through the hepatic sinusoids. This elevates pressure in the portal vein (portal hypertension), leading to:</p>
+            <ul>
+                <li>Congestion of the portal venous system.</li>
+                <li>Opening of portosystemic collateral channels (esophageal varices, caput medusae, hemorrhoids).</li>
+                <li>Ascites due to increased hydrostatic pressure and decreased oncotic pressure.</li>
+                <li>Hepatic encephalopathy due to shunting of blood away from the liver.</li>
+            </ul>
+            <p>Thus, cirrhosis alters the venous outflow circuit by increasing sinusoidal resistance, leading to portal hypertension and its complications.</p>`
+        },
+        {
+            question: `Discuss the major portosystemic anastomoses (esophageal, umbilical, rectal, retroperitoneal, and bare area) and link each site to its clinical manifestation in portal hypertension.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Portosystemic anastomoses are connections between the portal venous system and the systemic venous system. They become clinically important in portal hypertension.</p>
+            <h5>1. Esophageal Anastomosis</h5>
+            <ul>
+                <li><strong>Connection:</strong> Left gastric vein (portal) communicates with esophageal branches of the azygos/hemiazygos veins (systemic).</li>
+                <li><strong>Clinical manifestation:</strong> Esophageal varices, which can rupture and cause massive upper gastrointestinal hemorrhage.</li>
+            </ul>
+            <h5>2. Umbilical Anastomosis</h5>
+            <ul>
+                <li><strong>Connection:</strong> Paraumbilical veins (in the ligamentum teres) communicate with the superior and inferior epigastric veins (systemic).</li>
+                <li><strong>Clinical manifestation:</strong> Caput medusae (dilated veins radiating from the umbilicus).</li>
+            </ul>
+            <h5>3. Rectal Anastomosis</h5>
+            <ul>
+                <li><strong>Connection:</strong> Superior rectal vein (portal) communicates with middle and inferior rectal veins (systemic).</li>
+                <li><strong>Clinical manifestation:</strong> Rectal varices (which can be mistaken for hemorrhoids).</li>
+            </ul>
+            <h5>4. Retroperitoneal Anastomosis</h5>
+            <ul>
+                <li><strong>Connection:</strong> Colonic veins (portal) communicate with retroperitoneal body-wall veins (systemic).</li>
+                <li><strong>Clinical manifestation:</strong> Retroperitoneal varices, which are usually asymptomatic but can bleed during surgery.</li>
+            </ul>
+            <h5>5. Bare Area Anastomosis</h5>
+            <ul>
+                <li><strong>Connection:</strong> Veins of the bare area of the liver communicate with the diaphragm and mediastinal veins (systemic).</li>
+                <li><strong>Clinical manifestation:</strong> Collateral vessels on the diaphragm, which can bleed during surgery.</li>
+            </ul>
+            <p>These anastomoses are important routes for collateral circulation in portal hypertension and can lead to serious complications.</p>`
+        },
+        {
+            question: `Describe the superficial and deep lymphatic drainage pathways of the liver, including routes that bypass celiac/hepatic nodes.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The liver has both superficial and deep lymphatic drainage pathways.</p>
+            <h5>1. Superficial Lymphatics</h5>
+            <ul>
+                <li><strong>Anterior surface:</strong> Drain to the hepatic nodes, then to the celiac nodes.</li>
+                <li><strong>Posterior surface:</strong> Drain to the caval nodes and paracardial nodes.</li>
+                <li><strong>Coronary ligament:</strong> Some superficial lymphatics from the coronary ligament bypass abdominal nodes and join the thoracic duct directly.</li>
+            </ul>
+            <h5>2. Deep Lymphatics</h5>
+            <ul>
+                <li><strong>Portal tract lymphatics:</strong> Follow the portal triads and drain to the hepatic nodes and then to the celiac nodes.</li>
+                <li><strong>Hepatic vein lymphatics:</strong> Drain to the caval nodes and then to the posterior mediastinal nodes.</li>
+            </ul>
+            <h5>3. Routes Bypassing Celiac/Hepatic Nodes</h5>
+            <p>Some lymphatics from the bare area and coronary ligament drain directly to the thoracic duct or to the paracardial and posterior mediastinal nodes, bypassing the celiac and hepatic nodes. This is important for the spread of hepatic tumors and infections.</p>`
+        },
+        {
+            question: `Compare the anatomical parts of the gallbladder (fundus, body, neck) and explain the roles of Hartmann pouch and the spiral valve of Heister.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The gallbladder is a pear-shaped organ divided into fundus, body, and neck.</p>
+            <h5>1. Fundus</h5>
+            <p>The rounded, blind end of the gallbladder. It projects beyond the inferior border of the liver and contacts the anterior abdominal wall at the tip of the right 9th costal cartilage.</p>
+            <h5>2. Body</h5>
+            <p>The main part of the gallbladder, lying in the gallbladder fossa on the visceral surface of the liver. It stores and concentrates bile.</p>
+            <h5>3. Neck</h5>
+            <p>The narrow, S-shaped part that leads to the cystic duct. It is attached to the liver by the cystic plate.</p>
+            <h5>4. Hartmann Pouch</h5>
+            <p>Hartmann pouch is an outpouching (infundibulum) near the gallbladder neck. It is a common site for gallstone impaction, which can lead to cholecystitis or obstruction of the cystic duct.</p>
+            <h5>5. Spiral Valve of Heister</h5>
+            <p>The spiral valve of Heister is a mucosal fold in the cystic duct. It helps regulate bile flow and resists ductal collapse. It can also impede the passage of gallstones.</p>`
+        },
+        {
+            question: `Construct the boundaries and contents of the cystohepatic triangle (of Calot) and explain how anatomical variants here increase bile duct injury risk during cholecystectomy.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The cystohepatic triangle (of Calot) is an important surgical landmark during cholecystectomy.</p>
+            <h5>1. Boundaries</h5>
+            <ul>
+                <li><strong>Superior:</strong> Visceral surface of the liver.</li>
+                <li><strong>Inferior-lateral:</strong> Cystic duct.</li>
+                <li><strong>Medial:</strong> Common hepatic duct.</li>
+            </ul>
+            <h5>2. Contents</h5>
+            <ul>
+                <li>Cystic artery.</li>
+                <li>Cystic lymph node (of Lund).</li>
+                <li>Right hepatic artery (in some variants).</li>
+            </ul>
+            <h5>3. Anatomical Variants and Bile Duct Injury</h5>
+            <p>Anatomical variants in this region increase the risk of bile duct injury during cholecystectomy. Common variants include:</p>
+            <ul>
+                <li>Aberrant right hepatic artery crossing the triangle.</li>
+                <li>Accessory hepatic ducts draining into the cystic duct or gallbladder.</li>
+                <li>Short cystic duct or low insertion of the cystic duct.</li>
+                <li>Mirizzi syndrome (gallstone compressing the common hepatic duct).</li>
+            </ul>
+            <p>To avoid injury, surgeons use the "critical view of safety" technique: clearing the hepatocystic triangle of fat and fibrous tissue, identifying the cystic duct and cystic artery, and confirming that only two structures enter the gallbladder before clipping.</p>`
+        },
+        {
+            question: `Contrast the two venous drainage routes of the gallbladder and discuss their relevance during hepatic bed dissection.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The gallbladder has two venous drainage routes.</p>
+            <h5>1. Cystic Vein</h5>
+            <p>The cystic vein drains the gallbladder and cystic duct and empties into the portal vein (or the right branch of the portal vein).</p>
+            <h5>2. Gallbladder Bed Veins</h5>
+            <p>Small veins from the superior surface of the gallbladder (gallbladder bed) drain directly into the hepatic veins or hepatic sinusoids.</p>
+            <h5>3. Relevance During Hepatic Bed Dissection</h5>
+            <p>During cholecystectomy, dissection of the gallbladder from the liver bed can cause bleeding from these small bed veins. They are usually coagulated or cauterized. Injury to these veins can lead to hematoma or bleeding. Understanding the dual drainage helps surgeons anticipate and control bleeding during dissection of the gallbladder bed.</p>`
+        },
+        {
+            question: `Explain the neural and hormonal coordination of gallbladder emptying, distinguishing CCK-driven contraction from vagal and phrenic pathways.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Gallbladder emptying is coordinated by hormonal and neural mechanisms.</p>
+            <h5>1. Cholecystokinin (CCK)</h5>
+            <p>CCK is the primary hormonal trigger for gallbladder contraction. It is released by I cells in the small intestine in response to fatty acids and amino acids. CCK causes:</p>
+            <ul>
+                <li>Contraction of the gallbladder smooth muscle.</li>
+                <li>Relaxation of the sphincter of Oddi.</li>
+            </ul>
+            <h5>2. Vagal Pathway</h5>
+            <p>The vagus nerve provides parasympathetic innervation to the gallbladder. Vagal stimulation causes gallbladder contraction and relaxation of the sphincter of Oddi. This is part of the cephalic phase of digestion.</p>
+            <h5>3. Phrenic Pathway</h5>
+            <p>The right phrenic nerve (C3–C5) supplies somatic sensory fibers to the diaphragm and the gallbladder. Irritation of the gallbladder can cause referred pain to the right shoulder tip via the phrenic nerve.</p>
+            <h5>4. Coordination</h5>
+            <p>CCK and vagal stimulation act synergistically to coordinate gallbladder contraction and sphincter relaxation, ensuring efficient delivery of bile into the duodenum after a meal.</p>`
+        },
+        {
+            question: `Trace the biliary tree from intrahepatic canaliculi to the major duodenal papilla, identifying the sphincters of the hepatopancreatic ampulla.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The biliary tree conducts bile from the liver to the duodenum.</p>
+            <h5>1. Intrahepatic Biliary Tree</h5>
+            <ol>
+                <li><strong>Bile canaliculi:</strong> Small channels between hepatocytes.</li>
+                <li><strong>Segmental ducts:</strong> Drain canaliculi.</li>
+                <li><strong>Right and left hepatic ducts:</strong> Formed by the union of segmental ducts.</li>
+            </ol>
+            <h5>2. Extrahepatic Biliary Tree</h5>
+            <ol>
+                <li><strong>Common hepatic duct:</strong> Formed by the union of right and left hepatic ducts.</li>
+                <li><strong>Cystic duct:</strong> Connects the gallbladder to the common hepatic duct.</li>
+                <li><strong>Common bile duct:</strong> Formed by the union of the common hepatic duct and cystic duct.</li>
+                <li><strong>Hepatopancreatic ampulla (of Vater):</strong> Formed by the union of the common bile duct and main pancreatic duct.</li>
+                <li><strong>Major duodenal papilla:</strong> Opens into the second part of the duodenum.</li>
+            </ol>
+            <h5>3. Sphincters</h5>
+            <ul>
+                <li><strong>Sphincter of Oddi:</strong> Surrounds the hepatopancreatic ampulla and regulates bile and pancreatic juice entry into the duodenum.</li>
+                <li><strong>Sphincter of the common bile duct:</strong> Surrounds the distal common bile duct.</li>
+            </ul>`
+        },
+        {
+            question: `Differentiate cholelithiasis, cholecystitis, choledocholithiasis, and biliary pancreatitis using anatomical obstruction sites.`,
+            answer: `<h4>Model Answer</h4>
+            <p>These conditions are related to gallstones and their anatomical sites of obstruction.</p>
+            <h5>1. Cholelithiasis</h5>
+            <p>Presence of gallstones in the gallbladder. Stones may be asymptomatic or cause biliary colic.</p>
+            <h5>2. Cholecystitis</h5>
+            <p>Inflammation of the gallbladder wall, usually caused by obstruction of the cystic duct by a gallstone. This leads to gallbladder distension, inflammation, and infection.</p>
+            <h5>3. Choledocholithiasis</h5>
+            <p>Presence of gallstones in the common bile duct. Obstruction of the common bile duct leads to jaundice, biliary colic, and risk of cholangitis.</p>
+            <h5>4. Biliary Pancreatitis</h5>
+            <p>Gallstone impacted at the hepatopancreatic ampulla (of Vater), obstructing both the common bile duct and the main pancreatic duct. This leads to pancreatic inflammation (pancreatitis).</p>
+            <p>Thus, the anatomical site of obstruction determines the clinical presentation: cystic duct → cholecystitis; common bile duct → choledocholithiasis; ampulla of Vater → biliary pancreatitis.</p>`
+        },
+        {
+            question: `Discuss the anatomical rationale and pleural/peritoneal risks of performing a percutaneous liver biopsy via a right intercostal approach.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Percutaneous liver biopsy via a right intercostal approach requires careful anatomical consideration.</p>
+            <h5>1. Anatomical Rationale</h5>
+            <p>The right intercostal approach (usually the 8th–10th intercostal space in the midaxillary line) is used because the right lobe of the liver is large and accessible. The biopsy needle is inserted through the chest wall and diaphragm into the liver.</p>
+            <h5>2. Pleural Risks</h5>
+            <p>The costodiaphragmatic recess of the pleural cavity extends inferiorly into the right intercostal spaces. If the needle is inserted too high, it may puncture the pleura, causing pneumothorax. Therefore, the needle must be inserted below the costodiaphragmatic recess, typically during expiration when the liver is higher.</p>
+            <h5>3. Peritoneal Risks</h5>
+            <p>The biopsy needle passes through the peritoneum. Risks include:</p>
+            <ul>
+                <li>Hemorrhage from hepatic vessels or intercostal vessels.</li>
+                <li>Biliary peritonitis if a bile duct is punctured.</li>
+                <li>Injury to adjacent organs (colon, gallbladder).</li>
+            </ul>
+            <p>Ultrasound guidance is often used to reduce these risks.</p>`
+        },
+        {
+            question: `Summarize the metabolic, synthetic, storage, and hematologic functions of the liver across fetal and adult life.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The liver performs a wide range of functions in fetal and adult life.</p>
+            <h5>1. Metabolic Functions</h5>
+            <ul>
+                <li>Carbohydrate metabolism: glycogen storage, gluconeogenesis, glycogenolysis.</li>
+                <li>Lipid metabolism: fatty acid synthesis, cholesterol synthesis, lipoprotein production.</li>
+                <li>Protein metabolism: deamination, transamination, urea synthesis.</li>
+                <li>Detoxification: metabolism of drugs, toxins, and hormones.</li>
+            </ul>
+            <h5>2. Synthetic Functions</h5>
+            <ul>
+                <li>Plasma proteins: albumin, clotting factors, fibrinogen, globulins.</li>
+                <li>Bile acids and bile production.</li>
+            </ul>
+            <h5>3. Storage Functions</h5>
+            <ul>
+                <li>Glycogen, vitamins (A, D, B12), iron, copper.</li>
+            </ul>
+            <h5>4. Hematologic Functions</h5>
+            <ul>
+                <li>Fetal life: erythropoiesis (blood cell production).</li>
+                <li>Adult life: destruction of old red blood cells, bilirubin metabolism, synthesis of clotting factors.</li>
+            </ul>
+            <p>These functions are essential for homeostasis and are affected in liver disease.</p>`
+        },
+        {
+            question: `Describe the visceral impressions on the inferior surface of the liver and explain how adjacent organs shape its contours.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The inferior (visceral) surface of the liver bears impressions from adjacent organs.</p>
+            <h5>1. Right Lobe Impressions</h5>
+            <ul>
+                <li><strong>Right kidney:</strong> A large renal impression.</li>
+                <li><strong>Right suprarenal gland:</strong> A small impression near the bare area.</li>
+                <li><strong>Duodenum:</strong> A duodenal impression near the porta hepatis.</li>
+                <li><strong>Right colic (hepatic) flexure:</strong> A colic impression.</li>
+                <li><strong>Gallbladder:</strong> The gallbladder fossa lies between the right and quadrate lobes.</li>
+            </ul>
+            <h5>2. Left Lobe Impressions</h5>
+            <ul>
+                <li><strong>Stomach:</strong> A gastric impression.</li>
+                <li><strong>Esophagus:</strong> An esophageal impression near the fissure for the ligamentum venosum.</li>
+                <li><strong>Left suprarenal gland:</strong> A small impression near the bare area.</li>
+            </ul>
+            <h5>3. Shaping of Contours</h5>
+            <p>These impressions are formed by the adjacent organs pressing against the soft liver tissue during development and growth. They give the visceral surface its characteristic irregular contours.</p>`
+        },
+        {
+            question: `Explain the embryological origin of the falciform ligament and ligamentum teres, and describe how recanalization or collateral flow occurs in portal hypertension.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The falciform ligament and ligamentum teres are derived from the embryonic ventral mesentery.</p>
+            <h5>1. Embryological Origin</h5>
+            <ul>
+                <li><strong>Falciform ligament:</strong> Derived from the ventral mesentery, which connects the liver to the anterior abdominal wall.</li>
+                <li><strong>Ligamentum teres:</strong> The obliterated umbilical vein, which in fetal life carries oxygenated blood from the placenta to the liver.</li>
+            </ul>
+            <h5>2. Recanalization in Portal Hypertension</h5>
+            <p>In portal hypertension, the paraumbilical veins in the ligamentum teres may recanalize, allowing blood to flow from the portal system to the systemic veins of the anterior abdominal wall. This leads to the formation of caput medusae (dilated veins radiating from the umbilicus).</p>
+            <h5>3. Collateral Flow</h5>
+            <p>The paraumbilical veins communicate with the superior and inferior epigastric veins. This portosystemic anastomosis provides a collateral pathway for blood to return to the heart when portal flow is obstructed.</p>`
+        },
+        {
+            question: `Analyze the surgical implications of the quadrate lobe's borders during bilioenteric anastomosis or porta hepatis exposure.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The quadrate lobe is an accessory lobe on the visceral surface of the liver, bounded by the gallbladder fossa (right), fissure for the ligamentum teres (left), inferior border (anterior), and porta hepatis (posterior).</p>
+            <h5>1. Surgical Landmark</h5>
+            <p>The quadrate lobe serves as an important surgical landmark. Its borders define the anterior boundary of the porta hepatis, which is the gateway for vascular and biliary structures.</p>
+            <h5>2. Bilioenteric Anastomosis</h5>
+            <p>During bilioenteric anastomosis (e.g., Roux-en-Y hepaticojejunostomy), the quadrate lobe must be retracted to expose the porta hepatis and the hepatic ducts. The gallbladder fossa on its right border is also a landmark for identifying the cystic duct and common hepatic duct.</p>
+            <h5>3. Porta Hepatis Exposure</h5>
+            <p>The quadrate lobe overlies the anterior aspect of the porta hepatis. Exposure of the porta hepatis requires retraction or resection of the quadrate lobe. Care must be taken to avoid injury to the portal vein, hepatic artery, and bile ducts.</p>
+            <h5>4. Surgical Significance</h5>
+            <p>Understanding the borders of the quadrate lobe helps surgeons navigate the porta hepatis safely during liver surgery, biliary reconstruction, and liver transplantation.</p>`
+        },
+        {
+            question: `Compare the autonomic innervation of the liver (hepatic plexus) with that of the gallbladder and extrahepatic ducts.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The liver, gallbladder, and extrahepatic ducts receive autonomic innervation with some differences.</p>
+            <h5>1. Hepatic Plexus</h5>
+            <p>The hepatic plexus contains both sympathetic and parasympathetic fibers:</p>
+            <ul>
+                <li><strong>Sympathetic:</strong> From the celiac plexus (T5–T10).</li>
+                <li><strong>Parasympathetic:</strong> From the vagus nerves (CN X).</li>
+            </ul>
+            <p>It supplies the liver, gallbladder, and biliary tree.</p>
+            <h5>2. Gallbladder Innervation</h5>
+            <p>The gallbladder receives:</p>
+            <ul>
+                <li><strong>Parasympathetic:</strong> Vagal fibers (stimulate contraction).</li>
+                <li><strong>Sympathetic:</strong> From the celiac plexus (inhibit contraction, transmit pain).</li>
+                <li><strong>Somatic afferent:</strong> Right phrenic nerve (C3–C5) supplies the diaphragm and gallbladder, mediating referred pain to the right shoulder.</li>
+            </ul>
+            <h5>3. Extrahepatic Ducts</h5>
+            <p>The extrahepatic ducts receive autonomic fibers from the hepatic plexus, which regulate sphincter tone and bile flow.</p>
+            <h5>4. Comparison</h5>
+            <p>Both the liver and gallbladder receive sympathetic and parasympathetic innervation via the hepatic plexus. However, the gallbladder has additional somatic afferent innervation via the phrenic nerve, which explains referred pain to the shoulder.</p>`
+        },
+        {
+            question: `Explain why a portal venous system is classified as venous despite connecting two capillary beds, using the hepatic portal system as your primary example.`,
+            answer: `<h4>Model Answer</h4>
+            <p>A portal venous system is classified as venous because it consists of veins that connect two capillary beds, carrying blood from one capillary bed to another without passing through the heart.</p>
+            <h5>1. Hepatic Portal System</h5>
+            <p>The hepatic portal system is the classic example. It connects:</p>
+            <ul>
+                <li><strong>First capillary bed:</strong> The capillaries of the gastrointestinal tract and spleen.</li>
+                <li><strong>Portal vein:</strong> A large vein formed by the superior mesenteric and splenic veins.</li>
+                <li><strong>Second capillary bed:</strong> The hepatic sinusoids in the liver.</li>
+            </ul>
+            <h5>2. Venous Classification</h5>
+            <p>The system is classified as venous because:</p>
+            <ul>
+                <li>The vessels are veins (portal vein, superior mesenteric vein, splenic vein).</li>
+                <li>The blood flows from one capillary bed to another via veins.</li>
+                <li>It does not pass through the heart between the two capillary beds.</li>
+            </ul>
+            <h5>3. Function</h5>
+            <p>The hepatic portal system transports nutrient-rich blood from the gut to the liver for processing, detoxification, and storage before it enters the systemic circulation via the hepatic veins and inferior vena cava.</p>`
+        },
+        {
+            question: `Discuss the relationship between the second part of the duodenum, head of the pancreas, and distal common bile duct in obstructive jaundice.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The second part of the duodenum, head of the pancreas, and distal common bile duct are closely related anatomically.</p>
+            <h5>1. Anatomical Relationship</h5>
+            <ul>
+                <li><strong>Second part of the duodenum:</strong> Receives the common bile duct and main pancreatic duct at the major duodenal papilla.</li>
+                <li><strong>Head of the pancreas:</strong> Lies medial to the second part of the duodenum. The distal common bile duct passes through or behind the head of the pancreas.</li>
+                <li><strong>Distal common bile duct:</strong> Courses through the head of the pancreas before entering the duodenum.</li>
+            </ul>
+            <h5>2. Obstructive Jaundice</h5>
+            <p>Because the distal common bile duct is closely related to the head of the pancreas, tumors or inflammation of the pancreatic head can compress the bile duct, causing obstructive jaundice. Other causes include gallstones in the distal bile duct and strictures.</p>
+            <h5>3. Clinical Significance</h5>
+            <p>Patients with obstructive jaundice present with jaundice, dark urine, pale stools, and pruritus. Imaging (ultrasound, CT, MRCP) is used to identify the level of obstruction. Endoscopic retrograde cholangiopancreatography (ERCP) can be used to relieve the obstruction.</p>`
+        },
+        {
+            question: `Outline the key radiographic/cholangiographic landmarks used to confirm patency of the hepatic, cystic, and common bile ducts.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Radiographic and cholangiographic landmarks are used to confirm patency of the biliary ducts.</p>
+            <h5>1. Hepatic Ducts</h5>
+            <ul>
+                <li><strong>Right and left hepatic ducts:</strong> Seen converging at the porta hepatis to form the common hepatic duct.</li>
+                <li><strong>Common hepatic duct:</strong> Seen descending in the hepatoduodenal ligament.</li>
+            </ul>
+            <h5>2. Cystic Duct</h5>
+            <ul>
+                <li><strong>Cystic duct:</strong> Seen connecting the gallbladder to the common hepatic duct. The spiral valve of Heister may be visible.</li>
+                <li><strong>Gallbladder:</strong> Seen filling with contrast.</li>
+            </ul>
+            <h5>3. Common Bile Duct</h5>
+            <ul>
+                <li><strong>Common bile duct:</strong> Seen descending behind the first part of the duodenum and through the head of the pancreas.</li>
+                <li><strong>Major duodenal papilla:</strong> Seen as the termination of the common bile duct into the duodenum.</li>
+                <li><strong>Sphincter of Oddi:</strong> May be seen as a narrowing at the ampulla.</li>
+            </ul>
+            <h5>4. Patency</h5>
+            <p>Patency is confirmed by the free flow of contrast through the ducts into the duodenum without filling defects (stones) or strictures.</p>`
+        },
+        {
+            question: `Evaluate how hepatic fibrosis (cirrhosis) affects both intrahepatic resistance and extrahepatic collateral recruitment.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Cirrhosis affects both intrahepatic resistance and extrahepatic collateral recruitment.</p>
+            <h5>1. Intrahepatic Resistance</h5>
+            <p>Cirrhosis is characterized by fibrosis and nodular regeneration of the liver. This increases resistance to blood flow through the hepatic sinusoids, leading to portal hypertension.</p>
+            <h5>2. Extrahepatic Collateral Recruitment</h5>
+            <p>Portal hypertension leads to the opening of portosystemic collateral channels, including:</p>
+            <ul>
+                <li><strong>Esophageal varices:</strong> Left gastric vein to azygos/hemiazygos.</li>
+                <li><strong>Caput medusae:</strong> Paraumbilical veins to epigastric veins.</li>
+                <li><strong>Rectal varices:</strong> Superior rectal vein to middle/inferior rectal veins.</li>
+                <li><strong>Retroperitoneal collaterals:</strong> Colonic veins to retroperitoneal veins.</li>
+            </ul>
+            <h5>3. Clinical Consequences</h5>
+            <p>These collaterals are prone to rupture, causing variceal hemorrhage. Cirrhosis also leads to ascites, hepatic encephalopathy, and coagulopathy.</p>
+            <h5>4. Evaluation</h5>
+            <p>Evaluation includes clinical assessment, imaging (ultrasound, CT, MRI), endoscopy (for varices), and liver function tests.</p>`
+        },
+        {
+            question: `Design a concise anatomical checklist a trainee surgeon should verify before clipping structures in Calot's triangle.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Before clipping structures in Calot's triangle during cholecystectomy, the trainee surgeon should verify the following anatomical checklist:</p>
+            <h5>1. Critical View of Safety</h5>
+            <ul>
+                <li>Clear the hepatocystic triangle of fat and fibrous tissue.</li>
+                <li>Identify the cystic duct and cystic artery.</li>
+                <li>Confirm that only two structures enter the gallbladder.</li>
+            </ul>
+            <h5>2. Identification of Structures</h5>
+            <ul>
+                <li><strong>Cystic duct:</strong> Confirm its junction with the common hepatic duct.</li>
+                <li><strong>Cystic artery:</strong> Confirm its origin (usually from the right hepatic artery).</li>
+                <li><strong>Common hepatic duct:</strong> Identify and protect.</li>
+                <li><strong>Right hepatic artery:</strong> Identify any aberrant or accessory vessels.</li>
+            </ul>
+            <h5>3. Anatomical Variants</h5>
+            <ul>
+                <li>Look for aberrant right hepatic artery.</li>
+                <li>Look for accessory hepatic ducts.</li>
+                <li>Look for short or low-inserting cystic duct.</li>
+            </ul>
+            <h5>4. Safety Checks</h5>
+            <ul>
+                <li>Confirm that clipping the cystic duct and artery will not compromise the common hepatic duct or right hepatic artery.</li>
+                <li>Ensure the gallbladder is being retracted to expose the triangle.</li>
+            </ul>
+            <h5>5. Documentation</h5>
+            <ul>
+                <li>Document the critical view of safety with images.</li>
+            </ul>
+            <p>Following this checklist reduces the risk of bile duct injury during cholecystectomy.</p>`
+        }
+    ];
+
+    /* =====================================================================
+       RANDOM SELECTION & RENDERING
+       ===================================================================== */
+    function shuffle(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    const SELECTED_MCQ_COUNT = 15;
+    const SELECTED_SAQ_COUNT = 5;
+
+    let selectedMCQs = shuffle([...sectionAPool]).slice(0, SELECTED_MCQ_COUNT);
+    let selectedSAQs = shuffle([...sectionBPool]).slice(0, SELECTED_SAQ_COUNT);
+
+    /* Render Section A */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        container.innerHTML = '';
+        document.getElementById('count-A').textContent = selectedMCQs.length;
+
+        selectedMCQs.forEach((item, idx) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question';
+            qDiv.dataset.qIndex = idx;
+
+            let html = `<span class="q-badge">Q${idx + 1}</span><p>${item.q}</p><div class="options">`;
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            item.options.forEach((opt, oIdx) => {
+                const letter = letters[oIdx];
+                html += `<label><input type="radio" name="q${idx}" value="${letter}"> ${letter}. ${opt}</label>`;
+            });
+            html += `</div><div class="question-feedback" id="fb-${idx}"></div>`;
+            qDiv.innerHTML = html;
+            container.appendChild(qDiv);
+        });
+    }
+
+    /* Render Section B */
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        container.innerHTML = '';
+        document.getElementById('count-B').textContent = selectedSAQs.length;
+
+        selectedSAQs.forEach((item, idx) => {
+            const block = document.createElement('div');
+            block.className = 'saq-block';
+            block.innerHTML = `
+                <div class="saq-title">SAQ ${idx + 1}</div>
+                <div class="saq-text">${item.question}</div>
+                <button class="btn btn-sm" onclick="toggleEssay(${idx})">
+                    <i class="fas fa-eye"></i> Show Answer
+                </button>
+                <div class="essay-answer" id="essay-${idx}">
+                    ${item.answer}
+                </div>
+            `;
+            container.appendChild(block);
+        });
+    }
+
+    /* Toggle essay answer */
+    window.toggleEssay = function(idx) {
+        const el = document.getElementById('essay-' + idx);
+        if (el) el.classList.toggle('show');
+    };
+
+    /* Submit Section A */
+    window.submitSectionA = function() {
+        let score = 0;
+        selectedMCQs.forEach((item, idx) => {
+            const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+            const userAnswer = selected ? selected.value : null;
+            const correct = item.correct;
+            const fbDiv = document.getElementById('fb-' + idx);
+
+            let feedbackHTML = '';
+            if (userAnswer === correct) {
+                score++;
+                feedbackHTML = `
+                    <div class="answer-block">
+                        <strong>Correct</strong>
+                        <div class="answer-list">
+                            <div class="answer-item answer-correct user-choice">${correct}. ${item.options[correct.charCodeAt(0) - 65]}</div>
+                        </div>
+                    </div>
+                    <div class="explanation">${item.explanation}</div>
+                `;
+            } else {
+                const correctText = `${correct}. ${item.options[correct.charCodeAt(0) - 65]}`;
+                let userText = 'Not answered';
+                if (userAnswer) {
+                    userText = `${userAnswer}. ${item.options[userAnswer.charCodeAt(0) - 65]}`;
+                }
+                feedbackHTML = `
+                    <div class="answer-block">
+                        <strong>Your answer</strong>
+                        <div class="answer-list">
+                            <div class="answer-item answer-wrong user-choice">${userText}</div>
+                        </div>
+                        <strong style="margin-top:6px;">Correct answer</strong>
+                        <div class="answer-list">
+                            <div class="answer-item answer-correct">${correctText}</div>
+                        </div>
+                    </div>
+                    <div class="explanation wrong">${item.explanation}</div>
+                `;
+            }
+            fbDiv.innerHTML = feedbackHTML;
+        });
+
+        const resultDiv = document.getElementById('result-A');
+        resultDiv.style.display = 'block';
+        document.getElementById('score-A').textContent = `${score} / ${selectedMCQs.length}`;
+        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    /* Tab switching */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            const target = document.getElementById('panel-' + btn.dataset.target);
+            target.classList.remove('hidden');
+        });
+    });
+
+    /* Initialize */
+    renderSectionA();
+    renderSectionB();
+    </script>
+</body>
+</html>

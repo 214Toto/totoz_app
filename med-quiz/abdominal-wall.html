@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anterolateral Abdominal Wall – ToToZ Quiz</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer h5 { color: var(--primary); margin: 0.6rem 0 0.2rem 0; font-size: 0.9rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.3rem; }
+        .essay-answer p { margin-bottom: 0.4rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-microscope"></i>
+                <h1>Anterolateral Abdominal Wall – ToToZ Quiz</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Complete Set:</strong> This quiz contains <strong>50 MCQs</strong> and <strong>25 SAQs</strong> covering the anterolateral abdominal wall. Answer all questions and submit for feedback.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Part A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Part B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Part A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Select the most appropriate answer for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Part B – Short Essay Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       PART A — 50 MCQs ON ANTEROLATERAL ABDOMINAL WALL
+       ===================================================================== */
+    const sectionAPool = [
+        {
+            q: `A surgical trainee mapping the boundaries of the abdomen notes that the chamber is enclosed superiorly and inferiorly by specific anatomical transitions. Which description is accurate?`,
+            options: [
+                `Closed superiorly by the diaphragm at the inferior thoracic aperture; continuous inferiorly with the pelvic wall at the pelvic inlet`,
+                `Sealed superiorly by the xiphoid cartilage alone; separated inferiorly from the pelvis by an imperforate fascial septum`,
+                `Bounded superiorly by the clavicles; continuous inferiorly with the popliteal fossa`,
+                `Isolated from the pelvic cavity by the transversalis fascia`
+            ],
+            correct: `A`,
+            explanation: `The abdominopelvic cavity is closed superiorly by the diaphragm at the inferior thoracic aperture. Inferiorly, it is continuous with the pelvic cavity at the pelvic inlet (superior pelvic aperture). The abdomen and pelvis form a single continuous cavity, not separated by an imperforate septum. The clavicles are in the thorax, and the popliteal fossa is behind the knee. The transversalis fascia is a lining layer, not a separator from the pelvis.`
+        },
+        {
+            q: `Which of the following is NOT listed among the general physiological functions of the abdomen?`,
+            options: [
+                `Protecting abdominal viscera`,
+                `Assisting in breathing, coughing, and sneezing`,
+                `Aiding in voiding of bladder and rectal contents`,
+                `Synthesizing pulmonary surfactant`
+            ],
+            correct: `D`,
+            explanation: `Pulmonary surfactant is synthesized by type II pneumocytes in the lungs, not by the abdomen. The abdominal wall protects viscera, assists in respiration (by increasing intra-abdominal pressure), and aids in micturition and defecation.`
+        },
+        {
+            q: `On surface anatomy, the anterior abdominal wall forms a hexagonal field. Which set correctly defines its superior, lateral, and inferior margins?`,
+            options: [
+                `Superior: costal margins & xiphoid; lateral: midaxillary line; inferior: iliac crests, inguinal ligament, pubis & symphysis`,
+                `Superior: sternal angle; lateral: anterior axillary line; inferior: femoral triangle`,
+                `Superior: T1 vertebra; lateral: posterior axillary line; inferior: ischial tuberosities`,
+                `Superior: umbilicus; lateral: linea semilunaris; inferior: coccyx`
+            ],
+            correct: `A`,
+            explanation: `The anterior abdominal wall is a hexagonal field bounded superiorly by the costal margins and xiphoid process, laterally by the midaxillary lines, and inferiorly by the iliac crests, inguinal ligaments, pubic bones, and pubic symphysis. The other options describe incorrect landmarks.`
+        },
+        {
+            q: `A clinician palpating the lateral border of the rectus abdominis follows it superiorly to where it crosses the costal margin. Which landmark is reached?`,
+            options: [
+                `Tip of the 12th rib`,
+                `Tip of the 9th costal cartilage`,
+                `Sternal notch`,
+                `Anterior superior iliac spine`
+            ],
+            correct: `B`,
+            explanation: `The lateral border of the rectus abdominis (linea semilunaris) crosses the costal margin at the tip of the 9th costal cartilage. This is a key surface landmark.`
+        },
+        {
+            q: `Which two sublayers compose the superficial fascia of the anterolateral abdominal wall?`,
+            options: [
+                `Camper fascia (fatty) and Scarpa fascia (membranous)`,
+                `Dartos fascia and Buck fascia`,
+                `Colles fascia and investing fascia`,
+                `Endothoracic fascia and pleura`
+            ],
+            correct: `A`,
+            explanation: `The superficial fascia of the anterolateral abdominal wall consists of two layers: Camper fascia (the superficial fatty layer) and Scarpa fascia (the deeper membranous layer). Dartos and Buck fascia are in the perineum/penis. Colles fascia is the perineal continuation of Scarpa fascia.`
+        },
+        {
+            q: `In the male scrotum, the superficial fatty layer (Camper fascia) transitions into which specialized structure?`,
+            options: [
+                `Cremasteric fascia`,
+                `Dartos muscle smooth-muscle layer`,
+                `Arcuate line`,
+                `Falciform ligament`
+            ],
+            correct: `B`,
+            explanation: `In the male scrotum, Camper fascia transitions into the dartos muscle, a layer of smooth muscle that replaces the fatty layer. The dartos muscle wrinkles the scrotal skin and helps regulate testicular temperature.`
+        },
+        {
+            q: `Which fascial continuity accurately describes Scarpa fascia as it extends inferiorly into the perineum?`,
+            options: [
+                `In males, it continues over the scrotum as Colles fascia; in females, it continues into the labia majora and perineal fascia`,
+                `It terminates abruptly at the umbilicus without entering the genitalia`,
+                `It fuses with the periosteum of the 5th rib and never crosses the inguinal ligament`,
+                `It becomes the parietal peritoneum behind the bladder`
+            ],
+            correct: `A`,
+            explanation: `Scarpa fascia continues inferiorly into the perineum as Colles fascia in males (over the scrotum) and into the labia majora and perineal fascia in females. This continuity is important for understanding the spread of fluid or infection.`
+        },
+        {
+            q: `Moving from superficial to deep through the anterior layers at the rectus sheath (above the arcuate line), which order is correct?`,
+            options: [
+                `Skin → superficial fascia → anterior rectus sheath → rectus abdominis → posterior rectus sheath → transversalis fascia → extraperitoneal fat → parietal peritoneum`,
+                `Skin → transversus abdominis → internal oblique → external oblique → peritoneum`,
+                `Parietal peritoneum → transversalis fascia → rectus abdominis → Camper fascia → skin`,
+                `Skin → external oblique → rectus sheath → Scarpa fascia → peritoneum`
+            ],
+            correct: `A`,
+            explanation: `Above the arcuate line, the correct order from superficial to deep is: skin → superficial fascia (Camper and Scarpa) → anterior rectus sheath → rectus abdominis → posterior rectus sheath → transversalis fascia → extraperitoneal fat → parietal peritoneum.`
+        },
+        {
+            q: `Which paired vessels represent the superior deep arterial/venous supply of the anterolateral abdominal wall?`,
+            options: [
+                `Superior epigastric and musculophrenic vessels (from internal thoracic vessels)`,
+                `Inferior epigastric and deep circumflex iliac vessels (from femoral vessels)`,
+                `Ovarian and testicular vessels`,
+                `Superior and inferior mesenteric vessels`
+            ],
+            correct: `A`,
+            explanation: `The superior deep supply comes from the superior epigastric and musculophrenic vessels, which are branches of the internal thoracic vessels. The inferior epigastric and deep circumflex iliac vessels arise from the external iliac vessels.`
+        },
+        {
+            q: `Inferior epigastric and deep circumflex iliac vessels arise from which parent vessels?`,
+            options: [
+                `Celiac trunk`,
+                `External iliac vessels`,
+                `Internal thoracic vessels`,
+                `Superior mesenteric vessels`
+            ],
+            correct: `B`,
+            explanation: `The inferior epigastric and deep circumflex iliac vessels arise from the external iliac vessels. These supply the inferior part of the anterolateral abdominal wall.`
+        },
+        {
+            q: `Which cutaneous nerve segments innervate the skin superior to the umbilicus?`,
+            options: [
+                `T6–T9`,
+                `T10 only`,
+                `L1–L3`,
+                `S2–S4`
+            ],
+            correct: `A`,
+            explanation: `The skin superior to the umbilicus is innervated by the T6–T9 dermatomes. The umbilicus itself is T10. Inferior to the umbilicus is T11–L1.`
+        },
+        {
+            q: `A patient has a localized sensory loss directly around the umbilicus. Which dermatome corresponds to this landmark?`,
+            options: [
+                `T6`,
+                `T10`,
+                `L2`,
+                `S1`
+            ],
+            correct: `B`,
+            explanation: `The umbilicus is the landmark for the T10 dermatome. This is a key clinical surface anatomy point.`
+        },
+        {
+            q: `Which nerves contribute to cutaneous innervation of the abdominal wall inferior to the umbilicus?`,
+            options: [
+                `T11, subcostal (T12), iliohypogastric (L1), and ilioinguinal (L1)`,
+                `T2–T5 intercostals`,
+                `Vagus and phrenic nerves`,
+                `Obturator and sciatic nerves`
+            ],
+            correct: `A`,
+            explanation: `Inferior to the umbilicus, the skin is innervated by T11, the subcostal nerve (T12), and the iliohypogastric and ilioinguinal nerves (L1).`
+        },
+        {
+            q: `Superficial lymphatic vessels of the anterolateral abdominal wall superior to the transumbilical plane drain primarily to which nodes?`,
+            options: [
+                `Superficial inguinal nodes`,
+                `Axillary lymph nodes (with a few to parasternal nodes)`,
+                `Popliteal nodes`,
+                `Submental nodes`
+            ],
+            correct: `B`,
+            explanation: `Superficial lymphatics above the transumbilical plane drain primarily to the axillary lymph nodes, with a few draining to the parasternal nodes. Below the transumbilical plane, they drain to the superficial inguinal nodes.`
+        },
+        {
+            q: `Deep lymphatic vessels accompanying the deep abdominal wall veins drain toward which nodal stations?`,
+            options: [
+                `External iliac, common iliac, and right/left lumbar (caval and aortic) nodes`,
+                `Parotid and mastoid nodes`,
+                `Bronchopulmonary nodes`,
+                `Epitrochlear nodes`
+            ],
+            correct: `A`,
+            explanation: `Deep lymphatics of the abdominal wall drain toward the external iliac, common iliac, and lumbar (caval and aortic) nodes, following the deep veins.`
+        },
+        {
+            q: `Which muscle originates from the external surfaces of the lower eight ribs and inserts into the xiphoid process, linea alba, pubic crest, pubic tubercle, and iliac crest?`,
+            options: [
+                `Transversus abdominis`,
+                `External oblique`,
+                `Pyramidalis`,
+                `Quadratus lumborum`
+            ],
+            correct: `B`,
+            explanation: `The external oblique originates from the external surfaces of the lower eight ribs and inserts into the xiphoid process, linea alba, pubic crest, pubic tubercle, and iliac crest. Its fibers run inferomedially ("hands in pockets").`
+        },
+        {
+            q: `Where does the internal oblique originate?`,
+            options: [
+                `Lumbar fascia, iliac crest, and lateral two-thirds of the inguinal ligament`,
+                `Manubrium and clavicle`,
+                `Pubic symphysis only`,
+                `1st through 4th costal cartilages`
+            ],
+            correct: `A`,
+            explanation: `The internal oblique originates from the lumbar fascia, iliac crest, and the lateral two-thirds of the inguinal ligament. Its fibers run superomedially, perpendicular to the external oblique.`
+        },
+        {
+            q: `Which muscle is primarily responsible for compressing abdominal contents with horizontally oriented fibers arising from the lower 6 costal cartilages, lumbar fascia, iliac crest, and lateral third of the inguinal ligament?`,
+            options: [
+                `Rectus abdominis`,
+                `Transversus abdominis`,
+                `External oblique`,
+                `Sartorius`
+            ],
+            correct: `B`,
+            explanation: `The transversus abdominis has horizontally oriented fibers and originates from the lower 6 costal cartilages, lumbar fascia, iliac crest, and lateral third of the inguinal ligament. It compresses the abdominal contents.`
+        },
+        {
+            q: `A small triangular muscle inside the inferior rectus sheath arises from the anterior pubis and tenses the linea alba. What is it?`,
+            options: [
+                `Pyramidalis`,
+                `Psoas minor`,
+                `Cremaster`,
+                `Gracilis`
+            ],
+            correct: `A`,
+            explanation: `The pyramidalis is a small triangular muscle inside the inferior rectus sheath. It arises from the anterior pubis and inserts into the linea alba, which it tenses. It is absent in about 20% of people.`
+        },
+        {
+            q: `How many transverse tendinous intersections typically anchor the rectus abdominis to the anterior layer of the rectus sheath?`,
+            options: [
+                `1`,
+                `3`,
+                `6`,
+                `8`
+            ],
+            correct: `B`,
+            explanation: `The rectus abdominis typically has three transverse tendinous intersections: one at the xiphoid level, one at the umbilicus, and one midway between. These anchor the muscle to the anterior rectus sheath.`
+        },
+        {
+            q: `Which structures are contained within the rectus sheath?`,
+            options: [
+                `Superior and inferior epigastric vessels, lymphatics, and distal thoraco-abdominal nerves (T7–T12)`,
+                `Aorta, inferior vena cava, and renal pelvis`,
+                `Ureters and gonadal arteries`,
+                `Common bile duct and portal vein`
+            ],
+            correct: `A`,
+            explanation: `The rectus sheath contains the rectus abdominis muscle, the superior and inferior epigastric vessels, lymphatics, and the distal thoraco-abdominal nerves (T7–T12). It does not contain the aorta, IVC, ureters, or bile duct.`
+        },
+        {
+            q: `Above the arcuate line, which aponeurotic layers form the anterior rectus sheath?`,
+            options: [
+                `External oblique aponeurosis fused with the anterior leaf of internal oblique aponeurosis`,
+                `Transversus abdominis aponeurosis only`,
+                `Parietal peritoneum and Camper fascia`,
+                `Posterior leaf of internal oblique only`
+            ],
+            correct: `A`,
+            explanation: `Above the arcuate line, the anterior rectus sheath is formed by the external oblique aponeurosis fused with the anterior leaf of the internal oblique aponeurosis. The posterior sheath is formed by the posterior leaf of the internal oblique and the transversus abdominis aponeurosis.`
+        },
+        {
+            q: `Below the arcuate line (of Douglas), what happens to the posterior rectus sheath?`,
+            options: [
+                `It becomes thicker than the anterior sheath`,
+                `It is absent; all three aponeuroses pass anterior to rectus abdominis, leaving it supported posteriorly by transversalis fascia`,
+                `It fuses to the xiphoid process`,
+                `It encloses the external oblique muscle`
+            ],
+            correct: `B`,
+            explanation: `Below the arcuate line, the posterior rectus sheath is absent. All three aponeuroses (external oblique, internal oblique, and transversus abdominis) pass anterior to the rectus abdominis. The rectus muscle is supported posteriorly only by the transversalis fascia and peritoneum.`
+        },
+        {
+            q: `Why is the region inferior to the arcuate line clinically significant in hernia anatomy?`,
+            options: [
+                `Entry of the inferior epigastric vessels behind rectus abdominis and absence of the posterior sheath create a relative weakness (site for direct inguinal hernia)`,
+                `It contains the diaphragm's central tendon`,
+                `It blocks all peritoneal fluid movement`,
+                `It is ossified in adults`
+            ],
+            correct: `A`,
+            explanation: `Below the arcuate line, the inferior epigastric vessels enter the rectus sheath behind the rectus abdominis, and the posterior rectus sheath is absent. This creates a relative weakness in the abdominal wall, which is a site for direct inguinal hernia.`
+        },
+        {
+            q: `Which midline fibrous band separates the bilateral rectus sheaths from the xiphoid process to the pubic symphysis?`,
+            options: [
+                `Linea semilunaris`,
+                `Linea alba`,
+                `Inguinal ligament`,
+                `Cooper ligament`
+            ],
+            correct: `B`,
+            explanation: `The linea alba is the midline fibrous band formed by the decussation of the aponeuroses of the three flat abdominal muscles. It runs from the xiphoid process to the pubic symphysis and separates the bilateral rectus sheaths.`
+        },
+        {
+            q: `Which horizontal line used in the 9-region system passes across the lowest level of the 10th costal cartilages?`,
+            options: [
+                `Transtubercular line`,
+                `Subcostal line`,
+                `Interspinous line`,
+                `Suprasternal line`
+            ],
+            correct: `B`,
+            explanation: `The subcostal line passes across the lowest level of the 10th costal cartilages. It is the superior horizontal line in the 9-region system.`
+        },
+        {
+            q: `The transpyloric plane is typically located at which vertebral and costal landmark?`,
+            options: [
+                `L1 vertebra and tips of the 9th costal cartilages`,
+                `T4 vertebra and sternal angle`,
+                `S2 vertebra and ASIS`,
+                `L5 vertebra and iliac crest`
+            ],
+            correct: `A`,
+            explanation: `The transpyloric plane is located at the level of the L1 vertebra and the tips of the 9th costal cartilages. It is an important landmark for the pylorus of the stomach and other structures.`
+        },
+        {
+            q: `Which horizontal line passes across the superior margins of the iliac crests in the 9-region division?`,
+            options: [
+                `Subcostal line`,
+                `Transtubercular line`,
+                `Transumbilical line`,
+                `Xiphisternal line`
+            ],
+            correct: `B`,
+            explanation: `The transtubercular line passes across the superior margins of the iliac crests (at the level of the L5 vertebra). It is the inferior horizontal line in the 9-region system.`
+        },
+        {
+            q: `Which two vertical lines define the lateral borders of the middle column in the 9-region abdominopelvic map?`,
+            options: [
+                `Anterior axillary lines`,
+                `Right and left midclavicular lines`,
+                `Parasternal lines`,
+                `Posterior scapular lines`
+            ],
+            correct: `B`,
+            explanation: `The right and left midclavicular lines (from the midpoint of the clavicle to the midinguinal point) define the lateral borders of the middle column in the 9-region system.`
+        },
+        {
+            q: `Which of the following is NOT one of the nine abdominopelvic regions?`,
+            options: [
+                `Epigastric region`,
+                `Umbilical region`,
+                `Mediastinal region`,
+                `Hypogastric (pubic) region`
+            ],
+            correct: `C`,
+            explanation: `The mediastinal region is in the thorax, not the abdomen. The nine abdominopelvic regions are: right hypochondriac, epigastric, left hypochondriac, right lumbar, umbilical, left lumbar, right iliac (inguinal), hypogastric (pubic), and left iliac (inguinal).`
+        },
+        {
+            q: `In the four-quadrant system, which two lines intersect at the umbilicus?`,
+            options: [
+                `Subcostal and transtubercular lines`,
+                `Transumbilical (transverse) line and median (midsagittal) line`,
+                `Midclavicular and inguinal lines`,
+                `Costal margin and pubic crest`
+            ],
+            correct: `B`,
+            explanation: `The four-quadrant system uses the transumbilical (transverse) plane and the median (midsagittal) plane, which intersect at the umbilicus, dividing the abdomen into RUQ, LUQ, RLQ, and LLQ.`
+        },
+        {
+            q: `Clinicians most commonly use which division system to describe the site of abdominopelvic pain, trauma, or masses?`,
+            options: [
+                `Quadrants (RUQ, LUQ, RLQ, LLQ)`,
+                `Thoracic dermatomes only`,
+                `Posterior triangles`,
+                `Cranial fossae`
+            ],
+            correct: `A`,
+            explanation: `The four-quadrant system is most commonly used clinically to describe the location of pain, trauma, or masses because it is simple and quick to apply.`
+        },
+        {
+            q: `Based on the quadrant table in the lecture, which region typically houses the appendix and cecum?`,
+            options: [
+                `Left upper quadrant (LUQ)`,
+                `Right lower quadrant (RLQ)`,
+                `Left lower quadrant (LLQ)`,
+                `Epigastrium only`
+            ],
+            correct: `B`,
+            explanation: `The appendix and cecum are located in the right lower quadrant (RLQ). This is clinically important for the presentation of appendicitis.`
+        },
+        {
+            q: `A newborn presents with a full-thickness abdominal wall defect—typically to the right of the umbilicus—with protruding loops of intestine exposed to amniotic fluid and no covering membrane. What is this condition?`,
+            options: [
+                `Gastroschisis`,
+                `Hiatal hernia`,
+                `Pyloric stenosis`,
+                `Hirschsprung disease`
+            ],
+            correct: `A`,
+            explanation: `Gastroschisis is a full-thickness abdominal wall defect, typically to the right of the umbilicus, with protruding intestines that have no covering membrane and are exposed to amniotic fluid.`
+        },
+        {
+            q: `How do newborn umbilical hernias differ from omphaloceles according to the lecture notes?`,
+            options: [
+                `Umbilical hernias occur at an incompletely closed umbilicus without failed return of intestines from the umbilical cord`,
+                `Umbilical hernias always involve thoracic viscera`,
+                `Omphaloceles never contain peritoneum`,
+                `Umbilical hernias are strictly retroperitoneal`
+            ],
+            correct: `A`,
+            explanation: `Umbilical hernias occur at an incompletely closed umbilicus without the failure of intestines to return from the umbilical cord. In contrast, omphaloceles are associated with failed return of intestines and are covered by peritoneum and amnion.`
+        },
+        {
+            q: `When performing paracentesis to drain ascitic fluid, which abdominal wall sites are described?`,
+            options: [
+                `Midline anteriorly through the linea alba or laterally through the muscular wall`,
+                `Directly through the xiphoid process`,
+                `Through the femoral canal`,
+                `Directly over the inferior epigastric artery`
+            ],
+            correct: `A`,
+            explanation: `Paracentesis is performed either in the midline through the linea alba (avascular) or laterally through the muscular wall, taking care to avoid the inferior epigastric vessels.`
+        },
+        {
+            q: `In portal hypertension, reversed portal flow into paraumbilical veins around the umbilicus produces dilated subcutaneous veins known as:`,
+            options: [
+                `Caput medusae`,
+                `Café-au-lait macules`,
+                `Cullen sign`,
+                `Spider angiomas`
+            ],
+            correct: `A`,
+            explanation: `Caput medusae is the term for dilated subcutaneous paraumbilical veins caused by portocaval collateralization in portal hypertension.`
+        },
+        {
+            q: `Which fascia lies immediately deep to the transversus abdominis muscle and its aponeurosis?`,
+            options: [
+                `Camper fascia`,
+                `Transversalis fascia (endoabdominal fascia)`,
+                `Scarpa fascia`,
+                `Colles fascia`
+            ],
+            correct: `B`,
+            explanation: `The transversalis fascia (endoabdominal fascia) lies immediately deep to the transversus abdominis muscle and its aponeurosis. It lines the entire abdominopelvic cavity.`
+        },
+        {
+            q: `Which structure lies between the transversalis fascia and the glistening parietal peritoneum?`,
+            options: [
+                `Extraperitoneal (preperitoneal) fat`,
+                `Rectus abdominis muscle`,
+                `External oblique aponeurosis`,
+                `Clavicle`
+            ],
+            correct: `A`,
+            explanation: `Extraperitoneal (preperitoneal) fat lies between the transversalis fascia and the parietal peritoneum. It is a layer of loose connective tissue and fat that allows the peritoneum to be separated from the abdominal wall.`
+        },
+        {
+            q: `Which vessels arise from the femoral artery/greater saphenous vein territory in the superficial groin region?`,
+            options: [
+                `Superficial circumflex iliac and superficial epigastric vessels`,
+                `Posterior intercostal arteries of the 2nd space`,
+                `Hepatic and splenic arteries`,
+                `Brachial and radial arteries`
+            ],
+            correct: `A`,
+            explanation: `The superficial circumflex iliac and superficial epigastric vessels arise from the femoral artery and greater saphenous vein territory in the superficial groin. They supply the superficial tissues of the lower abdominal wall.`
+        },
+        {
+            q: `The linea alba widens superiorly toward the width of the xiphoid process and narrows inferiorly toward:`,
+            options: [
+                `The pubic symphysis`,
+                `The 12th rib`,
+                `The umbilicus only`,
+                `The posterior iliac spine`
+            ],
+            correct: `A`,
+            explanation: `The linea alba widens superiorly toward the xiphoid process and narrows inferiorly toward the pubic symphysis. This narrowing is clinically relevant for midline incisions.`
+        },
+        {
+            q: `Which muscle group is derived from trunk myotomes (specifically the ventral hypomere), explaining its segmental innervation by anterior rami?`,
+            options: [
+                `Anterolateral abdominal muscles`,
+                `Intrinsic back muscles only`,
+                `Extraocular muscles`,
+                `Mastication muscles`
+            ],
+            correct: `A`,
+            explanation: `The anterolateral abdominal muscles are derived from the ventral hypomere of the trunk myotomes, which explains their segmental innervation by anterior rami of spinal nerves (T7–L1).`
+        },
+        {
+            q: `Which statement describes the bilaminar aponeuroses forming the rectus sheath in the lecture notes?`,
+            options: [
+                `Anterior leaves run obliquely upward and posterior leaves run obliquely downward at right angles`,
+                `All fibers run strictly vertically from clavicle to pubis`,
+                `They contain no collagenous fibers`,
+                `They are absent above the umbilicus`
+            ],
+            correct: `A`,
+            explanation: `The aponeuroses forming the rectus sheath are bilaminar: the anterior leaves run obliquely upward and the posterior leaves run obliquely downward at right angles, creating a strong decussating arrangement.`
+        },
+        {
+            q: `Which abdominal wall vessel is derived from the 11th intercostal space or subcostal territory?`,
+            options: [
+                `Posterior intercostal vessels of the 11th space and anterior branches of subcostal vessels`,
+                `Internal carotid artery`,
+                `Popliteal artery`,
+                `Subclavian vein`
+            ],
+            correct: `A`,
+            explanation: `The posterior intercostal vessels of the 11th space and the anterior branches of the subcostal vessels supply the abdominal wall in that territory.`
+        },
+        {
+            q: `On the superficial venous map of the trunk, which vein links the lateral abdominal wall toward the axillary system?`,
+            options: [
+                `Thoracoepigastric vein (via lateral thoracic vein)`,
+                `Great cardiac vein`,
+                `Portal vein`,
+                `Azygos vein directly into LV`
+            ],
+            correct: `A`,
+            explanation: `The thoracoepigastric vein runs along the lateral abdominal wall and connects with the lateral thoracic vein, which drains into the axillary system. This is an important portocaval collateral pathway.`
+        },
+        {
+            q: `In a post-pubertal male, pubic hair extension onto the anterior abdominal wall commonly takes which pattern?`,
+            options: [
+                `Triangular pattern extending toward the umbilicus`,
+                `Circular ring around the xiphoid`,
+                `Strictly confined to the popliteal fossa`,
+                `Absent in all adults`
+            ],
+            correct: `A`,
+            explanation: `In post-pubertal males, pubic hair commonly extends onto the anterior abdominal wall in a triangular pattern toward the umbilicus (male escutcheon). In females, the pattern is typically horizontal (female escutcheon).`
+        },
+        {
+            q: `Which of the following structures is external to the rectus sheath along its entire length?`,
+            options: [
+                `Skin and superficial fascia (Camper and Scarpa)`,
+                `Rectus abdominis muscle`,
+                `Inferior epigastric artery`,
+                `Thoraco-abdominal nerves (T7–T12)`
+            ],
+            correct: `A`,
+            explanation: `Skin and superficial fascia (Camper and Scarpa) are external to the rectus sheath along its entire length. The rectus abdominis muscle, inferior epigastric artery, and thoraco-abdominal nerves are inside the rectus sheath.`
+        },
+        {
+            q: `Which quadrant contains the stomach (small part), head of pancreas, liver, gallbladder, and upper kidney?`,
+            options: [
+                `Right upper quadrant (RUQ)`,
+                `Left lower quadrant (LLQ)`,
+                `Right lower quadrant (RLQ)`,
+                `Suprapubic fossa`
+            ],
+            correct: `A`,
+            explanation: `The right upper quadrant (RUQ) contains the liver, gallbladder, head of the pancreas, part of the stomach, and the upper pole of the right kidney.`
+        },
+        {
+            q: `Why do deep investing fascia layers over the three flat abdominal muscles resist easy surgical separation?`,
+            options: [
+                `They closely cover the muscles and aponeuroses as superficial, intermediate, and deep investing sheets`,
+                `They are separated by a thick synovial joint cavity`,
+                `They are composed of liquid fat`,
+                `They lie inside the lumen of the colon`
+            ],
+            correct: `A`,
+            explanation: `The deep investing fascia closely covers each of the three flat abdominal muscles (external oblique, internal oblique, transversus abdominis) as superficial, intermediate, and deep investing sheets. Because they are thin and intimately associated with the muscle surface, they are difficult to separate surgically.`
+        },
+        {
+            q: `Which clinical sign/finding reflects portocaval collateralization in the subcutaneous tissue of the anterior abdominal wall?`,
+            options: [
+                `Distended paraumbilical veins (caput medusae)`,
+                `McBurney rebound tenderness`,
+                `Murphy inspiratory arrest`,
+                `Rovsing sign`
+            ],
+            correct: `A`,
+            explanation: `Distended paraumbilical veins (caput medusae) reflect portocaval collateralization in the subcutaneous tissue of the anterior abdominal wall due to portal hypertension. The other signs are related to cholecystitis or appendicitis.`
+        }
+    ];
+
+    /* =====================================================================
+       PART B — 25 SAQs ON ANTEROLATERAL ABDOMINAL WALL
+       ===================================================================== */
+    const sectionBPool = [
+        {
+            question: `Describe the boundaries and continuity of the abdominopelvic cavity, explaining how the diaphragm and pelvic inlet define its superior and inferior limits.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The abdominopelvic cavity is a continuous space extending from the diaphragm superiorly to the pelvic floor inferiorly. It is divided into the abdominal cavity proper and the pelvic cavity, with the pelvic inlet (superior pelvic aperture) marking the transition.</p>
+            <ul>
+                <li><strong>Superior boundary:</strong> The diaphragm closes the inferior thoracic aperture, separating the thoracic cavity from the abdominal cavity. Structures passing between thorax and abdomen do so through apertures in the diaphragm (caval opening, esophageal hiatus, aortic hiatus).</li>
+                <li><strong>Inferior continuity:</strong> The abdominal cavity is continuous with the pelvic cavity at the pelvic inlet. The pelvic inlet is bounded by the sacral promontory, arcuate line of the ilium, pectineal line, and pubic symphysis. Below this level lies the true (lesser) pelvis.</li>
+                <li><strong>Peritoneal cavity:</strong> The peritoneal cavity is a single continuous space (in males) that extends from the diaphragm to the pelvic floor. In females, it is continuous with the uterine tubes and open to the exterior via the ostia.</li>
+                <li><strong>Walls:</strong> The abdominal cavity is bounded anteriorly and laterally by the anterolateral abdominal wall, posteriorly by the vertebral column and posterior abdominal wall muscles, superiorly by the diaphragm, and inferiorly by the pelvic floor.</li>
+            </ul>
+            <p>Thus, the abdominopelvic cavity is a single continuous chamber with the diaphragm as its superior limit and the pelvic inlet as the transition to the true pelvis.</p>`
+        },
+        {
+            question: `Map the hexagonal boundaries and key skeletal/surface landmarks of the anterior abdominal wall.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The anterior abdominal wall forms a hexagonal field with the following boundaries and landmarks:</p>
+            <ul>
+                <li><strong>Superior:</strong> Costal margins (7th–10th costal cartilages) and the xiphoid process.</li>
+                <li><strong>Lateral:</strong> Midaxillary lines on the right and left sides.</li>
+                <li><strong>Inferior:</strong> Iliac crests, inguinal ligaments, pubic crests, pubic tubercles, and the pubic symphysis.</li>
+            </ul>
+            <p>Key skeletal landmarks include:</p>
+            <ul>
+                <li><strong>Xiphoid process:</strong> Superior midline landmark at the level of T9/T10.</li>
+                <li><strong>Costal margins:</strong> Form the superior lateral boundaries.</li>
+                <li><strong>Umbilicus:</strong> Typically at the level of the L3/L4 intervertebral disc; T10 dermatome.</li>
+                <li><strong>Anterior superior iliac spine (ASIS):</strong> Lateral inferior landmark.</li>
+                <li><strong>Pubic tubercle and crest:</strong> Inferior midline landmarks.</li>
+                <li><strong>Inguinal ligament:</strong> Runs from ASIS to pubic tubercle.</li>
+                <li><strong>Linea alba:</strong> Midline fibrous band from xiphoid to pubic symphysis.</li>
+                <li><strong>Linea semilunaris:</strong> Lateral border of rectus abdominis, crossing the costal margin at the 9th costal cartilage.</li>
+            </ul>`
+        },
+        {
+            question: `Compare the layers of the anterior abdominal wall from superficial to deep in both the lateral wall and at the rectus sheath.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Lateral abdominal wall (from superficial to deep):</strong></p>
+            <ol>
+                <li>Skin</li>
+                <li>Superficial fascia: Camper fascia (fatty) and Scarpa fascia (membranous)</li>
+                <li>External oblique muscle and its investing fascia</li>
+                <li>Internal oblique muscle and its investing fascia</li>
+                <li>Transversus abdominis muscle and its investing fascia</li>
+                <li>Transversalis fascia (endoabdominal fascia)</li>
+                <li>Extraperitoneal (preperitoneal) fat</li>
+                <li>Parietal peritoneum</li>
+            </ol>
+            <p><strong>At the rectus sheath (above the arcuate line):</strong></p>
+            <ol>
+                <li>Skin</li>
+                <li>Superficial fascia: Camper and Scarpa</li>
+                <li>Anterior rectus sheath (external oblique aponeurosis + anterior leaf of internal oblique aponeurosis)</li>
+                <li>Rectus abdominis muscle</li>
+                <li>Posterior rectus sheath (posterior leaf of internal oblique aponeurosis + transversus abdominis aponeurosis)</li>
+                <li>Transversalis fascia</li>
+                <li>Extraperitoneal fat</li>
+                <li>Parietal peritoneum</li>
+            </ol>
+            <p>Below the arcuate line, the posterior rectus sheath is absent; all three aponeuroses pass anterior to the rectus abdominis, and the muscle is supported posteriorly only by transversalis fascia and peritoneum.</p>`
+        },
+        {
+            question: `Contrast Camper fascia and Scarpa fascia in structure, attachments, and continuity into the male and female perineum/external genitalia.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Camper fascia:</strong></p>
+            <ul>
+                <li><strong>Structure:</strong> The superficial fatty layer of the superficial fascia of the anterior abdominal wall.</li>
+                <li><strong>Attachments:</strong> It is continuous with the general subcutaneous fat of the body.</li>
+                <li><strong>Continuity:</strong> In the male, it continues into the scrotum as the dartos muscle (smooth muscle replacing fat). In the female, it continues into the labia majora.</li>
+            </ul>
+            <p><strong>Scarpa fascia:</strong></p>
+            <ul>
+                <li><strong>Structure:</strong> The deeper membranous layer of the superficial fascia.</li>
+                <li><strong>Attachments:</strong> It is attached to the linea alba, pubic symphysis, and fascia lata of the thigh. It fuses with the deep fascia of the thigh just below the inguinal ligament.</li>
+                <li><strong>Continuity:</strong> In the male, it continues into the perineum as Colles fascia (superficial perineal fascia) and over the scrotum as dartos fascia. In the female, it continues into the labia majora and perineal fascia.</li>
+            </ul>
+            <p>The membranous layer (Scarpa) is important because it limits the spread of urine or blood in the perineum (Colles fascia) and anterior abdominal wall.</p>`
+        },
+        {
+            question: `Explain the organization of the investing fascia, transversalis (endoabdominal) fascia, extraperitoneal fat, and parietal peritoneum.`,
+            answer: `<h4>Model Answer</h4>
+            <p>These layers form the deep lining of the abdominal wall:</p>
+            <ul>
+                <li><strong>Investing fascia:</strong> Thin layers of deep fascia that closely cover each of the three flat abdominal muscles (external oblique, internal oblique, transversus abdominis) and the rectus abdominis. They are superficial, intermediate, and deep investing sheets.</li>
+                <li><strong>Transversalis fascia (endoabdominal fascia):</strong> A continuous layer of fascia lining the deep surface of the transversus abdominis muscle and its aponeurosis. It is part of the general endoabdominal fascia that lines the entire abdominopelvic cavity. It is deep to the rectus sheath and muscles.</li>
+                <li><strong>Extraperitoneal (preperitoneal) fat:</strong> A layer of loose connective tissue and fat between the transversalis fascia and the parietal peritoneum. It allows the peritoneum to be separated from the abdominal wall and contains vessels and nerves.</li>
+                <li><strong>Parietal peritoneum:</strong> The glistening serous membrane that lines the abdominopelvic cavity. It is the deepest layer of the abdominal wall.</li>
+            </ul>
+            <p>Together, these layers provide a continuous lining for the abdominal cavity and allow the peritoneal cavity to glide over the abdominal wall during movement.</p>`
+        },
+        {
+            question: `Trace the arterial and venous supply of the anterolateral abdominal wall, distinguishing superior, inferior, lateral, and superficial territories.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Superior deep supply:</strong></p>
+            <ul>
+                <li>Superior epigastric artery (terminal branch of internal thoracic artery) and musculophrenic artery (from internal thoracic) supply the upper part of the abdominal wall.</li>
+            </ul>
+            <p><strong>Inferior deep supply:</strong></p>
+            <ul>
+                <li>Inferior epigastric artery and deep circumflex iliac artery, both branches of the external iliac artery, supply the lower part.</li>
+                <li>The inferior epigastric artery enters the rectus sheath below the arcuate line and anastomoses with the superior epigastric artery.</li>
+            </ul>
+            <p><strong>Lateral supply:</strong></p>
+            <ul>
+                <li>Posterior intercostal arteries (10th and 11th spaces) and subcostal artery supply the lateral abdominal wall.</li>
+                <li>Deep circumflex iliac artery supplies the lateral lower region.</li>
+            </ul>
+            <p><strong>Superficial supply:</strong></p>
+            <ul>
+                <li>Superficial epigastric artery and superficial circumflex iliac artery, both from the femoral artery, supply the superficial tissues of the groin and lower abdominal wall.</li>
+            </ul>
+            <p><strong>Venous drainage:</strong> follows the arteries. The thoracoepigastric vein provides a superficial collateral between the femoral and axillary systems.</p>`
+        },
+        {
+            question: `Map the segmental cutaneous innervation of the anterior abdominal wall across T6–L1, including the transumbilical (T10) landmark.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The anterior abdominal wall has a segmental cutaneous innervation:</p>
+            <ul>
+                <li><strong>T6–T9:</strong> Skin superior to the umbilicus.</li>
+                <li><strong>T10:</strong> The umbilicus.</li>
+                <li><strong>T11, T12 (subcostal):</strong> Skin below the umbilicus, down to the suprapubic region.</li>
+                <li><strong>L1 (iliohypogastric and ilioinguinal nerves):</strong> Skin over the inguinal and suprapubic areas, and the upper medial thigh.</li>
+            </ul>
+            <p>The dermatomes form a predictable pattern, with the umbilicus as the T10 landmark. This knowledge is useful for localizing referred pain and performing regional anesthesia.</p>`
+        },
+        {
+            question: `Compare the superficial and deep lymphatic drainage pathways of the anterolateral abdominal wall relative to the transumbilical plane.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Superficial lymphatic drainage:</strong></p>
+            <ul>
+                <li><strong>Above the transumbilical plane:</strong> Drains primarily to the axillary lymph nodes, with a few vessels draining to the parasternal (internal thoracic) nodes.</li>
+                <li><strong>Below the transumbilical plane:</strong> Drains to the superficial inguinal lymph nodes.</li>
+            </ul>
+            <p><strong>Deep lymphatic drainage:</strong></p>
+            <ul>
+                <li>Deep lymphatics accompany the deep vessels (epigastric and circumflex iliac vessels) and drain to the external iliac, common iliac, and lumbar (caval and aortic) nodes.</li>
+            </ul>
+            <p>The transumbilical plane is therefore a watershed line for superficial lymphatic drainage. This is clinically relevant for understanding the spread of metastases or infection.</p>`
+        },
+        {
+            question: `Summarize the origin, insertion, action, and nerve supply of external oblique, internal oblique, and transversus abdominis.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>External oblique:</strong>
+                    <ul>
+                        <li><strong>Origin:</strong> External surfaces of lower 8 ribs.</li>
+                        <li><strong>Insertion:</strong> Xiphoid process, linea alba, pubic crest, pubic tubercle, iliac crest.</li>
+                        <li><strong>Action:</strong> Compresses abdominal contents; flexes and rotates trunk.</li>
+                        <li><strong>Nerve supply:</strong> Thoraco-abdominal nerves (T7–T11) and subcostal nerve (T12).</li>
+                    </ul>
+                </li>
+                <li><strong>Internal oblique:</strong>
+                    <ul>
+                        <li><strong>Origin:</strong> Lumbar fascia, iliac crest, lateral two-thirds of inguinal ligament.</li>
+                        <li><strong>Insertion:</strong> Lower 3–4 ribs, linea alba, pubic crest, pectineal line.</li>
+                        <li><strong>Action:</strong> Compresses abdominal contents; flexes and rotates trunk.</li>
+                        <li><strong>Nerve supply:</strong> Thoraco-abdominal nerves (T7–T11), subcostal (T12), iliohypogastric and ilioinguinal (L1).</li>
+                    </ul>
+                </li>
+                <li><strong>Transversus abdominis:</strong>
+                    <ul>
+                        <li><strong>Origin:</strong> Lower 6 costal cartilages, lumbar fascia, iliac crest, lateral third of inguinal ligament.</li>
+                        <li><strong>Insertion:</strong> Linea alba, pubic crest, pectineal line.</li>
+                        <li><strong>Action:</strong> Compresses abdominal contents.</li>
+                        <li><strong>Nerve supply:</strong> Thoraco-abdominal nerves (T7–T11), subcostal (T12), iliohypogastric and ilioinguinal (L1).</li>
+                    </ul>
+                </li>
+            </ul>`
+        },
+        {
+            question: `Describe the attachments, tendinous intersections, and functional role of rectus abdominis and pyramidalis.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Rectus abdominis:</strong></p>
+            <ul>
+                <li><strong>Attachments:</strong> Originates from the pubic crest and pubic symphysis; inserts into the xiphoid process and costal cartilages of ribs 5–7.</li>
+                <li><strong>Tendinous intersections:</strong> Typically three transverse fibrous bands that anchor the muscle to the anterior rectus sheath—at the xiphoid level, umbilicus, and midway between.</li>
+                <li><strong>Action:</strong> Flexes the trunk (vertebral column); compresses abdominal contents; stabilizes the pelvis.</li>
+            </ul>
+            <p><strong>Pyramidalis:</strong></p>
+            <ul>
+                <li><strong>Attachments:</strong> Originates from the anterior pubis; inserts into the linea alba.</li>
+                <li><strong>Action:</strong> Tenses the linea alba.</li>
+                <li><strong>Note:</strong> Small triangular muscle, absent in about 20% of people.</li>
+            </ul>`
+        },
+        {
+            question: `Contrast the composition of the anterior and posterior rectus sheath above versus below the arcuate line (of Douglas).`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Above the arcuate line:</strong></p>
+            <ul>
+                <li><strong>Anterior rectus sheath:</strong> External oblique aponeurosis + anterior leaf of internal oblique aponeurosis.</li>
+                <li><strong>Posterior rectus sheath:</strong> Posterior leaf of internal oblique aponeurosis + transversus abdominis aponeurosis.</li>
+            </ul>
+            <p><strong>Below the arcuate line:</strong></p>
+            <ul>
+                <li><strong>Anterior rectus sheath:</strong> All three aponeuroses (external oblique, internal oblique, and transversus abdominis) pass anterior to the rectus abdominis.</li>
+                <li><strong>Posterior rectus sheath:</strong> Absent. The rectus abdominis is supported posteriorly only by the transversalis fascia and parietal peritoneum.</li>
+            </ul>
+            <p>The arcuate line marks the transition where the posterior rectus sheath ends. It is a site of structural weakness because the inferior epigastric vessels enter the rectus sheath behind the muscle at this level.</p>`
+        },
+        {
+            question: `Explain the anatomical basis of the arcuate line as a site of structural transition and potential hernia weakness.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The arcuate line (of Douglas) is a horizontal crescentic line on the posterior aspect of the anterior abdominal wall, about one-third of the distance from the umbilicus to the pubic crest. It marks the inferior limit of the posterior rectus sheath.</p>
+            <p><strong>Anatomical basis:</strong> Above the arcuate line, the posterior rectus sheath is formed by the posterior leaf of the internal oblique aponeurosis and the transversus abdominis aponeurosis. Below the arcuate line, all three aponeuroses pass anterior to the rectus abdominis, leaving the posterior surface of the muscle covered only by transversalis fascia and peritoneum.</p>
+            <p><strong>Clinical significance:</strong> The inferior epigastric vessels enter the rectus sheath at the arcuate line. Because the posterior sheath is absent below this line, the rectus abdominis is less well supported posteriorly. This creates a relative weakness in the abdominal wall, which is a site for direct inguinal hernias. It is also important in surgical approaches to the rectus sheath and in the spread of fluid or infection.</p>`
+        },
+        {
+            question: `Discuss the anatomy and surgical relevance of the linea alba and linea semilunaris.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Linea alba:</strong></p>
+            <ul>
+                <li><strong>Anatomy:</strong> A midline fibrous band formed by the decussation of the aponeuroses of the three flat abdominal muscles (external oblique, internal oblique, transversus abdominis). It runs from the xiphoid process to the pubic symphysis. It is avascular and relatively bloodless.</li>
+                <li><strong>Surgical relevance:</strong> It is the preferred site for midline laparotomy because it is avascular and provides rapid access to the abdominal cavity. It is also the site for midline laparoscopic port placement. However, it has poor healing due to its avascularity, which can lead to incisional hernia.</li>
+            </ul>
+            <p><strong>Linea semilunaris:</strong></p>
+            <ul>
+                <li><strong>Anatomy:</strong> The lateral border of the rectus abdominis muscle, formed by the fusion of the aponeuroses of the internal oblique and transversus abdominis. It runs from the 9th costal cartilage to the pubic tubercle.</li>
+                <li><strong>Surgical relevance:</strong> It is an important landmark for surgical incisions (e.g., paramedian incisions) and for identifying the lateral border of the rectus sheath. It is also the site of Spigelian hernias, which occur through the linea semilunaris.</li>
+            </ul>`
+        },
+        {
+            question: `Compare the 9-region abdominopelvic division with the 4-quadrant system, listing their defining lines and typical clinical uses.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>9-region system:</strong></p>
+            <ul>
+                <li><strong>Defining lines:</strong> Two horizontal lines (subcostal plane at the 10th costal cartilages and transtubercular plane at the superior iliac crests) and two vertical lines (right and left midclavicular lines).</li>
+                <li><strong>Regions:</strong> Right hypochondriac, epigastric, left hypochondriac; right lumbar, umbilical, left lumbar; right iliac (inguinal), hypogastric (pubic), left iliac (inguinal).</li>
+                <li><strong>Clinical use:</strong> More precise anatomical description of organ location, used in detailed clinical examination and imaging.</li>
+            </ul>
+            <p><strong>4-quadrant system:</strong></p>
+            <ul>
+                <li><strong>Defining lines:</strong> Transumbilical (transverse) plane and median (midsagittal) plane, intersecting at the umbilicus.</li>
+                <li><strong>Quadrants:</strong> Right upper quadrant (RUQ), left upper quadrant (LUQ), right lower quadrant (RLQ), left lower quadrant (LLQ).</li>
+                <li><strong>Clinical use:</strong> Quick and simple system for describing the location of pain, trauma, or masses; commonly used in emergency and bedside settings.</li>
+            </ul>`
+        },
+        {
+            question: `Outline the major viscera associated with each of the four abdominal quadrants.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Right upper quadrant (RUQ):</strong> Liver, gallbladder, head of pancreas, part of the stomach (pylorus), upper pole of right kidney, hepatic flexure of colon.</li>
+                <li><strong>Left upper quadrant (LUQ):</strong> Spleen, stomach, tail of pancreas, left kidney, splenic flexure of colon.</li>
+                <li><strong>Right lower quadrant (RLQ):</strong> Cecum, appendix, ascending colon, right ureter, right ovary/testis (depending on sex).</li>
+                <li><strong>Left lower quadrant (LLQ):</strong> Sigmoid colon, descending colon, left ureter, left ovary/testis.</li>
+            </ul>`
+        },
+        {
+            question: `Contrast gastroschisis and umbilical hernia/omphalocele in embryologic origin and clinical presentation.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Gastroschisis:</strong></p>
+            <ul>
+                <li><strong>Embryologic origin:</strong> A full-thickness abdominal wall defect, typically to the right of the umbilicus, caused by a failure of the lateral body folds to fuse. It is not associated with failed return of the intestines from the umbilical cord.</li>
+                <li><strong>Clinical presentation:</strong> Newborn presents with protruding loops of intestine exposed to amniotic fluid with no covering membrane. The defect is usually small and to the right of the umbilicus.</li>
+            </ul>
+            <p><strong>Umbilical hernia/omphalocele:</strong></p>
+            <ul>
+                <li><strong>Embryologic origin:</strong> An umbilical hernia occurs at an incompletely closed umbilicus without failed return of intestines from the umbilical cord. An omphalocele is associated with failed return of intestines from the umbilical cord and is covered by peritoneum and amnion.</li>
+                <li><strong>Clinical presentation:</strong> Umbilical hernia presents as a bulge at the umbilicus covered by skin and peritoneum. Omphalocele presents as a midline defect with herniated viscera covered by a sac (peritoneum and amnion) at the base of the umbilical cord.</li>
+            </ul>`
+        },
+        {
+            question: `Explain the anatomical considerations and safe entry planes for diagnostic/therapeutic paracentesis.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Paracentesis is the aspiration of ascitic fluid from the peritoneal cavity. Safe entry planes include:</p>
+            <ul>
+                <li><strong>Midline approach:</strong> Through the linea alba, approximately 2 cm below the umbilicus. This is avascular and avoids the inferior epigastric vessels.</li>
+                <li><strong>Lateral approach:</strong> In the left lower quadrant, at the lateral border of the rectus abdominis (linea semilunaris), avoiding the inferior epigastric vessels. The entry point is typically at the junction of the lateral third and medial two-thirds of a line from the ASIS to the umbilicus.</li>
+            </ul>
+            <p><strong>Structures to avoid:</strong></p>
+            <ul>
+                <li>Inferior epigastric vessels, which run along the lateral border of the rectus abdominis.</li>
+                <li>The bladder (must be empty before the procedure).</li>
+                <li>Scar tissue or infected areas.</li>
+                <li>The inferior epigastric artery is at risk if the needle is placed too far laterally.</li>
+            </ul>
+            <p>Ultrasound guidance is often used to identify a safe pocket of fluid and avoid vessels or bowel.</p>`
+        },
+        {
+            question: `Describe the pathophysiology and surface appearance of caput medusae in portal hypertension.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Pathophysiology:</strong> In portal hypertension, the portal venous system is obstructed, causing reversal of flow into portocaval collateral channels. One such pathway involves the paraumbilical veins, which connect the left branch of the portal vein to the superficial veins around the umbilicus. These paraumbilical veins dilate and carry portal blood to the systemic venous system via the superficial epigastric and thoracoepigastric veins.</p>
+            <p><strong>Surface appearance:</strong> The dilated, tortuous paraumbilical veins radiate from the umbilicus like the head of Medusa, giving the classic appearance of caput medusae. The veins are visible and palpable on the anterior abdominal wall around the umbilicus. This sign indicates severe portal hypertension and portocaval collateralization.</p>`
+        },
+        {
+            question: `Explain how embryologic myotome/hypomere development accounts for the segmental innervation of the abdominal musculature.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The muscles of the anterolateral abdominal wall are derived from the <strong>ventral hypomere</strong> of the trunk myotomes. During embryological development, the myotomes split into epaxial (dorsal) and hypaxial (ventral) divisions. The hypaxial division further divides into the hypomere, which gives rise to the muscles of the anterolateral body wall.</p>
+            <p>Each myotome receives innervation from its corresponding spinal nerve segment. As the myotomes migrate and fuse to form the flat abdominal muscles (external oblique, internal oblique, transversus abdominis) and the rectus abdominis, they retain their segmental innervation. Therefore, the abdominal musculature is innervated by the anterior rami of the spinal nerves from T7 to L1, corresponding to the original myotomal segments.</p>
+            <p>This explains the segmental pattern of the thoraco-abdominal nerves (T7–T11), the subcostal nerve (T12), and the iliohypogastric and ilioinguinal nerves (L1).</p>`
+        },
+        {
+            question: `Discuss the clinical significance of superficial venous anastomoses (thoracoepigastric, superficial epigastric, paraumbilical) in venous obstruction or portal hypertension.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The superficial veins of the anterior abdominal wall form important anastomoses between the caval and portal venous systems:</p>
+            <ul>
+                <li><strong>Thoracoepigastric vein:</strong> Connects the lateral thoracic vein (draining to the axillary vein, superior vena cava system) with the superficial epigastric vein (draining to the femoral vein, inferior vena cava system). It can provide a collateral pathway in obstruction of either the SVC or IVC.</li>
+                <li><strong>Superficial epigastric vein:</strong> Drains the superficial lower abdominal wall to the great saphenous vein (femoral vein, IVC system). It anastomoses with the paraumbilical veins.</li>
+                <li><strong>Paraumbilical veins:</strong> Connect the left branch of the portal vein with the superficial veins around the umbilicus. In portal hypertension, these veins dilate and carry portal blood to the systemic circulation, producing caput medusae.</li>
+            </ul>
+            <p>These anastomoses are clinically significant because they provide portocaval or cavocaval collateral pathways in the setting of venous obstruction. They also explain the superficial venous patterns seen in conditions such as portal hypertension and vena caval obstruction.</p>`
+        },
+        {
+            question: `Analyze how aponeurotic decussation at the linea alba assists midline laparoscopic/open surgical entry.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The linea alba is formed by the decussation (interlacing) of the aponeuroses of the external oblique, internal oblique, and transversus abdominis muscles. This decussation creates a tough, fibrous midline band that is relatively avascular.</p>
+            <p><strong>Surgical advantages:</strong></p>
+            <ul>
+                <li><strong>Avascular plane:</strong> Because the linea alba is formed by the fusion of aponeuroses without major vessels, midline entry causes minimal bleeding.</li>
+                <li><strong>Rapid access:</strong> It provides a direct, quick entry into the peritoneal cavity for laparotomy or laparoscopy.</li>
+                <li><strong>Preservation of muscle and nerve:</strong> Midline incision does not cut muscle fibers or nerves, reducing the risk of muscle weakness or denervation.</li>
+                <li><strong>Extensibility:</strong> The incision can be extended superiorly or inferiorly as needed.</li>
+            </ul>
+            <p>However, the avascular nature of the linea alba also means poor healing, which can lead to incisional hernia. Careful closure is essential.</p>`
+        },
+        {
+            question: `Compare the protective roles of the thoracic cage and greater pelvis for upper versus lower abdominal viscera.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Thoracic cage:</strong> The lower ribs and costal cartilages form a protective cage around the upper abdominal viscera (liver, spleen, stomach, kidneys). The diaphragm separates the thoracic and abdominal cavities. The lower ribs protect the liver and spleen from blunt trauma, and the thoracic cage provides attachment for the diaphragm and abdominal muscles.</p>
+            <p><strong>Greater pelvis (false pelvis):</strong> The iliac crests and iliac fossae of the greater pelvis provide bony protection for the lower abdominal viscera (cecum, appendix, sigmoid colon, loops of small intestine). The pelvic brim supports the lower abdominal contents and transmits forces from the trunk to the lower limbs.</p>
+            <p>Together, these bony structures protect the abdominal viscera from mechanical injury, while the soft tissues of the abdominal wall provide flexible containment and allow for changes in volume.</p>`
+        },
+        {
+            question: `Describe how abdominal wall muscle contraction assists respiration, coughing, micturition, defecation, and parturition.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Contraction of the abdominal wall muscles increases intra-abdominal pressure, which is essential for several physiological functions:</p>
+            <ul>
+                <li><strong>Respiration:</strong> During forced expiration, contraction of the abdominal muscles pushes the diaphragm upward, reducing thoracic volume and expelling air. This is important in coughing, sneezing, and blowing.</li>
+                <li><strong>Coughing and sneezing:</strong> A sudden increase in intra-abdominal pressure, combined with closure of the glottis and then sudden opening, produces a forceful expulsion of air to clear the airways.</li>
+                <li><strong>Micturition:</strong> Increased intra-abdominal pressure assists in emptying the bladder during urination.</li>
+                <li><strong>Defecation:</strong> Increased intra-abdominal pressure (Valsalva maneuver) aids in the expulsion of feces from the rectum.</li>
+                <li><strong>Parturition:</strong> During labor, contraction of the abdominal muscles (bearing down) assists in expelling the fetus.</li>
+            </ul>
+            <p>The abdominal muscles therefore play a key role in expulsive and respiratory acts.</p>`
+        },
+        {
+            question: `Evaluate the risk of epigastric vessel injury during paramedian or lower-quadrant trocar placement.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The inferior epigastric vessels run along the lateral border of the rectus abdominis, behind the muscle, and enter the rectus sheath at the arcuate line. They anastomose with the superior epigastric vessels above.</p>
+            <p><strong>Risk during trocar placement:</strong></p>
+            <ul>
+                <li>Paramedian trocars placed through the rectus abdominis, especially lateral to the midline, risk injuring the inferior epigastric vessels. The vessels are particularly vulnerable below the arcuate line where they are less protected.</li>
+                <li>Lower-quadrant trocars placed too close to the rectus sheath (near the linea semilunaris) can also injure the inferior epigastric vessels.</li>
+            </ul>
+            <p><strong>Prevention:</strong></p>
+            <ul>
+                <li>Place trocars either in the midline (linea alba) or lateral to the rectus sheath (lateral to the linea semilunaris).</li>
+                <li>Use transillumination or ultrasound guidance to identify the vessels.</li>
+                <li>Avoid placing trocars directly over the course of the inferior epigastric vessels.</li>
+            </ul>
+            <p>Injury to the epigastric vessels can cause significant bleeding and hematoma formation, which may require surgical intervention.</p>`
+        },
+        {
+            question: `Summarize a concise pre-incision surface anatomy checklist for planning an anterior abdominal wall approach.`,
+            answer: `<h4>Model Answer</h4>
+            <p>A pre-incision checklist should include:</p>
+            <ol>
+                <li><strong>Identify key landmarks:</strong> Xiphoid process, costal margins, umbilicus, linea alba, ASIS, pubic symphysis, pubic tubercles, inguinal ligaments.</li>
+                <li><strong>Mark the midline:</strong> Draw the linea alba from xiphoid to pubic symphysis.</li>
+                <li><strong>Mark the rectus sheath:</strong> Outline the rectus abdominis muscles and the linea semilunaris (lateral border).</li>
+                <li><strong>Identify the inferior epigastric vessels:</strong> Palpate or use Doppler to locate them along the lateral border of the rectus abdominis, especially below the arcuate line.</li>
+                <li><strong>Check for previous scars or hernias:</strong> Note any prior incisions or defects that may affect the approach.</li>
+                <li><strong>Ensure bladder is empty:</strong> Catheterize if necessary to avoid injury.</li>
+                <li><strong>Consider the planned incision:</strong> Choose a site that avoids major vessels and nerves, such as the midline or lateral to the rectus sheath.</li>
+                <li><strong>Mark the umbilicus:</strong> Use it as a reference point for the T10 dermatome and for trocar placement.</li>
+            </ol>
+            <p>This checklist helps ensure safe entry and minimizes complications during abdominal surgery.</p>`
+        }
+    ];
+
+    // ---------- RENDERING & LOGIC ----------
+    const containerA = document.getElementById('container-A');
+    const containerB = document.getElementById('container-B');
+    const countA = document.getElementById('count-A');
+    const countB = document.getElementById('count-B');
+
+    function renderMCQs() {
+        containerA.innerHTML = '';
+        sectionAPool.forEach((item, index) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question';
+            qDiv.id = `q-${index}`;
+            let optionsHtml = '';
+            item.options.forEach((opt, optIndex) => {
+                const letter = String.fromCharCode(65 + optIndex);
+                optionsHtml += `<label><input type="radio" name="q${index}" value="${letter}"> ${letter}. ${opt}</label>`;
+            });
+            qDiv.innerHTML = `
+                <p><span class="q-badge">${index + 1}</span> ${item.q}</p>
+                <div class="options">${optionsHtml}</div>
+                <div class="question-feedback" id="fb-${index}"></div>
+            `;
+            containerA.appendChild(qDiv);
+        });
+        countA.textContent = sectionAPool.length;
+    }
+
+    function renderSAQs() {
+        containerB.innerHTML = '';
+        sectionBPool.forEach((item, index) => {
+            const block = document.createElement('div');
+            block.className = 'saq-block';
+            block.innerHTML = `
+                <div class="saq-title">Question ${index + 1}</div>
+                <div class="saq-text">${item.question}</div>
+                <button class="btn btn-sm" onclick="toggleEssay(${index})">
+                    <i class="fas fa-eye"></i> Show Answer
+                </button>
+                <div class="essay-answer" id="essay-${index}">${item.answer}</div>
+            `;
+            containerB.appendChild(block);
+        });
+        countB.textContent = sectionBPool.length;
+    }
+
+    function toggleEssay(index) {
+        const el = document.getElementById(`essay-${index}`);
+        el.classList.toggle('show');
+    }
+
+    function submitSectionA() {
+        let score = 0;
+        sectionAPool.forEach((item, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const fbDiv = document.getElementById(`fb-${index}`);
+            const userAnswer = selected ? selected.value : null;
+            const isCorrect = userAnswer === item.correct;
+            if (isCorrect) score++;
+
+            // Build feedback
+            let feedbackHtml = `<div class="answer-block"><strong>Correct Answer:</strong> ${item.correct}</div>`;
+            feedbackHtml += `<div class="answer-list">`;
+            item.options.forEach((opt, optIndex) => {
+                const letter = String.fromCharCode(65 + optIndex);
+                let cls = 'answer-item';
+                if (letter === item.correct) cls += ' answer-correct';
+                if (letter === userAnswer && !isCorrect) cls += ' answer-wrong';
+                if (letter === userAnswer) cls += ' user-choice';
+                feedbackHtml += `<div class="${cls}">${letter}. ${opt}</div>`;
+            });
+            feedbackHtml += `</div>`;
+            if (!isCorrect) {
+                feedbackHtml += `<div class="explanation wrong"><strong>Explanation:</strong> ${item.explanation}</div>`;
+            } else {
+                feedbackHtml += `<div class="explanation"><strong>Explanation:</strong> ${item.explanation}</div>`;
+            }
+            fbDiv.innerHTML = feedbackHtml;
+        });
+
+        document.getElementById('score-A').textContent = `${score} / ${sectionAPool.length}`;
+        document.getElementById('result-A').style.display = 'block';
+    }
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            btn.classList.add('active');
+            const target = btn.dataset.target;
+            document.getElementById(`panel-${target}`).classList.remove('hidden');
+        });
+    });
+
+    // Initial render
+    renderMCQs();
+    renderSAQs();
+    </script>
+
+    <!-- FontAwesome for icons (optional) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+</body>
+</html>
