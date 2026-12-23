@@ -16,6 +16,16 @@
 
         // ---- NEW: MULTIPLE QUIZZES PER TOPIC ----
         const quizData = {
+            'Thyroid drugs': [
+                { title: 'ToToZ Quiz', url: 'med-quiz/thyroid.html' },
+            ],
+            'Adrenal steroids and related drugs': [
+                { title: 'ToToZ Quiz', url: 'med-quiz/steroids.html' },
+            ],
+            'Anti-Gout drugs': [
+                { title: 'ToToZ Quiz', url: 'med-quiz/gout.html' },
+            ],
+            
             'Glycogen metabolism': [
                 { title: 'ToToZ Quiz', url: 'med-quiz/glycogen.html' },
             ],
