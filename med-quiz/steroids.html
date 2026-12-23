@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToToZ · Adrenal Steroid Drugs Question Bank</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --theme-primary: #2d7b9e;
+            --theme-primary-dark: #1f5f7a;
+            --theme-primary-deep: #0a2b4a;
+            --theme-primary-light: rgba(45, 123, 158, 0.12);
+            --theme-primary-glow: rgba(45, 123, 158, 0.3);
+            --theme-primary-soft: rgba(45, 123, 158, 0.08);
+            --theme-gradient-start: #0a2b4a;
+            --theme-gradient-end: #2d7b9e;
+            --theme-card-border: #b4d2e8;
+            --theme-chip-bg: #eef4fa;
+            --theme-chip-border: #dce6ef;
+            --theme-btn-bg: #2d7b9e;
+            --theme-btn-hover: #1f5f7a;
+            --theme-btn-shadow: rgba(45, 123, 158, 0.3);
+            --theme-bg-gradient-start: #e4edf5;
+            --theme-bg-gradient-end: #d2e1f0;
+        }
+
+        body {
+            background: linear-gradient(145deg, var(--theme-bg-gradient-start) 0%, var(--theme-bg-gradient-end) 100%);
+            font-family: 'Inter', sans-serif;
+            color: #1a3b4e;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 2rem 1.5rem;
+            background-attachment: fixed;
+        }
+
+        .app-container {
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+        }
+
+        .gold-accent {
+            color: var(--theme-primary);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            background: var(--theme-primary-soft);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid var(--theme-card-border);
+            display: inline-block;
+            margin-bottom: 1.2rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--theme-gradient-start) 0%, var(--theme-gradient-end) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(45, 123, 158, 0.15);
+            margin-bottom: 0.8rem;
+        }
+
+        .header p {
+            color: #3a5a70;
+            max-width: 600px;
+            font-weight: 400;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--theme-card-border);
+            padding-bottom: 1.5rem;
+        }
+
+        .topic-section {
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s 0.1s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: var(--theme-primary-dark);
+            margin-bottom: 1.2rem;
+        }
+
+        .section-label i {
+            font-size: 1rem;
+            color: var(--theme-primary);
+        }
+
+        .topic-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+
+        .topic-btn {
+            background: white;
+            border: 1px solid var(--theme-chip-border);
+            color: var(--theme-primary-deep);
+            padding: 0.75rem 1.8rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 2px 8px rgba(10, 43, 74, 0.04);
+        }
+
+        .topic-btn i {
+            color: var(--theme-primary);
+            font-size: 0.9rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .topic-btn:hover {
+            background: var(--theme-primary-light);
+            border-color: var(--theme-primary);
+            color: var(--theme-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -6px var(--theme-btn-shadow);
+        }
+
+        .topic-btn.active {
+            background: linear-gradient(145deg, var(--theme-primary), var(--theme-primary-dark));
+            border-color: var(--theme-primary-dark);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 20px var(--theme-primary-glow);
+        }
+
+        .topic-btn.active i {
+            color: white;
+            opacity: 1;
+        }
+
+        .questions-panel {
+            animation: fadeInUp 0.9s 0.2s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .year-group {
+            margin-bottom: 2.5rem;
+            border-left: 3px solid var(--theme-primary-light);
+            padding-left: 1.5rem;
+        }
+
+        .year-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .year-badge {
+            background: var(--theme-primary-soft);
+            border: 1px solid var(--theme-card-border);
+            color: var(--theme-primary-dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.3rem 1rem;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .year-badge i {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            color: var(--theme-primary);
+        }
+
+        .year-header .line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--theme-card-border), transparent);
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--theme-card-border);
+            border-radius: 18px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 1.2rem;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+            box-shadow: 0 10px 25px -12px rgba(10, 43, 74, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--theme-primary), var(--theme-primary-dark));
+            opacity: 0;
+            transition: opacity 0.35s;
+        }
+
+        .question-card:hover {
+            border-color: var(--theme-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -15px rgba(10, 43, 74, 0.15), 0 0 20px var(--theme-primary-soft);
+        }
+
+        .question-card:hover::before {
+            opacity: 1;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #1a3b4e;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 0.75rem;
+            line-height: 1.6;
+        }
+
+        .question-number {
+            color: var(--theme-primary);
+            font-weight: 600;
+            font-size: 1rem;
+            opacity: 0.9;
+            min-width: 2rem;
+            font-feature-settings: "tnum";
+        }
+
+        .case-banner {
+            background: var(--theme-primary-soft);
+            border-left: 3px solid var(--theme-primary);
+            border-radius: 8px;
+            padding: 0.85rem 1.1rem;
+            margin-bottom: 0.9rem;
+            font-size: 0.95rem;
+            color: #1f445c;
+            line-height: 1.55;
+        }
+
+        .case-banner strong {
+            color: var(--theme-primary-dark);
+        }
+
+        .sub-questions {
+            margin: 0.5rem 0 0.75rem 2rem;
+            color: #2a4a60;
+            font-size: 0.96rem;
+        }
+
+        .sub-questions div {
+            margin-bottom: 0.45rem;
+            line-height: 1.55;
+        }
+
+        .sub-questions span.sub-label {
+            color: var(--theme-primary);
+            font-weight: 600;
+            margin-right: 6px;
+        }
+
+        .explanation-btn {
+            background: transparent;
+            border: 1px solid var(--theme-primary);
+            color: var(--theme-primary-dark);
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.5px;
+            font-family: 'Inter', sans-serif;
+            margin-top: 0.25rem;
+        }
+
+        .explanation-btn i {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .explanation-btn:hover {
+            background: var(--theme-primary);
+            color: white;
+            border-color: var(--theme-primary);
+            box-shadow: 0 0 18px var(--theme-primary-glow);
+        }
+
+        .explanation-btn:hover i {
+            transform: rotate(90deg);
+        }
+
+        .explanation-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.55s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.4s ease, margin 0.3s ease;
+            margin-top: 0;
+            background: var(--theme-chip-bg);
+            border-radius: 12px;
+            border-left: 2px solid var(--theme-primary);
+            padding: 0 1.5rem;
+        }
+
+        .explanation-content.show {
+            max-height: 2500px;
+            opacity: 1;
+            margin-top: 1.2rem;
+            padding: 1.2rem 1.5rem;
+        }
+
+        .explanation-content p {
+            color: #2a4a60;
+            font-size: 0.98rem;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .explanation-content p strong {
+            color: var(--theme-primary-dark);
+            font-weight: 600;
+        }
+
+        .empty-state {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px dashed var(--theme-card-border);
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            text-align: center;
+            color: #3a5a70;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--theme-primary);
+            opacity: 0.4;
+        }
+
+        .empty-state h3 {
+            color: #3a5a70;
+            font-weight: 400;
+            font-size: 1.4rem;
+        }
+
+        .footer-note {
+            margin-top: 3rem;
+            text-align: center;
+            color: #5a7a90;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            border-top: 1px solid var(--theme-card-border);
+            padding-top: 1.5rem;
+            animation: fadeIn 1.5s 0.6s forwards;
+            opacity: 0;
+        }
+
+        .footer-note i {
+            color: var(--theme-primary);
+            opacity: 0.7;
+            margin: 0 4px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 1.5rem 1rem;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+            .header p {
+                font-size: 0.95rem;
+            }
+            .topic-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.85rem;
+            }
+            .question-card {
+                padding: 1.3rem 1.2rem;
+            }
+            .question-text {
+                font-size: 1.05rem;
+            }
+            .year-group {
+                padding-left: 1rem;
+            }
+            .sub-questions {
+                margin-left: 1rem;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--theme-bg-gradient-start);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--theme-primary);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--theme-primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <div class="gold-accent"><i class="fas fa-capsules"></i> MBS330 · Therapeutics</div>
+            <h1>Adrenal Steroid Drugs</h1>
+            <p>Glucocorticoids · Mineralocorticoids · Cushing's · CAH · Steroid Side Effects</p>
+        </div>
+
+        <section class="topic-section">
+            <div class="section-label">
+                <i class="fas fa-layer-group"></i> Filter by topic
+            </div>
+            <div class="topic-pills" id="topicPills">
+                <!-- Topics injected via JS -->
+            </div>
+        </section>
+
+        <section class="questions-panel" id="questionsPanel">
+            <!-- Content rendered here -->
+        </section>
+
+        <div class="footer-note">
+            <i class="fas fa-crown"></i> ToToZ Collection · Adrenal Steroid Drugs · 2019–2025 <i class="fas fa-crown"></i>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ------------------------------------------------------------
+            // 1. DATA – Adrenal Steroid Drugs topics
+            // ------------------------------------------------------------
+            const topics = [
+                { id: 'all', name: 'All Questions', icon: 'fa-layer-group' },
+                { id: 'glucocorticoid', name: 'Glucocorticoids & Potency', icon: 'fa-pills' },
+                { id: 'cushing', name: 'Cushing\'s & CAH', icon: 'fa-dna' },
+                { id: 'sideeffects', name: 'Side Effects & Precautions', icon: 'fa-exclamation-triangle' },
+                { id: 'mechanism', name: 'Mechanism & Glucose Control', icon: 'fa-bolt' },
+                { id: 'ra', name: 'Corticosteroids in Rheumatoid Arthritis', icon: 'fa-fire' }
+            ];
+
+            // Adrenal steroid drug questions from 2019–2025 papers
+            // Answers aligned to "ADRENAL STEROIDS AND RELATED DRUGS" by Biete Lundau Luke
+            const questionBank = {
+                2019: [
+                    {
+                        id: 'ster2019_11',
+                        category: 'ra',
+                        text: 'What is the rationale of prescribing corticosteroids in RA? (4 marks)',
+                        options: null,
+                        explanation: '<strong>Rationale for corticosteroids in RA (per the document):</strong><br><br>' +
+                            'The document states that glucocorticoids are used for "Inflammation, Allergy and Autoimmune disorders" — they "suppress inflammation and immune dysfunction associated with diseases affecting almost every organ in the body" and "counteract inflammation evoked by trauma, extreme temperatures, noxious chemicals, radiation damage and microbial pathogens." Examples of autoimmune diseases treated with corticosteroids include lupus erythematosus, autoimmune thrombocytopenia purpura, polyarteritis nodosa, multiple sclerosis, ulcerative colitis, and polymyositis. In RA, corticosteroids suppress joint inflammation and immune dysfunction. The anti-inflammatory mechanisms include: prevention of lymphocyte activation by interleukins; suppression of cytokines from helper T cells; decreased release of histamine, prostaglandins, and leukotrienes; inhibition of phospholipase A via annexin 1 (lipocortin 1); stabilization of lysosomal membranes; vasoconstriction and decreased capillary permeability; and decreased macrophage activation and cytokine release.'
+                    }
+                ],
+                2021: [
+                    {
+                        id: 'ster2021_36',
+                        category: 'cushing',
+                        text: 'The following drug is used in the diagnosis of Cushing\'s syndrome:',
+                        options: [
+                            'Beclometasone',
+                            'Dexamethasone',
+                            'Budenoside',
+                            'Betamethasone',
+                            'Fludrocortisone'
+                        ],
+                        explanation: '<strong>Correct answer: Dexamethasone</strong>.<br><br>' +
+                            'Per the document: "Dexamethasone is used in <strong>dexamethasone suppression test</strong> and management of a number of neoplastic, infectious and other inflammatory conditions requiring potent and long acting drugs." The document also describes the diagnosis of Cushing syndrome: "Free cortisol level in urine; <strong>Dexamethasone suppression test</strong> — In low dose dexamethasone suppression test, a single dose is given and after 7 to 8 hrs then a test is done. In individuals without cushing syndrome, there will be a suppression effect on the pituitary cortisol secretion of up to 5 mcg/dL. In patients with cushing syndrome, corticotropin secretion is not suppressed but rather exceed up to 10 mcg/dL suppression."'
+                    },
+                    {
+                        id: 'ster2021_37',
+                        category: 'cushing',
+                        text: 'Congenital adrenal hyperplasia (CAH) can be treated using:',
+                        options: [
+                            'Methylprednisolone',
+                            'Betamethasone',
+                            'Prednisolone',
+                            'Hydrocortisone',
+                            'Triamcinolone'
+                        ],
+                        explanation: '<strong>Correct answer: Hydrocortisone</strong>.<br><br>' +
+                            'Per the document: "Treatment of CAH is done using <strong>hydrocortisone</strong> which works by suppressing the secretion of corticotropin. Fludrocortisone can also be given for salt losing patients with CAH." CAH is "a group of disorders caused by specific enzyme deficiencies that impair the synthesis of cortisol and aldosterone. This leads to compensatory increase in corticotropin secretion by the pituitary. Because of the deficiency of enzymes, the steroid biosynthesis pathway shifts to the production of androgens."'
+                    },
+                    {
+                        id: 'ster2021_38',
+                        category: 'glucocorticoid',
+                        text: 'The following is used as one of the pre-medication during the administration of chemotherapy:',
+                        options: [
+                            'Hydrocortisone',
+                            'Dexamethasone',
+                            'Beclometasone',
+                            'Methylprednisolone',
+                            'Triamcinolone'
+                        ],
+                        explanation: '<strong>Correct answer: Dexamethasone</strong>.<br><br>' +
+                            'Per the document: "<strong>Dexamethasone is used in combination with other drugs to prevent emesis during the administration of chemotherapy (Pre-medication drug)</strong>." This is listed under the "Cancer" indication for glucocorticoids.'
+                    },
+                    {
+                        id: 'ster2021_39',
+                        category: 'glucocorticoid',
+                        text: 'Beclometasone is used in the following condition:',
+                        options: [
+                            'Corneal keratitis',
+                            'Allergic rhinitis',
+                            'Pain associated to ocular pain',
+                            'Asthma',
+                            'B and D'
+                        ],
+                        explanation: '<strong>Correct answer: B and D (Allergic rhinitis and Asthma)</strong>.<br><br>' +
+                            'Per the document: "<strong>Beclometasone</strong> and mometasone are available for nasal insufflation in the treatment of <strong>asthma and allergic rhinitis</strong> respectively." The document also notes: "Beclometasone is preferred because it is not highly protein bound and hence can easily cross the blood brain barrier" (in the context of respiratory distress syndrome). It is not listed for corneal keratitis or ocular pain.'
+                    },
+                    {
+                        id: 'ster2021_40',
+                        category: 'glucocorticoid',
+                        text: 'Glucocorticoid drugs are available in the following formulations EXCEPT:',
+                        options: [
+                            'Topical',
+                            'Intradermal',
+                            'Parenteral',
+                            'Inhalational',
+                            'Oral'
+                        ],
+                        explanation: '<strong>Correct answer: Intradermal</strong>.<br><br>' +
+                            'Per the document: "Most of the glucocorticoids are readily available as; <strong>Oral, parenteral, inhalational or topical</strong> administration. Topical or inhalational preps have been preferred in specific conditions as they are highly tolerable and tends to avoid most systemic adverse effects." Intradermal is NOT listed as a formulation for glucocorticoids.'
+                    },
+                    {
+                        id: 'ster2021_41',
+                        category: 'ra',
+                        text: 'Rheumatoid flares and induction of remission of the disease at the time when other slow DMARDs are introduced can best be managed by using the following:',
+                        options: [
+                            'Ertanecept',
+                            'Methylprednisolone',
+                            'Chloroquine',
+                            'Cyclosporin A',
+                            'D penicillamine'
+                        ],
+                        explanation: '<strong>Correct answer: Methylprednisolone</strong>.<br><br>' +
+                            'Per the document, methylprednisolone is listed under "Medium potency – Intermediate acting glucocorticoids" (examples: prednisone, prednisolone, <strong>methylprednisolone</strong> and triamcinolone). These "are used in cancer, inflammation, allergy and auto immune diseases." Corticosteroids suppress inflammation and immune dysfunction rapidly, making them suitable for managing rheumatoid flares and as bridge therapy when slow-acting DMARDs are introduced.'
+                    },
+                    {
+                        id: 'ster2021_2',
+                        category: 'glucocorticoid',
+                        text: 'Glucocorticoid drugs are available in the following formulations except:',
+                        options: [
+                            'Topical',
+                            'Intradermal',
+                            'Parenteral',
+                            'Inhalational',
+                            'Oral'
+                        ],
+                        explanation: '<strong>Correct answer: Intradermal</strong>.<br><br>' +
+                            'Per the document: "Most of the glucocorticoids are readily available as; <strong>Oral, parenteral, inhalational or topical</strong> administration." Intradermal is NOT listed as a formulation for glucocorticoids.'
+                    },
+                    {
+                        id: 'ster2021_3',
+                        category: 'ra',
+                        text: 'Rheumatoid flares and induction of remission of the disease at the time when other slow DMARDs are introduced can best be managed by using the following:',
+                        options: [
+                            'Ertanecept',
+                            'Methylprednisolone',
+                            'Chloroquine',
+                            'Cyclosporin A',
+                            'D penicillamine'
+                        ],
+                        explanation: '<strong>Correct answer: Methylprednisolone</strong>.<br><br>' +
+                            'Per the document, methylprednisolone is a medium potency-intermediate acting glucocorticoid used in inflammation, allergy and autoimmune diseases. Corticosteroids rapidly suppress inflammation and immune dysfunction, making them suitable for managing rheumatoid flares and as bridge therapy when slow-acting DMARDs are introduced.'
+                    },
+                    {
+                        id: 'ster2021_4',
+                        category: 'glucocorticoid',
+                        text: 'The following steroid is a high potent and long acting glucocorticoid:',
+                        options: [
+                            'Hydrocortisone',
+                            'Prednisone',
+                            'Methylprednisolone',
+                            'Dexamethasone',
+                            'Triamcinolone'
+                        ],
+                        explanation: '<strong>Correct answer: Dexamethasone</strong>.<br><br>' +
+                            'Per the document: "High potency – Long acting glucocorticoids. Examples are <strong>betamethasone and dexamethasone</strong>." Dexamethasone is "used in dexamethasone suppression test and management of a number of neoplastic, infectious and other inflammatory conditions requiring potent and long acting drugs." Hydrocortisone is low potency-immediate acting; prednisone and methylprednisolone are medium potency-intermediate acting; triamcinolone is also medium potency-intermediate acting.'
+                    },
+                    {
+                        id: 'ster2021_11',
+                        category: 'glucocorticoid',
+                        text: 'Beclometasone is used in the following condition:',
+                        options: [
+                            'Corneal keratitis',
+                            'Allergic rhinitis',
+                            'Pain associated to ocular pain',
+                            'Asthma',
+                            'B and D'
+                        ],
+                        explanation: '<strong>Correct answer: B and D (Allergic rhinitis and Asthma)</strong>.<br><br>' +
+                            'Per the document: "Beclometasone and mometasone are available for nasal insufflation in the treatment of <strong>asthma and allergic rhinitis</strong> respectively." Beclometasone is also noted as preferred in respiratory distress syndrome because "it is not highly protein bound and hence can easily cross the blood brain barrier." It is not listed for corneal keratitis or ocular pain.'
+                    },
+                    {
+                        id: 'ster2021_12',
+                        category: 'glucocorticoid',
+                        text: 'The following is used as one of the pre-medication during the administration of chemotherapy:',
+                        options: [
+                            'Hydrocortisone',
+                            'Dexamethasone',
+                            'Beclometasone',
+                            'Methylprednisolone',
+                            'Triamcinolone'
+                        ],
+                        explanation: '<strong>Correct answer: Dexamethasone</strong>.<br><br>' +
+                            'Per the document: "Dexamethasone is used in combination with other drugs to prevent emesis during the administration of chemotherapy (Pre-medication drug)."'
+                    },
+                    {
+                        id: 'ster2021_15',
+                        category: 'cushing',
+                        text: 'Congenital adrenal hyperplasia (CAH) can be treated using:',
+                        options: [
+                            'Methylprednisolone',
+                            'Betamethasone',
+                            'Prednisolone',
+                            'Hydrocortisone',
+                            'Triamcinolone'
+                        ],
+                        explanation: '<strong>Correct answer: Hydrocortisone</strong>.<br><br>' +
+                            'Per the document: "Treatment of CAH is done using <strong>hydrocortisone</strong> which works by suppressing the secretion of corticotropin. Fludrocortisone can also be given for salt losing patients with CAH."'
+                    },
+                    {
+                        id: 'ster2021_39_dup',
+                        category: 'cushing',
+                        text: 'The following drug is used in the diagnosis of Cushing\'s syndrome:',
+                        options: [
+                            'Beclometasone',
+                            'Dexamethasone',
+                            'Budenoside',
+                            'Betamethasone',
+                            'Fludrocortisone'
+                        ],
+                        explanation: '<strong>Correct answer: Dexamethasone</strong>.<br><br>' +
+                            'Per the document: "Dexamethasone is used in <strong>dexamethasone suppression test</strong>." The document describes the low dose dexamethasone suppression test: "A single dose is given and after 7 to 8 hrs then a test is done. In individuals without cushing syndrome, there will be a suppression effect on the pituitary cortisol secretion of up to 5 mcg/dL. In patients with cushing syndrome, corticotropin secretion is not suppressed but rather exceed up to 10 mcg/dL suppression."'
+                    },
+                    {
+                        id: 'ster2021_secC_2',
+                        category: 'sideeffects',
+                        text: 'Mr James Phiri is an old rheumatoid arthritis patient who has been taking high doses of prednisolone...',
+                        options: null,
+                        subQuestions: [
+                            { label: 'a)', text: 'How would you go about stopping the treatment of prednisolone?' },
+                            { label: 'b)', text: 'Elucidate the rationale for the answer you have given above in (a) and the benefit to the patient.' }
+                        ],
+                        explanation: '<strong>Answers (per the document):</strong><br><br>' +
+                            '<strong>a) Stopping prednisolone:</strong> Prednisolone must be <strong>tapered gradually</strong> — not stopped abruptly.<br><br>' +
+                            '<strong>b) Rationale and benefit (per the document):</strong> The document states: "Prolonged use of steroid drugs usually suppresses the hypothalamic pituitary adrenal axis where there is impaired inhibitory feedback for corticotropin releasing hormone resulting in inhibition of production of endogenous cortisol. This is characterized by lower levels of cortisol and androgens but normal levels of aldosterone." This is <strong>secondary adrenal insufficiency</strong>. Abrupt withdrawal can precipitate <strong>acute adrenal insufficiency (adrenal crisis, Addisonian crisis)</strong> — "a medical emergency whose treatment must be prompt with intravenous hydrocortisone for up to 48 hours." Gradual tapering allows the HPA axis to recover and resume endogenous cortisol production. Benefit: prevents adrenal crisis and allows safe discontinuation of therapy.'
+                    }
+                ],
+                2023: [
+                    {
+                        id: 'ster2023_21',
+                        category: 'glucocorticoid',
+                        text: 'Which of the following statements is true?',
+                        options: [
+                            'Mineralocorticoid receptors have higher affinity for aldosterone than cortisol',
+                            'Glucocorticoid receptors have equal affinity for aldosterone and cortisol',
+                            'Mineralocorticoid and glucocorticoid receptors can equally be bound by aldosterone than cortisol',
+                            'Mineralocorticoid receptors have higher affinity for aldosterone and cortisol',
+                            'Glucocorticoid receptors have higher affinity for aldosterone than cortisol'
+                        ],
+                        explanation: '<strong>Correct answer: Mineralocorticoid receptors have higher affinity for aldosterone than cortisol</strong> (per the document\'s comparison).<br><br>' +
+                            'Per the document: "The <strong>glucocorticoid receptors have a high affinity for cortisol but a lower affinity for aldosterone</strong>. <strong>Mineralocorticoid receptors has a higher affinity for both cortisol and aldosterone</strong>. Thus cortisol exerts both glucocorticoid and mineralocorticoid actions." The document notes MR has higher affinity for both cortisol and aldosterone, and GR has high affinity for cortisol but lower for aldosterone. Among the options, the statement that mineralocorticoid receptors have higher affinity for aldosterone than cortisol aligns with the document\'s emphasis on MR affinity for aldosterone (and cortisol).'
+                    },
+                    {
+                        id: 'ster2023_22',
+                        category: 'glucocorticoid',
+                        text: 'Which of the following drugs has equal glucocorticoid and mineralocorticoid activity?',
+                        options: [
+                            'Triamcinolone',
+                            'Betamethasone',
+                            'Prednisolone',
+                            'Budesonide',
+                            'Hydrocortisone'
+                        ],
+                        explanation: '<strong>Correct answer: Hydrocortisone</strong>.<br><br>' +
+                            'Per the document: "Cortisol is the major glucocorticoid in the body which is rapidly metabolized to <strong>hydrocortisone</strong> by the liver. Pharmaceutically exists as hydrocortisone. Cortisol has a half life of 8–12 hours and has <strong>equal glucocorticoid and mineralocorticoid effects</strong>. Very useful in replacement therapy in patients with adrenal insufficiency."'
+                    },
+                    {
+                        id: 'ster2023_23',
+                        category: 'glucocorticoid',
+                        text: 'Which of the following drugs is a medium potency-intermediate acting glucocorticoid?',
+                        options: [
+                            'Dexamethasone',
+                            'Budenoside',
+                            'Triamcinolone',
+                            'Betamethasone',
+                            'Hydrocortisone'
+                        ],
+                        explanation: '<strong>Correct answer: Triamcinolone</strong>.<br><br>' +
+                            'Per the document: "Medium potency – Intermediate acting glucocorticoids. Examples — <strong>prednisone, prednisolone, methylprednisolone and triamcinolone</strong>." Among the options, <strong>triamcinolone</strong> is the medium potency-intermediate acting glucocorticoid. Dexamethasone and betamethasone are high potency-long acting; budesonide is a long-acting glucocorticoid administered via inhalation; hydrocortisone is low potency-immediate acting.'
+                    },
+                    {
+                        id: 'ster2023_24',
+                        category: 'glucocorticoid',
+                        text: 'All the following are medium potency-intermediate acting glucocorticoid EXCEPT:',
+                        options: [
+                            'Methylprednisolone',
+                            'Hydrocortisone',
+                            'Triamcinolone',
+                            'Dexamethasone',
+                            'Prednisone'
+                        ],
+                        explanation: '<strong>Correct answer: Dexamethasone</strong>.<br><br>' +
+                            'Per the document: "Medium potency – Intermediate acting glucocorticoids. Examples — prednisone, prednisolone, methylprednisolone and triamcinolone." <strong>Dexamethasone</strong> is NOT medium potency-intermediate acting — it is listed under "High potency – Long acting glucocorticoids" (examples: betamethasone and dexamethasone). Note: Hydrocortisone is listed as low potency-immediate acting in the document, so it is also not medium potency, but dexamethasone is the clear exception as a high potency-long acting agent.'
+                    },
+                    {
+                        id: 'ster2023_25',
+                        category: 'sideeffects',
+                        text: 'All the following are established side effects of corticosteroids EXCEPT:',
+                        options: [
+                            'Hyperglycemia',
+                            'Sodium retention',
+                            'Hypotension',
+                            'Cushing\'s syndrome',
+                            'Glucose intolerance'
+                        ],
+                        explanation: '<strong>Correct answer: Hypotension</strong>.<br><br>' +
+                            'Per the document, glucocorticoids "induce enzyme involved in gluconeogenesis and have an anti insulin effect" (→ hyperglycemia and glucose intolerance). Mineralocorticoids (and cortisol with mineralocorticoid activity) cause "renal tubular activation of mineralocorticoid receptor stimulates the synthesis of sodium channels and sodium potassium adenosine triphosphatase needed for <strong>sodium reabsorption</strong>" (→ sodium retention, hypertension, not hypotension). The document also describes Cushing\'s syndrome as a condition of adrenocortical hyperfunction with excessive cortisol. <strong>Hypotension</strong> is not a side effect of corticosteroids — they cause hypertension via sodium retention.'
+                    },
+                    {
+                        id: 'ster2023_26',
+                        category: 'sideeffects',
+                        text: 'Which of the following conditions should corticosteroids NOT be used?',
+                        options: [
+                            'Headache',
+                            'Itching due allergic reactions',
+                            'Autoimmune disease',
+                            'Keratitis',
+                            'Diabetes'
+                        ],
+                        explanation: '<strong>Correct answer: Diabetes</strong>.<br><br>' +
+                            'Per the document, glucocorticoids "induce enzyme involved in gluconeogenesis and have an <strong>anti insulin effect</strong>" and "stimulate lipolysis and inhibit uptake of glucose by the adipose tissue." They therefore cause hyperglycemia and glucose intolerance, so they should be used with caution or avoided in <strong>diabetes</strong>. The document lists inflammation, allergy, autoimmune disorders, and ocular conditions (corneal keratitis — glucocorticoid eye drops) as indications.'
+                    },
+                    {
+                        id: 'ster2023_27',
+                        category: 'sideeffects',
+                        text: 'Corticosteroids can cause and/or complicate all the following conditions EXCEPT:',
+                        options: [
+                            'Alopecia',
+                            'Peptic ulcer disease',
+                            'Osteoporosis',
+                            'Psychosis',
+                            'Cataract'
+                        ],
+                        explanation: '<strong>Correct answer: Alopecia</strong>.<br><br>' +
+                            'The document does not list alopecia as a side effect of corticosteroids. It does describe glucocorticoid effects that can lead to abnormal fat distribution and muscle wasting, hyperglycemia (anti-insulin effect), sodium retention, and Cushing\'s syndrome (with moon face, buffalo hump, hirsutism, weight gain, muscle wasting and weakness). Peptic ulcer disease, osteoporosis, psychosis, and cataract are established corticosteroid side effects, but alopecia is not a classic one.'
+                    },
+                    {
+                        id: 'ster2023_36',
+                        category: 'ra',
+                        text: 'Which of the following drugs can be used for treatment of rheumatoid flares?',
+                        options: [
+                            'DMARDs',
+                            'NSAIDs',
+                            'Immunosuppressants',
+                            'Adjuvant analgesics',
+                            'Corticosteroids'
+                        ],
+                        explanation: '<strong>Correct answer: Corticosteroids</strong>.<br><br>' +
+                            'Per the document, glucocorticoids are used for "Inflammation, Allergy and Autoimmune disorders" — they "suppress inflammation and immune dysfunction." Medium potency-intermediate acting glucocorticoids (prednisone, prednisolone, methylprednisolone, triamcinolone) "are used in cancer, inflammation, allergy and auto immune diseases." Corticosteroids rapidly suppress inflammation, making them suitable for rheumatoid flares. DMARDs are slow-acting; NSAIDs provide symptomatic relief but are not sufficient for severe flares; immunosuppressants are slower-acting; adjuvant analgesics are for pain management.'
+                    },
+                    {
+                        id: 'ster2023_secB_6',
+                        category: 'mechanism',
+                        text: 'What effect do glucocorticoids have on glucose control and by what mechanism do they actualise effect? [2 Marks]',
+                        options: null,
+                        explanation: '<strong>Effect on glucose control (per the document):</strong> Glucocorticoids <strong>increase blood glucose</strong> (hyperglycemia) and cause glucose intolerance.<br><br>' +
+                            '<strong>Mechanism (per the document):</strong><br>' +
+                            '1. "Glucocorticoids <strong>induce enzyme involved in gluconeogenesis</strong>" — increasing hepatic glucose production.<br>' +
+                            '2. "Have an <strong>anti insulin effect</strong>" — reducing insulin sensitivity, thus explaining the hypoglycemic effect during stress in glucocorticoid insufficiency (i.e., cortisol deficiency causes hypoglycemia because gluconeogenesis is impaired).<br>' +
+                            '3. "Glucocorticoids stimulate lipolysis and <strong>inhibit uptake of glucose by the adipose tissue</strong>" — decreasing peripheral glucose utilization.<br><br>' +
+                            'Net effect: increased hepatic glucose production (gluconeogenesis) and decreased peripheral glucose uptake (anti-insulin effect) → hyperglycemia and glucose intolerance.'
+                    }
+                ],
+                2024: [
+                    {
+                        id: 'ster2024_51',
+                        category: 'glucocorticoid',
+                        text: 'A baby is brought in the OPD with spiking temperatures presenting with cold symptoms. Afterwards, a positive influenza test result is confirmed. Which one of the following will be the most suitable antipyretic agent for this baby?',
+                        options: [
+                            'Indomethacin',
+                            'Mefenamic acid',
+                            'Aspirin',
+                            'Paracetamol',
+                            'Mefenamic acid'
+                        ],
+                        explanation: '<strong>Correct answer: Paracetamol</strong>.<br><br>' +
+                            'This question is from the analgesics section. Paracetamol is the preferred antipyretic in infants and children because it is safe and well-tolerated. Aspirin is contraindicated in children with viral infections (influenza, varicella) due to the risk of Reye\'s syndrome. Indomethacin and mefenamic acid are not first-line antipyretics in infants due to side effects. (Note: this question is shared with the analgesics question bank.)'
+                    },
+                    {
+                        id: 'ster2024_55',
+                        category: 'glucocorticoid',
+                        text: 'Which of the following drugs has equal glucocorticoid and mineralocorticoid activity?',
+                        options: [
+                            'Triamcinolone',
+                            'Betamethasone',
+                            'Prednisolone',
+                            'Budesonide',
+                            'Hydrocortisone'
+                        ],
+                        explanation: '<strong>Correct answer: Hydrocortisone</strong>.<br><br>' +
+                            'Per the document: "Cortisol is the major glucocorticoid in the body which is rapidly metabolized to <strong>hydrocortisone</strong> by the liver. Pharmaceutically exists as hydrocortisone. Cortisol has a half life of 8–12 hours and has <strong>equal glucocorticoid and mineralocorticoid effects</strong>. Very useful in replacement therapy in patients with adrenal insufficiency."'
+                    },
+                    {
+                        id: 'ster2024_56',
+                        category: 'glucocorticoid',
+                        text: 'Which of the following statements is true?',
+                        options: [
+                            'Mineralocorticoid receptors have higher affinity for aldosterone than cortisol',
+                            'Glucocorticoid receptors have equal affinity for aldosterone and cortisol',
+                            'Mineralocorticoid and glucocorticoid receptors can equally be bound by aldosterone than cortisol',
+                            'Mineralocorticoid receptors have higher affinity for aldosterone and cortisol',
+                            'Glucocorticoid receptors have higher affinity for aldosterone than cortisol'
+                        ],
+                        explanation: '<strong>Correct answer: Mineralocorticoid receptors have higher affinity for aldosterone than cortisol</strong> (per the document\'s comparison).<br><br>' +
+                            'Per the document: "The <strong>glucocorticoid receptors have a high affinity for cortisol but a lower affinity for aldosterone</strong>. <strong>Mineralocorticoid receptors has a higher affinity for both cortisol and aldosterone</strong>. Thus cortisol exerts both glucocorticoid and mineralocorticoid actions." Among the options, the statement that mineralocorticoid receptors have higher affinity for aldosterone than cortisol aligns with the document\'s emphasis on MR affinity for aldosterone (and cortisol).'
+                    },
+                    {
+                        id: 'ster2024_60',
+                        category: 'ra',
+                        text: 'Which of the following drugs can be used for treatment of rheumatoid flares?',
+                        options: [
+                            'DMARDs',
+                            'NSAIDs',
+                            'Immunosuppressants',
+                            'Adjuvant analgesics',
+                            'Corticosteroids'
+                        ],
+                        explanation: '<strong>Correct answer: Corticosteroids</strong>.<br><br>' +
+                            'Per the document, glucocorticoids are used for inflammation, allergy, and autoimmune disorders — they suppress inflammation and immune dysfunction. Corticosteroids rapidly suppress inflammation, making them suitable for rheumatoid flares. DMARDs are slow-acting; NSAIDs provide symptomatic relief but are not sufficient for severe flares; immunosuppressants are slower-acting; adjuvant analgesics are for pain management.'
+                    },
+                    {
+                        id: 'ster2024_secB_10',
+                        category: 'mechanism',
+                        text: 'What effect do glucocorticoids have on glucose control and by what mechanism do they actualise this effect? [2 Marks]',
+                        options: null,
+                        explanation: '<strong>Effect on glucose control (per the document):</strong> Glucocorticoids <strong>increase blood glucose</strong> (hyperglycemia) and cause glucose intolerance.<br><br>' +
+                            '<strong>Mechanism (per the document):</strong><br>' +
+                            '1. "Glucocorticoids <strong>induce enzyme involved in gluconeogenesis</strong>" — increasing hepatic glucose production.<br>' +
+                            '2. "Have an <strong>anti insulin effect</strong>" — reducing insulin sensitivity.<br>' +
+                            '3. "Glucocorticoids stimulate lipolysis and <strong>inhibit uptake of glucose by the adipose tissue</strong>" — decreasing peripheral glucose utilization.<br><br>' +
+                            'Net effect: increased hepatic glucose production (gluconeogenesis) and decreased peripheral glucose uptake (anti-insulin effect) → hyperglycemia and glucose intolerance.'
+                    },
+                    {
+                        id: 'ster2024_4',
+                        category: 'glucocorticoid',
+                        text: 'Which of the following drugs has equal glucocorticoid and mineralocorticoid activity?',
+                        options: [
+                            'Triamcinolone',
+                            'Betamethasone',
+                            'Prednisolone',
+                            'Budesonide',
+                            'Hydrocortisone'
+                        ],
+                        explanation: '<strong>Correct answer: Hydrocortisone</strong>.<br><br>' +
+                            'Per the document: "Cortisol is the major glucocorticoid in the body which is rapidly metabolized to <strong>hydrocortisone</strong> by the liver. Pharmaceutically exists as hydrocortisone. Cortisol has a half life of 8–12 hours and has <strong>equal glucocorticoid and mineralocorticoid effects</strong>."'
+                    },
+                    {
+                        id: 'ster2024_5',
+                        category: 'sideeffects',
+                        text: 'All the following are established side effects of corticosteroids EXCEPT:',
+                        options: [
+                            'Hyperglycemia',
+                            'Sodium retention',
+                            'Hypotension',
+                            'Cushing\'s syndrome',
+                            'Glucose intolerance'
+                        ],
+                        explanation: '<strong>Correct answer: Hypotension</strong>.<br><br>' +
+                            'Per the document, glucocorticoids induce gluconeogenesis enzymes and have an anti-insulin effect (→ hyperglycemia and glucose intolerance); mineralocorticoid receptor activation stimulates sodium channels and Na⁺/K⁺-ATPase needed for <strong>sodium reabsorption</strong> (→ sodium retention, hypertension, not hypotension); Cushing\'s syndrome is a condition of adrenocortical hyperfunction with excessive cortisol. <strong>Hypotension</strong> is not a side effect of corticosteroids — they cause hypertension via sodium retention.'
+                    },
+                    {
+                        id: 'ster2024_6',
+                        category: 'glucocorticoid',
+                        text: 'Which of the following drugs is a medium potency-intermediate acting glucocorticoid?',
+                        options: [
+                            'Dexamethasone',
+                            'Budenoside',
+                            'Triamcinolone',
+                            'Betamethasone',
+                            'Hydrocortisone'
+                        ],
+                        explanation: '<strong>Correct answer: Triamcinolone</strong>.<br><br>' +
+                            'Per the document: "Medium potency – Intermediate acting glucocorticoids. Examples — prednisone, prednisolone, methylprednisolone and <strong>triamcinolone</strong>." Dexamethasone and betamethasone are high potency-long acting; budesonide is a long-acting glucocorticoid administered via inhalation; hydrocortisone is low potency-immediate acting.'
+                    },
+                    {
+                        id: 'ster2024_11',
+                        category: 'ra',
+                        text: 'Which of the following drugs can be used for treatment of rheumatoid flares?',
+                        options: [
+                            'DMARDs',
+                            'NSAIDs',
+                            'Immunosuppressants',
+                            'Adjuvant analgesics',
+                            'Corticosteroids'
+                        ],
+                        explanation: '<strong>Correct answer: Corticosteroids</strong>.<br><br>' +
+                            'Per the document, glucocorticoids suppress inflammation and immune dysfunction and are used in autoimmune diseases. They rapidly suppress inflammation, making them suitable for rheumatoid flares.'
+                    },
+                    {
+                        id: 'ster2024_12',
+                        category: 'ra',
+                        text: 'Which of the following is an example of synergism used in rheumatoid arthritis treatment?',
+                        options: [
+                            'Cyclophosphamide + Methotrexate',
+                            'Methotrexate + Leflunamide',
+                            'Hydroxychloroquine + Auronofin',
+                            'Methotrexate + Corticosteroid',
+                            'Cyclosporin A + NSAIDs'
+                        ],
+                        explanation: '<strong>Correct answer: Methotrexate + Corticosteroid</strong>.<br><br>' +
+                            'Per the document, glucocorticoids are used for inflammation, allergy, and autoimmune disorders — they suppress inflammation and immune dysfunction. In RA, methotrexate (a DMARD) and corticosteroids are used together as synergistic bridge therapy — corticosteroids provide rapid anti-inflammatory relief while methotrexate takes weeks to become effective.'
+                    }
+                ],
+                2025: [
+                    {
+                        id: 'ster2025_2',
+                        category: 'mechanism',
+                        text: 'What effect do glucocorticoids have on glucose control and by what mechanism do they actualise this effect? [2 Marks]',
+                        options: null,
+                        explanation: '<strong>Effect on glucose control (per the document):</strong> Glucocorticoids <strong>increase blood glucose</strong> (hyperglycemia) and cause glucose intolerance.<br><br>' +
+                            '<strong>Mechanism (per the document):</strong><br>' +
+                            '1. "Glucocorticoids <strong>induce enzyme involved in gluconeogenesis</strong>" — increasing hepatic glucose production.<br>' +
+                            '2. "Have an <strong>anti insulin effect</strong>" — reducing insulin sensitivity.<br>' +
+                            '3. "Glucocorticoids stimulate lipolysis and <strong>inhibit uptake of glucose by the adipose tissue</strong>" — decreasing peripheral glucose utilization.<br><br>' +
+                            'Net effect: increased hepatic glucose production (gluconeogenesis) and decreased peripheral glucose uptake (anti-insulin effect) → hyperglycemia and glucose intolerance.'
+                    },
+                    {
+                        id: 'ster2025_3',
+                        category: 'glucocorticoid',
+                        text: 'Why is it advised to administer the larger percentage of hydrocortisone dose and related drugs dose in the morning? [2 Marks]',
+                        options: null,
+                        explanation: '<strong>Reason for morning administration (per the document):</strong><br><br>' +
+                            'Per the document: "Hydrocortisone is administered orally in a manner that <strong>mimics the circadian secretion of cortisol by the adrenal glands with two thirds given in the morning and one third in the evening</strong>."<br><br>' +
+                            'This mimics the natural circadian rhythm of cortisol secretion by the adrenal glands. Administering the larger percentage in the morning mimics the physiological peak of cortisol secretion (early morning), while the smaller evening dose mimics the lower evening/nighttime levels. This approach minimizes suppression of the hypothalamic-pituitary-adrenal (HPA) axis and avoids sleep disturbances that can occur with evening dosing.'
+                    }
+                ]
+            };
+
+            // ------------------------------------------------------------
+            // 2. STATE
+            // ------------------------------------------------------------
+            let activeTopic = 'all';
+
+            // ------------------------------------------------------------
+            // 3. DOM ELEMENTS
+            // ------------------------------------------------------------
+            const topicPills = document.getElementById('topicPills');
+            const questionsPanel = document.getElementById('questionsPanel');
+
+            // ------------------------------------------------------------
+            // 4. RENDER TOPICS
+            // ------------------------------------------------------------
+            function renderTopics() {
+                topicPills.innerHTML = topics.map(topic => `
+                    <button class="topic-btn ${topic.id === activeTopic ? 'active' : ''}" data-topic="${topic.id}">
+                        <i class="fas ${topic.icon}"></i> ${topic.name}
+                    </button>
+                `).join('');
+
+                document.querySelectorAll('.topic-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const topicId = btn.dataset.topic;
+                        if (topicId === activeTopic) return;
+                        activeTopic = topicId;
+                        document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        renderQuestions();
+                    });
+                });
+            }
+
+            // ------------------------------------------------------------
+            // 5. RENDER QUESTIONS
+            // ------------------------------------------------------------
+            function renderQuestions() {
+                const years = Object.keys(questionBank).sort();
+                let html = '';
+                let totalShown = 0;
+
+                years.forEach(year => {
+                    const allYearQuestions = questionBank[year] || [];
+                    const filteredQuestions = activeTopic === 'all'
+                        ? allYearQuestions
+                        : allYearQuestions.filter(q => q.category === activeTopic);
+
+                    if (filteredQuestions.length === 0) return;
+                    totalShown += filteredQuestions.length;
+
+                    html += `
+                        <div class="year-group">
+                            <div class="year-header">
+                                <span class="year-badge"><i class="fas fa-calendar-alt"></i> ${year} Exam</span>
+                                <span class="line"></span>
+                            </div>
+                            ${filteredQuestions.map((q, idx) => `
+                                <div class="question-card" data-question-id="${q.id}">
+                                    ${q.caseText ? `<div class="case-banner">${q.caseText}</div>` : ''}
+                                    <div class="question-text">
+                                        <span class="question-number">${idx + 1}.</span>
+                                        <span>${q.text}</span>
+                                    </div>
+                                    ${q.options ? `<div class="options-list" style="margin: 0.5rem 0 0.75rem 2rem; color: #2a4a60; font-size: 0.95rem;">
+                                        ${q.options.map((opt, oi) => `<div style="margin-bottom: 0.25rem;"><span style="color: var(--theme-primary); font-weight: 600; margin-right: 6px;">${String.fromCharCode(97 + oi)}.</span> ${opt}</div>`).join('')}
+                                    </div>` : ''}
+                                    ${q.subQuestions ? `<div class="sub-questions">
+                                        ${q.subQuestions.map(sq => `<div><span class="sub-label">${sq.label}</span> ${sq.text}</div>`).join('')}
+                                    </div>` : ''}
+                                    <button class="explanation-btn" data-target="exp-${q.id}">
+                                        <i class="fas fa-chevron-right"></i> See explanation
+                                    </button>
+                                    <div class="explanation-content" id="exp-${q.id}">
+                                        <p>${q.explanation}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                });
+
+                if (totalShown === 0) {
+                    html = `<div class="empty-state"><i class="fas fa-question-circle"></i><h3>No questions found for this topic.</h3></div>`;
+                }
+
+                questionsPanel.style.opacity = '0';
+                questionsPanel.style.transform = 'translateY(10px)';
+                setTimeout(() => {
+                    questionsPanel.innerHTML = html;
+                    questionsPanel.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                    questionsPanel.style.opacity = '1';
+                    questionsPanel.style.transform = 'translateY(0)';
+                    attachExplanationListeners();
+                }, 80);
+            }
+
+            // ------------------------------------------------------------
+            // 6. EXPLANATION TOGGLE
+            // ------------------------------------------------------------
+            function attachExplanationListeners() {
+                document.querySelectorAll('.explanation-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const targetId = this.dataset.target;
+                        const content = document.getElementById(targetId);
+                        if (!content) return;
+
+                        const isOpen = content.classList.contains('show');
+                        document.querySelectorAll('.explanation-content.show').forEach(openContent => {
+                            if (openContent.id !== targetId) {
+                                openContent.classList.remove('show');
+                                const otherBtn = document.querySelector(`.explanation-btn[data-target="${openContent.id}"]`);
+                                if (otherBtn) {
+                                    otherBtn.innerHTML = '<i class="fas fa-chevron-right"></i> See explanation';
+                                }
+                            }
+                        });
+
+                        if (isOpen) {
+                            content.classList.remove('show');
+                            this.innerHTML = '<i class="fas fa-chevron-right"></i> See explanation';
+                        } else {
+                            content.classList.add('show');
+                            this.innerHTML = '<i class="fas fa-chevron-down"></i> Hide explanation';
+                        }
+                    });
+                });
+            }
+
+            // ------------------------------------------------------------
+            // 7. INITIALISE
+            // ------------------------------------------------------------
+            function init() {
+                renderTopics();
+                renderQuestions();
+            }
+
+            init();
+        })();
+    </script>
+</body>
+</html>

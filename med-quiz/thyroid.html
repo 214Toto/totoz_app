@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToToZ · Thyroid Gland Treatment Question Bank</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --theme-primary: #2d7b9e;
+            --theme-primary-dark: #1f5f7a;
+            --theme-primary-deep: #0a2b4a;
+            --theme-primary-light: rgba(45, 123, 158, 0.12);
+            --theme-primary-glow: rgba(45, 123, 158, 0.3);
+            --theme-primary-soft: rgba(45, 123, 158, 0.08);
+            --theme-gradient-start: #0a2b4a;
+            --theme-gradient-end: #2d7b9e;
+            --theme-card-border: #b4d2e8;
+            --theme-chip-bg: #eef4fa;
+            --theme-chip-border: #dce6ef;
+            --theme-btn-bg: #2d7b9e;
+            --theme-btn-hover: #1f5f7a;
+            --theme-btn-shadow: rgba(45, 123, 158, 0.3);
+            --theme-bg-gradient-start: #e4edf5;
+            --theme-bg-gradient-end: #d2e1f0;
+        }
+
+        body {
+            background: linear-gradient(145deg, var(--theme-bg-gradient-start) 0%, var(--theme-bg-gradient-end) 100%);
+            font-family: 'Inter', sans-serif;
+            color: #1a3b4e;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 2rem 1.5rem;
+            background-attachment: fixed;
+        }
+
+        .app-container {
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+        }
+
+        .gold-accent {
+            color: var(--theme-primary);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            background: var(--theme-primary-soft);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid var(--theme-card-border);
+            display: inline-block;
+            margin-bottom: 1.2rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--theme-gradient-start) 0%, var(--theme-gradient-end) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(45, 123, 158, 0.15);
+            margin-bottom: 0.8rem;
+        }
+
+        .header p {
+            color: #3a5a70;
+            max-width: 600px;
+            font-weight: 400;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--theme-card-border);
+            padding-bottom: 1.5rem;
+        }
+
+        .topic-section {
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s 0.1s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: var(--theme-primary-dark);
+            margin-bottom: 1.2rem;
+        }
+
+        .section-label i {
+            font-size: 1rem;
+            color: var(--theme-primary);
+        }
+
+        .topic-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+
+        .topic-btn {
+            background: white;
+            border: 1px solid var(--theme-chip-border);
+            color: var(--theme-primary-deep);
+            padding: 0.75rem 1.8rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 2px 8px rgba(10, 43, 74, 0.04);
+        }
+
+        .topic-btn i {
+            color: var(--theme-primary);
+            font-size: 0.9rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .topic-btn:hover {
+            background: var(--theme-primary-light);
+            border-color: var(--theme-primary);
+            color: var(--theme-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -6px var(--theme-btn-shadow);
+        }
+
+        .topic-btn.active {
+            background: linear-gradient(145deg, var(--theme-primary), var(--theme-primary-dark));
+            border-color: var(--theme-primary-dark);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 20px var(--theme-primary-glow);
+        }
+
+        .topic-btn.active i {
+            color: white;
+            opacity: 1;
+        }
+
+        .questions-panel {
+            animation: fadeInUp 0.9s 0.2s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .year-group {
+            margin-bottom: 2.5rem;
+            border-left: 3px solid var(--theme-primary-light);
+            padding-left: 1.5rem;
+        }
+
+        .year-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .year-badge {
+            background: var(--theme-primary-soft);
+            border: 1px solid var(--theme-card-border);
+            color: var(--theme-primary-dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.3rem 1rem;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .year-badge i {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            color: var(--theme-primary);
+        }
+
+        .year-header .line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--theme-card-border), transparent);
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--theme-card-border);
+            border-radius: 18px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 1.2rem;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+            box-shadow: 0 10px 25px -12px rgba(10, 43, 74, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--theme-primary), var(--theme-primary-dark));
+            opacity: 0;
+            transition: opacity 0.35s;
+        }
+
+        .question-card:hover {
+            border-color: var(--theme-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -15px rgba(10, 43, 74, 0.15), 0 0 20px var(--theme-primary-soft);
+        }
+
+        .question-card:hover::before {
+            opacity: 1;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #1a3b4e;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 0.75rem;
+            line-height: 1.6;
+        }
+
+        .question-number {
+            color: var(--theme-primary);
+            font-weight: 600;
+            font-size: 1rem;
+            opacity: 0.9;
+            min-width: 2rem;
+            font-feature-settings: "tnum";
+        }
+
+        .case-banner {
+            background: var(--theme-primary-soft);
+            border-left: 3px solid var(--theme-primary);
+            border-radius: 8px;
+            padding: 0.85rem 1.1rem;
+            margin-bottom: 0.9rem;
+            font-size: 0.95rem;
+            color: #1f445c;
+            line-height: 1.55;
+        }
+
+        .case-banner strong {
+            color: var(--theme-primary-dark);
+        }
+
+        .sub-questions {
+            margin: 0.5rem 0 0.75rem 2rem;
+            color: #2a4a60;
+            font-size: 0.96rem;
+        }
+
+        .sub-questions div {
+            margin-bottom: 0.45rem;
+            line-height: 1.55;
+        }
+
+        .sub-questions span.sub-label {
+            color: var(--theme-primary);
+            font-weight: 600;
+            margin-right: 6px;
+        }
+
+        .explanation-btn {
+            background: transparent;
+            border: 1px solid var(--theme-primary);
+            color: var(--theme-primary-dark);
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.5px;
+            font-family: 'Inter', sans-serif;
+            margin-top: 0.25rem;
+        }
+
+        .explanation-btn i {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .explanation-btn:hover {
+            background: var(--theme-primary);
+            color: white;
+            border-color: var(--theme-primary);
+            box-shadow: 0 0 18px var(--theme-primary-glow);
+        }
+
+        .explanation-btn:hover i {
+            transform: rotate(90deg);
+        }
+
+        .explanation-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.55s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.4s ease, margin 0.3s ease;
+            margin-top: 0;
+            background: var(--theme-chip-bg);
+            border-radius: 12px;
+            border-left: 2px solid var(--theme-primary);
+            padding: 0 1.5rem;
+        }
+
+        .explanation-content.show {
+            max-height: 2500px;
+            opacity: 1;
+            margin-top: 1.2rem;
+            padding: 1.2rem 1.5rem;
+        }
+
+        .explanation-content p {
+            color: #2a4a60;
+            font-size: 0.98rem;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .explanation-content p strong {
+            color: var(--theme-primary-dark);
+            font-weight: 600;
+        }
+
+        .empty-state {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px dashed var(--theme-card-border);
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            text-align: center;
+            color: #3a5a70;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--theme-primary);
+            opacity: 0.4;
+        }
+
+        .empty-state h3 {
+            color: #3a5a70;
+            font-weight: 400;
+            font-size: 1.4rem;
+        }
+
+        .footer-note {
+            margin-top: 3rem;
+            text-align: center;
+            color: #5a7a90;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            border-top: 1px solid var(--theme-card-border);
+            padding-top: 1.5rem;
+            animation: fadeIn 1.5s 0.6s forwards;
+            opacity: 0;
+        }
+
+        .footer-note i {
+            color: var(--theme-primary);
+            opacity: 0.7;
+            margin: 0 4px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 1.5rem 1rem;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+            .header p {
+                font-size: 0.95rem;
+            }
+            .topic-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.85rem;
+            }
+            .question-card {
+                padding: 1.3rem 1.2rem;
+            }
+            .question-text {
+                font-size: 1.05rem;
+            }
+            .year-group {
+                padding-left: 1rem;
+            }
+            .sub-questions {
+                margin-left: 1rem;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--theme-bg-gradient-start);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--theme-primary);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--theme-primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <div class="gold-accent"><i class="fas fa-pills"></i> MBS330 · Therapeutics</div>
+            <h1>Thyroid Gland Treatment</h1>
+            <p>Hyperthyroidism · Hypothyroidism · Antithyroid Drugs · Thyroid Storm · Thyroidectomy</p>
+        </div>
+
+        <section class="topic-section">
+            <div class="section-label">
+                <i class="fas fa-layer-group"></i> Filter by topic
+            </div>
+            <div class="topic-pills" id="topicPills">
+                <!-- Topics injected via JS -->
+            </div>
+        </section>
+
+        <section class="questions-panel" id="questionsPanel">
+            <!-- Content rendered here -->
+        </section>
+
+        <div class="footer-note">
+            <i class="fas fa-crown"></i> ToToZ Collection · Thyroid Gland Treatment · 2019–2025 <i class="fas fa-crown"></i>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ------------------------------------------------------------
+            // 1. DATA – Thyroid Gland Treatment topics
+            // ------------------------------------------------------------
+            const topics = [
+                { id: 'all', name: 'All Questions', icon: 'fa-layer-group' },
+                { id: 'hyper', name: 'Hyperthyroidism & Antithyroid Drugs', icon: 'fa-fire' },
+                { id: 'hypo', name: 'Hypothyroidism & Levothyroxine', icon: 'fa-bolt' },
+                // { id: 'surgery', name: 'Thyroidectomy & Radioiodine', icon: 'fa-dna' },
+                // { id: 'storm', name: 'Thyroid Storm & Adjuncts', icon: 'fa-exclamation-triangle' }
+            ];
+
+            // Thyroid treatment questions from 2019–2025 papers
+            // Answers aligned to "THYROID DRUGS" by Biete Lundau Luke
+            const questionBank = {
+                2019: [
+                    {
+                        id: 'thy2019_8',
+                        category: 'hyper',
+                        text: 'Carbimazole acts by inhibiting:',
+                        options: [
+                            'Iodide trapping',
+                            'Oxidation of iodide',
+                            'Proteolysis of thyroglobulin',
+                            'Synthesis of thyroglobulin protein'
+                        ],
+                        explanation: '<strong>Correct answer: Oxidation of iodide</strong>.<br><br>' +
+                            ' "Methimazole and PTU inhibit thyroperoxidase catalyzed steps in this process" — thyroid hormone requires oxidation of trapped iodide, formation of iodotyrosines, and coupling of iodotyrosines to form T3 and T4. Carbimazole is a pro-drug of methimazole. It does not inhibit iodide trapping (that is a separate step) or proteolysis of thyroglobulin (inhibited by iodide salts).'
+                    },
+                    {
+                        id: 'thy2019_29',
+                        category: 'storm',
+                        text: 'All of the following drugs are used in the treatment of thyroid storm except:',
+                        options: [
+                            'Propylthiouracil',
+                            'Hydrocortisone semisuccinate',
+                            'Metoprolol',
+                            'Iodine'
+                        ],
+                        explanation: '<strong>Correct answer: Metoprolol</strong>.<br><br>' +
+                            ' the anti-thyroid agents used in hyperthyroidism include thiomides (methimazole, PTU), beta-adrenoceptor antagonists (e.g., <strong>propranolol</strong>), iodide salts, and radioactive isotope. Propranolol — not metoprolol — is the beta-blocker specified. PTU, hydrocortisone (glucocorticoid), and iodine are used in thyroid storm management. Metoprolol is cardioselective and lacks the T4→T3 conversion inhibition of propranolol.'
+                    }
+                ],
+                2021: [
+                    {
+                        id: 'thy2021_51',
+                        category: 'hyper',
+                        text: 'A pregnant woman with hyperthyroidism can be treated using the following drug:',
+                        options: [
+                            'Iodide salts',
+                            'Propranolol',
+                            'Propylthiouracil',
+                            'Methimazole',
+                            'Levothyroxine'
+                        ],
+                        explanation: '<strong>Correct answer: Propylthiouracil (PTU)</strong>.<br><br>' +
+                            ' "Methimazole is more likely to cause birth defects and hence <strong>PTU is the drug of choice just before and during first trimester of pregnancy</strong>." PTU also inhibits the conversion of T4 to T3. Methimazole is avoided in the first trimester due to birth defects. Levothyroxine is for hypothyroidism; iodide salts and radioactive iodine are not appropriate in pregnancy.'
+                    },
+                    {
+                        id: 'thy2021_52',
+                        category: 'surgery',
+                        text: 'The following drug is used to prepare the body for thyroidectomy:',
+                        options: [
+                            'Propranolol',
+                            'Methimazole',
+                            'Propylthiouracil',
+                            'Iodide salts',
+                            'Carbimazole'
+                        ],
+                        explanation: '<strong>Correct answer: Iodide salts</strong>.<br><br>' +
+                            ' modalities for treating hyperthyroidism include "blocking release of the hormones from the follicle — <strong>Iodide salts</strong>." Iodide salts block release of thyroid hormones from the follicle and are used to prepare the body for thyroidectomy (reducing gland vascularity and hormone release). Thiomides (methimazole, PTU, carbimazole) inhibit synthesis, and propranolol controls symptoms — but the agent that blocks release and prepares the gland for surgery is iodide.'
+                    },
+                    {
+                        id: 'thy2021_53',
+                        category: 'hypo',
+                        text: 'The following are true EXCEPT:',
+                        options: [
+                            'Substitution of different formulations of levothyroxine is permissible',
+                            'Because of having a long half-life, levothyroxine is taken once daily',
+                            'For optimal outcome, levothyroxine should be initiated at high doses',
+                            'Food affects bioavailability of levothyroxine',
+                            'T4 is not used for monitoring treatment'
+                        ],
+                        explanation: '<strong>Correct answer (false statement): For optimal outcome, levothyroxine should be initiated at high doses.</strong><br><br>' +
+                            ' "Drug is started at a <strong>lower dose</strong> which is then increased at a monthly interval until a full replacement dose is achieved." So levothyroxine is NOT initiated at high doses. The other statements are supported: formulations should not be substituted without monitoring T4 and TSH; half-life of 7 days allows once-daily administration; food affects bioavailability (take at the same mealtime every day); T4 is not used for monitoring (TSH is used).'
+                    },
+                    {
+                        id: 'thy2021_54',
+                        category: 'storm',
+                        text: 'The following is used as an adjunct treatment in hyperthyroidism:',
+                        options: [
+                            'Carbimazole',
+                            'Propylthiouracil',
+                            'Propranolol',
+                            'Iodides',
+                            'Radioactive isotope'
+                        ],
+                        explanation: '<strong>Correct answer: Propranolol</strong>.<br><br>' +
+                            ' anti-thyroid agents include "beta adrenoceptor antagonists e.g. <strong>propranolol</strong>." Propranolol is used as an adjunct to control sympathetic symptoms (tachycardia, palpitations, tremor, anxiety). Carbimazole and PTU are primary synthesis inhibitors; iodides block release; radioactive isotope is definitive therapy.'
+                    },
+                    {
+                        id: 'thy2021_55',
+                        category: 'surgery',
+                        text: 'In terms of hierarchy, the following drug is drug that can be given after thyroidectomy:',
+                        options: [
+                            'Radioactive isotope (RAI)',
+                            'Iodide solution',
+                            'Propranolol',
+                            'Levothyroxine',
+                            'Carbimazole'
+                        ],
+                        explanation: '<strong>Correct answer: Levothyroxine</strong>.<br><br>' +
+                            ' levothyroxine is "the drug of choice for thyroid hormone replacement in patients with hypothyroidism." After thyroidectomy, the patient becomes hypothyroid and requires levothyroxine replacement. Radioactive iodine is given before/instead of surgery; iodide solution is given before surgery; propranolol and carbimazole are used before surgery to control thyrotoxicosis.'
+                    },
+                    {
+                        id: 'thy2021_16',
+                        category: 'hypo',
+                        text: 'The following causes less allergic reactions:',
+                        options: [
+                            'Levothyroxine',
+                            'Thyroid Dessicated',
+                            'Liotrix',
+                            'Liothyronine',
+                            'Lugol\'s solution'
+                        ],
+                        explanation: '<strong>Correct answer: Levothyroxine</strong>.<br><br>' +
+                            ' "Levothyroxine is the drug of choice for thyroid hormone replacement... This is because it is chemically stable, <strong>non allergic</strong> and can be given once daily." Thyroid desiccated is a natural preparation from pigs, which can be allergenic; liotrix is a combination; liothyronine is synthetic T3 but not preferred; Lugol\'s solution is iodine and can cause hypersensitivity.'
+                    },
+                    {
+                        id: 'thy2021_17',
+                        category: 'hypo',
+                        text: 'Your old patient brings his personal medicine kit bag. Some of the drugs being taken include Ferrous sulfate, levothyroxine, diclofenac etc. What would you suggest be done?',
+                        options: null,
+                        explanation: '<strong>Suggestion:</strong> <strong>Separate the administration of ferrous sulfate and levothyroxine</strong> by at least 2 hours.<br><br>' +
+                            ' "Aluminium hydroxide, calcium supplements, cholestyramine, <strong>ferrous sulphate</strong> and sucrafate are among the drugs that interfere with levothyroxine absorption. Therefore, if levothyroxine is to be prescribed to a patient also taking the above mentioned drugs, they should be given <strong>2 hours apart</strong>." Diclofenac is an NSAID and does not significantly interact with levothyroxine.'
+                    },
+                    {
+                        id: 'thy2021_20',
+                        category: 'hypo',
+                        text: 'Hormonal therapy in hypothyroidism, the following is the drug choice:',
+                        options: [
+                            'Liothyronine',
+                            'Liotrix',
+                            'Levothyroxine',
+                            'Thyroid dessicated',
+                            'A and C'
+                        ],
+                        explanation: '<strong>Correct answer: Levothyroxine</strong>.<br><br>' +
+                            ' "Levothyroxine is the drug of choice for thyroid hormone replacement in patients with hypothyroidism." Liothyronine is seldomly used due to more adverse cardiac effects and higher cost; liotrix and thyroid desiccated are not recommended by many endocrinologists because combination T4+T3 was not superior to T4 alone.'
+                    },
+                    {
+                        id: 'thy2021_21',
+                        category: 'surgery',
+                        text: 'To help induce remission of excessive thyroid hormone and control symptoms before surgery, the following drug is used:',
+                        options: [
+                            'Methimazole',
+                            'Lugol\'s',
+                            'Radioactive iodide',
+                            'Propranolol',
+                            'A and D'
+                        ],
+                        explanation: '<strong>Correct answer: A and D (Methimazole and Propranolol)</strong>.<br><br>' +
+                            ' "In Graves disease, thiomides are used in an attempt to induce remission or a means to control symptoms before surgery or RAI treatment." Methimazole (a thiomide) induces remission/controls synthesis, while propranolol (beta-blocker) controls symptoms (tachycardia, tremor, anxiety). Lugol\'s (iodide) blocks release and is used to prepare for surgery (reduce vascularity), but the question asks about inducing remission and controlling symptoms — methimazole and propranolol fit best.'
+                    },
+                    {
+                        id: 'thy2021_22',
+                        category: 'storm',
+                        text: 'The following are side effects of iodides except:',
+                        options: [
+                            'Arthralgia',
+                            'Skin rashes and related hypersensitivity',
+                            'Salivary gland swelling',
+                            'Sore gums',
+                            'Gastrointestinal discomfort'
+                        ],
+                        explanation: '<strong>Correct answer: Sore gums</strong>.<br><br>' +
+                            'The document lists adverse effects of thiomides (pruritic maculopapular rash, arthralgia, fever, hepatitis, gastrointestinal distress) and notes iodides block hormone release. Iodide side effects include arthralgia, skin rashes/hypersensitivity, salivary gland swelling (iodism), and gastrointestinal discomfort. Sore gums is not a classic side effect of iodide therapy.'
+                    }
+                ],
+                2022: [
+                    {
+                        id: 'thy2022_secB_2',
+                        category: 'hyper',
+                        text: 'Write the mechanisms of action and clinical uses of clomiphene, allopurinol, probenecid, colchicine, and Carbimazole.',
+                        options: null,
+                        explanation: '<strong>Carbimazole:</strong><br>' +
+                            '<strong>Mechanism of action:</strong>  carbimazole is a <strong>pro-drug of methimazole</strong>. Methimazole and PTU <strong>inhibit thyroperoxidase-catalyzed steps</strong> in thyroid hormone synthesis — specifically oxidation of trapped iodide, formation of iodotyrosines, and coupling of iodotyrosines to form T3 and T4. Thus carbimazole inhibits synthesis of new thyroid hormones.<br><br>' +
+                            '<strong>Clinical uses:</strong>  thiomides are used "in an attempt to induce remission or a means to control symptoms before surgery or RAI treatment" in Graves\' disease. Effects are delayed (4–8 weeks) because glandular hormone must first be depleted.'
+                    }
+                ],
+                2023: [
+                    {
+                        id: 'thy2023_1',
+                        category: 'hypo',
+                        text: 'The following sentences are true EXCEPT:',
+                        options: [
+                            'Substitution of different formulations of levothyroxine is permissible',
+                            'Because of having a long half-life, levothyroxine is taken once daily',
+                            'For optimal outcome, levothyroxine should be initiated at high doses',
+                            'Food affects bioavailability of levothyroxine',
+                            'T4 is not used for monitoring treatment'
+                        ],
+                        explanation: '<strong>Correct answer (false statement): For optimal outcome, levothyroxine should be initiated at high doses.</strong><br><br>' +
+                            ' "Drug is started at a <strong>lower dose</strong> which is then increased at a monthly interval until a full replacement dose is achieved." Levothyroxine is NOT initiated at high doses. The other statements are supported: formulations should not be substituted without monitoring T4 and TSH; half-life of 7 days allows once-daily administration; food affects bioavailability (take at the same mealtime every day); T4 is not used for monitoring (TSH is used).'
+                    },
+                    {
+                        id: 'thy2023_2',
+                        category: 'hyper',
+                        text: 'A pregnant woman with hyperthyroidism can be treated using the following drug:',
+                        options: [
+                            'Iodide salts',
+                            'Propranolol',
+                            'Propylthiouracil',
+                            'Methimazole',
+                            'Radioactive isotope'
+                        ],
+                        explanation: '<strong>Correct answer: Propylthiouracil (PTU)</strong>.<br><br>' +
+                            ' "Methimazole is more likely to cause birth defects and hence <strong>PTU is the drug of choice just before and during first trimester of pregnancy</strong>." PTU also inhibits conversion of T4 to T3. Methimazole is avoided in the first trimester; radioactive iodine is contraindicated in pregnancy; iodide salts are avoided (can cause fetal goiter). Propranolol may be used cautiously for symptom control but is not the primary antithyroid drug.'
+                    },
+                    {
+                        id: 'thy2023_3',
+                        category: 'surgery',
+                        text: 'The following drug is used to prepare the body for thyroidectomy:',
+                        options: [
+                            'Propranolol',
+                            'Methimazole',
+                            'Propylthiouracil',
+                            'Iodide salts',
+                            'Carbimazole'
+                        ],
+                        explanation: '<strong>Correct answer: Iodide salts</strong>.<br><br>' +
+                            ' modalities include "blocking release of the hormones from the follicle — <strong>Iodide salts</strong>." Iodide salts block hormone release from the follicle and are used to prepare the body for thyroidectomy (reducing gland vascularity and hormone release). Thiomides inhibit synthesis; propranolol controls symptoms.'
+                    },
+                    {
+                        id: 'thy2023_4',
+                        category: 'surgery',
+                        text: 'In terms of hierarchy, the following drug is drug that can be given after thyroidectomy:',
+                        options: [
+                            'Radioactive isotope (RAI)',
+                            'Iodide solution',
+                            'Propranolol',
+                            'Levothyroxine',
+                            'Carbimazole'
+                        ],
+                        explanation: '<strong>Correct answer: Levothyroxine</strong>.<br><br>' +
+                            ' levothyroxine is "the drug of choice for thyroid hormone replacement in patients with hypothyroidism." After thyroidectomy, the patient becomes hypothyroid and requires levothyroxine replacement. Radioactive iodine is given before/instead of surgery; iodide solution is given before surgery; propranolol and carbimazole are used before surgery to control thyrotoxicosis.'
+                    },
+                    {
+                        id: 'thy2023_5',
+                        category: 'storm',
+                        text: 'The following is used as an adjunct treatment in hyperthyroidism:',
+                        options: [
+                            'Carbimazole',
+                            'Propylthiouracil',
+                            'Propranolol',
+                            'Iodides',
+                            'Radioactive isotope'
+                        ],
+                        explanation: '<strong>Correct answer: Propranolol</strong>.<br><br>' +
+                            ' anti-thyroid agents include "beta adrenoceptor antagonists e.g. <strong>propranolol</strong>." Propranolol is used as an adjunct to control sympathetic symptoms (tachycardia, palpitations, tremor, anxiety). Carbimazole and PTU are primary synthesis inhibitors; iodides block release; radioactive isotope is definitive therapy.'
+                    },
+                    {
+                        id: 'thy2023_secB_2',
+                        category: 'storm',
+                        text: 'What is the role of propranolol in treatment of hyperthyroidism?',
+                        options: null,
+                        explanation: '<strong>Role of propranolol in hyperthyroidism (:</strong><br><br>' +
+                            'The document lists propranolol under "beta adrenoceptor antagonists" as an anti-thyroid agent used in hyperthyroidism. Propranolol controls the sympathetic symptoms of hyperthyroidism — tachycardia, palpitations, tremor, anxiety, and heat intolerance — by blocking beta-adrenergic receptors. It is used as an <strong>adjunct</strong> to thiomides, iodides, or radioactive iodine. (The document also notes thyroid hormones augment sympathetic nervous system function by increasing the number of adrenoceptors in target tissues — beta-blockers counteract this.)'
+                    },
+                    {
+                        id: 'thy2023_secB_3',
+                        category: 'surgery',
+                        text: 'What is the rationale behind stopping of non-iodine salts before commencing the radioactive one?',
+                        options: null,
+                        explanation: '<strong>Rationale (:</strong><br><br>' +
+                            'The document states that radioactive iodine (I-131) is "selectively taken up by the thyroid follicular cells." Thiomides (methimazole, PTU, carbimazole) are used "in an attempt to induce remission or a means to control symptoms before surgery or RAI treatment." If thiomides are continued during RAI therapy, they inhibit thyroid peroxidase and reduce hormone synthesis, and iodide salts compete with RAI for uptake — reducing the efficacy of RAI. Therefore, non-iodine salts (thiomides) are stopped before RAI to allow maximal uptake of radioactive iodine by the thyroid follicular cells and effective ablation of the hyperactive gland.'
+                    }
+                ],
+                2024: [
+                    {
+                        id: 'thy2024_16',
+                        category: 'hypo',
+                        text: 'The following are true EXCEPT:',
+                        options: [
+                            'Substitution of different formulations of levothyroxine is wholly permissible',
+                            'Because of having a long half life, levothyroxine is taken once daily',
+                            'For optimal outcome, levothyroxine should be initiated at high doses',
+                            'Food affects bioavailability of levothyroxine',
+                            'T4 is not used for monitoring treatment'
+                        ],
+                        explanation: '<strong>Correct answer (false statement): For optimal outcome, levothyroxine should be initiated at high doses.</strong><br><br>' +
+                            ' "Drug is started at a <strong>lower dose</strong> which is then increased at a monthly interval until a full replacement dose is achieved." Levothyroxine is NOT initiated at high doses. The other statements are supported: formulations should not be substituted without monitoring T4 and TSH; half-life of 7 days allows once-daily dosing; food affects bioavailability; T4 is not used for monitoring (TSH is used).'
+                    },
+                    {
+                        id: 'thy2024_17',
+                        category: 'hyper',
+                        text: 'Which of the following is appropriate for treatment of pregnant women with hyperthyroidism?',
+                        options: [
+                            'Iodide salts',
+                            'Propranolol',
+                            'Propylthiouracil',
+                            'Methimazole',
+                            'Radioactive isotope'
+                        ],
+                        explanation: '<strong>Correct answer: Propylthiouracil (PTU)</strong>.<br><br>' +
+                            ' "Methimazole is more likely to cause birth defects and hence <strong>PTU is the drug of choice just before and during first trimester of pregnancy</strong>." PTU also inhibits conversion of T4 to T3. Methimazole is avoided in the first trimester; radioactive iodine is contraindicated in pregnancy; iodide salts are avoided (can cause fetal goiter). Propranolol may be used cautiously for symptom control but is not the primary antithyroid drug.'
+                    },
+                    {
+                        id: 'thy2024_18',
+                        category: 'surgery',
+                        text: 'In terms of hierarchy, which of the following drug is drug that can be given after thyroidectomy?',
+                        options: [
+                            'Radioactive isotope (RAI)',
+                            'Iodide solution',
+                            'Propranolol',
+                            'Levothyroxine',
+                            'Carbimazole'
+                        ],
+                        explanation: '<strong>Correct answer: Levothyroxine</strong>.<br><br>' +
+                            ' levothyroxine is "the drug of choice for thyroid hormone replacement in patients with hypothyroidism." After thyroidectomy, the patient becomes hypothyroid and requires levothyroxine replacement. Radioactive iodine is given before/instead of surgery; iodide solution is given before surgery; propranolol and carbimazole are used before surgery to control thyrotoxicosis.'
+                    },
+                    {
+                        id: 'thy2024_secB_2',
+                        category: 'surgery',
+                        text: 'State the thyroid condition which is treated using radioactive iodine and briefly explain the mechanism by which it works.',
+                        options: null,
+                        explanation: '<strong>Condition treated with radioactive iodine:</strong> <strong>Hyperthyroidism</strong> (Graves\' disease).<br><br>' +
+                            '<strong>Mechanism (:</strong> "Removing part or all of the thyroid gland — surgically or by destruction of the gland with <strong>radioactive iodine (I-131), which is selectively taken up by the thyroid follicular cells</strong>." The radioactive iodine is concentrated in the thyroid follicular cells and destroys the hyperactive gland, reducing hormone production. It is used in Graves\' disease, the most common cause of hyperthyroidism. It is contraindicated in pregnancy.'
+                    },
+                    {
+                        id: 'thy2024_secB_3',
+                        category: 'hyper',
+                        text: 'On this material day, you have just received the lab results for patient LLB which are showing that TSH is extremely low relative to the acceptable standards while T4 and T3 are high.',
+                        options: null,
+                        subQuestions: [
+                            { label: 'a.', text: 'What disease condition do you think patient LLB has and substantiate why you have settled for this condition? [3 Marks]' },
+                            { label: 'b.', text: 'What are the goals of treatment for this condition? [2 Marks]' },
+                            { label: 'c.', text: 'Briefly explain the modalities by which this condition is treated, stating the different drugs used, mechanism of action and the interactions and or cautions, not forgetting the order in which such treatment should be given? [15 Marks]' }
+                        ],
+                        explanation: '<strong>Answers (:</strong><br><br>' +
+                            '<strong>a) Condition:</strong> <strong>Hyperthyroidism</strong> — substantiated by the document: "Hyperthyroidism... is characterized by high T4 levels which leads to hyperactivity of systems (particularly the cardiovascular and nervous system) and increased metabolic activity." Also: "TSH plasma levels are abnormally high in hypothyroidism and <strong>low in hyperthyroidism</strong>." The combination of low TSH with high T4 and T3 confirms hyperthyroidism (most commonly Graves\' disease, an autoimmune disease affecting the thyroid).<br><br>' +
+                            '<strong>b) Goals of treatment (:</strong> "Goal of therapy: <strong>Decrease synthesis of the thyroid hormone</strong>; <strong>Decrease release of the additional thyroid hormone</strong>."<br><br>' +
+                            '<strong>c) Modalities, drugs, mechanisms, cautions, and sequence (:</strong><br><br>' +
+                            '<strong>1. Removing part or all of the thyroid gland:</strong><br>' +
+                            '• <em>Surgically (thyroidectomy)</em>, or<br>' +
+                            '• <em>Destruction of the gland with radioactive iodine (I-131)</em>, which is selectively taken up by the thyroid follicular cells.<br><br>' +
+                            '<strong>2. Inhibiting synthesis of the hormones — Thiomides:</strong><br>' +
+                            '• <em>Methimazole</em> and <em>Propylthiouracil (PTU)</em>; <strong>Carbimazole is a pro-drug of methimazole</strong>.<br>' +
+                            '• <strong>Mechanism:</strong> "Methimazole and PTU inhibit thyroperoxidase catalyzed steps" — oxidation of trapped iodide, formation of iodotyrosines, and coupling of iodotyrosines to form T3 and T4. Additionally, PTU inhibits conversion of T4 to T3.<br>' +
+                            '• <strong>Pharmacokinetics:</strong> Well absorbed from the gut after oral administration; actively concentrated in the thyroid gland; extensively metabolized before renal excretion.<br>' +
+                            '• <strong>Indications:</strong> "In Graves disease, thiomides are used in an attempt to induce remission or a means to control symptoms before surgery or RAI treatment." Effects are delayed — "it takes about 4 to 8 weeks of therapy before the glandular hormone is depleted and the circulating hormone begins to go to normal."<br>' +
+                            '• <strong>Cautions:</strong> "Methimazole is more likely to cause birth defects and hence PTU is the drug of choice just before and during first trimester of pregnancy." Adverse effects: pruritic maculopapular rash, arthralgia, fever; less frequently hepatitis and gastrointestinal distress.<br><br>' +
+                            '<strong>3. Blocking release of the hormones from the follicle — Iodide salts.</strong><br><br>' +
+                            '<strong>4. Beta-adrenoceptor antagonists — e.g., Propranolol</strong> (adjunct for symptom control).<br><br>' +
+                            '<strong>Order/sequence of treatment:</strong><br>' +
+                            '• <strong>Initial/acute control:</strong> Beta-blocker (propranolol) for rapid symptom control + thiomide (methimazole or PTU) to inhibit new hormone synthesis. Effects of thiomides are delayed 4–8 weeks.<br>' +
+                            '• <strong>Definitive therapy:</strong> Continue thiomides to induce remission; if not achieved, proceed to <strong>radioactive iodine (I-131)</strong> (selectively taken up by thyroid follicular cells, destroying the gland) or <strong>surgery</strong>.<br>' +
+                            '• <strong>Before surgery/RAI:</strong> Thiomides are used to control symptoms before surgery or RAI; iodide salts block hormone release and reduce gland vascularity before surgery.<br>' +
+                            '• <strong>After thyroidectomy/RAI:</strong> The patient becomes hypothyroid and requires <strong>levothyroxine</strong> replacement (drug of choice for thyroid hormone replacement).<br>' +
+                            '• <strong>Pregnancy:</strong> PTU is the drug of choice just before and during the first trimester because methimazole is more likely to cause birth defects.'
+                    },
+                    {
+                        id: 'thy2024_secB_8',
+                        category: 'hyper',
+                        text: 'Give an example of a thiomide pro-drug and explain the mechanism of action by which drugs in this group work.',
+                        options: null,
+                        explanation: '<strong>Example of thiomide pro-drug:</strong> <strong>Carbimazole</strong> —  "Carbimazole is a pro-drug of methimazole."<br><br>' +
+                            '<strong>Mechanism of action (:</strong> "Thyroid hormone requires oxidation of trapped iodide, formation of iodotyrosines and the coupling of iodotyrosines to form T3 and T4. <strong>Methimazole and PTU inhibit thyroperoxidase catalyzed steps in this process.</strong>" Thus thiomides block the synthesis of new thyroid hormones. Additionally, PTU inhibits the conversion of T4 to T3. Effects are delayed because it takes about 4–8 weeks of therapy before the glandular hormone is depleted and circulating hormone begins to normalize.'
+                    }
+                ],
+                2025: [
+                    {
+                        id: 'thy2025_7',
+                        category: 'hyper',
+                        text: 'Briefly showcase the sequencing of hyperthyroidism treatment.',
+                        options: null,
+                        explanation: '<strong>Sequencing of hyperthyroidism treatment (:</strong><br><br>' +
+                            '<strong>1. Goals:</strong> Decrease synthesis of thyroid hormone; decrease release of additional thyroid hormone.<br><br>' +
+                            '<strong>2. Initial/acute control:</strong><br>' +
+                            '• <strong>Beta-adrenoceptor antagonist (propranolol)</strong> — for rapid control of sympathetic symptoms (tachycardia, palpitations, tremor, anxiety).<br>' +
+                            '• <strong>Thiomides (methimazole, PTU; carbimazole is a pro-drug of methimazole)</strong> — inhibit thyroperoxidase-catalyzed steps in hormone synthesis. Effects are delayed (4–8 weeks) because glandular hormone must first be depleted.<br><br>' +
+                            '<strong>3. Definitive therapy:</strong><br>' +
+                            '• <strong>Radioactive iodine (I-131)</strong> — selectively taken up by thyroid follicular cells, destroying the gland. Used to induce remission or as definitive treatment in Graves\' disease.<br>' +
+                            '• <strong>Surgery (thyroidectomy)</strong> — removing part or all of the thyroid gland.<br><br>' +
+                            '<strong>4. Pre-surgery/pre-RAI:</strong><br>' +
+                            '• Thiomides are used "in an attempt to induce remission or a means to control symptoms before surgery or RAI treatment."<br>' +
+                            '• <strong>Iodide salts</strong> — block release of hormones from the follicle (used to prepare for surgery).<br><br>' +
+                            '<strong>5. Pregnancy:</strong> PTU is the drug of choice just before and during the first trimester because methimazole is more likely to cause birth defects.<br><br>' +
+                            '<strong>6. Post-thyroidectomy/RAI:</strong> Patient becomes hypothyroid → <strong>levothyroxine</strong> replacement (drug of choice for thyroid hormone replacement).'
+                    },
+                    {
+                        id: 'thy2025_8',
+                        category: 'hyper',
+                        text: 'Give an example of a thiomide pro-drug and explain the mechanism of action by which this drug works.',
+                        options: null,
+                        explanation: '<strong>Example of thiomide pro-drug:</strong> <strong>Carbimazole</strong> —  "Carbimazole is a pro-drug of methimazole."<br><br>' +
+                            '<strong>Mechanism of action (:</strong> "Thyroid hormone requires oxidation of trapped iodide, formation of iodotyrosines and the coupling of iodotyrosines to form T3 and T4. <strong>Methimazole and PTU inhibit thyroperoxidase catalyzed steps in this process.</strong>" Carbimazole is converted to methimazole, which inhibits thyroid peroxidase — blocking oxidation of iodide, formation of iodotyrosines, and coupling to form T3 and T4. Thus it inhibits synthesis of new thyroid hormones. Effects are delayed (4–8 weeks) because glandular hormone must first be depleted.'
+                    },
+                    {
+                        id: 'thy2025_secB_1',
+                        category: 'hypo',
+                        text: 'Compare and contrast the different drugs used in hypothyroidism.',
+                        options: null,
+                        explanation: '<strong>Comparison of drugs used in hypothyroidism (:</strong><br><br>' +
+                            '<strong>1. Levothyroxine (T4):</strong><br>' +
+                            '• Drug of choice for thyroid hormone replacement.<br>' +
+                            '• Chemically stable, non-allergic, can be given once daily.<br>' +
+                            '• Oral bioavailability ~80%; half-life 7 days (little fluctuation with once-daily dosing).<br>' +
+                            '• Produces a stable pool of T4 converted to T3 at a steady, consistent rate.<br>' +
+                            '• Started at a lower dose, increased at monthly intervals until full replacement dose achieved.<br>' +
+                            '• Formulations should not be substituted without monitoring T4 and TSH; food affects bioavailability (take at same mealtime every day).<br><br>' +
+                            '<strong>2. Liothyronine (T3):</strong><br>' +
+                            '• More potent than levothyroxine and has higher bioavailability.<br>' +
+                            '• Seldomly used because it causes more adverse cardiac effects and is more expensive.<br>' +
+                            '• Shorter half-life than levothyroxine → requires multiple doses.<br>' +
+                            '• Does not increase T4 levels → difficult to monitor response to treatment.<br><br>' +
+                            '<strong>3. Liotrix (combination of T4 and T3 in ratio 4:1):</strong><br>' +
+                            '• Synthetic combination.<br>' +
+                            '• Controlled trials showed combination T4+T3 was <strong>not superior to T4 alone</strong> with respect to fatigue, depression, quality of life, or other hypothyroidism symptoms.<br>' +
+                            '• Not recommended by many endocrinologists.<br><br>' +
+                            '<strong>4. Thyroid desiccated:</strong><br>' +
+                            '• Natural preparation of thyroid gland from pigs, contains both T4 and T3.<br>' +
+                            '• Not recommended by many endocrinologists (same reason as liotrix — no superiority over T4 alone).<br><br>' +
+                            '<strong>Summary:</strong> Levothyroxine is the drug of choice. Liothyronine is rarely used (cardiac effects, cost, short half-life, difficult monitoring). Liotrix and thyroid desiccated are not recommended because combination T4+T3 is not superior to T4 alone.'
+                    },
+                    {
+                        id: 'thy2025_secB_2',
+                        category: 'storm',
+                        text: 'Ms M is 47 year old who has had frequent visits to the hospital due to her daunting symptoms of night sweats, headache, tachycardia and palpitations, hot flashes alternating between chills and sweat.',
+                        options: null,
+                        subQuestions: [
+                            { label: 'a.', text: 'What do you think is the problem with Ms M? [1 Mark]' },
+                            { label: 'b.', text: 'Generally speaking, what treatment options are there for anyone presenting with this condition? [2 Marks]' },
+                            { label: 'c.', text: 'What specific drug treatment would you choose for Ms M and why would you prefer it over others? [2 Marks]' }
+                        ],
+                        explanation: '<strong>Answers:</strong><br><br>' +
+                            '<strong>a) Problem:</strong> Ms M is likely experiencing <strong>hyperthyroidism</strong> — her symptoms (tachycardia, palpitations, night sweats, heat intolerance/hot flashes, alternating chills and sweat) match the document\'s description: "Hyperthyroidism... is characterized by high T4 levels which leads to hyperactivity of systems (particularly the cardiovascular and nervous system) and increased metabolic activity." Symptoms of hyperthyroidism listed in the document include tachycardia, difficulty sleeping, unexplained weight loss, feeling sensitive to heat, clammy or sweaty skin, anxiety and high irritability, and irregular menses or amenorrhea. (Perimenopausal symptoms should also be considered, but in the context of this document, hyperthyroidism is the focus.)<br><br>' +
+                            '<strong>b) Treatment options (:</strong> "Modalities of accomplishing treatment goals":<br>' +
+                            '1. <strong>Removing part or all of the thyroid gland</strong> — surgically or by destruction of the gland with <strong>radioactive iodine (I-131)</strong>, selectively taken up by thyroid follicular cells.<br>' +
+                            '2. <strong>Inhibiting synthesis of the hormones</strong> — thiomides (methimazole, propylthiouracil; carbimazole is a pro-drug of methimazole).<br>' +
+                            '3. <strong>Blocking release of the hormones from the follicle</strong> — iodide salts.<br>' +
+                            '4. <strong>Beta-adrenoceptor antagonists</strong> — e.g., propranolol (adjunct for symptom control).<br><br>' +
+                            '<strong>c) Specific drug choice for Ms M:</strong> <strong>Propranolol</strong> (beta-adrenoceptor antagonist) would be chosen for rapid symptomatic control of her tachycardia and palpitations, as listed in the document under anti-thyroid agents: "Beta adrenoceptor antagonists e.g. propranolol." Propranolol is preferred over others because it rapidly controls the sympathetic symptoms (tachycardia, palpitations, tremor, anxiety) that are most distressing to Ms M, while thiomides (methimazole/PTU) take 4–8 weeks to show effect. For definitive treatment, a thiomide (methimazole or PTU) would be added to inhibit hormone synthesis, or radioactive iodine/surgery considered. Propranolol is preferred over metoprolol (not mentioned in the document) because the document specifically lists propranolol as the beta-adrenoceptor antagonist used in hyperthyroidism.'
+                    }
+                ]
+            };
+
+            // ------------------------------------------------------------
+            // 2. STATE
+            // ------------------------------------------------------------
+            let activeTopic = 'all';
+
+            // ------------------------------------------------------------
+            // 3. DOM ELEMENTS
+            // ------------------------------------------------------------
+            const topicPills = document.getElementById('topicPills');
+            const questionsPanel = document.getElementById('questionsPanel');
+
+            // ------------------------------------------------------------
+            // 4. RENDER TOPICS
+            // ------------------------------------------------------------
+            function renderTopics() {
+                topicPills.innerHTML = topics.map(topic => `
+                    <button class="topic-btn ${topic.id === activeTopic ? 'active' : ''}" data-topic="${topic.id}">
+                        <i class="fas ${topic.icon}"></i> ${topic.name}
+                    </button>
+                `).join('');
+
+                document.querySelectorAll('.topic-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const topicId = btn.dataset.topic;
+                        if (topicId === activeTopic) return;
+                        activeTopic = topicId;
+                        document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        renderQuestions();
+                    });
+                });
+            }
+
+            // ------------------------------------------------------------
+            // 5. RENDER QUESTIONS
+            // ------------------------------------------------------------
+            function renderQuestions() {
+                const years = Object.keys(questionBank).sort();
+                let html = '';
+                let totalShown = 0;
+
+                years.forEach(year => {
+                    const allYearQuestions = questionBank[year] || [];
+                    const filteredQuestions = activeTopic === 'all'
+                        ? allYearQuestions
+                        : allYearQuestions.filter(q => q.category === activeTopic);
+
+                    if (filteredQuestions.length === 0) return;
+                    totalShown += filteredQuestions.length;
+
+                    html += `
+                        <div class="year-group">
+                            <div class="year-header">
+                                <span class="year-badge"><i class="fas fa-calendar-alt"></i> ${year} Exam</span>
+                                <span class="line"></span>
+                            </div>
+                            ${filteredQuestions.map((q, idx) => `
+                                <div class="question-card" data-question-id="${q.id}">
+                                    ${q.caseText ? `<div class="case-banner">${q.caseText}</div>` : ''}
+                                    <div class="question-text">
+                                        <span class="question-number">${idx + 1}.</span>
+                                        <span>${q.text}</span>
+                                    </div>
+                                    ${q.options ? `<div class="options-list" style="margin: 0.5rem 0 0.75rem 2rem; color: #2a4a60; font-size: 0.95rem;">
+                                        ${q.options.map((opt, oi) => `<div style="margin-bottom: 0.25rem;"><span style="color: var(--theme-primary); font-weight: 600; margin-right: 6px;">${String.fromCharCode(65 + oi)}.</span> ${opt}</div>`).join('')}
+                                    </div>` : ''}
+                                    ${q.subQuestions ? `<div class="sub-questions">
+                                        ${q.subQuestions.map(sq => `<div><span class="sub-label">${sq.label}</span> ${sq.text}</div>`).join('')}
+                                    </div>` : ''}
+                                    <button class="explanation-btn" data-target="exp-${q.id}">
+                                        <i class="fas fa-chevron-right"></i> See explanation
+                                    </button>
+                                    <div class="explanation-content" id="exp-${q.id}">
+                                        <p>${q.explanation}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                });
+
+                if (totalShown === 0) {
+                    html = `<div class="empty-state"><i class="fas fa-question-circle"></i><h3>No questions found for this topic.</h3></div>`;
+                }
+
+                questionsPanel.style.opacity = '0';
+                questionsPanel.style.transform = 'translateY(10px)';
+                setTimeout(() => {
+                    questionsPanel.innerHTML = html;
+                    questionsPanel.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                    questionsPanel.style.opacity = '1';
+                    questionsPanel.style.transform = 'translateY(0)';
+                    attachExplanationListeners();
+                }, 80);
+            }
+
+            // ------------------------------------------------------------
+            // 6. EXPLANATION TOGGLE
+            // ------------------------------------------------------------
+            function attachExplanationListeners() {
+                document.querySelectorAll('.explanation-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const targetId = this.dataset.target;
+                        const content = document.getElementById(targetId);
+                        if (!content) return;
+
+                        const isOpen = content.classList.contains('show');
+                        document.querySelectorAll('.explanation-content.show').forEach(openContent => {
+                            if (openContent.id !== targetId) {
+                                openContent.classList.remove('show');
+                                const otherBtn = document.querySelector(`.explanation-btn[data-target="${openContent.id}"]`);
+                                if (otherBtn) {
+                                    otherBtn.innerHTML = '<i class="fas fa-chevron-right"></i> See explanation';
+                                }
+                            }
+                        });
+
+                        if (isOpen) {
+                            content.classList.remove('show');
+                            this.innerHTML = '<i class="fas fa-chevron-right"></i> See explanation';
+                        } else {
+                            content.classList.add('show');
+                            this.innerHTML = '<i class="fas fa-chevron-down"></i> Hide explanation';
+                        }
+                    });
+                });
+            }
+
+            // ------------------------------------------------------------
+            // 7. INITIALISE
+            // ------------------------------------------------------------
+            function init() {
+                renderTopics();
+                renderQuestions();
+            }
+
+            init();
+        })();
+    </script>
+</body>
+</html>
