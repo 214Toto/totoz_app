@@ -3896,7 +3896,48 @@ const docData = {
 'Prostate Cancer': 'prostate-cancer',                     // → prostate-cancer
 'Benign Breast Changes': '',                              // ⚠️ No image section (only in Drive links)
 'BPH': 'bph',                                             // → bph
-'UTI & Urethritis': '',                                   // ⚠️ No image section (only in Drive links)
+'UTI & Urethritis': '', 
+
+'COPD': 'copd',
+'Pulmonary Embolism': 'pulmonary_embolism',
+'Pleura Effusions': 'pleura_effusions',
+'Pleura Effusions & Empyema': 'pleura_effusions_empyema',
+'Pneumonia': 'pneumonia',
+'TB': 'tb',
+
+'ECG Interpretation': 'ecg_interpretation',
+'Heart Failure': 'heart_failure',
+'Rheuatic Fever': 'rheumatic_fever',
+'Shock': 'shock',
+'ABG Interpretaiton': 'abg_interpretation',
+
+'AKI & CKD': 'aki_ckd',
+'Diagnostic Renal Disease': 'diagnostic_renal_disease',
+
+'Acute Liver Disease': 'acute_liver_disease',
+'Chronic Liver Disease': 'chronic_liver_disease',
+'Viral Hepatitis B Infection': 'viral_hepatitis_b',
+
+'Approach To Unconcious Patient': 'approach_unconscious_patient',
+'CVA': 'cva',
+
+'Rheumatoid Arthritis': 'rheumatoid_arthritis',
+
+'Karposis Sarcoma': 'kaposis_sarcoma',
+'Organophosphate Poisoning': 'organophosphate_poisoning',
+'HIV': 'hiv',
+'Drug-Resistant TB': 'drug_resistant_tb',
+'MDR-TB': 'mdr_tb',
+'Jaundice and Paracetamol Poisoning': 'jaundice_paracetamol_poisoning',
+'Jaundice': 'jaundice',
+'HHS': 'hhs',
+'Asthma': 'asthma',
+'Sickle Cell Disease': 'sickle_cell_disease',
+'DKA': 'dka',
+'Hypertension': 'hypertension',
+'CKD': 'ckd',
+'Guillain Barre Syndrome': 'guillain_barre_syndrome',
+// ⚠️ No image section (only in Drive links)
 };
 
         const TOPIC_MAP = {
