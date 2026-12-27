@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelvic Neurovasculature – ToToZ Quiz</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.2rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-microscope"></i>
+                <h1>Pelvic Neurovasculature – ToToZ Quiz</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Random selection:</strong> Each refresh picks <strong>15 MCQs</strong> and <strong>5 SAQs</strong> from the full reservoir. Reload the page to get a new set.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Section B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Circle the most appropriate answer. Select an option for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Section B – Short Answer Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       FULL RESERVOIR — SECTION A (50 MCQs on Pelvic Blood Supply & Nerve Supply)
+       ===================================================================== */
+    const sectionAPool = [
+        {
+            q: `The abdominal aorta typically bifurcates into the right and left common iliac arteries at which vertebral level?`,
+            options: [`L2`, `L3`, `L4`, `S1`, `L5`],
+            correct: `C`,
+            explanation: `The abdominal aorta bifurcates at the level of the L4 vertebra. This is a key anatomical landmark. The bifurcation occurs slightly to the left of the midline, and the common iliac arteries then diverge to supply the pelvis and lower limbs. The L4 level is also roughly at the level of the iliac crests and the umbilicus, making it a useful surface landmark. Knowledge of this level is important for procedures such as aortic aneurysm repair and for understanding the vascular supply to the pelvis.`
+        },
+        {
+            q: `Where does the common iliac artery usually divide into external and internal iliac arteries?`,
+            options: [`At the pubic symphysis`, `In front of the sacroiliac joint`, `At the ischial spine`, `At the obturator canal`, `At the pelvic brim`],
+            correct: `B`,
+            explanation: `The common iliac artery divides into the external and internal iliac arteries in front of the sacroiliac joint. This division typically occurs at the level of the lumbosacral junction (L5–S1). The external iliac artery continues along the pelvic brim to become the femoral artery, while the internal iliac artery descends into the pelvis to supply the pelvic viscera, walls, and perineum. The sacroiliac joint is a key landmark for this bifurcation and is important in surgical approaches to the pelvis.`
+        },
+        {
+            q: `Which artery passes lateral to the superior pubic ramus and becomes the femoral artery deep to the inguinal ligament?`,
+            options: [`Internal iliac`, `External iliac`, `Median sacral`, `Obturator`, `Inferior epigastric`],
+            correct: `B`,
+            explanation: `The external iliac artery passes lateral to the superior pubic ramus and becomes the femoral artery deep to the inguinal ligament. It is the main arterial supply to the lower limb. Before passing under the inguinal ligament, it gives off two important branches: the inferior epigastric artery and the deep circumflex iliac artery. The external iliac artery is a continuation of the common iliac artery and is a critical structure in pelvic and groin surgery.`
+        },
+        {
+            q: `Which of the following is a branch of the external iliac artery?`,
+            options: [`Superior gluteal`, `Inferior epigastric`, `Iliolumbar`, `Middle rectal`, `Obturator`],
+            correct: `B`,
+            explanation: `The inferior epigastric artery is a branch of the external iliac artery. It arises just superior to the inguinal ligament and ascends along the posterior surface of the anterior abdominal wall. It anastomoses with the superior epigastric artery (a branch of the internal thoracic artery). The other options are branches of the internal iliac artery: the superior gluteal, iliolumbar, middle rectal, and obturator arteries all arise from the internal iliac artery or its divisions. The inferior epigastric artery is important in surgery because it can be injured during laparoscopic procedures and is a key landmark for the deep inguinal ring.`
+        },
+        {
+            q: `At which landmark does the internal iliac artery typically divide into anterior and posterior divisions?`,
+            options: [`Superior margin of the greater sciatic foramen`, `Lesser sciatic notch`, `Pelvic outlet`, `Arcuate line`, `Ischial spine`],
+            correct: `A`,
+            explanation: `The internal iliac artery typically divides into anterior and posterior divisions at the superior margin of the greater sciatic foramen. This division is a key organizational concept for understanding the branches of the internal iliac artery. The posterior division gives rise to the iliolumbar, lateral sacral, and superior gluteal arteries. The anterior division gives rise to the remaining branches, including the obturator, umbilical, inferior vesical, uterine, vaginal, middle rectal, internal pudendal, and inferior gluteal arteries. The superior margin of the greater sciatic foramen is the landmark for this division.`
+        },
+        {
+            q: `Which artery is a branch of the posterior division of the internal iliac artery?`,
+            options: [`Uterine`, `Obturator`, `Iliolumbar`, `Internal pudendal`, `Inferior vesical`],
+            correct: `C`,
+            explanation: `The iliolumbar artery is a branch of the posterior division of the internal iliac artery. The posterior division typically gives rise to three branches: the iliolumbar, lateral sacral, and superior gluteal arteries. The iliolumbar artery ascends to supply the iliacus muscle and the lumbar vertebrae. The other options (uterine, obturator, internal pudendal, inferior vesical) are branches of the anterior division of the internal iliac artery. Understanding the division of the internal iliac artery is important for surgical procedures and for understanding the blood supply to the pelvis.`
+        },
+        {
+            q: `Which artery exits the greater sciatic foramen superior to piriformis?`,
+            options: [`Inferior gluteal`, `Internal pudendal`, `Superior gluteal`, `Vaginal`, `Obturator`],
+            correct: `C`,
+            explanation: `The superior gluteal artery exits the greater sciatic foramen superior to the piriformis muscle. It is the largest branch of the internal iliac artery and is a continuation of the posterior division. It supplies the gluteus medius, gluteus minimus, and tensor fasciae latae muscles. The superior gluteal artery is vulnerable to injury during pelvic fractures and surgical approaches to the hip. The inferior gluteal and internal pudendal arteries exit the greater sciatic foramen inferior to the piriformis muscle.`
+        },
+        {
+            q: `Which artery exits the greater sciatic foramen inferior to piriformis?`,
+            options: [`Superior gluteal`, `Iliolumbar`, `Superior gluteal branch`, `Inferior gluteal`, `Lateral sacral`],
+            correct: `D`,
+            explanation: `The inferior gluteal artery exits the greater sciatic foramen inferior to the piriformis muscle. It is a branch of the anterior division of the internal iliac artery. It supplies the gluteus maximus muscle and contributes to the cruciate anastomosis of the hip. The inferior gluteal artery is accompanied by the inferior gluteal nerve and the sciatic nerve. The superior gluteal artery exits superior to the piriformis. The other options are not correct: the iliolumbar artery does not exit the greater sciatic foramen, and the lateral sacral artery passes through the sacral foramina.`
+        },
+        {
+            q: `The distal obliterated portion of the umbilical artery forms the:`,
+            options: [`Round ligament`, `Medial umbilical ligament`, `Sacrospinous ligament`, `Cardinal ligament`, `Lateral umbilical ligament`],
+            correct: `B`,
+            explanation: `The distal obliterated portion of the umbilical artery forms the medial umbilical ligament. In the fetus, the umbilical arteries carry deoxygenated blood to the placenta. After birth, the distal portions of the umbilical arteries obliterate and become fibrous cords known as the medial umbilical ligaments. These ligaments raise the peritoneum on the anterior abdominal wall, forming the medial umbilical folds. The proximal part of the umbilical artery remains patent and gives rise to the superior vesical arteries. The round ligament of the uterus is a different structure, and the sacrospinous and cardinal ligaments are pelvic ligaments.`
+        },
+        {
+            q: `Superior vesical arteries typically arise from the proximal patent part of which artery?`,
+            options: [`Obturator`, `Umbilical`, `Median sacral`, `External iliac`, `Inferior epigastric`],
+            correct: `B`,
+            explanation: `The superior vesical arteries typically arise from the proximal patent part of the umbilical artery. The umbilical artery is a branch of the anterior division of the internal iliac artery. Its proximal part remains patent and gives rise to the superior vesical arteries, which supply the upper part of the urinary bladder. The distal part of the umbilical artery obliterates to form the medial umbilical ligament. The superior vesical arteries are important for the blood supply to the bladder and are a key landmark in pelvic surgery.`
+        },
+        {
+            q: `In males, which artery is analogous to the female vaginal artery?`,
+            options: [`Superior rectal`, `Inferior vesical`, `Cremasteric`, `Median sacral`, `Obturator`],
+            correct: `B`,
+            explanation: `In males, the inferior vesical artery is analogous to the female vaginal artery. The inferior vesical artery arises from the anterior division of the internal iliac artery and supplies the lower part of the urinary bladder, the prostate, and the seminal vesicles. In females, the vaginal artery (which may arise from the uterine artery or directly from the internal iliac artery) supplies the vagina and the lower part of the bladder. The inferior vesical artery is important in male pelvic surgery, particularly prostatectomy. The other options are not correct: the superior rectal artery is a branch of the inferior mesenteric artery, the cremasteric artery is a branch of the inferior epigastric artery, and the median sacral artery arises from the aortic bifurcation.`
+        },
+        {
+            q: `Which "water under the bridge" relationship is critical during hysterectomy?`,
+            options: [`Uterine artery crosses superior to the ureter`, `Ovarian artery crosses inferior to the obturator nerve`, `Pudendal artery crosses under the sacrotuberous ligament`, `Iliolumbar artery crosses over the femoral vein`, `Uterine artery crosses inferior to the ureter`],
+            correct: `A`,
+            explanation: `The "water under the bridge" relationship refers to the uterine artery crossing superior to the ureter. This is a critical surgical relationship during hysterectomy. The ureter passes inferior to the uterine artery near the cervix, approximately 1–2 cm lateral to the cervix. This relationship is remembered by the mnemonic "water (ureter) under the bridge (uterine artery)." During hysterectomy, the uterine artery must be ligated, and the ureter is at risk of injury if this relationship is not recognized. The other options are incorrect: the ovarian artery does not cross the obturator nerve in this way, the pudendal artery passes around the ischial spine, and the iliolumbar artery is not related to the femoral vein in this manner.`
+        },
+        {
+            q: `Which artery exits the pelvis through the greater sciatic foramen, loops around the ischial spine, and enters the perineum through the lesser sciatic foramen?`,
+            options: [`Obturator`, `Internal pudendal`, `Lateral sacral`, `Inferior epigastric`, `Superior gluteal`],
+            correct: `B`,
+            explanation: `The internal pudendal artery exits the pelvis through the greater sciatic foramen, loops around the ischial spine, and enters the perineum through the lesser sciatic foramen. It is a branch of the anterior division of the internal iliac artery. It is the main arterial supply to the perineum and external genitalia. The internal pudendal artery is accompanied by the pudendal nerve. It gives off the inferior rectal artery, perineal artery, and dorsal artery of the penis or clitoris. The ischial spine is a key landmark for identifying the internal pudendal artery and for performing a pudendal nerve block.`
+        },
+        {
+            q: `An aberrant obturator artery arising from the inferior epigastric artery (~20% of cases) is clinically termed:`,
+            options: [`Batson's arch`, `Corona mortis`, `Pampiniform loop`, `Arcuate anastomosis`, `Obturator ring`],
+            correct: `B`,
+            explanation: `An aberrant obturator artery arising from the inferior epigastric artery is clinically termed the corona mortis ("crown of death"). This variant occurs in approximately 20% of individuals. The corona mortis is a vascular connection between the obturator artery and the inferior epigastric artery (or external iliac artery). It is clinically important because it can be injured during pelvic surgery, particularly during hernia repair or pelvic fracture fixation. Injury to the corona mortis can cause significant hemorrhage that is difficult to control. Surgeons must be aware of this variant when operating in the groin and pelvis.`
+        },
+        {
+            q: `Which artery is a direct continuation of the inferior mesenteric artery?`,
+            options: [`Middle rectal`, `Inferior rectal`, `Superior rectal`, `Median sacral`, `Internal pudendal`],
+            correct: `C`,
+            explanation: `The superior rectal artery is a direct continuation of the inferior mesenteric artery. The inferior mesenteric artery arises from the abdominal aorta at the level of L3 and supplies the hindgut. Its terminal branch is the superior rectal artery, which descends into the pelvis to supply the rectum. The superior rectal artery anastomoses with the middle rectal artery (a branch of the internal iliac artery) and the inferior rectal artery (a branch of the internal pudendal artery). This anastomosis is important for the blood supply to the rectum and for understanding the spread of rectal cancer.`
+        },
+        {
+            q: `Where does the median sacral artery arise?`,
+            options: [`Posterior aspect of the aortic bifurcation`, `External iliac artery`, `Anterior division of internal iliac`, `Femoral artery`, `Inferior mesenteric artery`],
+            correct: `A`,
+            explanation: `The median sacral artery arises from the posterior aspect of the aortic bifurcation. It is a small artery that descends along the anterior surface of the sacrum and coccyx. It supplies the sacrum and coccyx and anastomoses with the lateral sacral arteries. The median sacral artery is a remnant of the primitive dorsal aorta and is important in surgery involving the sacrum and coccyx. It is not a branch of the external iliac, internal iliac, femoral, or inferior mesenteric arteries.`
+        },
+        {
+            q: `The ovarian artery arises from the abdominal aorta near which vertebral level?`,
+            options: [`T12`, `L1`, `L3`, `L5`, `L2`],
+            correct: `B`,
+            explanation: `The ovarian artery arises from the abdominal aorta near the L1 vertebral level. It arises just inferior to the renal arteries. The ovarian artery is a paired artery that descends into the pelvis within the suspensory ligament of the ovary. It supplies the ovary and the uterine tube and anastomoses with the uterine artery. The testicular artery in males arises at a similar level (L1–L2). The L1 level is important for understanding the blood supply to the gonads and for procedures such as ovarian artery embolization.`
+        },
+        {
+            q: `Which venous network surrounds the testicular artery in the spermatic cord?`,
+            options: [`Retropubic plexus`, `Pampiniform plexus`, `Uterovaginal plexus`, `Vesical plexus`, `Sacral plexus`],
+            correct: `B`,
+            explanation: `The pampiniform plexus is the venous network that surrounds the testicular artery in the spermatic cord. It is a network of small veins that drains blood from the testis and epididymis. The pampiniform plexus is important for thermoregulation of the testis, as it acts as a countercurrent heat exchanger, cooling the arterial blood before it reaches the testis. The pampiniform plexus drains into the testicular vein. Varicocele is a dilation of the pampiniform plexus, most commonly on the left side. The other options are venous plexuses in the pelvis, not in the spermatic cord.`
+        },
+        {
+            q: `Typically, the left ovarian/testicular vein drains into the:`,
+            options: [`Inferior vena cava`, `Left renal vein`, `Internal iliac vein`, `Portal vein`, `Right renal vein`],
+            correct: `B`,
+            explanation: `The left ovarian vein (in females) and the left testicular vein (in males) typically drain into the left renal vein. This is in contrast to the right ovarian/testicular vein, which drains directly into the inferior vena cava. This asymmetry is important clinically: the left gonadal vein is longer and drains at a right angle into the left renal vein, which may predispose to varicocele on the left side. The left renal vein itself crosses anterior to the abdominal aorta and posterior to the superior mesenteric artery. The other options are incorrect: the right gonadal vein drains into the IVC, not the left renal vein.`
+        },
+        {
+            q: `Prolapse of mucosa containing the internal rectal venous plexus describes:`,
+            options: [`External hemorrhoids`, `Internal hemorrhoids`, `Varicocele`, `Culdocentesis`, `Rectal prolapse`],
+            correct: `B`,
+            explanation: `Prolapse of mucosa containing the internal rectal venous plexus describes internal hemorrhoids. Internal hemorrhoids are located above the pectinate line and are covered by mucosa. They arise from the internal rectal venous plexus and are typically painless because they are innervated by visceral afferent fibers. They can present with bleeding and prolapse. External hemorrhoids, by contrast, are located below the pectinate line, are covered by skin, and arise from the external rectal venous plexus. They are painful because they are innervated by somatic nerves. Varicocele is a dilation of the pampiniform plexus in the spermatic cord, and culdocentesis is a procedure to aspirate fluid from the rectouterine pouch.`
+        },
+        {
+            q: `Blood clots in the external rectal venous plexus cause:`,
+            options: [`Internal hemorrhoids`, `External hemorrhoids`, `Hydrocele`, `Fitz-Hugh-Curtis syndrome`, `Pilonidal cyst`],
+            correct: `B`,
+            explanation: `Blood clots in the external rectal venous plexus cause external hemorrhoids. External hemorrhoids are located below the pectinate line and are covered by skin. They arise from the external rectal venous plexus and are innervated by somatic nerves, making them painful when thrombosed. A thrombosed external hemorrhoid presents as a painful, bluish perianal swelling. Internal hemorrhoids arise from the internal rectal venous plexus and are covered by mucosa. Hydrocele is a collection of fluid in the tunica vaginalis of the testis, and Fitz-Hugh-Curtis syndrome is a complication of pelvic inflammatory disease.`
+        },
+        {
+            q: `Connections between pelvic venous plexuses and the vertebral venous plexus (Batson's plexus) are notable because they:`,
+            options: [`Contain thick valves`, `Facilitate metastasis to the spine/brain`, `Drain exclusively to the portal system`, `Prevent thrombosis`, `Are only present in females`],
+            correct: `B`,
+            explanation: `Connections between pelvic venous plexuses and the vertebral venous plexus (Batson's plexus) are notable because they facilitate metastasis to the spine and brain. Batson's plexus is a valveless venous network that surrounds the spinal cord and communicates with the pelvic venous plexuses. Because these veins are valveless, blood can flow in either direction, allowing tumor cells from pelvic malignancies (such as prostate, breast, or ovarian cancer) to spread to the vertebrae and brain without passing through the lungs. This is an important route for metastasis. The other options are incorrect: Batson's plexus does not contain thick valves (it is valveless), does not drain exclusively to the portal system, and is not limited to females.`
+        },
+        {
+            q: `Lymph from the ovaries, uterine tubes, and fundus of the uterus drains primarily to:`,
+            options: [`Superficial inguinal nodes`, `Lateral aortic (para-aortic) nodes`, `Popliteal nodes`, `Obturator canal nodes`, `Internal iliac nodes`],
+            correct: `B`,
+            explanation: `Lymph from the ovaries, uterine tubes, and fundus of the uterus drains primarily to the lateral aortic (para-aortic) nodes. This is because these structures are embryologically derived from the gonadal ridge and their lymphatic drainage follows the ovarian vessels back to the para-aortic region. This is in contrast to the lower uterus, cervix, and upper vagina, which drain to the internal and external iliac nodes. Understanding the lymphatic drainage of the female reproductive tract is important for staging gynecological cancers. The other options are incorrect: superficial inguinal nodes drain the vulva and lower vagina, popliteal nodes drain the lower limb, and obturator nodes are part of the pelvic lymph node group.`
+        },
+        {
+            q: `Pelvic lymph nodes are named mainly according to:`,
+            options: [`Adjacent muscles`, `Associated blood vessels`, `Dermatomes`, `Fascial pouches`, `Bony landmarks`],
+            correct: `B`,
+            explanation: `Pelvic lymph nodes are named mainly according to their associated blood vessels. For example, the external iliac nodes are named for the external iliac vessels, the internal iliac nodes for the internal iliac vessels, and the obturator nodes for the obturator vessels. This naming convention reflects the fact that lymph nodes are often found along the course of blood vessels and follow the vascular supply of the tissues they drain. This is important for understanding the patterns of lymphatic spread of pelvic malignancies and for performing lymph node dissections. The other options are not the primary basis for naming pelvic lymph nodes.`
+        },
+        {
+            q: `The sacral plexus is formed by the lumbosacral trunk (L4–L5) and anterior rami of:`,
+            options: [`S1–S3`, `S1–S4`, `S2–S5`, `L5–S5`, `S1–S2`],
+            correct: `B`,
+            explanation: `The sacral plexus is formed by the lumbosacral trunk (L4–L5) and the anterior rami of S1–S4. The lumbosacral trunk is formed by the union of a branch from the L4 ventral ramus and the entire L5 ventral ramus. This trunk descends into the pelvis and joins the anterior rami of S1–S4 to form the sacral plexus. The sacral plexus lies on the piriformis muscle and gives rise to the sciatic nerve, superior gluteal nerve, inferior gluteal nerve, pudendal nerve, and other branches. Understanding the formation of the sacral plexus is important for diagnosing lumbosacral plexus injuries.`
+        },
+        {
+            q: `On which muscle does the sacral plexus lie?`,
+            options: [`Obturator internus`, `Piriformis`, `Coccygeus`, `Iliacus`, `Levator ani`],
+            correct: `B`,
+            explanation: `The sacral plexus lies on the piriformis muscle. The piriformis muscle arises from the anterior surface of the sacrum and passes through the greater sciatic foramen to insert into the greater trochanter of the femur. The sacral plexus is located on the anterior surface of the piriformis, and its branches exit the pelvis through the greater sciatic foramen, either superior or inferior to the piriformis. The relationship of the sacral plexus to the piriformis is important for understanding the anatomy of the gluteal region and for performing nerve blocks. The other muscles listed are not the site of the sacral plexus.`
+        },
+        {
+            q: `The superior gluteal nerve has root values:`,
+            options: [`L4–S1`, `L5–S2`, `S2–S4`, `S4–S5`, `L2–L4`],
+            correct: `A`,
+            explanation: `The superior gluteal nerve has root values L4–S1. It arises from the sacral plexus and exits the pelvis through the greater sciatic foramen superior to the piriformis muscle. It supplies the gluteus medius, gluteus minimus, and tensor fasciae latae muscles. Injury to the superior gluteal nerve can cause a Trendelenburg gait due to weakness of the hip abductors. The superior gluteal nerve is a branch of the sacral plexus and is important in hip surgery. The other options are incorrect: L5–S2 is the root value for the inferior gluteal nerve, S2–S4 is the root value for the pudendal nerve, and L2–L4 is the root value for the obturator nerve.`
+        },
+        {
+            q: `The inferior gluteal nerve supplies:`,
+            options: [`Gluteus medius`, `Gluteus minimus`, `Gluteus maximus`, `Tensor fasciae latae`, `Piriformis`],
+            correct: `C`,
+            explanation: `The inferior gluteal nerve supplies the gluteus maximus muscle. It arises from the sacral plexus (root values L5–S2) and exits the pelvis through the greater sciatic foramen inferior to the piriformis muscle. The gluteus maximus is the main extensor of the hip and is important for activities such as climbing stairs and rising from a seated position. Injury to the inferior gluteal nerve can cause difficulty with these activities. The superior gluteal nerve supplies the gluteus medius, gluteus minimus, and tensor fasciae latae. The other muscles listed are supplied by different nerves: the piriformis is supplied by branches from S1–S2.`
+        },
+        {
+            q: `The pudendal nerve derives from which spinal segments?`,
+            options: [`L2–L4`, `S1–S3`, `S2–S4`, `S4–Co`, `L5–S2`],
+            correct: `C`,
+            explanation: `The pudendal nerve derives from the S2–S4 spinal segments. It arises from the sacral plexus and is the main nerve of the perineum. It exits the pelvis through the greater sciatic foramen, loops around the ischial spine, and enters the perineum through the lesser sciatic foramen. The pudendal nerve gives off the inferior rectal nerve, the perineal nerve, and the dorsal nerve of the penis or clitoris. It is important for the sensory and motor innervation of the perineum and external genitalia. The pudendal nerve is targeted in a pudendal nerve block for pain relief during childbirth. The other options are incorrect: L2–L4 is the root value for the obturator nerve, S1–S3 is not the root value for the pudendal nerve, and S4–Co is the root value for the coccygeal plexus.`
+        },
+        {
+            q: `Which nerve is a branch of the pudendal nerve?`,
+            options: [`Obturator nerve`, `Inferior rectal nerve`, `Genitofemoral nerve`, `Ilioinguinal nerve`, `Sciatic nerve`],
+            correct: `B`,
+            explanation: `The inferior rectal nerve is a branch of the pudendal nerve. It arises from the pudendal nerve in the pudendal canal and supplies the external anal sphincter and the skin around the anus. It is one of the three main branches of the pudendal nerve, along with the perineal nerve and the dorsal nerve of the penis or clitoris. The obturator nerve is a branch of the lumbar plexus, the genitofemoral nerve is a branch of the lumbar plexus, the ilioinguinal nerve is a branch of the lumbar plexus, and the sciatic nerve is a branch of the sacral plexus. The inferior rectal nerve is important for the innervation of the anal region and is a key branch of the pudendal nerve.`
+        },
+        {
+            q: `The obturator nerve (L2–L4) enters the medial thigh through the:`,
+            options: [`Greater sciatic foramen`, `Lesser sciatic foramen`, `Obturator canal`, `Femoral ring`, `Pudendal canal`],
+            correct: `C`,
+            explanation: `The obturator nerve (L2–L4) enters the medial thigh through the obturator canal. The obturator nerve arises from the lumbar plexus and descends through the pelvis to the obturator canal, a small opening in the obturator membrane. It supplies the adductor muscles of the thigh and provides sensory innervation to the medial thigh. The obturator nerve is important in pelvic surgery and can be injured during pelvic lymph node dissection or hernia repair. The other options are incorrect: the greater sciatic foramen is used by the sciatic nerve and gluteal nerves, the lesser sciatic foramen is used by the pudendal nerve and tendon of obturator internus, the femoral ring is a site for femoral hernia, and the pudendal canal contains the pudendal nerve and internal pudendal vessels.`
+        },
+        {
+            q: `Which nerve forms part of the lumbar plexus and gives an anterior scrotal or labial branch?`,
+            options: [`Ilioinguinal nerve`, `Pudendal nerve`, `Sciatic nerve`, `Superior gluteal nerve`, `Genitofemoral nerve`],
+            correct: `A`,
+            explanation: `The ilioinguinal nerve forms part of the lumbar plexus (L1) and gives an anterior scrotal or labial branch. It passes through the inguinal canal and exits through the superficial inguinal ring to supply the skin of the upper medial thigh, the root of the penis and scrotum in males, and the mons pubis and labia majora in females. The ilioinguinal nerve is important for the sensory innervation of the groin and is at risk during inguinal hernia repair. The pudendal nerve is a branch of the sacral plexus, the sciatic nerve is a branch of the sacral plexus, the superior gluteal nerve is a branch of the sacral plexus, and the genitofemoral nerve is a branch of the lumbar plexus that gives a femoral branch and a genital branch.`
+        },
+        {
+            q: `The genital branch of the genitofemoral nerve (L1–L2) supplies motor fibers to the:`,
+            options: [`Piriformis`, `Cremaster muscle`, `Puborectalis`, `Coccygeus`, `Obturator internus`],
+            correct: `B`,
+            explanation: `The genital branch of the genitofemoral nerve (L1–L2) supplies motor fibers to the cremaster muscle. It also provides sensory innervation to the skin of the scrotum or labia majora. The genitofemoral nerve arises from the lumbar plexus and divides into a femoral branch and a genital branch. The genital branch passes through the inguinal canal and innervates the cremaster muscle, which is responsible for elevating the testis. The cremasteric reflex is mediated by the genitofemoral nerve. The other muscles listed are supplied by different nerves: the piriformis is supplied by branches from S1–S2, the puborectalis and coccygeus are supplied by branches from S3–S4, and the obturator internus is supplied by the nerve to obturator internus (L5–S1).`
+        },
+        {
+            q: `The coccygeal plexus is formed by:`,
+            options: [`S1–S3`, `S2–S4`, `S4, S5, and coccygeal nerve`, `L4–S1`, `S3–S5`],
+            correct: `C`,
+            explanation: `The coccygeal plexus is formed by S4, S5, and the coccygeal nerve. It is a small plexus located on the coccygeus muscle and supplies the skin over the coccyx and the anococcygeal region. The coccygeal plexus is the lowest of the spinal plexuses and is important for the sensory innervation of the sacrococcygeal region. The other options are incorrect: S1–S3 is not the formation of the coccygeal plexus, S2–S4 is the root value for the pudendal nerve, L4–S1 is the root value for the superior gluteal nerve, and S3–S5 is not the formation of the coccygeal plexus.`
+        },
+        {
+            q: `Sympathetic preganglionic outflow to the pelvis originates primarily from:`,
+            options: [`C5–T1`, `T12–L2`, `S2–S4`, `S4–S5`, `L1–L3`],
+            correct: `B`,
+            explanation: `Sympathetic preganglionic outflow to the pelvis originates primarily from the T12–L2 spinal segments. These preganglionic fibers pass through the sympathetic trunk and give rise to the lumbar splanchnic nerves and the superior hypogastric plexus. The sympathetic fibers then descend to the inferior hypogastric plexus and pelvic viscera. Sympathetic stimulation causes contraction of the internal urethral sphincter, contraction of the internal anal sphincter, and ejaculation in males. The other options are incorrect: C5–T1 is the sympathetic outflow to the upper limb and head, S2–S4 is the parasympathetic outflow to the pelvis, and S4–S5 is the parasympathetic outflow to the hindgut.`
+        },
+        {
+            q: `The superior hypogastric plexus lies anterior to the:`,
+            options: [`Pubic symphysis`, `Sacral promontory`, `Ischial tuberosity`, `Coccyx`, `Iliac crest`],
+            correct: `B`,
+            explanation: `The superior hypogastric plexus lies anterior to the sacral promontory. It is a continuation of the abdominal aortic plexus and contains sympathetic fibers. It divides into the right and left hypogastric nerves, which descend into the pelvis to join the inferior hypogastric plexus. The superior hypogastric plexus is important for the sympathetic innervation of the pelvic viscera and is at risk during surgery involving the sacral promontory, such as sacrocolpopexy. The other options are incorrect: the pubic symphysis is anterior, the ischial tuberosity is lateral, the coccyx is inferior, and the iliac crest is lateral.`
+        },
+        {
+            q: `Fusion of the two sympathetic trunks in front of the coccyx forms:`,
+            options: [`Superior hypogastric ganglion`, `Ganglion impar`, `Celiac ganglion`, `Otic ganglion`, `Inferior hypogastric ganglion`],
+            correct: `B`,
+            explanation: `Fusion of the two sympathetic trunks in front of the coccyx forms the ganglion impar (also known as the ganglion of Walther). It is a single, midline ganglion that represents the fusion of the two sympathetic trunks at their caudal end. The ganglion impar is located anterior to the sacrococcygeal junction and is important for the sympathetic innervation of the perineum and coccyx. It is a target for nerve blocks in patients with chronic perineal pain. The other options are incorrect: the superior hypogastric ganglion is not a real structure, the celiac ganglion is in the upper abdomen, the otic ganglion is in the head, and the inferior hypogastric ganglion is not a real structure.`
+        },
+        {
+            q: `Parasympathetic supply to the pelvic viscera comes from pelvic splanchnic nerves arising from:`,
+            options: [`T10–L1`, `L1–L3`, `S2–S4`, `S5–Co`, `T12–L2`],
+            correct: `C`,
+            explanation: `Parasympathetic supply to the pelvic viscera comes from the pelvic splanchnic nerves (nervi erigentes), which arise from the S2–S4 spinal segments. These preganglionic parasympathetic fibers pass through the inferior hypogastric plexus to innervate the pelvic viscera, including the bladder, rectum, and internal genitalia. Parasympathetic stimulation causes contraction of the detrusor muscle, relaxation of the internal urethral sphincter, erection of the penis or clitoris, and increased peristalsis of the rectum. The other options are incorrect: T10–L1 and L1–L3 are sympathetic outflows, S5–Co is not the origin of the pelvic splanchnic nerves, and T12–L2 is the sympathetic outflow to the pelvis.`
+        },
+        {
+            q: `The inferior hypogastric (pelvic) plexus contains:`,
+            options: [`Only somatic motor fibers`, `Sympathetic, parasympathetic, and visceral afferent fibers`, `Only postganglionic sympathetic fibers`, `Only cutaneous branches`, `Only parasympathetic fibers`],
+            correct: `B`,
+            explanation: `The inferior hypogastric (pelvic) plexus contains sympathetic, parasympathetic, and visceral afferent fibers. It is a mixed plexus that receives sympathetic fibers from the hypogastric nerves (from the superior hypogastric plexus) and parasympathetic fibers from the pelvic splanchnic nerves (S2–S4). It also contains visceral afferent fibers that carry pain and stretch sensations from the pelvic viscera. The inferior hypogastric plexus gives rise to secondary plexuses, including the uterovaginal plexus, vesical plexus, and prostatic plexus. It is an important center for the autonomic innervation of the pelvic organs. The other options are incorrect because the plexus contains multiple types of fibers, not just one.`
+        },
+        {
+            q: `Which plexus gives rise to the uterovaginal plexus in females?`,
+            options: [`Lumbar plexus`, `Inferior hypogastric plexus`, `Coccygeal plexus`, `Brachial plexus`, `Sacral plexus`],
+            correct: `B`,
+            explanation: `The inferior hypogastric plexus gives rise to the uterovaginal plexus in females. The uterovaginal plexus (also known as the uterovaginal ganglion or Frankenhauser's plexus) is a secondary plexus that supplies the uterus, vagina, and adjacent structures. It contains both sympathetic and parasympathetic fibers and is important for the autonomic innervation of the female reproductive tract. The uterovaginal plexus is located within the broad ligament and is at risk during hysterectomy. The other options are incorrect: the lumbar plexus is somatic, the coccygeal plexus is small and supplies the coccyx, the brachial plexus is in the upper limb, and the sacral plexus is somatic.`
+        },
+        {
+            q: `Which nerve is targeted during a pudendal nerve block using the ischial spine/sacrospinous ligament landmark?`,
+            options: [`Obturator nerve`, `Pudendal nerve`, `Femoral nerve`, `Lateral femoral cutaneous nerve`, `Sciatic nerve`],
+            correct: `B`,
+            explanation: `The pudendal nerve is targeted during a pudendal nerve block using the ischial spine/sacrospinous ligament landmark. The pudendal nerve passes around the ischial spine and through the lesser sciatic foramen, making the ischial spine a key palpable landmark for the block. A pudendal nerve block is used to provide pain relief during childbirth, episiotomy, and other perineal procedures. The other nerves listed are not targeted using this landmark: the obturator nerve is in the pelvis, the femoral nerve is in the femoral triangle, the lateral femoral cutaneous nerve is near the anterior superior iliac spine, and the sciatic nerve is in the gluteal region.`
+        },
+        {
+            q: `Which artery supplies the cauda equina via branches entering the vertebral canal?`,
+            options: [`Iliolumbar artery`, `Vaginal artery`, `Inferior epigastric artery`, `Deep circumflex iliac artery`, `Obturator artery`],
+            correct: `A`,
+            explanation: `The iliolumbar artery supplies the cauda equina via branches entering the vertebral canal. The iliolumbar artery arises from the posterior division of the internal iliac artery and gives off spinal branches that enter the intervertebral foramina to supply the cauda equina and the spinal cord. This is an important source of blood supply to the spinal cord and cauda equina. The iliolumbar artery is important in pelvic surgery and in the blood supply to the lumbosacral region. The other options are incorrect: the vaginal artery supplies the vagina, the inferior epigastric artery supplies the anterior abdominal wall, the deep circumflex iliac artery supplies the iliac fossa, and the obturator artery supplies the medial thigh.`
+        },
+        {
+            q: `Which artery supplies the tensor fasciae latae muscle?`,
+            options: [`Inferior gluteal`, `Superior gluteal`, `Obturator`, `Median sacral`, `Internal pudendal`],
+            correct: `B`,
+            explanation: `The superior gluteal artery supplies the tensor fasciae latae muscle. The superior gluteal artery is a branch of the posterior division of the internal iliac artery and exits the pelvis through the greater sciatic foramen superior to the piriformis. It supplies the gluteus medius, gluteus minimus, and tensor fasciae latae. The tensor fasciae latae is a hip flexor and abductor and is important for stabilizing the hip and knee. The other options are incorrect: the inferior gluteal artery supplies the gluteus maximus, the obturator artery supplies the adductor muscles, the median sacral artery supplies the sacrum, and the internal pudendal artery supplies the perineum.`
+        },
+        {
+            q: `In males, the artery to the ductus deferens is commonly associated with which artery?`,
+            options: [`Inferior vesical / umbilical`, `Superior gluteal`, `Median sacral`, `Deep circumflex iliac`, `Obturator`],
+            correct: `A`,
+            explanation: `In males, the artery to the ductus deferens is commonly associated with the inferior vesical artery (a branch of the anterior division of the internal iliac artery) or the umbilical artery. The artery to the ductus deferens arises from the inferior vesical artery or directly from the internal iliac artery and supplies the ductus deferens. It anastomoses with the testicular artery and the cremasteric artery. This artery is important in vasectomy and other procedures involving the ductus deferens. The other options are incorrect: the superior gluteal artery supplies the gluteal region, the median sacral artery supplies the sacrum, the deep circumflex iliac artery supplies the iliac fossa, and the obturator artery supplies the medial thigh.`
+        },
+        {
+            q: `Which structure is NOT a branch of the internal pudendal artery?`,
+            options: [`Inferior rectal artery`, `Perineal artery`, `Dorsal artery of penis/clitoris`, `Iliolumbar artery`, `Artery of the bulb`],
+            correct: `D`,
+            explanation: `The iliolumbar artery is NOT a branch of the internal pudendal artery. The iliolumbar artery is a branch of the posterior division of the internal iliac artery. The internal pudendal artery gives off the inferior rectal artery, the perineal artery, the artery of the bulb, and the dorsal artery of the penis or clitoris (in males and females, respectively). The internal pudendal artery is the main arterial supply to the perineum and external genitalia. The other options are all branches of the internal pudendal artery.`
+        },
+        {
+            q: `Which nerve leaves the pelvis through the greater sciatic foramen and is the largest nerve in the body?`,
+            options: [`Obturator nerve`, `Sciatic nerve`, `Genitofemoral nerve`, `Ilioinguinal nerve`, `Pudendal nerve`],
+            correct: `B`,
+            explanation: `The sciatic nerve leaves the pelvis through the greater sciatic foramen and is the largest nerve in the body. It arises from the sacral plexus (L4–S3) and exits the pelvis through the greater sciatic foramen inferior to the piriformis muscle. It then descends through the gluteal region and posterior thigh. The sciatic nerve supplies the posterior thigh muscles and all the muscles of the leg and foot. It is important in clinical practice for diagnosing sciatica and for performing sciatic nerve blocks. The other options are incorrect: the obturator nerve leaves through the obturator canal, the genitofemoral nerve is in the lumbar region, the ilioinguinal nerve is in the inguinal region, and the pudendal nerve loops around the ischial spine.`
+        },
+        {
+            q: `Sacral splanchnic nerves carry which type of fibers into the inferior hypogastric plexus?`,
+            options: [`Parasympathetic`, `Sympathetic`, `Special sensory`, `Somatic motor to quadriceps`, `Visceral afferent only`],
+            correct: `B`,
+            explanation: `Sacral splanchnic nerves carry sympathetic fibers into the inferior hypogastric plexus. They arise from the sacral sympathetic ganglia and join the inferior hypogastric plexus. They are distinct from the pelvic splanchnic nerves, which carry parasympathetic fibers from S2–S4. The sacral splanchnic nerves provide sympathetic innervation to the pelvic viscera, including the bladder and rectum. The other options are incorrect: parasympathetic fibers come from the pelvic splanchnic nerves, special sensory fibers are not carried by sacral splanchnic nerves, somatic motor fibers are not carried by these nerves, and visceral afferent fibers are present but not the only type.`
+        },
+        {
+            q: `Which vein joins the external iliac vein in front of the sacroiliac joint to form the common iliac vein?`,
+            options: [`Median sacral vein`, `Internal iliac vein`, `Inferior epigastric vein`, `Great saphenous vein`, `Obturator vein`],
+            correct: `B`,
+            explanation: `The internal iliac vein joins the external iliac vein in front of the sacroiliac joint to form the common iliac vein. The internal iliac vein drains the pelvic viscera, pelvic walls, and perineum. The external iliac vein drains the lower limb and anterior abdominal wall. The common iliac veins then unite to form the inferior vena cava. The junction of the internal and external iliac veins is an important landmark in pelvic surgery. The other options are incorrect: the median sacral vein drains into the left common iliac vein, the inferior epigastric vein drains into the external iliac vein, the great saphenous vein drains into the femoral vein, and the obturator vein drains into the internal iliac vein.`
+        },
+        {
+            q: `Which artery passes through the broad ligament to supply the uterus and anastomoses with the ovarian artery?`,
+            options: [`Obturator artery`, `Uterine artery`, `Lateral sacral artery`, `Inferior gluteal artery`, `Superior gluteal artery`],
+            correct: `B`,
+            explanation: `The uterine artery passes through the broad ligament to supply the uterus and anastomoses with the ovarian artery. The uterine artery arises from the anterior division of the internal iliac artery and travels medially through the base of the broad ligament (cardinal ligament) to reach the cervix. It then ascends along the lateral margin of the uterus and anastomoses with the ovarian artery. The uterine artery is an important vessel in gynecological surgery and is at risk during hysterectomy. The other options are incorrect: the obturator artery supplies the medial thigh, the lateral sacral artery supplies the sacrum, and the inferior and superior gluteal arteries supply the gluteal region.`
+        },
+        {
+            q: `The perforating cutaneous nerve from the sacral plexus supplies skin over the:`,
+            options: [`Medial thigh`, `Lower medial buttock`, `Dorsum of foot`, `Anterior scrotum`, `Lateral thigh`],
+            correct: `B`,
+            explanation: `The perforating cutaneous nerve from the sacral plexus supplies skin over the lower medial buttock. It arises from the sacral plexus (S2–S3) and passes through the sacrotuberous ligament to reach the skin of the lower medial buttock. It is a small sensory nerve and is important for the cutaneous innervation of the gluteal region. The other options are incorrect: the medial thigh is supplied by the obturator nerve, the dorsum of the foot is supplied by the superficial fibular nerve, the anterior scrotum is supplied by the ilioinguinal nerve and genital branch of the genitofemoral nerve, and the lateral thigh is supplied by the lateral femoral cutaneous nerve.`
+        }
+    ];
+
+    /* =====================================================================
+       FULL RESERVOIR — SECTION B (25 SAQs on Pelvic Blood Supply & Nerve Supply)
+       ===================================================================== */
+    const sectionBPool = [
+        {
+            question: `Trace the branching of the internal iliac artery into anterior and posterior divisions and name three branches of each.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Posterior division:</strong> Iliolumbar artery, lateral sacral arteries, superior gluteal artery.</p>
+            <p><strong>Anterior division:</strong> Obturator artery, umbilical artery (giving superior vesical arteries), inferior vesical artery (in males) / vaginal artery (in females), uterine artery, middle rectal artery, internal pudendal artery, inferior gluteal artery.</p>
+            <p><strong>Note:</strong> The posterior division typically gives three branches, while the anterior division gives the remaining branches. The superior gluteal artery is the largest branch and exits above piriformis. The internal pudendal artery exits below piriformis and supplies the perineum.</p>`
+        },
+        {
+            question: `Explain the surgical significance of the uterine artery crossing the ureter ("water under the bridge").`,
+            answer: `<h4>Model Answer</h4>
+            <p>The "water under the bridge" relationship refers to the ureter passing inferior to the uterine artery near the cervix, approximately 1–2 cm lateral to the cervix. This is a critical surgical landmark during hysterectomy. When ligating the uterine artery, the surgeon must identify the ureter to avoid inadvertent injury. The mnemonic "water (ureter) under the bridge (uterine artery)" helps remember this relationship. Injury to the ureter can cause ureteral obstruction, urine leakage, and fistula formation. Understanding this relationship is essential for safe pelvic surgery.</p>`
+        },
+        {
+            question: `Describe the course of the internal pudendal artery from pelvic exit to perineal entry.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The internal pudendal artery arises from the anterior division of the internal iliac artery. It exits the pelvis through the greater sciatic foramen inferior to the piriformis muscle. It then loops around the ischial spine and enters the perineum through the lesser sciatic foramen. It travels through the pudendal canal (Alcock's canal) on the lateral wall of the ischioanal fossa. It gives off the inferior rectal artery, perineal artery, and continues as the dorsal artery of the penis or clitoris. The ischial spine is a key landmark for identifying the internal pudendal artery during surgery and for performing a pudendal nerve block.</p>`
+        },
+        {
+            question: `Contrast the arterial supply of the male and female lower urinary tract and reproductive organs.`,
+            answer: `<h4>Model Answer</h4>
+            <p>In males, the lower urinary tract and reproductive organs are supplied by the inferior vesical artery (which supplies the lower bladder, prostate, and seminal vesicles) and the artery to the ductus deferens. The testicular artery supplies the testis. In females, the vaginal artery (analogous to the inferior vesical artery) supplies the vagina and lower bladder, the uterine artery supplies the uterus, and the ovarian artery supplies the ovary and uterine tube. The superior vesical arteries supply the upper bladder in both sexes. The internal pudendal artery supplies the external genitalia in both sexes.</p>`
+        },
+        {
+            question: `Define corona mortis and explain its relevance in pelvic/groin surgery.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The corona mortis ("crown of death") is an aberrant obturator artery arising from the inferior epigastric artery (or external iliac artery) instead of the internal iliac artery. It occurs in approximately 20% of individuals. The corona mortis is clinically important because it can be injured during pelvic surgery, particularly during hernia repair or pelvic fracture fixation. Injury to this vessel can cause significant hemorrhage that is difficult to control. Surgeons must be aware of this variant when operating in the groin and pelvis to avoid catastrophic bleeding.</p>`
+        },
+        {
+            question: `Outline the blood supply to the rectum and its anastomoses.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The rectum receives blood from three main arteries: the superior rectal artery (from the inferior mesenteric artery), the middle rectal artery (from the internal iliac artery), and the inferior rectal artery (from the internal pudendal artery). These arteries anastomose with each other within the rectal wall. The superior rectal artery supplies the upper rectum, the middle rectal artery supplies the middle and lower rectum, and the inferior rectal artery supplies the lower rectum and anal canal. This rich anastomotic network is important for maintaining blood supply to the rectum and for understanding the spread of rectal cancer.</p>`
+        },
+        {
+            question: `Compare the venous drainage of the right and left gonadal veins and explain varicocele predilection.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The right gonadal vein (ovarian or testicular) drains directly into the inferior vena cava. The left gonadal vein drains into the left renal vein. The left gonadal vein is longer and drains at a right angle into the left renal vein, which may increase resistance to flow. This anatomical difference predisposes the left side to varicocele (dilation of the pampiniform plexus). Additionally, the left renal vein may be compressed between the superior mesenteric artery and the abdominal aorta (nutcracker phenomenon), further increasing venous pressure on the left side. This explains why varicoceles are much more common on the left side.</p>`
+        },
+        {
+            question: `Describe the pelvic venous plexuses and their clinical role in metastasis and hemorrhoids.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The pelvic venous plexuses include the vesical plexus, uterovaginal plexus, prostatic plexus, and rectal plexus. These plexuses are valveless and communicate with the vertebral venous plexus (Batson's plexus). This communication allows tumor cells from pelvic malignancies to spread to the spine and brain without passing through the lungs. The rectal venous plexus is divided into the internal rectal plexus (above the pectinate line) and the external rectal plexus (below the pectinate line). Dilation of the internal plexus causes internal hemorrhoids, while thrombosis of the external plexus causes external hemorrhoids. The valveless nature of these plexuses also allows for the spread of infection and metastasis.</p>`
+        },
+        {
+            question: `Summarize the lymphatic drainage pathways of the pelvic viscera and ovaries.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The ovaries, uterine tubes, and fundus of the uterus drain primarily to the lateral aortic (para-aortic) nodes. The lower uterus, cervix, and upper vagina drain to the internal and external iliac nodes. The vulva and lower vagina drain to the superficial inguinal nodes. The bladder drains to the internal, external, and common iliac nodes. The rectum drains to the superior rectal nodes (to inferior mesenteric nodes) and to the internal iliac nodes. Understanding these pathways is important for staging pelvic malignancies and for performing lymph node dissections.</p>`
+        },
+        {
+            question: `Describe the formation, relations, and major branches of the sacral plexus.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The sacral plexus is formed by the lumbosacral trunk (L4–L5) and the anterior rami of S1–S4. It lies on the piriformis muscle in the posterior pelvis. Its major branches include the sciatic nerve (L4–S3), the superior gluteal nerve (L4–S1), the inferior gluteal nerve (L5–S2), the pudendal nerve (S2–S4), the perforating cutaneous nerve (S2–S3), and the nerve to obturator internus (L5–S1). The sacral plexus provides motor and sensory innervation to the gluteal region, posterior thigh, leg, foot, and perineum. It is important for diagnosing lumbosacral plexus injuries and for performing nerve blocks.</p>`
+        },
+        {
+            question: `Trace the course of the obturator nerve from the lumbar plexus to the medial thigh.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The obturator nerve arises from the lumbar plexus (L2–L4). It descends through the pelvis, passing posterior to the common iliac vessels and lateral to the ureter. It then passes through the obturator canal, a small opening in the obturator membrane, to enter the medial thigh. In the thigh, it supplies the adductor muscles (adductor longus, adductor brevis, adductor magnus, gracilis, and obturator externus) and provides sensory innervation to the medial thigh. The obturator nerve is at risk during pelvic lymph node dissection and hernia repair. Injury can cause weakness of thigh adduction and sensory loss over the medial thigh.</p>`
+        },
+        {
+            question: `Explain the anatomical basis and approaches for a pudendal nerve block.`,
+            answer: `<h4>Model Answer</h4>
+            <p>A pudendal nerve block is performed to provide pain relief during childbirth, episiotomy, or other perineal procedures. The anatomical basis is the course of the pudendal nerve around the ischial spine. The nerve exits the pelvis through the greater sciatic foramen, loops around the ischial spine, and enters the perineum through the lesser sciatic foramen. The ischial spine is a palpable landmark. The block can be performed transvaginally (using the ischial spine as a guide) or transperineally. The local anesthetic is injected near the ischial spine to block the pudendal nerve. Complications include intravascular injection, hematoma, and infection.</p>`
+        },
+        {
+            question: `Contrast the sympathetic and parasympathetic innervation of the pelvis.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Sympathetic innervation:</strong> Preganglionic fibers arise from T12–L2. They pass through the sympathetic trunk and form the superior hypogastric plexus, then descend as hypogastric nerves to the inferior hypogastric plexus. Sympathetic stimulation causes contraction of the internal urethral sphincter, contraction of the internal anal sphincter, and ejaculation in males.</p>
+            <p><strong>Parasympathetic innervation:</strong> Preganglionic fibers arise from S2–S4 as the pelvic splanchnic nerves. They pass through the inferior hypogastric plexus to the pelvic viscera. Parasympathetic stimulation causes contraction of the detrusor muscle, relaxation of the internal urethral sphincter, erection, and increased rectal peristalsis. The two systems work in opposition to control bladder, bowel, and sexual function.</p>`
+        },
+        {
+            question: `Describe the formation and visceral distribution of the inferior hypogastric plexus.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The inferior hypogastric (pelvic) plexus is formed by the union of sympathetic fibers from the hypogastric nerves (from the superior hypogastric plexus) and parasympathetic fibers from the pelvic splanchnic nerves (S2–S4). It also contains visceral afferent fibers. The plexus is located on the lateral wall of the pelvis and gives rise to secondary plexuses: the uterovaginal plexus (females), vesical plexus, prostatic plexus (males), and rectal plexus. It supplies the pelvic viscera, including the bladder, rectum, and internal genitalia. The inferior hypogastric plexus is important for autonomic control of bladder, bowel, and sexual function.</p>`
+        },
+        {
+            question: `Identify the role of the ganglion impar in pelvic autonomic anatomy.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The ganglion impar (ganglion of Walther) is formed by the fusion of the two sympathetic trunks in front of the coccyx. It is a single, midline ganglion located anterior to the sacrococcygeal junction. It provides sympathetic innervation to the perineum, coccyx, and distal rectum. The ganglion impar is a target for nerve blocks in patients with chronic perineal pain, such as from malignancy or coccydynia. It is an important landmark in pelvic autonomic anatomy and is accessible via a transsacrococcygeal approach.</p>`
+        },
+        {
+            question: `Explain the course of the ovarian artery from the aorta to the ovary.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The ovarian artery arises from the abdominal aorta at the L1 vertebral level, just inferior to the renal arteries. It descends retroperitoneally, crossing the ureter and the external iliac vessels. It then enters the pelvis within the suspensory ligament of the ovary (infundibulopelvic ligament). It supplies the ovary and the uterine tube and anastomoses with the uterine artery. The ovarian artery is important in gynecological surgery and is at risk during oophorectomy. Its origin from the aorta reflects the embryological origin of the gonads from the gonadal ridge.</p>`
+        },
+        {
+            question: `Differentiate the exit routes of the superior and inferior gluteal arteries relative to piriformis.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The superior gluteal artery exits the pelvis through the greater sciatic foramen superior to the piriformis muscle. It is the largest branch of the internal iliac artery and supplies the gluteus medius, gluteus minimus, and tensor fasciae latae. The inferior gluteal artery exits the pelvis through the greater sciatic foramen inferior to the piriformis muscle. It supplies the gluteus maximus and contributes to the cruciate anastomosis. The piriformis muscle is a key landmark for distinguishing these two arteries and for understanding the anatomy of the gluteal region.</p>`
+        },
+        {
+            question: `Describe the branches of the external iliac artery within the pelvic region.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The external iliac artery gives off two branches within the pelvic region: the inferior epigastric artery and the deep circumflex iliac artery. The inferior epigastric artery arises just superior to the inguinal ligament and ascends along the posterior surface of the anterior abdominal wall. It anastomoses with the superior epigastric artery. The deep circumflex iliac artery arises opposite the inferior epigastric artery and passes laterally along the iliac crest. It supplies the iliacus muscle and the anterior abdominal wall. The external iliac artery then passes under the inguinal ligament to become the femoral artery.</p>`
+        },
+        {
+            question: `Explain the fate of the fetal umbilical artery after birth.`,
+            answer: `<h4>Model Answer</h4>
+            <p>After birth, the distal portions of the umbilical arteries obliterate and become the medial umbilical ligaments. These ligaments raise the peritoneum on the anterior abdominal wall, forming the medial umbilical folds. The proximal parts of the umbilical arteries remain patent and give rise to the superior vesical arteries, which supply the upper part of the urinary bladder. The obliteration of the distal umbilical arteries is a result of the cessation of placental blood flow after birth. The medial umbilical ligaments are important landmarks in laparoscopic surgery.</p>`
+        },
+        {
+            question: `Summarize the innervation of the external genitalia (scrotum/labia majora) by lumbar vs. sacral plexuses.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The external genitalia receive innervation from both the lumbar and sacral plexuses. The anterior scrotum (or labia majora) is supplied by the ilioinguinal nerve (L1) and the genital branch of the genitofemoral nerve (L1–L2), both from the lumbar plexus. The posterior scrotum (or labia majora) is supplied by the perineal branch of the pudendal nerve (S2–S4), from the sacral plexus. The scrotum also receives sympathetic innervation from the genital branch of the genitofemoral nerve, which supplies the cremaster muscle. This dual innervation is important for understanding the sensory and motor control of the external genitalia.</p>`
+        },
+        {
+            question: `Describe the blood supply and innervation of the pelvic wall muscles (piriformis and obturator internus).`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Piriformis:</strong> Blood supply from branches of the superior gluteal, inferior gluteal, and internal pudendal arteries. Innervation from branches of the sacral plexus (S1–S2).</p>
+            <p><strong>Obturator internus:</strong> Blood supply from the obturator artery and the internal pudendal artery. Innervation from the nerve to obturator internus (L5–S1), a branch of the sacral plexus. The obturator internus is covered by obturator fascia, which thickens to form the tendinous arch of the levator ani. These muscles are important for hip rotation and pelvic stability.</p>`
+        },
+        {
+            question: `Explain how sacral splanchnic and pelvic splanchnic nerves interact with the hypogastric plexuses.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Sacral splanchnic nerves carry sympathetic fibers from the sacral sympathetic ganglia to the inferior hypogastric plexus. Pelvic splanchnic nerves carry parasympathetic fibers from S2–S4 to the inferior hypogastric plexus. The inferior hypogastric plexus is a mixed plexus where sympathetic and parasympathetic fibers intermingle. Sympathetic fibers from the sacral splanchnic nerves and parasympathetic fibers from the pelvic splanchnic nerves distribute to the pelvic viscera via secondary plexuses (vesical, uterovaginal, prostatic, rectal). The superior hypogastric plexus provides additional sympathetic input via the hypogastric nerves. The interaction of these nerves is essential for the autonomic control of bladder, bowel, and sexual function.</p>`
+        },
+        {
+            question: `List the key pelvic branches of the abdominal aorta and their territories.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The key pelvic branches of the abdominal aorta include:</p>
+            <ul>
+                <li><strong>Common iliac arteries:</strong> Supply the pelvis and lower limbs.</li>
+                <li><strong>Median sacral artery:</strong> Supplies the sacrum and coccyx.</li>
+                <li><strong>Ovarian arteries (in females) / Testicular arteries (in males):</strong> Supply the gonads.</li>
+                <li><strong>Inferior mesenteric artery:</strong> Gives off the superior rectal artery, which supplies the rectum.</li>
+            </ul>
+            <p>These branches provide the main arterial supply to the pelvic viscera, walls, and reproductive organs.</p>`
+        },
+        {
+            question: `Describe the relationship of the median sacral vessels to the sacrum and coccyx.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The median sacral artery arises from the posterior aspect of the aortic bifurcation and descends along the anterior surface of the sacrum and coccyx. It is accompanied by the median sacral vein, which drains into the left common iliac vein. The median sacral vessels supply the sacrum and coccyx and anastomose with the lateral sacral arteries. They are important in surgery involving the sacrum and coccyx and are at risk during sacrectomy. The median sacral artery is a remnant of the primitive dorsal aorta.</p>`
+        },
+        {
+            question: `Discuss how pelvic fractures can cause life-threatening hemorrhage and nerve injury.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Pelvic fractures can cause life-threatening hemorrhage due to injury to the rich venous plexuses and arterial branches in the pelvis, including the internal iliac artery and its branches, the presacral venous plexus, and the corona mortis. The pelvis is a confined space, and bleeding can be massive and difficult to control. Nerve injury can also occur due to fracture fragments or traction, affecting the sacral plexus, lumbosacral trunk, or pudendal nerve. This can cause bowel, bladder, and sexual dysfunction, as well as lower limb weakness. Prompt recognition and management of pelvic fractures are essential to prevent morbidity and mortality.</p>`
+        }
+    ];
+
+    /* =====================================================================
+       RANDOM SELECTION UTILITIES
+       ===================================================================== */
+    function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function pickRandom(arr, n) {
+        return shuffleArray(arr).slice(0, Math.min(n, arr.length));
+    }
+
+    /* =====================================================================
+       RANDOMIZED SECTIONS
+       ===================================================================== */
+    const MCQS_TO_SHOW = 15;
+    const SAQS_TO_SHOW = 5;
+
+    const sectionA = pickRandom(sectionAPool, MCQS_TO_SHOW);
+    const sectionB = pickRandom(sectionBPool, SAQS_TO_SHOW);
+
+    /* =====================================================================
+       RENDERING FUNCTIONS
+       ===================================================================== */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        let html = '';
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            html += '<div class="question" id="q-' + qid + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span> ' + q.q + '</p>';
+            html += '<div class="options">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                html += '<label><input type="radio" name="' + qid + '" value="' + L + '"> <strong>' + L + ')</strong> ' + opt + '</label>';
+            });
+            html += '</div>';
+            html += '<div class="question-feedback" id="fb-' + qid + '"></div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-A').textContent = sectionA.length;
+    }
+
+    function submitSectionA() {
+        let score = 0;
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            const radios = document.getElementsByName(qid);
+            let selected = null;
+            for (let r = 0; r < radios.length; r++) {
+                if (radios[r].checked) { selected = radios[r]; break; }
+            }
+            const correct = q.correct.toUpperCase();
+            if (selected && selected.value === correct) score++;
+
+            let html = '<div class="answer-block"><div class="answer-list">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                let cls = 'answer-item';
+                if (L === correct) cls += ' answer-correct';
+                if (selected && selected.value === L) {
+                    cls += ' user-choice';
+                    if (L !== correct) cls += ' answer-wrong';
+                }
+                const mark = (selected && selected.value === L) ? ' ◀ your answer' : '';
+                html += '<div class="' + cls + '">' + L + ') ' + opt + mark + '</div>';
+            });
+            html += '</div>';
+
+            const correctIdx = correct.charCodeAt(0) - 65;
+            const correctText = (correctIdx >= 0 && correctIdx < q.options.length) ? q.options[correctIdx] : '';
+
+            if (!selected) {
+                html += '<div class="explanation wrong">No answer selected. Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            } else if (selected.value === correct) {
+                html += '<div class="explanation">✅ <strong>Correct.</strong><br><br>' + q.explanation + '</div>';
+            } else {
+                html += '<div class="explanation wrong">❌ <strong>Incorrect.</strong> Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            }
+
+            const fb = document.getElementById('fb-' + qid);
+            if (fb) fb.innerHTML = html;
+        });
+
+        const total = sectionA.length;
+        const pct = Math.round((score / total) * 100);
+        const box = document.getElementById('result-A');
+        box.style.display = 'block';
+        document.getElementById('score-A').innerText = score + ' / ' + total + '  (' + pct + '%)';
+
+        document.querySelectorAll('#panel-A input[type="radio"]').forEach(r => r.disabled = true);
+    }
+
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        let html = '';
+        sectionB.forEach((item, i) => {
+            const sqid = 'B-saq' + (i + 1);
+            html += '<div class="saq-block">';
+            html += '<div class="saq-title">Question ' + (i + 1) + '</div>';
+            html += '<div class="saq-text">' + item.question + '</div>';
+            html += '<button type="button" class="btn btn-sm" onclick="toggleAnswer(\'' + sqid + '\')"><i class="fas fa-eye"></i> Show Answer</button>';
+            html += '<div class="essay-answer" id="ans-' + sqid + '">' + item.answer + '</div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-B').textContent = sectionB.length;
+    }
+
+    function toggleAnswer(qid) {
+        const el = document.getElementById('ans-' + qid);
+        if (el) el.classList.toggle('show');
+    }
+
+    /* ─── INIT ─── */
+    renderSectionA();
+    renderSectionB();
+
+    /* ─── TAB SWITCHING ─── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.dataset.target;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + target).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+    </script>
+
+</body>
+</html>

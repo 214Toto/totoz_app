@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelvic Muscles – ToToZ Quiz</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.2rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-microscope"></i>
+                <h1>Pelvic Muscles – ToToZ Quiz</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Random selection:</strong> Each refresh picks <strong>15 MCQs</strong> and <strong>5 SAQs</strong> from the full reservoir. Reload the page to get a new set.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Section B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Circle the most appropriate answer. Select an option for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Section B – Short Answer Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       FULL RESERVOIR — SECTION A (50 MCQs on Pelvic Muscles)
+       ===================================================================== */
+    const sectionAPool = [
+        {
+            q: `Which muscle is part of the levator ani complex?`,
+            options: [`Piriformis`, `Pubococcygeus`, `Obturator externus`, `Pectineus`, `Coccygeus`],
+            correct: `B`,
+            explanation: `The pubococcygeus is part of the levator ani complex. The levator ani is a broad, thin muscle sheet that forms the pelvic diaphragm. It consists of three parts: the pubococcygeus, the iliococcygeus, and the puborectalis. The pubococcygeus arises from the posterior surface of the pubis and the anterior part of the tendinous arch of the obturator fascia. The piriformis is a pelvic wall muscle, the obturator externus is in the thigh, the pectineus is in the thigh, and the coccygeus is a separate muscle that lies posterior to the levator ani. The levator ani is the most important muscle of the pelvic floor and is essential for supporting the pelvic viscera and maintaining continence.`
+        },
+        {
+            q: `Which muscle forms the muscular posterolateral pelvic wall with the sacral plexus on its anterior surface?`,
+            options: [`Obturator internus`, `Piriformis`, `Sphincter urethrae`, `Bulbospongiosus`, `Coccygeus`],
+            correct: `B`,
+            explanation: `The piriformis muscle forms the muscular posterolateral pelvic wall, with the sacral plexus lying on its anterior surface. The piriformis arises from the anterior surface of the sacrum and passes through the greater sciatic foramen to insert on the greater trochanter of the femur. It is a lateral rotator of the hip. The sacral plexus lies directly on the anterior surface of the piriformis, and its branches exit the pelvis either superior or inferior to the muscle. The obturator internus forms part of the lateral pelvic wall, the sphincter urethrae is in the deep perineal pouch, the bulbospongiosus is in the superficial perineal pouch, and the coccygeus lies posterior to the levator ani.`
+        },
+        {
+            q: `Which muscle exits the pelvis through the lesser sciatic foramen to insert on the greater trochanter?`,
+            options: [`Piriformis`, `Obturator internus`, `Coccygeus`, `Iliococcygeus`, `Puborectalis`],
+            correct: `B`,
+            explanation: `The obturator internus muscle exits the pelvis through the lesser sciatic foramen to insert on the greater trochanter of the femur. The obturator internus arises from the pelvic surface of the obturator membrane and the surrounding bones. Its tendon passes through the lesser sciatic foramen, turns at a right angle around the lesser sciatic notch, and inserts on the greater trochanter. It is a lateral rotator of the hip. The piriformis exits through the greater sciatic foramen, the coccygeus does not exit the pelvis, and the iliococcygeus and puborectalis are parts of the levator ani and do not exit the pelvis.`
+        },
+        {
+            q: `The pelvic diaphragm primarily separates the pelvic cavity above from the:`,
+            options: [`Abdominal cavity`, `Perineum below`, `Retroperitoneum`, `Femoral triangle`, `Gluteal region`],
+            correct: `B`,
+            explanation: `The pelvic diaphragm primarily separates the pelvic cavity above from the perineum below. The pelvic diaphragm is formed by the levator ani and coccygeus muscles. It is a funnel-shaped muscular sheet that supports the pelvic viscera and separates the pelvic cavity from the perineum. The pelvic diaphragm has two openings: the urogenital hiatus anteriorly (for the urethra and vagina) and the anal hiatus posteriorly (for the anal canal). It is essential for supporting the pelvic organs and for maintaining urinary and fecal continence. The other options are incorrect: the pelvic diaphragm does not separate the pelvic cavity from the abdominal cavity (the pelvic inlet does), the retroperitoneum (the posterior peritoneum), the femoral triangle (the groin), or the gluteal region (the buttock).`
+        },
+        {
+            q: `Which part of levator ani forms a U-shaped sling around the anorectal junction to maintain the anorectal angle?`,
+            options: [`Iliococcygeus`, `Puborectalis`, `Coccygeus`, `Deep transverse perineal`, `Pubococcygeus`],
+            correct: `B`,
+            explanation: `The puborectalis forms a U-shaped sling around the anorectal junction to maintain the anorectal angle. The puborectalis arises from the posterior surface of the pubis and passes posteriorly to form a sling around the anorectal junction. Its tonic contraction maintains the anorectal angle (approximately 80–90°), which is important for fecal continence. During defecation, the puborectalis relaxes, allowing the anorectal angle to straighten and permitting the passage of feces. The iliococcygeus is a part of the levator ani that arises from the tendinous arch, the coccygeus is a separate muscle, and the deep transverse perineal is in the deep perineal pouch.`
+        },
+        {
+            q: `Pubovaginalis fibers attach to the perineal body and act as a supplementary sphincter for the:`,
+            options: [`Ureter`, `Vagina`, `Duodenum`, `Uterine tube`, `Urethra`],
+            correct: `B`,
+            explanation: `Pubovaginalis fibers attach to the perineal body and act as a supplementary sphincter for the vagina. The pubovaginalis is a part of the pubococcygeus muscle in females. Its fibers pass posteriorly from the pubis and attach to the perineal body and the vaginal wall. It is thought to contribute to vaginal tone and to support the vagina. The pubovaginalis is not a sphincter for the ureter (the ureter is a duct, not a sphincter), the duodenum (part of the small intestine), the uterine tube (a duct), or the urethra (the sphincter urethrae is the sphincter for the urethra). The pubovaginalis is an important part of the female pelvic floor.`
+        },
+        {
+            q: `Iliococcygeus originates from the posterior tendinous arch of the obturator fascia and the:`,
+            options: [`Pubic crest`, `Ischial spine`, `ASIS`, `Sacral promontory`, `Pubic tubercle`],
+            correct: `B`,
+            explanation: `The iliococcygeus originates from the posterior tendinous arch of the obturator fascia and the ischial spine. The iliococcygeus is the posterior part of the levator ani. It arises from the tendinous arch of the levator ani (a thickening of the obturator fascia) and from the ischial spine. Its fibers pass medially and posteriorly to insert into the anococcygeal body and the coccyx. It is an important part of the pelvic diaphragm. The pubic crest, ASIS, sacral promontory, and pubic tubercle are not origins of the iliococcygeus. The tendinous arch of the levator ani is a key landmark for understanding the origin of the levator ani muscles.`
+        },
+        {
+            q: `Which muscle lies anterior to the sacrospinous ligament and posterior to levator ani?`,
+            options: [`Piriformis`, `Coccygeus (ischiococcygeus)`, `Iliacus`, `Ischiocavernosus`, `Obturator internus`],
+            correct: `B`,
+            explanation: `The coccygeus (ischiococcygeus) lies anterior to the sacrospinous ligament and posterior to the levator ani. The coccygeus is a triangular muscle that arises from the ischial spine and inserts into the lower end of the sacrum and the coccyx. It lies on the anterior surface of the sacrospinous ligament, which reinforces its posterior aspect. The coccygeus is innervated by branches of S4–S5. It supports the coccyx and pulls it forward after it is pressed backward during childbirth. The piriformis is in the posterolateral pelvic wall, the iliacus is in the iliac fossa, the ischiocavernosus is in the superficial perineal pouch, and the obturator internus is in the lateral pelvic wall.`
+        },
+        {
+            q: `Coccygeus inserts onto the lower end of the sacrum and the:`,
+            options: [`Greater trochanter`, `Coccyx`, `Pubic tubercle`, `Ischial tuberosity`, `Ischial spine`],
+            correct: `B`,
+            explanation: `The coccygeus inserts onto the lower end of the sacrum and the coccyx. The coccygeus arises from the ischial spine and the sacrospinous ligament and inserts into the lateral margins of the lower sacrum and the coccyx. It is a triangular muscle that supports the coccyx and pulls it forward after it is pressed backward during childbirth. It is innervated by branches of S4–S5. The greater trochanter is on the femur, the pubic tubercle is on the pubis, the ischial tuberosity is on the ischium, and the ischial spine is the origin of the coccygeus.`
+        },
+        {
+            q: `Coccygeus is typically innervated by branches of which sacral roots?`,
+            options: [`S1–S2`, `S4–S5`, `L2–L3`, `L4–L5`, `S2–S3`],
+            correct: `B`,
+            explanation: `The coccygeus is typically innervated by branches of the S4–S5 sacral roots. These branches arise from the sacral plexus and supply the coccygeus muscle. The coccygeus is a small muscle that supports the coccyx and is part of the pelvic diaphragm. Its innervation is distinct from that of the levator ani, which is innervated by the nerve to levator ani (S3–S4) and branches of the pudendal nerve. The other options are incorrect: S1–S2 is the innervation of the piriformis, L2–L3 is part of the lumbar plexus, L4–L5 is part of the lumbosacral trunk, and S2–S3 is not the primary innervation of the coccygeus.`
+        },
+        {
+            q: `Piriformis is innervated by branches from:`,
+            options: [`S1–S2`, `S4–S5`, `L2–L4`, `Pudendal nerve`, `Obturator nerve`],
+            correct: `A`,
+            explanation: `The piriformis is innervated by branches from the S1–S2 sacral roots. These branches arise from the sacral plexus and supply the piriformis muscle. The piriformis is a lateral rotator of the hip and forms part of the posterolateral pelvic wall. It exits the pelvis through the greater sciatic foramen. The sacral plexus lies on its anterior surface. The other options are incorrect: S4–S5 innervates the coccygeus, L2–L4 is the root value of the obturator nerve, the pudendal nerve innervates the perineum, and the obturator nerve innervates the medial thigh.`
+        },
+        {
+            q: `Traditional/lecture notes identify levator ani innervation as involving the nerve to levator ani (S3–S4) and branches of the:`,
+            options: [`Femoral nerve`, `Pudendal / inferior rectal nerve`, `Saphenous nerve`, `Iliohypogastric nerve`, `Sciatic nerve`],
+            correct: `B`,
+            explanation: `Traditional/lecture notes identify levator ani innervation as involving the nerve to levator ani (S3–S4) and branches of the pudendal nerve (specifically the inferior rectal nerve). The nerve to levator ani arises from the sacral plexus (S3–S4) and supplies the levator ani from its pelvic surface. The inferior rectal nerve, a branch of the pudendal nerve, also supplies the levator ani from its perineal surface. This dual innervation is important for understanding the function of the pelvic floor. The femoral nerve innervates the anterior thigh, the saphenous nerve is a branch of the femoral nerve, the iliohypogastric nerve is in the abdominal wall, and the sciatic nerve is in the posterior thigh and leg.`
+        },
+        {
+            q: `Which muscles form the urogenital diaphragm?`,
+            options: [`Piriformis and coccygeus`, `Deep transverse perineal and sphincter urethrae`, `Iliacus and psoas major`, `Bulbospongiosus and gluteus maximus`, `Ischiocavernosus and superficial transverse perineal`],
+            correct: `B`,
+            explanation: `The urogenital diaphragm is formed by the deep transverse perineal muscle and the sphincter urethrae. The urogenital diaphragm is a triangular musculofascial sheet that spans the anterior part of the pelvic outlet. It is located in the deep perineal pouch, between the superior and inferior fascia of the urogenital diaphragm (the inferior fascia is the perineal membrane). The deep transverse perineal muscle stabilizes the perineal body, and the sphincter urethrae compresses the urethra. The piriformis and coccygeus are pelvic wall/diaphragm muscles, the iliacus and psoas major are hip flexors, the bulbospongiosus is in the superficial perineal pouch, and the gluteus maximus is in the gluteal region.`
+        },
+        {
+            q: `Deep transverse perineal and sphincter urethrae are innervated via the perineal nerve (S2–S4) from the:`,
+            options: [`Femoral nerve`, `Pudendal nerve`, `Obturator nerve`, `Sciatic nerve`, `Inferior gluteal nerve`],
+            correct: `B`,
+            explanation: `The deep transverse perineal and sphincter urethrae are innervated via the perineal nerve (S2–S4) from the pudendal nerve. The pudendal nerve is the main nerve of the perineum and arises from the sacral plexus (S2–S4). It gives off the inferior rectal nerve, the perineal nerve, and the dorsal nerve of the penis or clitoris. The perineal nerve supplies the muscles of the superficial and deep perineal pouches, including the deep transverse perineal and sphincter urethrae. The femoral nerve innervates the anterior thigh, the obturator nerve innervates the medial thigh, the sciatic nerve innervates the posterior thigh and leg, and the inferior gluteal nerve innervates the gluteus maximus.`
+        },
+        {
+            q: `The inferior fascia of the urogenital diaphragm is commonly known as the:`,
+            options: [`Scarpa's fascia`, `Perineal membrane`, `Thoracolumbar fascia`, `Broad ligament`, `Colles' fascia`],
+            correct: `B`,
+            explanation: `The inferior fascia of the urogenital diaphragm is commonly known as the perineal membrane. The perineal membrane is a strong fibrous sheet that spans the anterior part of the pelvic outlet. It separates the deep perineal pouch (above) from the superficial perineal pouch (below). It is pierced by the urethra in both sexes and by the vagina in females. The perineal membrane is an important landmark in perineal surgery and in understanding the spread of urine in urethral rupture. Scarpa's fascia is in the anterior abdominal wall, the thoracolumbar fascia is in the back, the broad ligament is in the pelvis, and Colles' fascia is the superficial fascia of the perineum (the inferior boundary of the superficial perineal pouch).`
+        },
+        {
+            q: `Which structure is a midline fibromuscular convergence point for pelvic and perineal muscles?`,
+            options: [`Arcuate line`, `Perineal body (central tendon)`, `Obturator canal`, `Sacral hiatus`, `Ischial spine`],
+            correct: `B`,
+            explanation: `The perineal body (central tendon) is a midline fibromuscular convergence point for pelvic and perineal muscles. It is located between the anal canal and the vagina (in females) or the bulb of the penis (in males). The perineal body is the attachment site for the bulbospongiosus, superficial and deep transverse perineal muscles, external anal sphincter, and levator ani (pubovaginalis/puborectalis fibers). It is essential for the integrity of the pelvic floor. Unrepaired perineal body rupture during childbirth can predispose to pelvic organ prolapse. The arcuate line is on the ilium, the obturator canal is in the obturator membrane, the sacral hiatus is on the sacrum, and the ischial spine is on the ischium.`
+        },
+        {
+            q: `Unrepaired perineal body rupture during childbirth can predispose to:`,
+            options: [`Femoral hernia`, `Uterovaginal / pelvic organ prolapse`, `Sciatic nerve entrapment only`, `Patellar dislocation`, `Inguinal hernia`],
+            correct: `B`,
+            explanation: `Unrepaired perineal body rupture during childbirth can predispose to uterovaginal and pelvic organ prolapse. The perineal body is a key support structure for the pelvic floor. If it is damaged during childbirth (e.g., during an episiotomy or perineal tear) and not repaired properly, the support for the pelvic organs is weakened, and the uterus, bladder, or rectum can prolapse through the vagina. This is a common complication of childbirth and is an important reason for careful repair of perineal tears. The other options are incorrect: femoral hernia is in the groin, sciatic nerve entrapment is in the gluteal region, patellar dislocation is in the knee, and inguinal hernia is in the groin.`
+        },
+        {
+            q: `Which muscle is found in the superficial perineal pouch?`,
+            options: [`Coccygeus`, `Bulbospongiosus`, `Piriformis`, `Iliacus`, `Obturator internus`],
+            correct: `B`,
+            explanation: `The bulbospongiosus is found in the superficial perineal pouch. The superficial perineal pouch is the space between the perineal membrane (above) and Colles' fascia (below). It contains the bulbospongiosus, ischiocavernosus, and superficial transverse perineal muscles, as well as the crura of the penis or clitoris and the bulb of the penis or vestibule. The bulbospongiosus surrounds the bulb of the penis in males and the vestibule in females. It is innervated by the perineal nerve (S2–S4). The coccygeus and piriformis are in the pelvis, the iliacus is in the iliac fossa, and the obturator internus is in the lateral pelvic wall.`
+        },
+        {
+            q: `Which muscle is NOT in the superficial perineal pouch?`,
+            options: [`Ischiocavernosus`, `Superficial transverse perineal`, `Bulbospongiosus`, `Obturator internus`, `All of the above are in the superficial pouch`],
+            correct: `D`,
+            explanation: `The obturator internus is NOT in the superficial perineal pouch. The obturator internus is a muscle of the lateral pelvic wall and gluteal region. It arises from the pelvic surface of the obturator membrane and passes through the lesser sciatic foramen to insert on the greater trochanter. The superficial perineal pouch contains the ischiocavernosus, bulbospongiosus, and superficial transverse perineal muscles. These muscles are located between the perineal membrane and Colles' fascia. The obturator internus is deep in the pelvis and is not part of the superficial perineal pouch.`
+        },
+        {
+            q: `The lower surface of levator ani forms the medial wall of the:`,
+            options: [`Femoral triangle`, `Ischioanal (ischiorectal) fossa`, `Popliteal fossa`, `Inguinal canal`, `Obturator canal`],
+            correct: `B`,
+            explanation: `The lower surface of the levator ani forms the medial wall of the ischioanal (ischiorectal) fossa. The ischioanal fossa is a wedge-shaped space on either side of the anal canal. Its medial wall is formed by the levator ani and the external anal sphincter; its lateral wall is formed by the obturator internus and the ischial tuberosity; its roof is formed by the levator ani; and its floor is formed by the perianal skin. The ischioanal fossa contains fat and the pudendal nerve and internal pudendal vessels. It is a common site of infection (ischioanal abscess). The other options are incorrect: the femoral triangle is in the groin, the popliteal fossa is behind the knee, the inguinal canal is in the groin, and the obturator canal is in the obturator membrane.`
+        },
+        {
+            q: `Iliacus originates from the iliac fossa and is innervated by the:`,
+            options: [`Obturator nerve`, `Femoral nerve`, `Pudendal nerve`, `Inferior gluteal nerve`, `Sciatic nerve`],
+            correct: `B`,
+            explanation: `The iliacus originates from the iliac fossa and is innervated by the femoral nerve. The iliacus is a hip flexor muscle that arises from the iliac fossa and joins the psoas major to form the iliopsoas. The iliopsoas inserts on the lesser trochanter of the femur. The femoral nerve (L2–L4) innervates the iliacus and is the main nerve of the anterior thigh. The obturator nerve innervates the medial thigh, the pudendal nerve innervates the perineum, the inferior gluteal nerve innervates the gluteus maximus, and the sciatic nerve innervates the posterior thigh and leg.`
+        },
+        {
+            q: `Psoas major is innervated by direct anterior rami of:`,
+            options: [`L1–L3`, `S2–S4`, `S4–Co`, `T6–T9`, `L4–L5`],
+            correct: `A`,
+            explanation: `The psoas major is innervated by direct anterior rami of the L1–L3 spinal nerves. The psoas major is a hip flexor muscle that arises from the transverse processes and bodies of the lumbar vertebrae. It joins the iliacus to form the iliopsoas, which inserts on the lesser trochanter of the femur. The psoas major is important for hip flexion and for stabilizing the lumbar spine. The other options are incorrect: S2–S4 is the parasympathetic outflow, S4–Co is the coccygeal plexus, T6–T9 is the lower thoracic sympathetic outflow, and L4–L5 is part of the lumbosacral trunk.`
+        },
+        {
+            q: `Iliopsoas inserts onto the:`,
+            options: [`Greater trochanter`, `Lesser trochanter`, `Linea aspera`, `Tibial tuberosity`, `Ischial tuberosity`],
+            correct: `B`,
+            explanation: `The iliopsoas inserts onto the lesser trochanter of the femur. The iliopsoas is formed by the union of the iliacus and psoas major muscles. It is the most powerful hip flexor and is important for walking, running, and rising from a seated position. The iliopsoas passes under the inguinal ligament and inserts on the lesser trochanter. The greater trochanter is the insertion of the gluteal muscles, the linea aspera is on the posterior femur, the tibial tuberosity is on the tibia, and the ischial tuberosity is on the ischium.`
+        },
+        {
+            q: `During defecation, normal relaxation of which muscle straightens the anorectal angle?`,
+            options: [`Puborectalis`, `Ischiocavernosus`, `Piriformis`, `Quadratus femoris`, `Coccygeus`],
+            correct: `A`,
+            explanation: `During defecation, normal relaxation of the puborectalis muscle straightens the anorectal angle. The puborectalis forms a U-shaped sling around the anorectal junction and maintains the anorectal angle (approximately 80–90°) through its tonic contraction. During defecation, the puborectalis relaxes, allowing the anorectal angle to straighten and permitting the passage of feces. This is an important mechanism of fecal continence and defecation. The ischiocavernosus is in the superficial perineal pouch, the piriformis is a hip rotator, the quadratus femoris is a hip rotator, and the coccygeus supports the coccyx.`
+        },
+        {
+            q: `Which hiatus pierces the pelvic diaphragm anteriorly for the urethra (and vagina in females)?`,
+            options: [`Anal hiatus`, `Urogenital hiatus`, `Obturator hiatus`, `Sciatic hiatus`, `Esophageal hiatus`],
+            correct: `B`,
+            explanation: `The urogenital hiatus pierces the pelvic diaphragm anteriorly for the urethra (and vagina in females). The urogenital hiatus is an opening in the anterior part of the pelvic diaphragm between the medial borders of the levator ani. It transmits the urethra in both sexes and the vagina in females. The anal hiatus is the posterior opening in the pelvic diaphragm that transmits the anal canal. The obturator hiatus is not a standard term (the obturator canal is in the obturator membrane), the sciatic hiatus is not a standard term (the sciatic foramina are in the pelvis), and the esophageal hiatus is in the diaphragm.`
+        },
+        {
+            q: `Which muscle originates from the medial aspect of the ischiopubic rami and compresses the urethra?`,
+            options: [`Sphincter urethrae`, `Coccygeus`, `Piriformis`, `Iliococcygeus`, `Puborectalis`],
+            correct: `A`,
+            explanation: `The sphincter urethrae originates from the medial aspect of the ischiopubic rami and compresses the urethra. The sphincter urethrae is a muscle of the deep perineal pouch that surrounds the urethra. It is innervated by the perineal nerve (S2–S4) from the pudendal nerve. Its contraction compresses the urethra and helps maintain urinary continence. The coccygeus supports the coccyx, the piriformis is a hip rotator, the iliococcygeus is part of the levator ani, and the puborectalis is part of the levator ani that maintains the anorectal angle.`
+        },
+        {
+            q: `The tendinous arch of levator ani is a linear thickening of fascia covering:`,
+            options: [`Piriformis`, `Obturator internus`, `Gluteus maximus`, `Rectus abdominis`, `Coccygeus`],
+            correct: `B`,
+            explanation: `The tendinous arch of levator ani is a linear thickening of the fascia covering the obturator internus muscle. It is a key landmark for the origin of the levator ani. The tendinous arch runs from the posterior surface of the pubis to the ischial spine. The iliococcygeus and part of the pubococcygeus arise from this arch. The obturator internus fascia is thickened to form the tendinous arch, which provides a stable attachment for the levator ani. The piriformis, gluteus maximus, rectus abdominis, and coccygeus are not covered by the tendinous arch.`
+        },
+        {
+            q: `Which action is shared by the pelvic floor and respiratory diaphragm during coughing/sneezing?`,
+            options: [`Lowering intra-abdominal pressure`, `Counteracting increased intra-abdominal pressure`, `Abducting the femur`, `Extending the knee`, `Flexing the hip`],
+            correct: `B`,
+            explanation: `The pelvic floor and respiratory diaphragm share the action of counteracting increased intra-abdominal pressure during coughing, sneezing, lifting, and other activities that increase intra-abdominal pressure. When intra-abdominal pressure rises, the pelvic floor contracts to support the pelvic viscera and prevent prolapse, while the respiratory diaphragm contracts to increase thoracic pressure. This coordinated action is part of the "core" mechanism. The pelvic floor does not lower intra-abdominal pressure, abduct the femur, extend the knee, or flex the hip.`
+        },
+        {
+            q: `Which muscle lies in the superficial perineal pouch and covers the crus of the penis/clitoris?`,
+            options: [`Ischiocavernosus`, `Deep transverse perineal`, `Levator prostatae`, `Iliacus`, `Bulbospongiosus`],
+            correct: `A`,
+            explanation: `The ischiocavernosus lies in the superficial perineal pouch and covers the crus of the penis or clitoris. The ischiocavernosus arises from the medial aspect of the ischial tuberosity and the ischiopubic ramus and inserts into the crus of the penis or clitoris. Its contraction compresses the crus and helps maintain erection. It is innervated by the perineal nerve (S2–S4). The deep transverse perineal is in the deep perineal pouch, the levator prostatae is part of the levator ani in males, the iliacus is in the iliac fossa, and the bulbospongiosus surrounds the bulb of the penis or vestibule.`
+        },
+        {
+            q: `Which muscle is part of the deep perineal pouch?`,
+            options: [`Superficial transverse perineal`, `Deep transverse perineal`, `Bulbospongiosus`, `Gluteus medius`, `Ischiocavernosus`],
+            correct: `B`,
+            explanation: `The deep transverse perineal is part of the deep perineal pouch. The deep perineal pouch is the space between the superior and inferior fascia of the urogenital diaphragm (the inferior fascia is the perineal membrane). It contains the deep transverse perineal muscle, the sphincter urethrae, and in males, the bulbourethral (Cowper's) glands. In females, it contains the deep transverse perineal and sphincter urethrae. The superficial transverse perineal, bulbospongiosus, and ischiocavernosus are in the superficial perineal pouch. The gluteus medius is in the gluteal region.`
+        },
+        {
+            q: `In males, the anterior fibers of levator ani supporting the prostate are termed:`,
+            options: [`Pubovaginalis`, `Levator prostatae`, `Coccygeus`, `Cremaster`, `Puborectalis`],
+            correct: `B`,
+            explanation: `In males, the anterior fibers of the levator ani supporting the prostate are termed the levator prostatae. The levator prostatae is a part of the pubococcygeus muscle that inserts into the prostate and the perineal body. It supports the prostate and is important for urinary continence after prostatectomy. In females, the corresponding fibers are the pubovaginalis, which support the vagina. The coccygeus is a separate muscle, the cremaster is in the spermatic cord, and the puborectalis is the part of the levator ani that maintains the anorectal angle.`
+        },
+        {
+            q: `Which muscle stabilizes the coccyx and pulls it forward after it is pressed backward during childbirth?`,
+            options: [`Coccygeus`, `Piriformis`, `Psoas major`, `Obturator externus`, `Iliococcygeus`],
+            correct: `A`,
+            explanation: `The coccygeus stabilizes the coccyx and pulls it forward after it is pressed backward during childbirth. The coccygeus arises from the ischial spine and inserts into the lower sacrum and coccyx. During childbirth, the coccyx can be pushed backward to increase the diameter of the pelvic outlet. After childbirth, the coccygeus contracts to pull the coccyx forward to its normal position. The piriformis is a hip rotator, the psoas major is a hip flexor, the obturator externus is a hip rotator, and the iliococcygeus is part of the levator ani.`
+        },
+        {
+            q: `The superficial perineal space is bounded inferiorly/superficially by Colles' fascia and superiorly by the:`,
+            options: [`Perineal membrane`, `Scarpa's fascia`, `Parietal peritoneum`, `Transversalis fascia`, `Buck's fascia`],
+            correct: `A`,
+            explanation: `The superficial perineal space is bounded inferiorly/superficially by Colles' fascia and superiorly by the perineal membrane. The superficial perineal pouch is the space between the perineal membrane (above) and Colles' fascia (below). It contains the bulbospongiosus, ischiocavernosus, and superficial transverse perineal muscles, as well as the crura of the penis or clitoris and the bulb of the penis or vestibule. Colles' fascia is the superficial fascia of the perineum and is continuous with Scarpa's fascia of the anterior abdominal wall. The other options are incorrect: Scarpa's fascia is in the anterior abdominal wall, the parietal peritoneum is in the abdomen, the transversalis fascia is in the abdominal wall, and Buck's fascia is around the penis.`
+        },
+        {
+            q: `Which gland lies in the deep perineal pouch in males?`,
+            options: [`Bartholin's gland`, `Bulbourethral (Cowper's) gland`, `Lacrimal gland`, `Parotid gland`, `Seminal vesicle`],
+            correct: `B`,
+            explanation: `The bulbourethral (Cowper's) gland lies in the deep perineal pouch in males. The bulbourethral glands are paired glands that are located in the deep perineal pouch, posterolateral to the membranous urethra. They secrete a clear, alkaline fluid that lubricates the urethra and neutralizes acidity. Their ducts open into the spongy urethra. Bartholin's glands (greater vestibular glands) are in the superficial perineal pouch in females. The lacrimal gland is in the orbit, the parotid gland is in the cheek, and the seminal vesicles are in the pelvis.`
+        },
+        {
+            q: `Which muscle group is NOT part of the pelvic diaphragm?`,
+            options: [`Pubococcygeus`, `Iliococcygeus`, `Coccygeus`, `Superficial transverse perineal`, `Puborectalis`],
+            correct: `D`,
+            explanation: `The superficial transverse perineal is NOT part of the pelvic diaphragm. The pelvic diaphragm is formed by the levator ani (pubococcygeus, iliococcygeus, and puborectalis) and the coccygeus. The superficial transverse perineal is a muscle of the superficial perineal pouch and is not part of the pelvic diaphragm. It arises from the ischial tuberosity and inserts into the perineal body. The other options (pubococcygeus, iliococcygeus, coccygeus, and puborectalis) are all parts of the pelvic diaphragm.`
+        },
+        {
+            q: `Which muscle forms a muscular bed for the sacral plexus?`,
+            options: [`Piriformis`, `Sphincter urethrae`, `Bulbospongiosus`, `Gracilis`, `Obturator internus`],
+            correct: `A`,
+            explanation: `The piriformis forms a muscular bed for the sacral plexus. The sacral plexus lies on the anterior surface of the piriformis muscle. The piriformis arises from the anterior surface of the sacrum and passes through the greater sciatic foramen to insert on the greater trochanter. The sacral plexus gives rise to the sciatic nerve, gluteal nerves, pudendal nerve, and other branches. The sphincter urethrae is in the deep perineal pouch, the bulbospongiosus is in the superficial perineal pouch, the gracilis is in the medial thigh, and the obturator internus is in the lateral pelvic wall.`
+        },
+        {
+            q: `Pelvic floor muscles assist in all of the following EXCEPT:`,
+            options: [`Visceral support`, `Urinary and fecal continence`, `Childbirth/defecation mechanics`, `Knee extension`, `Sexual function`],
+            correct: `D`,
+            explanation: `Pelvic floor muscles assist in visceral support, urinary and fecal continence, childbirth and defecation mechanics, and sexual function. They do NOT assist in knee extension. Knee extension is performed by the quadriceps femoris muscle, which is innervated by the femoral nerve. The pelvic floor muscles are important for supporting the pelvic viscera, maintaining continence, and facilitating childbirth and defecation. They also play a role in sexual function (e.g., erection and ejaculation). The quadriceps is in the anterior thigh and is not part of the pelvic floor.`
+        },
+        {
+            q: `Which ligament reinforces the posterior aspect of coccygeus?`,
+            options: [`Inguinal ligament`, `Sacrospinous ligament`, `Patellar ligament`, `Round ligament`, `Sacrotuberous ligament`],
+            correct: `B`,
+            explanation: `The sacrospinous ligament reinforces the posterior aspect of the coccygeus. The coccygeus lies on the anterior surface of the sacrospinous ligament, which reinforces its posterior aspect. The sacrospinous ligament runs from the ischial spine to the sacrum and coccyx. Together with the sacrotuberous ligament, it converts the greater and lesser sciatic notches into foramina. The inguinal ligament is in the groin, the patellar ligament is in the knee, the round ligament is in the pelvis (and uterine round ligament), and the sacrotuberous ligament is posterior to the sacrospinous ligament.`
+        },
+        {
+            q: `Posterior fibers of pubococcygeus attach to the anococcygeal ligament and:`,
+            options: [`Tip of the coccyx`, `ASIS`, `Pubic crest`, `Femoral head`, `Ischial spine`],
+            correct: `A`,
+            explanation: `Posterior fibers of the pubococcygeus attach to the anococcygeal ligament and the tip of the coccyx. The pubococcygeus is part of the levator ani. Its posterior fibers pass medially and posteriorly to insert into the anococcygeal ligament (anococcygeal body) and the coccyx. The anococcygeal ligament is a midline fibrous band that extends from the anal canal to the coccyx. The ASIS is on the ilium, the pubic crest is on the pubis, the femoral head is on the femur, and the ischial spine is on the ischium.`
+        },
+        {
+            q: `What is the primary hip action of piriformis and obturator internus?`,
+            options: [`Extension`, `Lateral rotation`, `Adduction`, `Inversion`, `Flexion`],
+            correct: `B`,
+            explanation: `The primary hip action of the piriformis and obturator internus is lateral rotation. Both muscles are lateral rotators of the hip when the hip is in the anatomical position. The piriformis arises from the sacrum and inserts on the greater trochanter; the obturator internus arises from the obturator membrane and inserts on the greater trochanter. Both pass through the sciatic foramina (piriformis through the greater, obturator internus through the lesser). They also assist in abduction when the hip is flexed. The other options are incorrect: extension is performed by the gluteus maximus, adduction by the adductor muscles, inversion by the tibialis posterior and tibialis anterior, and flexion by the iliopsoas.`
+        },
+        {
+            q: `Which muscles contribute to the perineal body?`,
+            options: [`Bulbospongiosus, superficial/deep transverse perineal, external anal sphincter, levator ani`, `Piriformis, iliacus, sartorius, gracilis`, `Psoas major, quadratus lumborum, gemelli`, `Adductor magnus, pectineus, rectus femoris`, `Gluteus maximus, gluteus medius, gluteus minimus`],
+            correct: `A`,
+            explanation: `The perineal body is a midline fibromuscular convergence point for several muscles: the bulbospongiosus, the superficial and deep transverse perineal muscles, the external anal sphincter, and the levator ani (pubovaginalis/puborectalis fibers). These muscles attach to the perineal body, which is located between the anal canal and the vagina (in females) or the bulb of the penis (in males). The perineal body is essential for the integrity of the pelvic floor. The other options are incorrect: the piriformis, iliacus, sartorius, and gracilis are not attached to the perineal body; the psoas major, quadratus lumborum, and gemelli are not attached; the adductor magnus, pectineus, and rectus femoris are not attached; and the gluteal muscles are not attached.`
+        },
+        {
+            q: `The deep perineal pouch lies between the superior fascia of the urogenital diaphragm and the:`,
+            options: [`Perineal membrane`, `Camper's fascia`, `Dartos muscle`, `Skin`, `Colles' fascia`],
+            correct: `A`,
+            explanation: `The deep perineal pouch lies between the superior fascia of the urogenital diaphragm and the perineal membrane (the inferior fascia of the urogenital diaphragm). The deep perineal pouch contains the deep transverse perineal muscle, the sphincter urethrae, and in males, the bulbourethral glands. In females, it contains the deep transverse perineal and sphincter urethrae. The perineal membrane is the inferior boundary of the deep perineal pouch and the superior boundary of the superficial perineal pouch. Camper's fascia is in the anterior abdominal wall, the dartos muscle is in the scrotum, the skin is the outermost layer, and Colles' fascia is the superficial fascia of the perineum (the inferior boundary of the superficial perineal pouch).`
+        },
+        {
+            q: `In females, the greater vestibular (Bartholin's) glands are located in the:`,
+            options: [`Superficial perineal pouch`, `Pelvic cavity above peritoneum`, `Sacral canal`, `Inguinal canal`, `Deep perineal pouch`],
+            correct: `A`,
+            explanation: `In females, the greater vestibular (Bartholin's) glands are located in the superficial perineal pouch. They are paired glands that lie on either side of the vaginal orifice, in the superficial perineal pouch. They secrete mucus that lubricates the vagina. Their ducts open into the vestibule of the vagina. Bartholin's glands are homologous to the bulbourethral glands in males, but they are located in the superficial perineal pouch, whereas the bulbourethral glands are in the deep perineal pouch. The other options are incorrect: the pelvic cavity above the peritoneum, the sacral canal, the inguinal canal, and the deep perineal pouch are not the location of Bartholin's glands.`
+        },
+        {
+            q: `Which fascia lines the levator ani and invests pelvic viscera?`,
+            options: [`Endopelvic fascia`, `Buck's fascia`, `Plantar aponeurosis`, `Iliotibial tract`, `Transversalis fascia`],
+            correct: `A`,
+            explanation: `The endopelvic fascia lines the levator ani and invests the pelvic viscera. The endopelvic fascia is a continuous layer of connective tissue that covers the pelvic floor and pelvic walls and invests the pelvic organs. It forms condensations such as the cardinal ligaments, uterosacral ligaments, and pubocervical fascia, which are important for supporting the pelvic organs. Weakness of the endopelvic fascia can lead to pelvic organ prolapse. Buck's fascia is around the penis, the plantar aponeurosis is in the sole of the foot, the iliotibial tract is in the lateral thigh, and the transversalis fascia is in the abdominal wall.`
+        },
+        {
+            q: `Which muscle acts dynamically with the transverse abdominis, multifidus, and respiratory diaphragm as part of the "core"?`,
+            options: [`Pelvic floor`, `Gastrocnemius`, `Tibialis anterior`, `Deltoid`, `Biceps brachii`],
+            correct: `A`,
+            explanation: `The pelvic floor acts dynamically with the transverse abdominis, multifidus, and respiratory diaphragm as part of the "core". The core is a group of muscles that stabilize the trunk and pelvis. It includes the pelvic floor muscles, the transverse abdominis, the multifidus, and the respiratory diaphragm. These muscles work together to regulate intra-abdominal pressure and stabilize the spine and pelvis. The gastrocnemius is in the calf, the tibialis anterior is in the leg, the deltoid is in the shoulder, and the biceps brachii is in the arm.`
+        },
+        {
+            q: `Extravasated urine from a ruptured bulbar/cavernous urethra below the perineal membrane can spread into the scrotum and anterior abdominal wall deep to:`,
+            options: [`Scarpa's fascia`, `Endopelvic fascia`, `Periosteum`, `Dura mater`, `Colles' fascia`],
+            correct: `A`,
+            explanation: `Extravasated urine from a ruptured bulbar or cavernous urethra below the perineal membrane can spread into the scrotum and anterior abdominal wall deep to Scarpa's fascia. The extravasated urine passes through the superficial perineal pouch and can spread into the scrotum (deep to the dartos muscle) and then into the anterior abdominal wall deep to Scarpa's fascia. Scarpa's fascia is continuous with Colles' fascia of the perineum. The urine does not spread deep to the endopelvic fascia (which is in the pelvis), the periosteum (which covers bone), the dura mater (which covers the brain and spinal cord), or Colles' fascia (which is the superficial fascia of the perineum, not the anterior abdominal wall).`
+        },
+        {
+            q: `Which nerve root is commonly cited for the nerve to levator ani alongside S3–S4?`,
+            options: [`L1`, `S4 (and S3/S5 variants)`, `T12`, `C8`, `L5`],
+            correct: `B`,
+            explanation: `The nerve to levator ani is commonly cited as arising from S3–S4, with S4 (and S3/S5 variants) being the most commonly cited root. The nerve to levator ani arises from the sacral plexus and supplies the levator ani from its pelvic surface. It is often described as arising from S3–S4, but S4 is the most consistent root. The other options are incorrect: L1 is in the lumbar plexus, T12 is in the lower thoracic region, C8 is in the brachial plexus, and L5 is part of the lumbosacral trunk.`
+        },
+        {
+            q: `Which structure passes through the urogenital diaphragm in both sexes?`,
+            options: [`Urethra`, `Sciatic nerve`, `Femoral artery`, `Thoracic duct`, `Rectum`],
+            correct: `A`,
+            explanation: `The urethra passes through the urogenital diaphragm in both sexes. The urogenital diaphragm is formed by the deep transverse perineal and sphincter urethrae muscles and their fasciae. The urethra passes through the urogenital diaphragm in both males and females. In females, the vagina also passes through the urogenital diaphragm. The sciatic nerve is in the gluteal region, the femoral artery is in the thigh, the thoracic duct is in the thorax, and the rectum passes through the pelvic diaphragm (anal hiatus), not the urogenital diaphragm.`
+        },
+        {
+            q: `Iliococcygeus fibers blend in the midline to form a raphe inserting into the:`,
+            options: [`Anococcygeal body and coccyx`, `Pubic symphysis`, `Greater trochanter`, `Iliac crest`, `Ischial spine`],
+            correct: `A`,
+            explanation: `Iliococcygeus fibers blend in the midline to form a raphe inserting into the anococcygeal body and coccyx. The iliococcygeus is the posterior part of the levator ani. Its fibers pass medially and posteriorly and blend in the midline to form the anococcygeal raphe (anococcygeal body), which inserts into the coccyx. The anococcygeal body is a midline fibrous band that extends from the anal canal to the coccyx. The pubic symphysis is anterior, the greater trochanter is on the femur, the iliac crest is on the ilium, and the ischial spine is the origin of the iliococcygeus.`
+        },
+        {
+            q: `Which muscle is part of the pelvic floor summary as a dome-shaped sheet?`,
+            options: [`Levator ani`, `Pectoralis major`, `Latissimus dorsi`, `Sartorius`, `Deltoid`],
+            correct: `A`,
+            explanation: `The levator ani is part of the pelvic floor summary as a dome-shaped sheet. The levator ani is a broad, thin muscle sheet that forms the pelvic diaphragm. It is dome-shaped and separates the pelvic cavity from the perineum. It consists of the pubococcygeus, iliococcygeus, and puborectalis. The levator ani is the most important muscle of the pelvic floor and is essential for supporting the pelvic viscera and maintaining continence. The pectoralis major is in the chest, the latissimus dorsi is in the back, the sartorius is in the thigh, and the deltoid is in the shoulder.`
+        }
+    ];
+
+    /* =====================================================================
+       FULL RESERVOIR — SECTION B (25 SAQs on Pelvic Muscles)
+       ===================================================================== */
+    const sectionBPool = [
+        {
+            question: `Describe the components, origins, and insertions of the levator ani muscle complex.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The levator ani is a broad, thin muscle sheet that forms the pelvic diaphragm. It consists of three parts:</p>
+            <ul>
+                <li><strong>Pubococcygeus:</strong> Arises from the posterior surface of the pubis and the anterior part of the tendinous arch of the obturator fascia. Inserts into the anococcygeal body, the coccyx, and the perineal body (via pubovaginalis/puborectalis fibers).</li>
+                <li><strong>Iliococcygeus:</strong> Arises from the posterior tendinous arch of the obturator fascia and the ischial spine. Inserts into the anococcygeal body and the coccyx.</li>
+                <li><strong>Puborectalis:</strong> Arises from the posterior surface of the pubis. Forms a U-shaped sling around the anorectal junction and inserts into the anorectal junction.</li>
+            </ul>
+            <p>The levator ani is innervated by the nerve to levator ani (S3–S4) and branches of the pudendal nerve (inferior rectal nerve).</p>`
+        },
+        {
+            question: `Explain the functional role of puborectalis in fecal continence and defecation.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The puborectalis forms a U-shaped sling around the anorectal junction and maintains the anorectal angle (approximately 80–90°) through its tonic contraction. This angle is important for fecal continence, as it creates a flap valve effect that prevents the passage of feces. During defecation, the puborectalis relaxes, allowing the anorectal angle to straighten and permitting the passage of feces. Dysfunction of the puborectalis can lead to fecal incontinence or obstructed defecation. The puborectalis is innervated by the nerve to levator ani (S3–S4) and branches of the pudendal nerve.</p>`
+        },
+        {
+            question: `Contrast the pelvic wall muscles (piriformis, obturator internus, iliopsoas) by attachment and exit route.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Piriformis:</strong> Arises from the anterior surface of the sacrum. Exits the pelvis through the greater sciatic foramen. Inserts on the greater trochanter of the femur. Innervated by S1–S2. Lateral rotator of the hip.</li>
+                <li><strong>Obturator internus:</strong> Arises from the pelvic surface of the obturator membrane and surrounding bones. Exits the pelvis through the lesser sciatic foramen. Inserts on the greater trochanter of the femur. Innervated by the nerve to obturator internus (L5–S1). Lateral rotator of the hip.</li>
+                <li><strong>Iliopsoas:</strong> Formed by the iliacus (arises from the iliac fossa) and psoas major (arises from the lumbar vertebrae). Passes under the inguinal ligament. Inserts on the lesser trochanter of the femur. Innervated by the femoral nerve (iliacus) and direct anterior rami of L1–L3 (psoas major). Hip flexor.</li>
+            </ul>`
+        },
+        {
+            question: `Describe the anatomy, innervation, and actions of the coccygeus muscle.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The coccygeus (ischiococcygeus) is a triangular muscle that lies anterior to the sacrospinous ligament and posterior to the levator ani. It arises from the ischial spine and the sacrospinous ligament and inserts into the lower end of the sacrum and the coccyx. It is innervated by branches of S4–S5. Its actions are to support the coccyx and pull it forward after it is pressed backward during childbirth. It is part of the pelvic diaphragm and helps support the pelvic viscera.</p>`
+        },
+        {
+            question: `Explain the structure and components of the urogenital diaphragm and perineal membrane.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The urogenital diaphragm is a triangular musculofascial sheet that spans the anterior part of the pelvic outlet. It is formed by the deep transverse perineal muscle and the sphincter urethrae, along with their fasciae. The inferior fascia of the urogenital diaphragm is the perineal membrane. The perineal membrane is a strong fibrous sheet that separates the deep perineal pouch (above) from the superficial perineal pouch (below). It is pierced by the urethra in both sexes and by the vagina in females. The urogenital diaphragm is innervated by the perineal nerve (S2–S4) from the pudendal nerve.</p>`
+        },
+        {
+            question: `Contrast the boundaries and contents of the superficial and deep perineal pouches.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Superficial perineal pouch:</strong> Bounded inferiorly by Colles' fascia and superiorly by the perineal membrane. Contents: bulbospongiosus, ischiocavernosus, superficial transverse perineal muscles, crura of the penis or clitoris, bulb of the penis or vestibule, and in females, Bartholin's glands.</p>
+            <p><strong>Deep perineal pouch:</strong> Bounded inferiorly by the perineal membrane and superiorly by the superior fascia of the urogenital diaphragm. Contents: deep transverse perineal muscle, sphincter urethrae, and in males, bulbourethral (Cowper's) glands.</p>`
+        },
+        {
+            question: `Describe the composition, attachments, and obstetric significance of the perineal body.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The perineal body (central tendon) is a midline fibromuscular convergence point located between the anal canal and the vagina (in females) or the bulb of the penis (in males). It is the attachment site for the bulbospongiosus, superficial and deep transverse perineal muscles, external anal sphincter, and levator ani (pubovaginalis/puborectalis fibers). It is essential for the integrity of the pelvic floor. Unrepaired perineal body rupture during childbirth can predispose to pelvic organ prolapse. Repair of the perineal body is an important part of episiotomy and perineal tear repair.</p>`
+        },
+        {
+            question: `Discuss the pathophysiology of pelvic organ prolapse after childbirth perineal injury.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Pelvic organ prolapse occurs when the support structures of the pelvic floor are weakened or damaged. During childbirth, the perineal body, levator ani, and endopelvic fascia can be stretched or torn. If these injuries are not repaired properly, the support for the pelvic organs (bladder, uterus, rectum) is compromised, and the organs can prolapse through the vagina. Risk factors include prolonged second stage of labor, instrumental delivery, and multiple pregnancies. Symptoms include a sensation of a bulge, urinary incontinence, and difficulty with defecation. Treatment includes pelvic floor exercises, pessaries, and surgery.</p>`
+        },
+        {
+            question: `Summarize the innervation of levator ani, including traditional and intrapelvic nerve concepts.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The levator ani is innervated by the nerve to levator ani (S3–S4) and branches of the pudendal nerve (inferior rectal nerve). The nerve to levator ani arises from the sacral plexus and supplies the levator ani from its pelvic surface. The inferior rectal nerve, a branch of the pudendal nerve, supplies the levator ani from its perineal surface. Recent studies have also described intrapelvic branches from the sacral plexus that supply the levator ani. This dual innervation is important for understanding the function of the pelvic floor and for nerve-sparing pelvic surgery.</p>`
+        },
+        {
+            question: `Explain how the pelvic floor interacts with the respiratory diaphragm and abdominal wall to regulate pressure.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The pelvic floor, respiratory diaphragm, transverse abdominis, and multifidus work together as the "core" to regulate intra-abdominal pressure. When intra-abdominal pressure rises (e.g., during coughing, sneezing, lifting), the pelvic floor contracts to support the pelvic viscera and prevent prolapse, while the respiratory diaphragm contracts to increase thoracic pressure. The transverse abdominis and multifidus stabilize the spine and pelvis. This coordinated action is essential for maintaining continence and preventing pelvic floor dysfunction.</p>`
+        },
+        {
+            question: `Identify the muscles of the superficial perineal pouch in males and females.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The superficial perineal pouch contains the same muscles in both sexes: the bulbospongiosus, ischiocavernosus, and superficial transverse perineal muscles. In males, the bulbospongiosus surrounds the bulb of the penis, and the ischiocavernosus covers the crura of the penis. In females, the bulbospongiosus surrounds the vestibule, and the ischiocavernosus covers the crura of the clitoris. The superficial perineal pouch also contains the crura of the penis or clitoris and the bulb of the penis or vestibule. In females, Bartholin's glands are also in the superficial perineal pouch.</p>`
+        },
+        {
+            question: `Describe the urogenital and anal hiati of the pelvic diaphragm.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The pelvic diaphragm has two openings: the urogenital hiatus and the anal hiatus. The urogenital hiatus is an anterior opening between the medial borders of the levator ani. It transmits the urethra in both sexes and the vagina in females. The anal hiatus is a posterior opening in the pelvic diaphragm that transmits the anal canal. The puborectalis forms a sling around the anal hiatus and maintains the anorectal angle. These hiati are important for the passage of the urethra, vagina, and anal canal through the pelvic floor.</p>`
+        },
+        {
+            question: `Explain the anatomical relationship of levator ani to the ischioanal fossa.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The lower surface of the levator ani forms the medial wall of the ischioanal (ischiorectal) fossa. The ischioanal fossa is a wedge-shaped space on either side of the anal canal. Its medial wall is formed by the levator ani and the external anal sphincter; its lateral wall is formed by the obturator internus and the ischial tuberosity; its roof is formed by the levator ani; and its floor is formed by the perianal skin. The ischioanal fossa contains fat and the pudendal nerve and internal pudendal vessels. It is a common site of infection (ischioanal abscess).</p>`
+        },
+        {
+            question: `Trace the fascial continuity involved in urethral rupture and urine extravasation below the perineal membrane.`,
+            answer: `<h4>Model Answer</h4>
+            <p>If the bulbar or cavernous urethra ruptures below the perineal membrane, urine extravasates into the superficial perineal pouch. From there, it can spread into the scrotum (deep to the dartos muscle) and into the anterior abdominal wall deep to Scarpa's fascia. Scarpa's fascia is continuous with Colles' fascia of the perineum. The urine does not spread into the thigh because Colles' fascia is attached to the fascia lata of the thigh. This fascial continuity is important for understanding the spread of urine in urethral rupture.</p>`
+        },
+        {
+            question: `Compare the anterior levator ani specialization in males (levator prostatae) and females (pubovaginalis).`,
+            answer: `<h4>Model Answer</h4>
+            <p>In males, the anterior fibers of the levator ani supporting the prostate are termed the levator prostatae. They insert into the prostate and the perineal body and support the prostate. In females, the corresponding fibers are the pubovaginalis, which attach to the perineal body and the vaginal wall and act as a supplementary sphincter for the vagina. Both are parts of the pubococcygeus muscle and are important for supporting the pelvic viscera and maintaining continence.</p>`
+        },
+        {
+            question: `Describe the tendinous arch of levator ani and its relationship to obturator internus fascia.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The tendinous arch of levator ani is a linear thickening of the fascia covering the obturator internus muscle. It runs from the posterior surface of the pubis to the ischial spine. The iliococcygeus and part of the pubococcygeus arise from this arch. The obturator internus fascia is thickened to form the tendinous arch, which provides a stable attachment for the levator ani. The tendinous arch is an important landmark for understanding the origin of the levator ani and for pelvic surgery.</p>`
+        },
+        {
+            question: `Outline the role of endopelvic fascia and its condensations in supporting pelvic organs.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The endopelvic fascia is a continuous layer of connective tissue that lines the levator ani and invests the pelvic viscera. It forms condensations such as the cardinal ligaments (transverse cervical ligaments), uterosacral ligaments, and pubocervical fascia, which are important for supporting the pelvic organs. Weakness of the endopelvic fascia can lead to pelvic organ prolapse. The endopelvic fascia is important for understanding the support of the pelvic organs and for pelvic reconstructive surgery.</p>`
+        },
+        {
+            question: `Discuss the role of the pelvic diaphragm during the second stage of labor.`,
+            answer: `<h4>Model Answer</h4>
+            <p>During the second stage of labor, the pelvic diaphragm plays an important role in the birth process. The levator ani and coccygeus support the pelvic viscera and help guide the fetal head through the birth canal. The puborectalis relaxes to allow the fetal head to pass through the urogenital hiatus. The pelvic diaphragm also helps the mother push during contractions. However, excessive stretching or tearing of the pelvic diaphragm during childbirth can lead to pelvic floor dysfunction and pelvic organ prolapse. Episiotomy may be performed to enlarge the vaginal opening and prevent severe perineal tears.</p>`
+        },
+        {
+            question: `Summarize the actions of the pelvic floor muscles in continence, voiding, and sexual function.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The pelvic floor muscles have several important actions:</p>
+            <ul>
+                <li><strong>Continence:</strong> The puborectalis maintains the anorectal angle for fecal continence; the sphincter urethrae compresses the urethra for urinary continence.</li>
+                <li><strong>Voiding:</strong> The puborectalis relaxes during defecation; the sphincter urethrae relaxes during urination.</li>
+                <li><strong>Sexual function:</strong> The bulbospongiosus and ischiocavernosus help maintain erection; the pubovaginalis and levator ani contribute to vaginal tone.</li>
+            </ul>
+            <p>Dysfunction of the pelvic floor muscles can lead to incontinence, prolapse, and sexual dysfunction.</p>`
+        },
+        {
+            question: `Describe the attachments of the deep transverse perineal and sphincter urethrae muscles.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Deep transverse perineal:</strong> Arises from the medial aspect of the ischiopubic ramus and inserts into the perineal body. It stabilizes the perineal body.</p>
+            <p><strong>Sphincter urethrae:</strong> Arises from the medial aspect of the ischiopubic rami and surrounds the urethra. It inserts into the perineal body and compresses the urethra. Both muscles are in the deep perineal pouch and are innervated by the perineal nerve (S2–S4) from the pudendal nerve.</p>`
+        },
+        {
+            question: `Explain why Kegel exercises alone may be insufficient for pelvic floor dysfunction.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Kegel exercises (pelvic floor muscle training) are important for strengthening the pelvic floor muscles, but they may be insufficient for pelvic floor dysfunction because they do not address all the factors involved. Pelvic floor dysfunction can be caused by muscle weakness, but also by muscle tightness, nerve injury, connective tissue damage, and faulty movement patterns. Kegel exercises may not correct these other factors. A comprehensive approach may include physical therapy, biofeedback, electrical stimulation, and treatment of underlying conditions. In some cases, surgery may be needed.</p>`
+        },
+        {
+            question: `Identify the structures piercing the perineal membrane in males versus females.`,
+            answer: `<h4>Model Answer</h4>
+            <p>In males, the perineal membrane is pierced by the urethra. In females, the perineal membrane is pierced by the urethra and the vagina. The perineal membrane is the inferior fascia of the urogenital diaphragm and separates the deep perineal pouch from the superficial perineal pouch. The structures piercing the perineal membrane are important for understanding the anatomy of the perineum and for perineal surgery.</p>`
+        },
+        {
+            question: `Describe how piriformis and obturator internus contribute to hip joint stability.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The piriformis and obturator internus are lateral rotators of the hip and contribute to hip joint stability by compressing the femoral head into the acetabulum. The piriformis arises from the sacrum and inserts on the greater trochanter; the obturator internus arises from the obturator membrane and inserts on the greater trochanter. Both muscles pass through the sciatic foramina and are important for stabilizing the hip during movement. They also assist in abduction when the hip is flexed. Weakness or injury to these muscles can affect hip stability and gait.</p>`
+        },
+        {
+            question: `Explain the clinical relevance of episiotomy relative to perineal muscles and the perineal body.`,
+            answer: `<h4>Model Answer</h4>
+            <p>An episiotomy is a surgical incision made in the perineum during childbirth to enlarge the vaginal opening. It involves cutting the perineal muscles (bulbospongiosus, superficial transverse perineal) and possibly the perineal body. A midline episiotomy cuts through the perineal body, while a mediolateral episiotomy avoids the perineal body by cutting laterally. Episiotomy is performed to prevent severe perineal tears and to facilitate delivery. However, it can damage the perineal muscles and perineal body, which may lead to pelvic floor dysfunction and pelvic organ prolapse. Careful repair of the episiotomy is important for restoring pelvic floor function.</p>`
+        },
+        {
+            question: `Summarize the layered organization from pelvic cavity to perineum (pelvic diaphragm, pouches, fascia).`,
+            answer: `<h4>Model Answer</h4>
+            <p>The layered organization from the pelvic cavity to the perineum is:</p>
+            <ol>
+                <li><strong>Pelvic cavity:</strong> Contains the pelvic viscera, lined by endopelvic fascia.</li>
+                <li><strong>Pelvic diaphragm:</strong> Formed by the levator ani and coccygeus, separating the pelvic cavity from the perineum.</li>
+                <li><strong>Deep perineal pouch:</strong> Between the superior fascia of the urogenital diaphragm and the perineal membrane. Contains the deep transverse perineal, sphincter urethrae, and bulbourethral glands (males).</li>
+                <li><strong>Perineal membrane:</strong> Inferior fascia of the urogenital diaphragm.</li>
+                <li><strong>Superficial perineal pouch:</strong> Between the perineal membrane and Colles' fascia. Contains the bulbospongiosus, ischiocavernosus, superficial transverse perineal, and Bartholin's glands (females).</li>
+                <li><strong>Colles' fascia:</strong> Superficial fascia of the perineum.</li>
+            </ol>`
+        }
+    ];
+
+    /* =====================================================================
+       RANDOM SELECTION UTILITIES
+       ===================================================================== */
+    function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function pickRandom(arr, n) {
+        return shuffleArray(arr).slice(0, Math.min(n, arr.length));
+    }
+
+    /* =====================================================================
+       RANDOMIZED SECTIONS
+       ===================================================================== */
+    const MCQS_TO_SHOW = 15;
+    const SAQS_TO_SHOW = 5;
+
+    const sectionA = pickRandom(sectionAPool, MCQS_TO_SHOW);
+    const sectionB = pickRandom(sectionBPool, SAQS_TO_SHOW);
+
+    /* =====================================================================
+       RENDERING FUNCTIONS
+       ===================================================================== */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        let html = '';
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            html += '<div class="question" id="q-' + qid + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span> ' + q.q + '</p>';
+            html += '<div class="options">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                html += '<label><input type="radio" name="' + qid + '" value="' + L + '"> <strong>' + L + ')</strong> ' + opt + '</label>';
+            });
+            html += '</div>';
+            html += '<div class="question-feedback" id="fb-' + qid + '"></div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-A').textContent = sectionA.length;
+    }
+
+    function submitSectionA() {
+        let score = 0;
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            const radios = document.getElementsByName(qid);
+            let selected = null;
+            for (let r = 0; r < radios.length; r++) {
+                if (radios[r].checked) { selected = radios[r]; break; }
+            }
+            const correct = q.correct.toUpperCase();
+            if (selected && selected.value === correct) score++;
+
+            let html = '<div class="answer-block"><div class="answer-list">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                let cls = 'answer-item';
+                if (L === correct) cls += ' answer-correct';
+                if (selected && selected.value === L) {
+                    cls += ' user-choice';
+                    if (L !== correct) cls += ' answer-wrong';
+                }
+                const mark = (selected && selected.value === L) ? ' ◀ your answer' : '';
+                html += '<div class="' + cls + '">' + L + ') ' + opt + mark + '</div>';
+            });
+            html += '</div>';
+
+            const correctIdx = correct.charCodeAt(0) - 65;
+            const correctText = (correctIdx >= 0 && correctIdx < q.options.length) ? q.options[correctIdx] : '';
+
+            if (!selected) {
+                html += '<div class="explanation wrong">No answer selected. Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            } else if (selected.value === correct) {
+                html += '<div class="explanation">✅ <strong>Correct.</strong><br><br>' + q.explanation + '</div>';
+            } else {
+                html += '<div class="explanation wrong">❌ <strong>Incorrect.</strong> Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            }
+
+            const fb = document.getElementById('fb-' + qid);
+            if (fb) fb.innerHTML = html;
+        });
+
+        const total = sectionA.length;
+        const pct = Math.round((score / total) * 100);
+        const box = document.getElementById('result-A');
+        box.style.display = 'block';
+        document.getElementById('score-A').innerText = score + ' / ' + total + '  (' + pct + '%)';
+
+        document.querySelectorAll('#panel-A input[type="radio"]').forEach(r => r.disabled = true);
+    }
+
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        let html = '';
+        sectionB.forEach((item, i) => {
+            const sqid = 'B-saq' + (i + 1);
+            html += '<div class="saq-block">';
+            html += '<div class="saq-title">Question ' + (i + 1) + '</div>';
+            html += '<div class="saq-text">' + item.question + '</div>';
+            html += '<button type="button" class="btn btn-sm" onclick="toggleAnswer(\'' + sqid + '\')"><i class="fas fa-eye"></i> Show Answer</button>';
+            html += '<div class="essay-answer" id="ans-' + sqid + '">' + item.answer + '</div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-B').textContent = sectionB.length;
+    }
+
+    function toggleAnswer(qid) {
+        const el = document.getElementById('ans-' + qid);
+        if (el) el.classList.toggle('show');
+    }
+
+    /* ─── INIT ─── */
+    renderSectionA();
+    renderSectionB();
+
+    /* ─── TAB SWITCHING ─── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.dataset.target;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + target).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+    </script>
+
+</body>
+</html>

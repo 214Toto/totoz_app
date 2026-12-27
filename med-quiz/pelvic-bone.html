@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelvic Bones – ToToZ Quiz</title>
+    <style>
+        :root {
+            --primary: #1a6b6b;
+            --accent: #2ea8a0;
+            --dark: #0f2a2a;
+            --light: #f4f8f7;
+            --radius: 12px;
+            --shadow: 0 4px 14px rgba(0, 30, 30, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #edf3f2;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 72px;
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: linear-gradient(145deg, var(--primary), var(--dark));
+            color: #fff; padding: 0.6rem 0;
+            box-shadow: 0 4px 18px rgba(0, 20, 20, 0.25);
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.3rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { font-size: 1.5rem; color: #8dd9d4; }
+        .logo h1 { font-size: 1.15rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            color: #b3e6e0;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+        .tab-bar { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.5rem 0; flex-wrap: wrap; }
+        .tab-btn {
+            background: #dce8e8; border: none; padding: 0.5rem 1.8rem;
+            border-radius: 40px; font-weight: 600; font-size: 0.95rem;
+            color: var(--dark); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn:hover { background: #c0d6d6; }
+        .tab-btn.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 10px rgba(26, 107, 107, 0.25);
+        }
+        .tab-panel { display: block; }
+        .tab-panel.hidden { display: none; }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin: 0 0 0.8rem 0; padding-bottom: 0.4rem;
+            border-bottom: 3px solid rgba(26, 107, 107, 0.18);
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .section-title .count {
+            font-size: 0.7rem; font-weight: 600; background: var(--primary);
+            color: #fff; border-radius: 40px; padding: 0 0.7rem; line-height: 1.7;
+        }
+        .section-subtitle { color: #4f6e6e; font-size: 0.9rem; margin-bottom: 1rem; }
+        .refresh-note {
+            background: #e2f0ed; border-radius: 8px; padding: 0.5rem 1rem;
+            font-size: 0.85rem; color: #1a6b6b; margin-bottom: 1rem;
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .question {
+            background: #ffffff; border-radius: var(--radius);
+            padding: 1.1rem 1.2rem 0.2rem 1.2rem; margin-bottom: 1rem;
+            box-shadow: var(--shadow); border: 1px solid rgba(26, 107, 107, 0.05);
+        }
+        .question .q-badge {
+            display: inline-block; background: var(--primary); color: #fff;
+            border-radius: 40px; padding: 0 0.65rem; font-size: 0.7rem;
+            font-weight: 700; line-height: 1.6; margin-right: 0.4rem;
+        }
+        .question p { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; color: var(--dark); }
+        .options label {
+            display: block; background: #fafcfc; border: 1px solid #dde8e8;
+            border-radius: 7px; padding: 0.4rem 0.85rem; margin-top: 0.4rem;
+            cursor: pointer; transition: all 0.15s; font-weight: 450; font-size: 0.92rem;
+        }
+        .options label:hover { background: #e8f5f4; border-color: var(--accent); }
+        .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+        .question-feedback { margin-top: 0.8rem; padding: 0.4rem 0 0.1rem 0; border-top: 1px dashed #dce6e6; }
+        .answer-block strong { display: block; margin-bottom: 3px; color: var(--primary); font-size: 0.78rem; text-transform: uppercase; }
+        .answer-list { display: flex; flex-direction: column; gap: 2px; }
+        .answer-item {
+            padding: 4px 10px; border-radius: 5px; border: 1px solid #e4edec;
+            background: #ffffff; font-weight: 500; font-size: 0.88rem;
+        }
+        .answer-correct { background: #e8f7ef; border-color: #a8d8c0; color: #0a4f3a; }
+        .answer-wrong { background: #fde9ea; border-color: #f5b8b8; color: #8a1f2b; }
+        .user-choice { outline: 2px dashed rgba(0, 0, 0, 0.06); }
+        .explanation {
+            margin-top: 5px; padding: 8px 13px; border-radius: 7px;
+            background: #f0f8f6; color: #065f4a; font-size: 0.88rem;
+            line-height: 1.55; border-left: 4px solid var(--accent);
+        }
+        .explanation.wrong { background: #fdf1f1; color: #7a1f1f; border-left-color: #e68080; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff; border: none; padding: 0.55rem 1.8rem;
+            border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(26, 107, 107, 0.25);
+        }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(26, 107, 107, 0.32); }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm {
+            padding: 0.35rem 1.1rem; font-size: 0.82rem;
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+        .submit-wrap { text-align: center; margin: 1.5rem 0 1.8rem; }
+        .result {
+            margin-top: 1.5rem; padding: 1.5rem 1.5rem 0.8rem;
+            background: #eaf6f4; border-radius: var(--radius);
+            text-align: center; display: none; border: 1px solid #b8dbd6;
+        }
+        .result h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0.1rem 0 0.2rem; }
+        .text-muted { color: #4f6e6e; font-size: 0.9rem; }
+        .hidden { display: none !important; }
+        .essay-answer {
+            margin-top: 0.8rem; padding: 1rem 1.2rem;
+            background: #f0f8f6; border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.92rem; line-height: 1.6;
+            display: none;
+        }
+        .essay-answer.show { display: block; }
+        .essay-answer h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .essay-answer ul, .essay-answer ol { margin-left: 1.2rem; margin-bottom: 0.5rem; }
+        .essay-answer li { margin-bottom: 0.2rem; }
+        .saq-block {
+            background: #f7fbfa; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem; border-left: 6px solid var(--primary);
+        }
+        .saq-block .saq-title {
+            font-size: 1.05rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .saq-block .saq-text {
+            font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            body { padding-top: 68px; }
+            .logo h1 { font-size: 0.95rem; }
+            .header-inner { padding: 0 1rem; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+            .badge { align-self: flex-start; }
+            .question { padding: 0.9rem 0.9rem 0.1rem 0.9rem; }
+            .section-title { font-size: 1.05rem; }
+            .score { font-size: 2rem; }
+            .btn { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.4rem 1.2rem; font-size: 0.85rem; }
+        }
+        @media (max-width: 420px) {
+            .logo h1 { font-size: 0.8rem; }
+            .options label { font-size: 0.85rem; padding: 0.35rem 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-microscope"></i>
+                <h1>Pelvic Bones – ToToZ Quiz</h1>
+            </div>
+            <span class="badge"><i class="fas fa-pencil-alt"></i> &nbsp;All Sections</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="refresh-note">
+                <i class="fas fa-sync-alt"></i>
+                <span><strong>Random selection:</strong> Each refresh picks <strong>15 MCQs</strong> and <strong>5 SAQs</strong> from the full reservoir. Reload the page to get a new set.</span>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" data-target="A">✅ Section A – MCQs</button>
+                <button class="tab-btn" data-target="B">📝 Section B – SAQs</button>
+            </div>
+
+            <!-- ==================== SECTION A ==================== -->
+            <div id="panel-A" class="tab-panel">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i> Section A – Multiple Choice Questions
+                    <span class="count" id="count-A">0</span>
+                </div>
+                <p class="section-subtitle">Circle the most appropriate answer. Select an option for each question, then click <strong>Submit All MCQs</strong> below.</p>
+                <form id="form-A">
+                    <div id="container-A"></div>
+                    <div class="submit-wrap">
+                        <button type="button" class="btn" onclick="submitSectionA()">
+                            <i class="fas fa-check-circle"></i> Submit All MCQs
+                        </button>
+                    </div>
+                </form>
+                <div class="result" id="result-A">
+                    <h3><i class="fas fa-chart-simple"></i> Your Score</h3>
+                    <div class="score" id="score-A">0</div>
+                    <p class="text-muted">Review the feedback below each question.</p>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION B ==================== -->
+            <div id="panel-B" class="tab-panel hidden">
+                <div class="section-title">
+                    <i class="fas fa-pen-fancy"></i> Section B – Short Answer Questions
+                    <span class="count" id="count-B">0</span>
+                </div>
+                <p class="section-subtitle">Answer ALL questions. Click <strong>Show Answer</strong> to reveal the model answer for each question.</p>
+                <div id="container-B"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    /* =====================================================================
+       FULL RESERVOIR — SECTION A (50 MCQs on Pelvic Bones)
+       ===================================================================== */
+    const sectionAPool = [
+        {
+            q: `The bony pelvis is composed of how many bones?`,
+            options: [`2`, `3`, `4`, `5`, `6`],
+            correct: `C`,
+            explanation: `The bony pelvis is composed of four bones: the two hip bones (os coxae), the sacrum, and the coccyx. The hip bones form the anterior and lateral walls, while the sacrum and coccyx form the posterior wall. Each hip bone is itself formed by the fusion of three bones: the ilium, ischium, and pubis. The sacrum is formed by the fusion of five sacral vertebrae, and the coccyx by the fusion of four coccygeal vertebrae. The bony pelvis supports the pelvic viscera, protects them, and transmits weight from the vertebral column to the lower limbs.`
+        },
+        {
+            q: `Which three bones fuse at the acetabulum to form the hip bone?`,
+            options: [`Ilium, sacrum, pubis`, `Ilium, ischium, pubis`, `Ischium, coccyx, pubis`, `Ilium, ischium, sacrum`, `Ilium, pubis, coccyx`],
+            correct: `B`,
+            explanation: `The hip bone (os coxae) is formed by the fusion of three bones: the ilium, ischium, and pubis. These three bones meet at the acetabulum, the deep socket of the hip joint. The ilium forms the superior part, the ischium forms the posteroinferior part, and the pubis forms the anteromedial part. In childhood, these bones are joined by the Y-shaped triradiate cartilage, which ossifies during adolescence. The fusion of the three bones at the acetabulum creates a stable socket for the head of the femur.`
+        },
+        {
+            q: `During childhood, the three components of the hip bone are joined at the acetabulum by:`,
+            options: [`Fibrous syndesmosis`, `Y-shaped triradiate cartilage`, `Synovial cavity`, `Interosseous ligament`, `Symphysis`],
+            correct: `B`,
+            explanation: `During childhood, the three components of the hip bone (ilium, ischium, and pubis) are joined at the acetabulum by the Y-shaped triradiate cartilage. This cartilage is a synchondrosis that allows for growth of the acetabulum. It typically ossifies and fuses during adolescence (around 15–17 years of age). The triradiate cartilage is clinically important in pediatric pelvic trauma because fractures through this cartilage can affect the growth of the acetabulum and lead to hip dysplasia. It is not a fibrous syndesmosis, synovial cavity, interosseous ligament, or symphysis.`
+        },
+        {
+            q: `Which surface on the medial aspect of the ilium articulates with the sacrum?`,
+            options: [`Iliac crest`, `Auricular surface`, `Lunate surface`, `Pectineal line`, `Iliac fossa`],
+            correct: `B`,
+            explanation: `The auricular surface on the medial aspect of the ilium articulates with the sacrum to form the sacroiliac joint. It is named for its ear-like shape. The auricular surface is covered by cartilage and is a key weight-bearing surface. It is located on the posterior part of the medial surface of the ilium, above the greater sciatic notch. The iliac crest is the superior border of the ilium, the lunate surface is on the acetabulum, the pectineal line is on the pubis, and the iliac fossa is the smooth anterior part of the medial surface of the ilium.`
+        },
+        {
+            q: `How many gluteal lines are on the outer surface of the ilium?`,
+            options: [`1`, `2`, `3`, `4`, `5`],
+            correct: `C`,
+            explanation: `There are three gluteal lines on the outer (gluteal) surface of the ilium: the posterior, anterior, and inferior gluteal lines. These lines mark the attachments of the gluteal muscles: the posterior gluteal line gives attachment to the gluteus maximus, the anterior gluteal line to the gluteus medius, and the inferior gluteal line to the gluteus minimus. The area between the anterior and inferior gluteal lines gives origin to the gluteus minimus, and the area between the anterior and posterior gluteal lines gives origin to the gluteus medius. The gluteal lines are important landmarks for understanding the attachments of the gluteal muscles.`
+        },
+        {
+            q: `Which line separates the false (greater) pelvis from the true (lesser) pelvis?`,
+            options: [`Gluteal line`, `Iliopectineal (arcuate) line / pelvic brim`, `Intertrochanteric line`, `Soleal line`, `Pectineal line`],
+            correct: `B`,
+            explanation: `The iliopectineal (arcuate) line, also known as the pelvic brim, separates the false (greater) pelvis from the true (lesser) pelvis. The pelvic brim is formed by the sacral promontory, the arcuate line of the ilium, the pectineal line of the pubis, and the pubic crest. It defines the pelvic inlet. The false pelvis is above the pelvic brim and contains the lower abdominal viscera, while the true pelvis is below the pelvic brim and contains the pelvic viscera. The gluteal lines are on the outer surface of the ilium, the intertrochanteric line is on the femur, the soleal line is on the tibia, and the pectineal line is part of the pelvic brim.`
+        },
+        {
+            q: `Which part of the hip bone bears body weight when sitting?`,
+            options: [`ASIS`, `Pubic tubercle`, `Ischial tuberosity`, `AIIS`, `Ischial spine`],
+            correct: `C`,
+            explanation: `The ischial tuberosity bears body weight when sitting. It is a large, rough prominence on the posteroinferior aspect of the ischium. When standing, weight is transmitted through the acetabulum to the femur. When sitting, weight is transmitted through the ischial tuberosities to the surface on which the person is sitting. The ischial tuberosity is also the origin of the hamstring muscles (biceps femoris, semitendinosus, and semimembranosus) and the adductor magnus. The other options are not weight-bearing when sitting: the ASIS and AIIS are on the ilium, the pubic tubercle is on the pubis, and the ischial spine is a small projection on the ischium.`
+        },
+        {
+            q: `Which bony landmark is critical in obstetrics for assessing fetal station and performing a pudendal block?`,
+            options: [`Iliac crest`, `Ischial spine`, `Pubic crest`, `Sacral hiatus`, `ASIS`],
+            correct: `B`,
+            explanation: `The ischial spine is a critical bony landmark in obstetrics. It is used to assess fetal station (the level of the fetal head relative to the ischial spines). Station 0 is when the fetal head is at the level of the ischial spines. The ischial spine is also the landmark for performing a pudendal nerve block, as the pudendal nerve passes around the ischial spine. The ischial spine separates the greater and lesser sciatic notches and gives attachment to the sacrospinous ligament. The other options are not used for fetal station or pudendal block: the iliac crest is on the ilium, the pubic crest is on the pubis, the sacral hiatus is at the lower end of the sacral canal, and the ASIS is on the ilium.`
+        },
+        {
+            q: `The obturator foramen is largely closed in life by the:`,
+            options: [`Sacrospinous ligament`, `Obturator membrane`, `Inguinal ligament`, `Perineal body`, `Sacrotuberous ligament`],
+            correct: `B`,
+            explanation: `The obturator foramen is largely closed in life by the obturator membrane, a thin fibrous sheet that spans the foramen. The obturator membrane leaves a small opening, the obturator canal, through which the obturator nerve and vessels pass from the pelvis to the medial thigh. The obturator membrane gives origin to the obturator internus muscle on its pelvic surface and the obturator externus muscle on its external surface. The sacrospinous and sacrotuberous ligaments are in the posterior pelvis, the inguinal ligament is in the groin, and the perineal body is in the perineum.`
+        },
+        {
+            q: `The sacrotuberous ligament attaches the sacrum to the:`,
+            options: [`Ischial spine`, `Ischial tuberosity`, `Pubic tubercle`, `ASIS`, `Coccyx`],
+            correct: `B`,
+            explanation: `The sacrotuberous ligament attaches the sacrum to the ischial tuberosity. It is a strong ligament that runs from the posterior superior iliac spine, the sacrum, and the coccyx to the ischial tuberosity. Together with the sacrospinous ligament, it converts the greater and lesser sciatic notches into the greater and lesser sciatic foramina. The sacrotuberous ligament is important for stabilizing the sacroiliac joint and for resisting nutation of the sacrum. The sacrospinous ligament attaches the sacrum to the ischial spine, the pubic tubercle is on the pubis, and the ASIS is on the ilium.`
+        },
+        {
+            q: `The sacrospinous ligament attaches the sacrum to the:`,
+            options: [`Ischial spine`, `Ischial tuberosity`, `Iliac crest`, `Coccygeal cornu`, `Pubic tubercle`],
+            correct: `A`,
+            explanation: `The sacrospinous ligament attaches the sacrum to the ischial spine. It is a triangular ligament that runs from the lateral margins of the sacrum and coccyx to the ischial spine. It lies anterior to the sacrotuberous ligament. Together with the sacrotuberous ligament, it converts the greater and lesser sciatic notches into the greater and lesser sciatic foramina. The sacrospinous ligament is important in pelvic surgery, particularly for sacrospinous ligament fixation for pelvic organ prolapse. The ischial tuberosity is the attachment of the sacrotuberous ligament, the iliac crest is on the ilium, the coccygeal cornu is on the coccyx, and the pubic tubercle is on the pubis.`
+        },
+        {
+            q: `Ligaments convert the greater and lesser sciatic notches into:`,
+            options: [`Canals`, `Foramina`, `Fossae`, `Synchondroses`, `Symphyses`],
+            correct: `B`,
+            explanation: `The sacrotuberous and sacrospinous ligaments convert the greater and lesser sciatic notches into the greater and lesser sciatic foramina. The greater sciatic foramen is formed by the greater sciatic notch and the sacrospinous and sacrotuberous ligaments. It transmits the piriformis muscle, the sciatic nerve, the gluteal nerves and vessels, the pudendal nerve and internal pudendal vessels, and other structures. The lesser sciatic foramen is formed by the lesser sciatic notch and the same ligaments. It transmits the tendon of obturator internus, the nerve to obturator internus, and the pudendal nerve and internal pudendal vessels. The ligaments do not form canals, fossae, synchondroses, or symphyses.`
+        },
+        {
+            q: `The sacrum is typically formed by the fusion of how many rudimentary vertebrae?`,
+            options: [`3`, `4`, `5`, `6`, `7`],
+            correct: `C`,
+            explanation: `The sacrum is typically formed by the fusion of five rudimentary vertebrae (S1–S5). The fusion begins in adolescence and is complete by the third decade of life. The sacrum is a triangular bone that forms the posterior wall of the pelvis. It articulates with the ilium on each side (sacroiliac joints) and with the coccyx inferiorly (sacrococcygeal joint). The sacrum contains the sacral canal, which is the continuation of the vertebral canal, and four pairs of sacral foramina for the passage of the sacral spinal nerves. The sacral promontory is the anterior projecting part of the first sacral vertebra and is an important obstetric landmark.`
+        },
+        {
+            q: `The coccyx typically consists of how many fused vertebrae?`,
+            options: [`2`, `3`, `4`, `6`, `5`],
+            correct: `C`,
+            explanation: `The coccyx typically consists of four fused vertebrae (Co1–Co4). The coccyx is a small triangular bone at the inferior end of the vertebral column. It articulates with the sacrum superiorly and provides attachment for various ligaments and muscles, including the sacrotuberous and sacrospinous ligaments, the levator ani, and the coccygeus muscle. The coccyx is important for weight-bearing when sitting and for the attachment of the pelvic floor muscles. It is not composed of two, three, six, or five vertebrae.`
+        },
+        {
+            q: `The lower limit of the sacral canal is the:`,
+            options: [`Sacral promontory`, `Sacral hiatus`, `Lumbosacral angle`, `Ala`, `Sacral foramina`],
+            correct: `B`,
+            explanation: `The lower limit of the sacral canal is the sacral hiatus. The sacral canal is the continuation of the vertebral canal and runs through the sacrum. It contains the cauda equina and the filum terminale. The sacral hiatus is an opening at the inferior end of the sacral canal, formed by the failure of the laminae of the fifth (and sometimes fourth) sacral vertebrae to fuse. It is covered by the sacrococcygeal ligament. The sacral hiatus is an important landmark for caudal epidural anesthesia. The sacral promontory is the anterior projection of the first sacral vertebra, the lumbosacral angle is the angle between the lumbar spine and sacrum, the ala is the lateral wing of the sacrum, and the sacral foramina are the openings for the sacral nerves.`
+        },
+        {
+            q: `How many pairs of sacral foramina are present on the sacrum?`,
+            options: [`2`, `3`, `4`, `5`, `6`],
+            correct: `C`,
+            explanation: `There are four pairs of sacral foramina on the sacrum. They are located on the anterior and posterior surfaces of the sacrum and transmit the sacral spinal nerves. The anterior sacral foramina transmit the ventral rami of the sacral nerves, and the posterior sacral foramina transmit the dorsal rami. The foramina are numbered S1–S4. The sacral foramina are important landmarks for understanding the innervation of the pelvis and for performing sacral nerve blocks. The other options (2, 3, 5, 6) are incorrect.`
+        },
+        {
+            q: `The pubic symphysis is classified as a:`,
+            options: [`Fibrous joint`, `Secondary cartilaginous joint (symphysis)`, `Ball-and-socket synovial joint`, `Pivot joint`, `Primary cartilaginous joint`],
+            correct: `B`,
+            explanation: `The pubic symphysis is classified as a secondary cartilaginous joint (symphysis). It is a midline joint between the bodies of the two pubic bones, containing a fibrocartilaginous interpubic disc. It is a slightly movable joint that allows for limited movement. The pubic symphysis is reinforced by the superior and inferior pubic ligaments. During pregnancy, hormonal laxity (due to relaxin and progesterone) increases the mobility of the pubic symphysis, which can slightly increase the pelvic diameter for childbirth. It is not a fibrous joint, ball-and-socket synovial joint, pivot joint, or primary cartilaginous joint.`
+        },
+        {
+            q: `The sacroiliac joints are strong weight-bearing joints with:`,
+            options: [`Purely fibrous union`, `Synovial and fibrous components`, `Hinge mechanics`, `Wide free rotation`, `Purely cartilaginous union`],
+            correct: `B`,
+            explanation: `The sacroiliac joints are strong weight-bearing joints with both synovial and fibrous components. The anterior part of the joint is synovial, with articular cartilage on the auricular surfaces of the sacrum and ilium. The posterior part is a fibrous syndesmosis, with the interosseous sacroiliac ligament binding the sacral and iliac tuberosities. The sacroiliac joint allows for limited movement (nutation and counternutation) and is stabilized by strong ligaments, including the anterior, posterior, and interosseous sacroiliac ligaments, and the sacrotuberous and sacrospinous ligaments. It is not a purely fibrous union, hinge joint, freely rotating joint, or purely cartilaginous union.`
+        },
+        {
+            q: `Which joint connects the sacrum to the 5th lumbar vertebra?`,
+            options: [`Sacrococcygeal`, `Lumbosacral`, `Sacroiliac`, `Symphyseal`, `Atlanto-axial`],
+            correct: `B`,
+            explanation: `The lumbosacral joint connects the sacrum to the fifth lumbar vertebra. It is a symphysis between the L5 vertebral body and the sacral promontory, with an intervertebral disc. The lumbosacral joint is a key weight-bearing joint and is a common site of pathology, including spondylolisthesis. The sacrococcygeal joint connects the sacrum to the coccyx, the sacroiliac joint connects the sacrum to the ilium, the symphyseal joint is the pubic symphysis, and the atlanto-axial joint is in the neck.`
+        },
+        {
+            q: `In anatomical orientation of the pelvis, the ASIS and pubic tubercles lie approximately in the same:`,
+            options: [`Transverse plane`, `Vertical (coronal) plane`, `Sagittal plane`, `Oblique plane`, `Horizontal plane`],
+            correct: `B`,
+            explanation: `In the anatomical orientation of the pelvis, the anterior superior iliac spines (ASIS) and the pubic tubercles lie approximately in the same vertical (coronal) plane. This orientation is important for understanding the position of the pelvis in the standing position. When the pelvis is in the anatomical position, the ASIS and the pubic tubercles are in the same vertical plane, and the anterior surface of the sacrum faces forward and downward. This orientation is used for describing the pelvic inlet, outlet, and the position of the pelvic organs. The other options (transverse, sagittal, oblique, horizontal) are incorrect.`
+        },
+        {
+            q: `In correct pelvic orientation, the anterior surface of the sacrum faces:`,
+            options: [`Backward and upward`, `Forward and downward`, `Directly laterally`, `Straight posteriorly`, `Forward and upward`],
+            correct: `B`,
+            explanation: `In correct pelvic orientation, the anterior surface of the sacrum faces forward and downward. This is because the sacrum is tilted anteriorly, with the sacral promontory projecting forward. This orientation is important for understanding the pelvic inlet and the passage of the fetus during childbirth. The sacrum is curved, with its concavity facing forward and downward. This curvature is important for the mechanics of the pelvis and for the position of the pelvic viscera. The other options (backward and upward, directly laterally, straight posteriorly, forward and upward) are incorrect.`
+        },
+        {
+            q: `The false pelvis is enclosed laterally by the:`,
+            options: [`Ischial rami`, `Iliac fossae`, `Sacrospinous ligaments`, `Obturator membranes`, `Pubic rami`],
+            correct: `B`,
+            explanation: `The false pelvis is enclosed laterally by the iliac fossae. The false pelvis (greater pelvis) is the part of the pelvis above the pelvic brim. It is bounded laterally by the iliac fossae, posteriorly by the lumbar vertebrae, and anteriorly by the anterior abdominal wall. It contains the lower abdominal viscera, such as the ileum and sigmoid colon. The true pelvis (lesser pelvis) is below the pelvic brim and contains the pelvic viscera. The other options are incorrect: the ischial rami are part of the true pelvis, the sacrospinous ligaments are in the posterior pelvis, the obturator membranes close the obturator foramina, and the pubic rami are part of the true pelvis.`
+        },
+        {
+            q: `Posteriorly, the pelvic inlet (brim) is bounded by the:`,
+            options: [`Coccyx`, `Sacral promontory`, `Ischial tuberosities`, `Inferior pubic rami`, `Ischial spines`],
+            correct: `B`,
+            explanation: `Posteriorly, the pelvic inlet (brim) is bounded by the sacral promontory. The pelvic inlet is the superior opening of the true pelvis. It is bounded posteriorly by the sacral promontory, laterally by the arcuate lines of the ilium, and anteriorly by the pubic crest and the upper border of the pubic symphysis. The pelvic inlet is an important obstetric landmark, as it is the entrance to the birth canal. The sacral promontory is the anterior projecting part of the first sacral vertebra. The coccyx is inferior, the ischial tuberosities are part of the pelvic outlet, the inferior pubic rami are part of the pelvic outlet, and the ischial spines are in the mid-pelvis.`
+        },
+        {
+            q: `Anteriorly, the pelvic inlet is bounded by the:`,
+            options: [`Symphysis pubis`, `Coccyx`, `Sacral hiatus`, `Greater sciatic notch`, `Ischial spine`],
+            correct: `A`,
+            explanation: `Anteriorly, the pelvic inlet is bounded by the symphysis pubis. Specifically, it is bounded by the pubic crest and the upper border of the pubic symphysis. The pelvic inlet is the superior opening of the true pelvis and is bounded posteriorly by the sacral promontory, laterally by the arcuate lines, and anteriorly by the pubic crest and symphysis pubis. The symphysis pubis is the midline joint between the two pubic bones. The other options are incorrect: the coccyx is posterior and inferior, the sacral hiatus is at the lower end of the sacral canal, the greater sciatic notch is lateral, and the ischial spine is in the mid-pelvis.`
+        },
+        {
+            q: `The pelvic outlet is bounded posteriorly by the:`,
+            options: [`Sacral promontory`, `Coccyx`, `Arcuate line`, `ASIS`, `Ischial spine`],
+            correct: `B`,
+            explanation: `The pelvic outlet is bounded posteriorly by the coccyx. The pelvic outlet is the inferior opening of the true pelvis. It is bounded posteriorly by the coccyx, laterally by the ischial tuberosities, and anteriorly by the pubic arch (inferior pubic rami and ischiopubic rami). The pelvic outlet is an important obstetric landmark, as it is the exit of the birth canal. The coccyx is the terminal part of the vertebral column and is movable, which allows it to be pushed backward during childbirth to increase the diameter of the outlet. The sacral promontory is at the pelvic inlet, the arcuate line is part of the pelvic brim, the ASIS is on the ilium, and the ischial spine is in the mid-pelvis.`
+        },
+        {
+            q: `Which structure forms the anterior pelvic wall?`,
+            options: [`Sacrum`, `Posterior surfaces of pubic bodies, rami, and symphysis`, `Piriformis`, `Sacrotuberous ligament`, `Coccyx`],
+            correct: `B`,
+            explanation: `The anterior pelvic wall is formed by the posterior surfaces of the pubic bodies, the pubic rami, and the symphysis pubis. The anterior wall is relatively short and is completed by the anterior abdominal wall above. The posterior surfaces of the pubic bodies and rami are covered by the obturator internus muscle and fascia. The symphysis pubis is the midline joint between the pubic bodies. The other options are incorrect: the sacrum and coccyx form the posterior wall, the piriformis is in the posterior wall, and the sacrotuberous ligament is in the posterior pelvis.`
+        },
+        {
+            q: `Which structure forms part of the lateral pelvic wall?`,
+            options: [`Coccyx`, `Hip bone below inlet, obturator internus, sacrotuberous/sacrospinous ligaments`, `Lumbar vertebrae`, `Symphysis pubis`, `Sacrum`],
+            correct: `B`,
+            explanation: `The lateral pelvic wall is formed by the hip bone below the pelvic inlet, the obturator internus muscle, and the sacrotuberous and sacrospinous ligaments. The hip bone below the inlet includes the ischium and pubis. The obturator internus muscle covers the lateral wall and is covered by obturator fascia. The sacrotuberous and sacrospinous ligaments form part of the posterolateral wall. The lateral wall is important for the attachment of the pelvic floor muscles and for the passage of nerves and vessels. The other options are incorrect: the coccyx and sacrum form the posterior wall, the lumbar vertebrae are above the pelvis, and the symphysis pubis is anterior.`
+        },
+        {
+            q: `Compared with the male pelvis, the female pelvis is generally:`,
+            options: [`Taller, narrower, and heavier`, `Wider, shallower, and lighter`, `Identical in subpubic angle`, `Longer-sacrumed`, `Narrower and deeper`],
+            correct: `B`,
+            explanation: `Compared with the male pelvis, the female pelvis is generally wider, shallower, and lighter. The female pelvis is adapted for childbirth, with a wider pelvic inlet, a wider pelvic outlet, a larger subpubic angle, and a shorter, wider sacrum. The male pelvis is taller, narrower, and heavier, with a heart-shaped pelvic inlet, a narrower subpubic angle, and a longer, narrower sacrum. These differences are important in obstetrics and forensic anthropology. The other options are incorrect: the female pelvis is not taller, narrower, or heavier; the subpubic angle is not identical; the sacrum is not longer; and the pelvis is not narrower and deeper.`
+        },
+        {
+            q: `The female subpubic angle is typically:`,
+            options: [`< 70°`, `50–60°`, `> 90° (wide/obtuse)`, `30–40°`, `70–80°`],
+            correct: `C`,
+            explanation: `The female subpubic angle is typically > 90° (wide/obtuse). The subpubic angle is the angle formed by the inferior pubic rami below the pubic symphysis. In females, the angle is wide and obtuse (typically > 90°), which is an adaptation for childbirth. In males, the subpubic angle is narrow and acute (typically < 70°). The subpubic angle is an important landmark in forensic anthropology for sex estimation and in obstetrics for assessing the pelvic outlet. The other options are incorrect for females: < 70° is typical of males, 50–60° is too narrow, 30–40° is very narrow, and 70–80° is intermediate.`
+        },
+        {
+            q: `The male pelvic inlet is classically described as:`,
+            options: [`Circular`, `Heart-shaped`, `Transverse oval`, `Rectangular`, `Triangular`],
+            correct: `B`,
+            explanation: `The male pelvic inlet is classically described as heart-shaped. This is due to the prominent sacral promontory projecting forward into the inlet. In contrast, the female pelvic inlet is typically circular or transverse oval, which is more favorable for childbirth. The shape of the pelvic inlet is an important factor in the mechanics of labor. The male inlet is narrower and more heart-shaped, while the female inlet is wider and more rounded. The other options are incorrect: circular and transverse oval are more typical of the female pelvis, rectangular and triangular are not classic descriptions.`
+        },
+        {
+            q: `Which female pelvic type (Caldwell-Moloy) is the classic/typical shape most favorable for vaginal delivery?`,
+            options: [`Android`, `Anthropoid`, `Gynecoid`, `Platypelloid`, `Android`],
+            correct: `C`,
+            explanation: `The gynecoid pelvis is the classic/typical female pelvic type and is most favorable for vaginal delivery. It has a rounded pelvic inlet, a wide subpubic angle, and a spacious pelvic cavity. It is the most common pelvic type in females (approximately 50%). The android pelvis is heart-shaped and more typical of males; the anthropoid pelvis has a long anteroposterior oval inlet; and the platypelloid pelvis has a wide transverse oval inlet with a short anteroposterior diameter. The gynecoid pelvis is associated with the best obstetric outcomes.`
+        },
+        {
+            q: `Which female pelvic type is funnel-shaped with prominent spines and a contracted outlet?`,
+            options: [`Gynecoid`, `Android`, `Anthropoid`, `Platypelloid`, `Gynecoid`],
+            correct: `B`,
+            explanation: `The android pelvis is funnel-shaped with prominent spines and a contracted outlet. It is more typical of the male pelvis but can occur in females. It has a heart-shaped pelvic inlet, a narrow subpubic angle, and prominent ischial spines, which can obstruct labor. The android pelvis is associated with a higher rate of operative delivery. The gynecoid pelvis is rounded and favorable for delivery; the anthropoid pelvis has a long anteroposterior oval inlet; and the platypelloid pelvis has a wide transverse oval inlet.`
+        },
+        {
+            q: `The anthropoid pelvis is characterized by a:`,
+            options: [`Long anteroposterior oval inlet`, `Wide transverse flat inlet`, `Narrowest subpubic arch`, `Fused coccyx`, `Heart-shaped inlet`],
+            correct: `A`,
+            explanation: `The anthropoid pelvis is characterized by a long anteroposterior oval inlet. It has a narrow transverse diameter and a long anteroposterior diameter. It is more common in some populations and is associated with a tendency for the fetus to engage in the occiput posterior position. The platypelloid pelvis has a wide transverse flat inlet, the android pelvis has a narrow subpubic arch and a heart-shaped inlet, and the gynecoid pelvis has a rounded inlet. The anthropoid pelvis is one of the four Caldwell-Moloy pelvic types.`
+        },
+        {
+            q: `The platypelloid pelvis has a:`,
+            options: [`Wide transverse oval inlet with short AP diameter`, `Deep funnel cavity`, `Prominent heart-shaped brim`, `Mobile sacral promontory`, `Long anteroposterior oval inlet`],
+            correct: `A`,
+            explanation: `The platypelloid pelvis has a wide transverse oval inlet with a short anteroposterior diameter. It is a flat pelvis with a reduced anteroposterior diameter, which can make engagement of the fetal head difficult. It is the least common of the four Caldwell-Moloy pelvic types. The android pelvis has a deep funnel cavity and a heart-shaped brim, the anthropoid pelvis has a long anteroposterior oval inlet, and the gynecoid pelvis has a rounded inlet. The platypelloid pelvis is associated with a higher rate of cesarean delivery.`
+        },
+        {
+            q: `Which is NOT listed among the weakest parts of the bony pelvis in fractures?`,
+            options: [`Pubic rami`, `Acetabula`, `Sacroiliac joint region`, `Patella`, `Ischial rami`],
+            correct: `D`,
+            explanation: `The patella is NOT listed among the weakest parts of the bony pelvis in fractures. The patella is a sesamoid bone in the knee, not part of the pelvis. The weakest parts of the bony pelvis in fractures include the pubic rami, the acetabula, the sacroiliac joint region, and the ischial rami. These areas are thin and are common sites of fracture in pelvic trauma. The patella is not part of the pelvis and is not involved in pelvic fractures. The other options are all correct as weak areas of the pelvis.`
+        },
+        {
+            q: `Because the bony pelvis forms a closed ring, a single break is:`,
+            options: [`Expected and stable`, `Mechanically unstable; check for a second disruption`, `Always extra-articular`, `Restricted to the coccyx`, `Always stable`],
+            correct: `B`,
+            explanation: `Because the bony pelvis forms a closed ring, a single break is mechanically unstable, and the clinician must check for a second disruption. The pelvis is a rigid ring, and a fracture in one part is often associated with a fracture or ligamentous injury in another part. This is the principle of the pelvic ring concept. A single break can cause instability, and a second break or ligamentous injury is often present. Pelvic fractures can be life-threatening due to hemorrhage from the rich venous plexuses and arterial branches. The other options are incorrect: a single break is not expected and stable, not always extra-articular, not restricted to the coccyx, and not always stable.`
+        },
+        {
+            q: `The obstetric conjugate is measured from the sacral promontory to the:`,
+            options: [`Inferior border of symphysis`, `Posterior surface of pubic symphysis`, `Tip of coccyx`, `Ischial spines`, `Pubic crest`],
+            correct: `B`,
+            explanation: `The obstetric conjugate is measured from the sacral promontory to the posterior surface of the pubic symphysis. It is the shortest anteroposterior diameter of the pelvic inlet and is the most important diameter for the passage of the fetal head. The obstetric conjugate is typically about 10.5–11 cm. It is measured clinically by subtracting 1.5–2 cm from the diagonal conjugate (which is measured from the sacral promontory to the inferior border of the pubic symphysis). The other options are incorrect: the inferior border of the symphysis is used for the diagonal conjugate, the tip of the coccyx is posterior, the ischial spines are in the mid-pelvis, and the pubic crest is anterior.`
+        },
+        {
+            q: `Which plane typically has the narrowest transverse (interspinous) diameter (~10.0–10.5 cm)?`,
+            options: [`Inlet`, `Mid-pelvis`, `Outlet`, `False pelvis`, `Pelvic brim`],
+            correct: `B`,
+            explanation: `The mid-pelvis typically has the narrowest transverse (interspinous) diameter, approximately 10.0–10.5 cm. The mid-pelvis is the plane of least pelvic dimensions, defined by the ischial spines. The interspinous diameter is the distance between the ischial spines. This is the narrowest part of the birth canal and is a critical diameter for the passage of the fetal head. The inlet has a wider transverse diameter, and the outlet has the bituberous diameter (between the ischial tuberosities), which is wider than the interspinous diameter. The false pelvis is above the pelvic brim and is not part of the birth canal.`
+        },
+        {
+            q: `The conjoined inferior pubic ramus and ischial ramus form the:`,
+            options: [`Arcuate line`, `Ischiopubic ramus`, `Iliac crest`, `Sacral ala`, `Pectineal line`],
+            correct: `B`,
+            explanation: `The conjoined inferior pubic ramus and ischial ramus form the ischiopubic ramus. The ischiopubic ramus is the bony bar that forms the lateral boundary of the pelvic outlet and the medial boundary of the obturator foramen. It gives attachment to the adductor muscles of the thigh and the perineal membrane. The arcuate line is on the ilium, the iliac crest is the superior border of the ilium, the sacral ala is the lateral wing of the sacrum, and the pectineal line is on the superior pubic ramus.`
+        },
+        {
+            q: `Which landmark attaches the inguinal ligament and sartorius muscle?`,
+            options: [`PSIS`, `ASIS`, `Ischial tuberosity`, `Sacral promontory`, `Pubic tubercle`],
+            correct: `B`,
+            explanation: `The ASIS (anterior superior iliac spine) attaches the inguinal ligament and the sartorius muscle. The ASIS is a prominent bony landmark on the anterior part of the iliac crest. It is easily palpable and is used for clinical measurements, such as leg length. The inguinal ligament attaches to the ASIS and the pubic tubercle. The sartorius muscle originates from the ASIS. The PSIS is the posterior superior iliac spine, the ischial tuberosity is in the posterior pelvis, the sacral promontory is on the sacrum, and the pubic tubercle is on the pubis.`
+        },
+        {
+            q: `Which feature is located on the superior pubic ramus?`,
+            options: [`Pectineal line`, `Auricular surface`, `Greater sciatic notch`, `Sacral hiatus`, `Ischial spine`],
+            correct: `A`,
+            explanation: `The pectineal line is located on the superior pubic ramus. It is a sharp ridge that extends from the pubic tubercle to the arcuate line of the ilium. The pectineal line is part of the pelvic brim and gives attachment to the pectineal ligament (of Cooper). The auricular surface is on the ilium, the greater sciatic notch is on the ilium and ischium, the sacral hiatus is on the sacrum, and the ischial spine is on the ischium. The pectineal line is an important landmark in pelvic surgery, particularly for hernia repair.`
+        },
+        {
+            q: `The male sacrum compared with the female sacrum is usually:`,
+            options: [`Shorter and wider`, `Longer, narrower, and straighter`, `More curved posteriorly`, `Absent of foramina`, `Shorter and narrower`],
+            correct: `B`,
+            explanation: `The male sacrum compared with the female sacrum is usually longer, narrower, and straighter. The female sacrum is shorter, wider, and more curved, which increases the size of the pelvic cavity for childbirth. The male sacrum is longer and narrower, with a more pronounced promontory. These differences are important in forensic anthropology for sex estimation. The other options are incorrect: the male sacrum is not shorter and wider (that is the female), not more curved posteriorly (the female is more curved), not absent of foramina, and not shorter and narrower (it is longer and narrower).`
+        },
+        {
+            q: `In forensic osteology, the pelvis is prioritized because:`,
+            options: [`It has the fewest landmarks`, `Sexual dimorphism is clearly visible`, `It never ossifies`, `It lacks joints`, `It is the smallest bone`],
+            correct: `B`,
+            explanation: `In forensic osteology, the pelvis is prioritized because sexual dimorphism is clearly visible. The pelvis shows the most pronounced differences between males and females of any part of the skeleton. These differences include the shape of the pelvic inlet, the subpubic angle, the width of the greater sciatic notch, the shape of the sacrum, and the size of the acetabulum. The pelvis is therefore the most reliable bone for sex estimation in forensic anthropology. The other options are incorrect: the pelvis has many landmarks, it does ossify, it has joints, and it is not the smallest bone.`
+        },
+        {
+            q: `Which structure forms the deep socket of the hip joint?`,
+            options: [`Obturator foramen`, `Acetabulum`, `Iliac fossa`, `Lesser sciatic notch`, `Ischial tuberosity`],
+            correct: `B`,
+            explanation: `The acetabulum forms the deep socket of the hip joint. It is a cup-shaped cavity on the lateral aspect of the hip bone, formed by the fusion of the ilium, ischium, and pubis. The acetabulum articulates with the head of the femur to form the hip joint. It contains the lunate surface (the articular surface), the acetabular fossa (a non-articular area), and the acetabular notch. The acetabulum is a weight-bearing structure and is important for the stability of the hip joint. The other options are incorrect: the obturator foramen is a large opening in the hip bone, the iliac fossa is on the ilium, the lesser sciatic notch is on the ischium, and the ischial tuberosity is a weight-bearing prominence.`
+        },
+        {
+            q: `The interosseous sacroiliac ligament primarily binds the:`,
+            options: [`Pubic bodies`, `Sacral and iliac tuberosities`, `Ischial spines`, `Coccygeal cornua`, `ASIS`],
+            correct: `B`,
+            explanation: `The interosseous sacroiliac ligament primarily binds the sacral and iliac tuberosities. It is the strongest ligament of the sacroiliac joint and is located posterior to the synovial part of the joint. It binds the sacrum to the ilium and is important for the stability of the sacroiliac joint. The interosseous sacroiliac ligament resists nutation of the sacrum and is a key structure in weight transmission from the vertebral column to the lower limbs. The other options are incorrect: the pubic bodies are joined by the pubic symphysis, the ischial spines give attachment to the sacrospinous ligament, the coccygeal cornua are on the coccyx, and the ASIS is on the ilium.`
+        },
+        {
+            q: `Hormonal laxity of the pubic symphysis during pregnancy helps:`,
+            options: [`Fuse the triradiate cartilage`, `Slightly increase pelvic diameter for birth`, `Obliterate the obturator canal`, `Immobilize the coccyx`, `Fuse the sacroiliac joint`],
+            correct: `B`,
+            explanation: `Hormonal laxity of the pubic symphysis during pregnancy helps slightly increase the pelvic diameter for birth. During pregnancy, the hormones relaxin and progesterone cause relaxation of the ligaments of the pelvis, including the pubic symphysis and the sacroiliac joints. This increases the mobility of the pelvis and slightly increases the pelvic diameters, which can facilitate childbirth. The pubic symphysis can widen by a few millimeters during pregnancy. The other options are incorrect: hormonal laxity does not fuse the triradiate cartilage, obliterate the obturator canal, immobilize the coccyx, or fuse the sacroiliac joint.`
+        },
+        {
+            q: `The "obstetrical dilemma" refers to the evolutionary compromise between:`,
+            options: [`Upper limb dexterity and grip`, `Bipedal locomotion efficiency and large fetal head passage`, `Ribcage expansion and lung volume`, `Cranial sutures and fontanelles`, `Brain size and spinal cord length`],
+            correct: `B`,
+            explanation: `The "obstetrical dilemma" refers to the evolutionary compromise between bipedal locomotion efficiency and the passage of a large fetal head. The human pelvis must be narrow and efficient for bipedal walking, but it must also be wide enough to allow the passage of a large fetal head during childbirth. This compromise has resulted in a relatively narrow pelvis and a difficult birth process in humans. The obstetrical dilemma is a key concept in evolutionary anthropology and obstetrics. The other options are incorrect: upper limb dexterity, ribcage expansion, cranial sutures, and brain size are not the focus of the obstetrical dilemma.`
+        },
+        {
+            q: `Which structure separates the greater and lesser sciatic notches?`,
+            options: [`Iliac crest`, `Ischial spine`, `Pubic tubercle`, `Sacral promontory`, `ASIS`],
+            correct: `B`,
+            explanation: `The ischial spine separates the greater and lesser sciatic notches. The greater sciatic notch is above the ischial spine, and the lesser sciatic notch is below it. The ischial spine gives attachment to the sacrospinous ligament and the levator ani muscle. It is an important landmark in obstetrics for assessing fetal station and for performing a pudendal nerve block. The greater and lesser sciatic notches are converted into foramina by the sacrotuberous and sacrospinous ligaments. The other options are incorrect: the iliac crest is on the ilium, the pubic tubercle is on the pubis, the sacral promontory is on the sacrum, and the ASIS is on the ilium.`
+        },
+        {
+            q: `The true pelvis contains the:`,
+            options: [`Stomach and spleen`, `Pelvic cavity and organs`, `Kidneys only`, `Diaphragm domes`, `Liver`],
+            correct: `B`,
+            explanation: `The true pelvis contains the pelvic cavity and organs. The true pelvis (lesser pelvis) is the part of the pelvis below the pelvic brim. It contains the pelvic viscera, including the urinary bladder, rectum, and internal reproductive organs (uterus, ovaries, prostate, seminal vesicles, etc.). The false pelvis (greater pelvis) is above the pelvic brim and contains the lower abdominal viscera. The true pelvis is bounded by the pelvic inlet superiorly and the pelvic outlet inferiorly. The other options are incorrect: the stomach and spleen are in the upper abdomen, the kidneys are in the posterior abdomen, the diaphragm domes are in the thorax, and the liver is in the upper abdomen.`
+        },
+        {
+            q: `The transverse (bituberous) diameter of the pelvic outlet is measured between the inner surfaces of the:`,
+            options: [`Ischial spines`, `Ischial tuberosities`, `Iliac crests`, `ASIS landmarks`, `Pubic rami`],
+            correct: `B`,
+            explanation: `The transverse (bituberous) diameter of the pelvic outlet is measured between the inner surfaces of the ischial tuberosities. It is typically about 11 cm and is the widest diameter of the pelvic outlet. The bituberous diameter is an important obstetric diameter, as it represents the transverse space available for the fetal head at the outlet. The interspinous diameter (between the ischial spines) is the narrowest transverse diameter of the mid-pelvis. The other options are incorrect: the ischial spines are used for the interspinous diameter, the iliac crests are on the ilium, the ASIS landmarks are on the ilium, and the pubic rami are anterior.`
+        }
+    ];
+
+    /* =====================================================================
+       FULL RESERVOIR — SECTION B (25 SAQs on Pelvic Bones)
+       ===================================================================== */
+    const sectionBPool = [
+        {
+            question: `Describe the three components of the hip bone and their fusion at the acetabulum.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The hip bone (os coxae) is formed by the fusion of three bones: the ilium, ischium, and pubis. The ilium forms the superior part, the ischium forms the posteroinferior part, and the pubis forms the anteromedial part. These three bones meet at the acetabulum, the deep socket of the hip joint. In childhood, they are joined by the Y-shaped triradiate cartilage, which ossifies and fuses during adolescence (around 15–17 years). The fusion at the acetabulum creates a stable socket for the head of the femur. The hip bone also features the obturator foramen, which is largely closed by the obturator membrane.</p>`
+        },
+        {
+            question: `Contrast the outer and inner surfaces of the ilium and list key landmarks.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Outer (gluteal) surface:</strong> Has three gluteal lines (posterior, anterior, and inferior) that mark the attachments of the gluteal muscles. The posterior gluteal line gives attachment to the gluteus maximus, the anterior gluteal line to the gluteus medius, and the inferior gluteal line to the gluteus minimus.</p>
+            <p><strong>Inner (pelvic) surface:</strong> Has the iliac fossa anteriorly (origin of the iliacus muscle) and the auricular surface posteriorly (articulates with the sacrum at the sacroiliac joint). The iliac crest is the superior border, and the ASIS and AIIS are anterior landmarks. The arcuate line is part of the pelvic brim.</p>`
+        },
+        {
+            question: `Describe the anatomy and obstetric importance of the ischium.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The ischium forms the posteroinferior part of the hip bone. It consists of a body and a ramus. The body contributes to the acetabulum. The ischial tuberosity is a large, rough prominence that bears weight when sitting and gives origin to the hamstring muscles. The ischial spine is a small projection that separates the greater and lesser sciatic notches and gives attachment to the sacrospinous ligament. In obstetrics, the ischial spines are critical landmarks for assessing fetal station (station 0 is at the level of the spines) and for performing a pudendal nerve block. The ischial tuberosities form the lateral boundaries of the pelvic outlet and are used to measure the bituberous diameter.</p>`
+        },
+        {
+            question: `Outline the structure and clinical features of the sacrum and coccyx.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The sacrum is formed by the fusion of five sacral vertebrae (S1–S5). It is a triangular bone that forms the posterior wall of the pelvis. It articulates with the ilium (sacroiliac joints) and the coccyx (sacrococcygeal joint). It contains the sacral canal (continuation of the vertebral canal), four pairs of sacral foramina (for the sacral nerves), and the sacral promontory (anterior projection of S1). The sacral hiatus is the lower opening of the sacral canal and is used for caudal epidural anesthesia.</p>
+            <p>The coccyx is formed by the fusion of four coccygeal vertebrae (Co1–Co4). It provides attachment for ligaments and muscles, including the sacrotuberous and sacrospinous ligaments, the levator ani, and the coccygeus. The coccyx is movable and can be pushed backward during childbirth to increase the pelvic outlet diameter.</p>`
+        },
+        {
+            question: `Explain the pelvic ring concept and why an anterior fracture requires posterior evaluation.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The bony pelvis forms a closed ring. A fracture in one part of the ring is often associated with a fracture or ligamentous injury in another part. This is the pelvic ring concept. An anterior fracture (e.g., pubic rami) requires posterior evaluation because the ring is mechanically unstable, and a second disruption (e.g., sacroiliac joint disruption or sacral fracture) is often present. Pelvic fractures can be life-threatening due to hemorrhage from the rich venous plexuses and arterial branches (e.g., internal iliac artery, presacral venous plexus). The pelvic ring concept is important for diagnosing and managing pelvic trauma.</p>`
+        },
+        {
+            question: `Compare the boundaries of the pelvic inlet (brim) and pelvic outlet.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Pelvic inlet (brim):</strong> Bounded posteriorly by the sacral promontory, laterally by the arcuate lines of the ilium, and anteriorly by the pubic crest and the upper border of the pubic symphysis.</p>
+            <p><strong>Pelvic outlet:</strong> Bounded posteriorly by the coccyx, laterally by the ischial tuberosities, and anteriorly by the pubic arch (inferior pubic rami and ischiopubic rami). The pelvic outlet is the exit of the birth canal and has a wider transverse diameter (bituberous) than the inlet.</p>`
+        },
+        {
+            question: `Differentiate the false (greater) pelvis from the true (lesser) pelvis.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>False (greater) pelvis:</strong> The part of the pelvis above the pelvic brim. It is bounded laterally by the iliac fossae, posteriorly by the lumbar vertebrae, and anteriorly by the anterior abdominal wall. It contains the lower abdominal viscera (e.g., ileum, sigmoid colon).</p>
+            <p><strong>True (lesser) pelvis:</strong> The part of the pelvis below the pelvic brim. It is bounded by the pelvic inlet superiorly and the pelvic outlet inferiorly. It contains the pelvic viscera (e.g., bladder, rectum, internal reproductive organs). The true pelvis is the birth canal.</p>`
+        },
+        {
+            question: `Describe the joints and stabilizing ligaments of the bony pelvis.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Joints:</strong></p>
+            <ul>
+                <li><strong>Sacroiliac joints:</strong> Synovial anteriorly and fibrous posteriorly; stabilized by the anterior, posterior, and interosseous sacroiliac ligaments.</li>
+                <li><strong>Pubic symphysis:</strong> Secondary cartilaginous joint (symphysis) with an interpubic disc; stabilized by the superior and inferior pubic ligaments.</li>
+                <li><strong>Sacrococcygeal joint:</strong> Symphysis between the sacrum and coccyx.</li>
+                <li><strong>Lumbosacral joint:</strong> Symphysis between L5 and the sacrum.</li>
+            </ul>
+            <p><strong>Ligaments:</strong> Sacrotuberous and sacrospinous ligaments convert the sciatic notches into foramina. The iliolumbar ligament stabilizes the lumbosacral joint. The interosseous sacroiliac ligament is the strongest ligament of the sacroiliac joint.</p>`
+        },
+        {
+            question: `Explain the anatomical orientation of the pelvis in the standing position.`,
+            answer: `<h4>Model Answer</h4>
+            <p>In the anatomical orientation of the pelvis in the standing position, the ASIS and the pubic tubercles lie approximately in the same vertical (coronal) plane. The anterior surface of the sacrum faces forward and downward. The pelvic inlet is tilted anteriorly, with the sacral promontory projecting forward. This orientation is important for understanding the position of the pelvic organs and for the mechanics of childbirth. The pelvic axis (the curve of the birth canal) is directed backward and downward.</p>`
+        },
+        {
+            question: `Summarize the major sexual dimorphism differences between male and female pelves.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The female pelvis is wider, shallower, and lighter than the male pelvis. The female pelvic inlet is circular or transverse oval, while the male inlet is heart-shaped. The female subpubic angle is wide (> 90°), while the male subpubic angle is narrow (< 70°). The female sacrum is shorter, wider, and more curved, while the male sacrum is longer, narrower, and straighter. The female greater sciatic notch is wider, and the female acetabula are smaller. These differences are adaptations for childbirth and are important in forensic anthropology for sex estimation.</p>`
+        },
+        {
+            question: `Describe the four Caldwell-Moloy female pelvis types and their obstetric implications.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>Gynecoid:</strong> Rounded inlet, wide subpubic angle, spacious cavity. Most favorable for vaginal delivery (most common type, ~50%).</li>
+                <li><strong>Android:</strong> Heart-shaped inlet, narrow subpubic angle, prominent spines, contracted outlet. Associated with higher rate of operative delivery.</li>
+                <li><strong>Anthropoid:</strong> Long anteroposterior oval inlet, narrow transverse diameter. Fetus tends to engage in occiput posterior position.</li>
+                <li><strong>Platypelloid:</strong> Wide transverse oval inlet, short anteroposterior diameter. Flat pelvis; engagement of fetal head may be difficult; higher rate of cesarean delivery.</li>
+            </ul>`
+        },
+        {
+            question: `Explain the "obstetrical dilemma" and how it relates to cardinal movements of labor.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The "obstetrical dilemma" refers to the evolutionary compromise between bipedal locomotion efficiency (which favors a narrow pelvis) and the passage of a large fetal head (which favors a wide pelvis). This compromise has resulted in a relatively narrow pelvis and a difficult birth process in humans. The cardinal movements of labor (engagement, descent, flexion, internal rotation, extension, external rotation, and expulsion) are adaptations to the shape of the pelvic canal. The fetal head must rotate and flex to navigate the narrow mid-pelvis (interspinous diameter) and the pelvic outlet.</p>`
+        },
+        {
+            question: `Identify the critical diameters of the pelvic inlet, mid-pelvis, and outlet.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Pelvic inlet:</strong> Obstetric conjugate (sacral promontory to posterior surface of pubic symphysis) ~10.5–11 cm; transverse diameter ~13 cm.</p>
+            <p><strong>Mid-pelvis:</strong> Interspinous diameter (between ischial spines) ~10.0–10.5 cm (narrowest part of the birth canal).</p>
+            <p><strong>Pelvic outlet:</strong> Bituberous diameter (between ischial tuberosities) ~11 cm; anteroposterior diameter (pubic symphysis to coccyx) ~9.5–10 cm.</p>`
+        },
+        {
+            question: `Describe the bony and ligamentous components of the anterior, posterior, and lateral pelvic walls.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Anterior wall:</strong> Posterior surfaces of the pubic bodies, pubic rami, and symphysis pubis.</p>
+            <p><strong>Posterior wall:</strong> Sacrum, coccyx, and sacroiliac joints, with the sacrotuberous and sacrospinous ligaments.</p>
+            <p><strong>Lateral wall:</strong> Hip bone below the pelvic inlet (ischium and pubis), obturator internus muscle and fascia, and the sacrotuberous and sacrospinous ligaments.</p>`
+        },
+        {
+            question: `Explain how the greater and lesser sciatic foramina are formed and their main contents.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The greater and lesser sciatic foramina are formed by the sacrotuberous and sacrospinous ligaments converting the greater and lesser sciatic notches into foramina.</p>
+            <p><strong>Greater sciatic foramen:</strong> Transmits the piriformis muscle, sciatic nerve, superior and inferior gluteal nerves and vessels, pudendal nerve, internal pudendal vessels, and other structures.</p>
+            <p><strong>Lesser sciatic foramen:</strong> Transmits the tendon of obturator internus, nerve to obturator internus, and the pudendal nerve and internal pudendal vessels (which loop around the ischial spine).</p>`
+        },
+        {
+            question: `Describe the obturator foramen, obturator membrane, and obturator canal.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The obturator foramen is a large opening in the hip bone, formed by the ischium and pubis. It is largely closed in life by the obturator membrane, a thin fibrous sheet. The obturator membrane leaves a small opening, the obturator canal, through which the obturator nerve and vessels pass from the pelvis to the medial thigh. The obturator membrane gives origin to the obturator internus muscle on its pelvic surface and the obturator externus muscle on its external surface.</p>`
+        },
+        {
+            question: `Discuss common mechanisms and soft-tissue complications of pelvic fractures.`,
+            answer: `<h4>Model Answer</h4>
+            <p>Pelvic fractures commonly result from high-energy trauma (e.g., motor vehicle accidents, falls). Mechanisms include lateral compression, anteroposterior compression, and vertical shear. Soft-tissue complications include hemorrhage from the rich venous plexuses (presacral plexus) and arterial branches (internal iliac artery, corona mortis), which can be life-threatening. Other complications include injury to the bladder, urethra, rectum, and pelvic nerves (sacral plexus, pudendal nerve). Pelvic fractures can also cause fat embolism and thromboembolism. Prompt recognition and management are essential.</p>`
+        },
+        {
+            question: `Compare the pubic arch and subpubic angle in males versus females.`,
+            answer: `<h4>Model Answer</h4>
+            <p>In females, the pubic arch is wide and the subpubic angle is obtuse (> 90°), which is an adaptation for childbirth. In males, the pubic arch is narrow and the subpubic angle is acute (< 70°). The subpubic angle is formed by the inferior pubic rami below the pubic symphysis. This difference is an important landmark in forensic anthropology for sex estimation and in obstetrics for assessing the pelvic outlet.</p>`
+        },
+        {
+            question: `Describe the sacroiliac joint's structure and weight-bearing role.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The sacroiliac joint is a strong weight-bearing joint with both synovial and fibrous components. The anterior part is synovial, with articular cartilage on the auricular surfaces of the sacrum and ilium. The posterior part is a fibrous syndesmosis, with the interosseous sacroiliac ligament binding the sacral and iliac tuberosities. The joint allows for limited movement (nutation and counternutation) and is stabilized by strong ligaments (anterior, posterior, and interosseous sacroiliac ligaments, sacrotuberous and sacrospinous ligaments). It transmits weight from the vertebral column to the lower limbs.</p>`
+        },
+        {
+            question: `Explain the role of pelvic landmarks (ASIS, PSIS, ischial spine, ischial tuberosity) in surface anatomy.`,
+            answer: `<h4>Model Answer</h4>
+            <ul>
+                <li><strong>ASIS:</strong> Palpable anterior landmark; attaches the inguinal ligament and sartorius; used for leg length measurement.</li>
+                <li><strong>PSIS:</strong> Palpable posterior landmark; marks the level of the S2 vertebra and the sacroiliac joint.</li>
+                <li><strong>Ischial spine:</strong> Palpable transvaginally; used for assessing fetal station and pudendal nerve block.</li>
+                <li><strong>Ischial tuberosity:</strong> Palpable in the sitting position; bears weight when sitting; origin of hamstring muscles.</li>
+            </ul>`
+        },
+        {
+            question: `Compare the sacrum curvature and dimensions between sexes.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The female sacrum is shorter, wider, and more curved than the male sacrum. The male sacrum is longer, narrower, and straighter. The female sacrum has a less prominent promontory, which increases the size of the pelvic inlet. These differences are adaptations for childbirth and are important in forensic anthropology for sex estimation.</p>`
+        },
+        {
+            question: `Describe the pelvic cavity axis and its relationship to the sacrum.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The pelvic cavity axis (the curve of the birth canal) is directed backward and downward, following the curve of the sacrum. The axis is not a straight line but a curve that passes through the center of the pelvic inlet, mid-pelvis, and outlet. The sacrum forms the posterior boundary of the pelvic cavity, and its curvature determines the shape of the birth canal. The fetal head must follow this curve during the cardinal movements of labor.</p>`
+        },
+        {
+            question: `Explain why the pelvis is valuable in forensic sex estimation.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The pelvis is valuable in forensic sex estimation because it shows the most pronounced sexual dimorphism of any part of the skeleton. The female pelvis is adapted for childbirth, with a wider pelvic inlet, a wider subpubic angle, a shorter and wider sacrum, and a wider greater sciatic notch. The male pelvis is narrower and more heart-shaped. These differences are clearly visible in skeletal remains and allow for reliable sex estimation in forensic anthropology.</p>`
+        },
+        {
+            question: `Discuss the clinical significance of triradiate cartilage in pediatric pelvic trauma.`,
+            answer: `<h4>Model Answer</h4>
+            <p>The triradiate cartilage is the Y-shaped cartilage that joins the ilium, ischium, and pubis at the acetabulum during childhood. It is a synchondrosis that allows for growth of the acetabulum. In pediatric pelvic trauma, fractures through the triradiate cartilage can affect the growth of the acetabulum and lead to hip dysplasia or osteoarthritis. The triradiate cartilage typically ossifies and fuses during adolescence (around 15–17 years). Clinicians must be aware of this cartilage when interpreting pediatric pelvic radiographs.</p>`
+        },
+        {
+            question: `Summarize the primary and secondary functions of the bony pelvis.`,
+            answer: `<h4>Model Answer</h4>
+            <p><strong>Primary functions:</strong></p>
+            <ul>
+                <li>Support and protection of pelvic viscera (bladder, rectum, reproductive organs).</li>
+                <li>Transmission of weight from the vertebral column to the lower limbs.</li>
+                <li>Attachment of muscles (gluteal, hamstring, pelvic floor).</li>
+            </ul>
+            <p><strong>Secondary functions:</strong></p>
+            <ul>
+                <li>Formation of the birth canal in females.</li>
+                <li>Sexual dimorphism for forensic identification.</li>
+                <li>Weight-bearing when sitting (ischial tuberosities).</li>
+            </ul>`
+        }
+    ];
+
+    /* =====================================================================
+       RANDOM SELECTION UTILITIES
+       ===================================================================== */
+    function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function pickRandom(arr, n) {
+        return shuffleArray(arr).slice(0, Math.min(n, arr.length));
+    }
+
+    /* =====================================================================
+       RANDOMIZED SECTIONS
+       ===================================================================== */
+    const MCQS_TO_SHOW = 15;
+    const SAQS_TO_SHOW = 5;
+
+    const sectionA = pickRandom(sectionAPool, MCQS_TO_SHOW);
+    const sectionB = pickRandom(sectionBPool, SAQS_TO_SHOW);
+
+    /* =====================================================================
+       RENDERING FUNCTIONS
+       ===================================================================== */
+    function renderSectionA() {
+        const container = document.getElementById('container-A');
+        let html = '';
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            html += '<div class="question" id="q-' + qid + '">';
+            html += '<p><span class="q-badge">Q' + (i + 1) + '</span> ' + q.q + '</p>';
+            html += '<div class="options">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                html += '<label><input type="radio" name="' + qid + '" value="' + L + '"> <strong>' + L + ')</strong> ' + opt + '</label>';
+            });
+            html += '</div>';
+            html += '<div class="question-feedback" id="fb-' + qid + '"></div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-A').textContent = sectionA.length;
+    }
+
+    function submitSectionA() {
+        let score = 0;
+        sectionA.forEach((q, i) => {
+            const qid = 'A-q' + (i + 1);
+            const radios = document.getElementsByName(qid);
+            let selected = null;
+            for (let r = 0; r < radios.length; r++) {
+                if (radios[r].checked) { selected = radios[r]; break; }
+            }
+            const correct = q.correct.toUpperCase();
+            if (selected && selected.value === correct) score++;
+
+            let html = '<div class="answer-block"><div class="answer-list">';
+            q.options.forEach((opt, j) => {
+                const L = String.fromCharCode(65 + j);
+                let cls = 'answer-item';
+                if (L === correct) cls += ' answer-correct';
+                if (selected && selected.value === L) {
+                    cls += ' user-choice';
+                    if (L !== correct) cls += ' answer-wrong';
+                }
+                const mark = (selected && selected.value === L) ? ' ◀ your answer' : '';
+                html += '<div class="' + cls + '">' + L + ') ' + opt + mark + '</div>';
+            });
+            html += '</div>';
+
+            const correctIdx = correct.charCodeAt(0) - 65;
+            const correctText = (correctIdx >= 0 && correctIdx < q.options.length) ? q.options[correctIdx] : '';
+
+            if (!selected) {
+                html += '<div class="explanation wrong">No answer selected. Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            } else if (selected.value === correct) {
+                html += '<div class="explanation">✅ <strong>Correct.</strong><br><br>' + q.explanation + '</div>';
+            } else {
+                html += '<div class="explanation wrong">❌ <strong>Incorrect.</strong> Correct answer: <strong>' +
+                        correct + ') ' + correctText + '</strong>.<br><br>' + q.explanation + '</div>';
+            }
+
+            const fb = document.getElementById('fb-' + qid);
+            if (fb) fb.innerHTML = html;
+        });
+
+        const total = sectionA.length;
+        const pct = Math.round((score / total) * 100);
+        const box = document.getElementById('result-A');
+        box.style.display = 'block';
+        document.getElementById('score-A').innerText = score + ' / ' + total + '  (' + pct + '%)';
+
+        document.querySelectorAll('#panel-A input[type="radio"]').forEach(r => r.disabled = true);
+    }
+
+    function renderSectionB() {
+        const container = document.getElementById('container-B');
+        let html = '';
+        sectionB.forEach((item, i) => {
+            const sqid = 'B-saq' + (i + 1);
+            html += '<div class="saq-block">';
+            html += '<div class="saq-title">Question ' + (i + 1) + '</div>';
+            html += '<div class="saq-text">' + item.question + '</div>';
+            html += '<button type="button" class="btn btn-sm" onclick="toggleAnswer(\'' + sqid + '\')"><i class="fas fa-eye"></i> Show Answer</button>';
+            html += '<div class="essay-answer" id="ans-' + sqid + '">' + item.answer + '</div>';
+            html += '</div>';
+        });
+        container.innerHTML = html;
+        document.getElementById('count-B').textContent = sectionB.length;
+    }
+
+    function toggleAnswer(qid) {
+        const el = document.getElementById('ans-' + qid);
+        if (el) el.classList.toggle('show');
+    }
+
+    /* ─── INIT ─── */
+    renderSectionA();
+    renderSectionB();
+
+    /* ─── TAB SWITCHING ─── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.dataset.target;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + target).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+    </script>
+
+</body>
+</html>
