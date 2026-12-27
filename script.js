@@ -16,6 +16,17 @@
 
         // ---- NEW: MULTIPLE QUIZZES PER TOPIC ----
         const quizData = {
+            'Pelvic Osteology': [
+                { title: 'ToToZ Quiz', url: 'med-quiz/pelvic-bone.html' },
+            ],
+            'Pelvic Musculature': [
+                { title: 'ToToZ Quiz', url: 'med-quiz/pelvic-muscle.html' },
+            ],
+            'Pelvic Neurovasculature': [
+                { title: 'ToToZ Quiz', url: 'med-quiz/pelvic-neuro.html' },
+            ],
+            
+            
             'Thyroid drugs': [
                 { title: 'ToToZ Quiz', url: 'med-quiz/thyroid.html' },
             ],
