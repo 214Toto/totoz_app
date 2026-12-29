@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToToZ · Amino Acid Metabolism Question Bank</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --theme-primary: #2d7b9e;
+            --theme-primary-dark: #1f5f7a;
+            --theme-primary-deep: #0a2b4a;
+            --theme-primary-light: rgba(45, 123, 158, 0.12);
+            --theme-primary-glow: rgba(45, 123, 158, 0.3);
+            --theme-primary-soft: rgba(45, 123, 158, 0.08);
+            --theme-gradient-start: #0a2b4a;
+            --theme-gradient-end: #2d7b9e;
+            --theme-card-border: #b4d2e8;
+            --theme-chip-bg: #eef4fa;
+            --theme-chip-border: #dce6ef;
+            --theme-btn-bg: #2d7b9e;
+            --theme-btn-hover: #1f5f7a;
+            --theme-btn-shadow: rgba(45, 123, 158, 0.3);
+            --theme-bg-gradient-start: #e4edf5;
+            --theme-bg-gradient-end: #d2e1f0;
+        }
+
+        body {
+            background: linear-gradient(145deg, var(--theme-bg-gradient-start) 0%, var(--theme-bg-gradient-end) 100%);
+            font-family: 'Inter', sans-serif;
+            color: #1a3b4e;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 2rem 1.5rem;
+            background-attachment: fixed;
+        }
+
+        .app-container {
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+        }
+
+        .gold-accent {
+            color: var(--theme-primary);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            background: var(--theme-primary-soft);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid var(--theme-card-border);
+            display: inline-block;
+            margin-bottom: 1.2rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--theme-gradient-start) 0%, var(--theme-gradient-end) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(45, 123, 158, 0.15);
+            margin-bottom: 0.8rem;
+        }
+
+        .header p {
+            color: #3a5a70;
+            max-width: 600px;
+            font-weight: 400;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--theme-card-border);
+            padding-bottom: 1.5rem;
+        }
+
+        .topic-section {
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s 0.1s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: var(--theme-primary-dark);
+            margin-bottom: 1.2rem;
+        }
+
+        .section-label i {
+            font-size: 1rem;
+            color: var(--theme-primary);
+        }
+
+        .topic-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+
+        .topic-btn {
+            background: white;
+            border: 1px solid var(--theme-chip-border);
+            color: var(--theme-primary-deep);
+            padding: 0.75rem 1.8rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 2px 8px rgba(10, 43, 74, 0.04);
+        }
+
+        .topic-btn i {
+            color: var(--theme-primary);
+            font-size: 0.9rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .topic-btn:hover {
+            background: var(--theme-primary-light);
+            border-color: var(--theme-primary);
+            color: var(--theme-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -6px var(--theme-btn-shadow);
+        }
+
+        .topic-btn.active {
+            background: linear-gradient(145deg, var(--theme-primary), var(--theme-primary-dark));
+            border-color: var(--theme-primary-dark);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 20px var(--theme-primary-glow);
+        }
+
+        .topic-btn.active i {
+            color: white;
+            opacity: 1;
+        }
+
+        .questions-panel {
+            animation: fadeInUp 0.9s 0.2s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .year-group {
+            margin-bottom: 2.5rem;
+            border-left: 3px solid var(--theme-primary-light);
+            padding-left: 1.5rem;
+        }
+
+        .year-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .year-badge {
+            background: var(--theme-primary-soft);
+            border: 1px solid var(--theme-card-border);
+            color: var(--theme-primary-dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.3rem 1rem;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .year-badge i {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            color: var(--theme-primary);
+        }
+
+        .year-header .line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--theme-card-border), transparent);
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--theme-card-border);
+            border-radius: 18px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 1.2rem;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+            box-shadow: 0 10px 25px -12px rgba(10, 43, 74, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--theme-primary), var(--theme-primary-dark));
+            opacity: 0;
+            transition: opacity 0.35s;
+        }
+
+        .question-card:hover {
+            border-color: var(--theme-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -15px rgba(10, 43, 74, 0.15), 0 0 20px var(--theme-primary-soft);
+        }
+
+        .question-card:hover::before {
+            opacity: 1;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #1a3b4e;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 0.75rem;
+            line-height: 1.6;
+        }
+
+        .question-number {
+            color: var(--theme-primary);
+            font-weight: 600;
+            font-size: 1rem;
+            opacity: 0.9;
+            min-width: 2rem;
+            font-feature-settings: "tnum";
+        }
+
+        .case-banner {
+            background: var(--theme-primary-soft);
+            border-left: 3px solid var(--theme-primary);
+            border-radius: 8px;
+            padding: 0.85rem 1.1rem;
+            margin-bottom: 0.9rem;
+            font-size: 0.95rem;
+            color: #1f445c;
+            line-height: 1.55;
+        }
+
+        .case-banner strong {
+            color: var(--theme-primary-dark);
+        }
+
+        .sub-questions {
+            margin: 0.5rem 0 0.75rem 2rem;
+            color: #2a4a60;
+            font-size: 0.96rem;
+        }
+
+        .sub-questions div {
+            margin-bottom: 0.45rem;
+            line-height: 1.55;
+        }
+
+        .sub-questions span.sub-label {
+            color: var(--theme-primary);
+            font-weight: 600;
+            margin-right: 6px;
+        }
+
+        .explanation-btn {
+            background: transparent;
+            border: 1px solid var(--theme-primary);
+            color: var(--theme-primary-dark);
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.5px;
+            font-family: 'Inter', sans-serif;
+            margin-top: 0.25rem;
+        }
+
+        .explanation-btn i {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .explanation-btn:hover {
+            background: var(--theme-primary);
+            color: white;
+            border-color: var(--theme-primary);
+            box-shadow: 0 0 18px var(--theme-primary-glow);
+        }
+
+        .explanation-btn:hover i {
+            transform: rotate(90deg);
+        }
+
+        .explanation-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.55s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.4s ease, margin 0.3s ease;
+            margin-top: 0;
+            background: var(--theme-chip-bg);
+            border-radius: 12px;
+            border-left: 2px solid var(--theme-primary);
+            padding: 0 1.5rem;
+        }
+
+        .explanation-content.show {
+            max-height: 2500px;
+            opacity: 1;
+            margin-top: 1.2rem;
+            padding: 1.2rem 1.5rem;
+        }
+
+        .explanation-content p {
+            color: #2a4a60;
+            font-size: 0.98rem;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .explanation-content p strong {
+            color: var(--theme-primary-dark);
+            font-weight: 600;
+        }
+
+        .empty-state {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px dashed var(--theme-card-border);
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            text-align: center;
+            color: #3a5a70;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--theme-primary);
+            opacity: 0.4;
+        }
+
+        .empty-state h3 {
+            color: #3a5a70;
+            font-weight: 400;
+            font-size: 1.4rem;
+        }
+
+        .footer-note {
+            margin-top: 3rem;
+            text-align: center;
+            color: #5a7a90;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            border-top: 1px solid var(--theme-card-border);
+            padding-top: 1.5rem;
+            animation: fadeIn 1.5s 0.6s forwards;
+            opacity: 0;
+        }
+
+        .footer-note i {
+            color: var(--theme-primary);
+            opacity: 0.7;
+            margin: 0 4px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 1.5rem 1rem;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+            .header p {
+                font-size: 0.95rem;
+            }
+            .topic-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.85rem;
+            }
+            .question-card {
+                padding: 1.3rem 1.2rem;
+            }
+            .question-text {
+                font-size: 1.05rem;
+            }
+            .year-group {
+                padding-left: 1rem;
+            }
+            .sub-questions {
+                margin-left: 1rem;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--theme-bg-gradient-start);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--theme-primary);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--theme-primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <div class="gold-accent"><i class="fas fa-flask"></i> ToToZ Collection </div>
+            <h1>Amino Acids</h1>
+            <p>MBS 231</p>
+        </div>
+
+        <section class="topic-section">
+            <div class="section-label">
+                <i class="fas fa-layer-group"></i> Filter by topic
+            </div>
+            <div class="topic-pills" id="topicPills">
+                <!-- Topics injected via JS -->
+            </div>
+        </section>
+
+        <section class="questions-panel" id="questionsPanel">
+            <!-- Content rendered here -->
+        </section>
+
+        <div class="footer-note">
+            <i class="fas fa-crown"></i> ToToZ Collection · Amino Acids · 2019–2025 <i class="fas fa-crown"></i>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ------------------------------------------------------------
+            // 1. DATA – Amino Acid topics
+            // ------------------------------------------------------------
+            const topics = [
+                { id: 'all', name: 'All Questions', icon: 'fa-layer-group' },
+                { id: 'structure', name: 'Structure & Properties', icon: 'fa-cube' },
+                { id: 'metabolism', name: 'Metabolism & Catabolism', icon: 'fa-bolt' },
+                // { id: 'collagen', name: 'Collagen & PTM', icon: 'fa-link' },
+                // { id: 'clinical', name: 'Clinical & Diagnostic', icon: 'fa-stethoscope' }
+            ];
+
+            // Amino acid questions from past papers
+            const questionBank = {
+                2025: [
+                    {
+                        id: 'aa2025_3',
+                        category: 'structure',
+                        text: 'Which one of the following statements concerning glutamine is correct?',
+                        options: [
+                            'Contains an amide group',
+                            'Has Gly as its three letter abbreviation',
+                            'Classified as an acidic amino acid',
+                            'Has a charged polar side chain',
+                            'Doesn\'t have a chiral carbon'
+                        ],
+                        explanation: '<strong>Correct answer: Contains an amide group</strong>.<br><br>' +
+                            'Glutamine has an amide group in its side chain (–CH₂–CH₂–CO–NH₂). Its three-letter abbreviation is Gln (not Gly), it is classified as a polar uncharged amino acid (not acidic), its side chain is not charged at physiological pH, and it does have a chiral α-carbon.'
+                    },
+                    {
+                        id: 'aa2025_5',
+                        category: 'clinical',
+                        text: '... is associated with a condition known as Alkaptonuria.',
+                        options: ['Proline', 'Methionine', 'Phenylalanine', 'Histidine', 'Valine'],
+                        explanation: '<strong>Correct answer: Phenylalanine</strong>.<br><br>' +
+                            'Alkaptonuria is caused by deficiency of homogentisate oxidase in the phenylalanine/tyrosine catabolic pathway, leading to accumulation of homogentisic acid (which darkens on exposure to air) and ochronosis.'
+                    },
+                    {
+                        id: 'aa2025_6',
+                        category: 'metabolism',
+                        text: 'An amino acid that yields acetoacetyl CoA during catabolism of its carbon skeleton is..',
+                        options: ['Glucogenic', 'Ketogenic', 'Hydrophobic', 'Polar', 'Polar and hydrophobic'],
+                        explanation: '<strong>Correct answer: Ketogenic</strong>.<br><br>' +
+                            'Amino acids whose carbon skeletons yield acetoacetyl CoA (or acetyl CoA) during catabolism are classified as ketogenic (e.g., leucine, lysine). Glucogenic amino acids yield pyruvate or TCA cycle intermediates that can be used for glucose synthesis.'
+                    },
+                    {
+                        id: 'aa2025_7',
+                        category: 'structure',
+                        text: '... is an amino acid that contains an imidazole ring.',
+                        options: ['Tyrosine', 'Phenylalanine', 'Histidine', 'Proline', 'Tryptophan'],
+                        explanation: '<strong>Correct answer: Histidine</strong>.<br><br>' +
+                            'Histidine contains an imidazole ring in its side chain. Tyrosine and phenylalanine have aromatic benzene rings, proline has a pyrrolidine ring, and tryptophan has an indole ring.'
+                    },
+                    {
+                        id: 'aa2025_9',
+                        category: 'structure',
+                        text: 'A chiral carbon of an amino acid arises from the fact that it.',
+                        options: [
+                            'is symmetric',
+                            'is bonded to both amino and carboxylic groups',
+                            'is bonded to four different chemical groups',
+                            'has net charge of zero',
+                            'assumes an L configuration'
+                        ],
+                        explanation: '<strong>Correct answer: is bonded to four different chemical groups</strong>.<br><br>' +
+                            'A chiral (asymmetric) carbon is one bonded to four distinct chemical groups. In amino acids (except glycine), the α-carbon is bonded to: –NH₂, –COOH, –H, and a variable side chain (R group), making it chiral.'
+                    },
+                    {
+                        id: 'aa2025_13',
+                        category: 'metabolism',
+                        text: 'Amino acids are an important substrate for gluconeogenesis during fasting. Which one of the following is a major gluconeogenic amino acid received by the liver?',
+                        options: ['Alanine', 'Glycine', 'Cysteine', 'Pyruvate', 'Tryptophan'],
+                        explanation: '<strong>Correct answer: Alanine</strong>.<br><br>' +
+                            'Alanine is the major gluconeogenic amino acid transported from muscle to liver (the glucose-alanine cycle). In the liver, alanine is transaminated to pyruvate, which enters gluconeogenesis. Pyruvate is not an amino acid.'
+                    },
+                    {
+                        id: 'aa2025_14',
+                        category: 'metabolism',
+                        text: 'Which amino acid is involved in producing glutathione, an important antioxidant?',
+                        options: ['Glutamine', 'Glutamate', 'Proline', 'Ornithine', 'Arginine'],
+                        explanation: '<strong>Correct answer: Glutamate</strong>.<br><br>' +
+                            'Glutathione (γ-glutamyl-cysteinyl-glycine) is synthesized from glutamate, cysteine, and glycine. Glutamate provides the γ-glutamyl residue. (Glutamine can be converted to glutamate, but glutamate is the direct component.)'
+                    },
+                    {
+                        id: 'aa2025_15',
+                        category: 'structure',
+                        text: 'A protein\'s activity is altered when a particular serine side chain is phosphorylated. Which of the following amino acid substitutions at this position could lead to a permanent alteration in normal enzyme activity?',
+                        options: [
+                            'Serine to Glutamic acid',
+                            'Serine to Threonine',
+                            'Serine to Tyrosine',
+                            'Serine to Lysine',
+                            'Serine to Leucine'
+                        ],
+                        explanation: '<strong>Correct answer: Serine to Glutamic acid</strong>.<br><br>' +
+                            'Glutamic acid carries a negative charge that mimics the negative charge added by phosphorylation. This can lead to constitutive (permanent) activation or inactivation of the enzyme, since the protein "sees" a permanent phosphorylated-like state. Threonine and tyrosine are also phosphorylatable but would not be permanent. Lysine (positive) and leucine (hydrophobic) do not mimic phosphate.'
+                    },
+                    {
+                        id: 'aa2025_16',
+                        category: 'metabolism',
+                        text: 'One of the main sources of non-volatile acid in the body is sulfuric acid generated from the sulfur-containing compounds in ingested food or from the metabolism of the sulfur-containing amino acids. Which of the following amino acids would lead to sulfuric acid formation?',
+                        options: [
+                            'Cysteine and isoleucine',
+                            'Cysteine and alanine',
+                            'Cysteine and methionine',
+                            'Methionine and isoleucine',
+                            'Isoleucine and alanine'
+                        ],
+                        explanation: '<strong>Correct answer: Cysteine and methionine</strong>.<br><br>' +
+                            'Cysteine and methionine are the two sulfur-containing amino acids. Their catabolism produces sulfate and sulfuric acid, contributing to the body\'s non-volatile acid load.'
+                    },
+                    {
+                        id: 'aa2025_17',
+                        category: 'structure',
+                        text: 'What would be the most likely composition of amino acids that form a portion of a transmembrane protein located within the plasma membrane?',
+                        options: ['acidic', 'basic', 'hydrophobic', 'glycosylated', 'acetylated'],
+                        explanation: '<strong>Correct answer: hydrophobic</strong>.<br><br>' +
+                            'The transmembrane segment of a protein spans the hydrophobic lipid bilayer of the plasma membrane. Therefore, it is rich in hydrophobic (nonpolar) amino acids such as leucine, isoleucine, valine, phenylalanine, and alanine.'
+                    },
+                    {
+                        id: 'aa2025_26',
+                        category: 'collagen',
+                        text: 'Which two amino acids in collagen usually undergo post translational modification?',
+                        options: [
+                            'lysine and histidine',
+                            'glycine and alanine',
+                            'valine and isoleucine',
+                            'lysine and proline',
+                            'leucine and glutamic acid'
+                        ],
+                        explanation: '<strong>Correct answer: lysine and proline</strong>.<br><br>' +
+                            'In collagen synthesis, proline and lysine residues are hydroxylated (by prolyl hydroxylase and lysyl hydroxylase, requiring vitamin C) to form hydroxyproline and hydroxylysine. These modifications are essential for collagen triple helix stability and cross-linking.'
+                    },
+                    {
+                        id: 'aa2025_secB_2vi',
+                        category: 'structure',
+                        text: 'Name the amino acid that is capable of forming disulphide bonds in between peptide chains.',
+                        options: null,
+                        explanation: '<strong>Cysteine</strong>.<br><br>' +
+                            'Cysteine contains a sulfhydryl (–SH) group that can oxidize to form a covalent disulfide bond (–S–S–) with another cysteine residue, stabilizing protein structure.'
+                    },
+                    {
+                        id: 'aa2025_secB_3v',
+                        category: 'structure',
+                        text: 'Classify (using the main amino acid classification) the amino acid responsible for producing the S-S linkages in the figure.',
+                        options: null,
+                        explanation: '<strong>Cysteine — classified as a polar, uncharged (or sulfur-containing) amino acid</strong>.<br><br>' +
+                            'Cysteine is classified as a polar uncharged amino acid (due to its –SH group) and is also specifically grouped as a sulfur-containing amino acid.'
+                    },
+                    {
+                        id: 'aa2025_secB_3viii',
+                        category: 'structure',
+                        text: 'Write the full name of a peptide formed by carboxyl group of glycine with amino group of alanine and then carboxyl group of alanine with amino group of valine?',
+                        options: null,
+                        explanation: '<strong>Glycylalanylvaline (Gly-Ala-Val)</strong>.<br><br>' +
+                            'The peptide is formed in the N→C direction: glycine (N-terminus) → alanine → valine (C-terminus). The full name is glycylalanylvaline.'
+                    }
+                ],
+                2024: [
+                    {
+                        id: 'aa2024_12',
+                        category: 'structure',
+                        text: 'Which one of the following statements concerning glutamine is correct?',
+                        options: [
+                            'Contains an amide group',
+                            'Has Glu as its three letter abbreviation',
+                            'Classified as an acidic amino acid',
+                            'Has a charged polar side chain',
+                            'Doesn\'t have a chiral carbon'
+                        ],
+                        explanation: '<strong>Correct answer: Contains an amide group</strong>.<br><br>' +
+                            'Glutamine has an amide group in its side chain. Its abbreviation is Gln (not Glu, which is glutamate), it is polar uncharged (not acidic), its side chain is not charged at physiological pH, and it has a chiral α-carbon.'
+                    },
+                    {
+                        id: 'aa2024_14',
+                        category: 'clinical',
+                        text: '... is associated with a condition known as phenylketonuria.',
+                        options: ['Proline', 'Methionine', 'Phenylalanine', 'Histidine', 'Valine'],
+                        explanation: '<strong>Correct answer: Phenylalanine</strong>.<br><br>' +
+                            'Phenylketonuria (PKU) is caused by deficiency of phenylalanine hydroxylase, leading to accumulation of phenylalanine and phenylketones, which can cause intellectual disability if untreated.'
+                    },
+                    {
+                        id: 'aa2024_15',
+                        category: 'metabolism',
+                        text: 'An amino acid that yields acetoacetyl CoA during catabolism of its carbon skeleton is..',
+                        options: ['Glucogenic', 'Ketogenic', 'Hydrophobic', 'Polar', 'Polar and hydrophobic'],
+                        explanation: '<strong>Correct answer: Ketogenic</strong>.<br><br>' +
+                            'Ketogenic amino acids yield acetoacetyl CoA or acetyl CoA during catabolism (e.g., leucine, lysine). Glucogenic amino acids yield glucose precursors.'
+                    },
+                    {
+                        id: 'aa2024_16',
+                        category: 'structure',
+                        text: '... is an amino acid that contains an imidazole ring.',
+                        options: ['Tyrosine', 'Phenylalanine', 'Histidine', 'Proline', 'Tryptophan'],
+                        explanation: '<strong>Correct answer: Histidine</strong>.<br><br>' +
+                            'Histidine contains an imidazole ring in its side chain.'
+                    },
+                    {
+                        id: 'aa2024_18',
+                        category: 'structure',
+                        text: 'A chiral carbon of an amino acid arises from the fact that it.',
+                        options: [
+                            'is symmetric',
+                            'is bonded to both amino and carboxylic groups',
+                            'is bonded to four different chemical groups',
+                            'has net charge of zero',
+                            'assumes an L configuration'
+                        ],
+                        explanation: '<strong>Correct answer: is bonded to four different chemical groups</strong>.<br><br>' +
+                            'A chiral carbon is bonded to four distinct groups. In amino acids (except glycine), the α-carbon is bonded to –NH₂, –COOH, –H, and a side chain.'
+                    },
+                    {
+                        id: 'aa2024_22',
+                        category: 'metabolism',
+                        text: 'Amino acids are an important substrate for gluconeogenesis during fasting. Which one of the following is a major gluconeogenic amino acid received by the liver?',
+                        options: ['Alanine', 'Glycine', 'Cysteine', 'Pyruvate', 'Tryptophan'],
+                        explanation: '<strong>Correct answer: Alanine</strong>.<br><br>' +
+                            'Alanine is the major gluconeogenic amino acid transported from muscle to liver via the glucose-alanine cycle.'
+                    },
+                    {
+                        id: 'aa2024_23',
+                        category: 'metabolism',
+                        text: 'Which amino acid is involved in producing glutathione, an important antioxidant?',
+                        options: ['Glutamine', 'Glutamate', 'Proline', 'Ornithine', 'Arginine'],
+                        explanation: '<strong>Correct answer: Glutamate</strong>.<br><br>' +
+                            'Glutathione is a tripeptide (γ-glutamyl-cysteinyl-glycine) synthesized from glutamate, cysteine, and glycine.'
+                    },
+                    {
+                        id: 'aa2024_24',
+                        category: 'structure',
+                        text: 'A protein\'s activity is altered when a particular serine side chain is phosphorylated. Which of the following amino acid substitutions at this position could lead to a permanent alteration in normal enzyme activity?',
+                        options: [
+                            'Serine to Glutamic acid',
+                            'Serine to Threonine',
+                            'Serine to Tyrosine',
+                            'Serine to Lysine',
+                            'Serine to Leucine'
+                        ],
+                        explanation: '<strong>Correct answer: Serine to Glutamic acid</strong>.<br><br>' +
+                            'Glutamic acid carries a negative charge that mimics the phosphate group, potentially causing constitutive activation/inactivation.'
+                    },
+                    {
+                        id: 'aa2024_25',
+                        category: 'metabolism',
+                        text: 'One of the main sources of non-volatile acid in the body is sulfuric acid generated from the sulfur-containing compounds in ingested food or from the metabolism of the sulfur-containing amino acids. Which of the following amino acids would lead to sulfuric acid formation?',
+                        options: [
+                            'Cysteine and isoleucine',
+                            'Cysteine and alanine',
+                            'Cysteine and methionine',
+                            'Methionine and isoleucine',
+                            'Isoleucine and alanine'
+                        ],
+                        explanation: '<strong>Correct answer: Cysteine and methionine</strong>.<br><br>' +
+                            'Cysteine and methionine are the sulfur-containing amino acids; their catabolism produces sulfate/sulfuric acid.'
+                    },
+                    {
+                        id: 'aa2024_26',
+                        category: 'structure',
+                        text: 'What would be the most likely composition of amino acids that form a portion of a transmembrane protein located within the plasma membrane?',
+                        options: ['acidic', 'basic', 'hydrophobic', 'glycosylated', 'acetylated'],
+                        explanation: '<strong>Correct answer: hydrophobic</strong>.<br><br>' +
+                            'Transmembrane segments span the hydrophobic lipid bilayer and are rich in hydrophobic amino acids.'
+                    },
+                    {
+                        id: 'aa2024_35',
+                        category: 'collagen',
+                        text: 'Which two amino acids in collagen usually undergo post translational modification?',
+                        options: [
+                            'lysine and histidine',
+                            'glycine and alanine',
+                            'valine and isoleucine',
+                            'lysine and proline',
+                            'leucine and glutamic acid'
+                        ],
+                        explanation: '<strong>Correct answer: lysine and proline</strong>.<br><br>' +
+                            'Proline and lysine are hydroxylated in collagen to form hydroxyproline and hydroxylysine, essential for triple helix stability.'
+                    },
+                    {
+                        id: 'aa2024_secB_3v',
+                        category: 'structure',
+                        text: 'Which amino acid is responsible for producing the S-S linkages in the figure?',
+                        options: null,
+                        explanation: '<strong>Cysteine</strong>.<br><br>' +
+                            'Cysteine forms disulfide bonds (–S–S–) between peptide chains through oxidation of its sulfhydryl groups.'
+                    },
+                    {
+                        id: 'aa2024_secB_3vii',
+                        category: 'structure',
+                        text: 'What is the full name of a peptide formed by carboxyl group of glycine with amino group of Alanine and then carboxyl group of Alanine with amino group of Valine?',
+                        options: null,
+                        explanation: '<strong>Glycylalanylvaline (Gly-Ala-Val)</strong>.<br><br>' +
+                            'The peptide sequence from N-terminus to C-terminus is Gly-Ala-Val, named glycylalanylvaline.'
+                    },
+                    {
+                        id: 'aa2024_secB_6i',
+                        category: 'collagen',
+                        text: 'Name the two amino acids that are hydroxylated to stabilise the structure of collagen.',
+                        options: null,
+                        explanation: '<strong>Proline and lysine</strong>.<br><br>' +
+                            'Prolyl hydroxylase converts proline to hydroxyproline, and lysyl hydroxylase converts lysine to hydroxylysine. These hydroxylations stabilize the collagen triple helix.'
+                    },
+                    {
+                        id: 'aa2024_secB_6ii',
+                        category: 'collagen',
+                        text: 'Which amino acid is glycosylated prior to formation of the triple helix in collagen?',
+                        options: null,
+                        explanation: '<strong>Hydroxylysine</strong>.<br><br>' +
+                            'Hydroxylysine residues in collagen are glycosylated (galactose and glucose attached) prior to triple helix formation, important for fibril organization.'
+                    }
+                ],
+                2023: [
+                    {
+                        id: 'aa2023_2',
+                        category: 'structure',
+                        text: 'Which one of these best describes all amino acids that are used to synthesize human proteins (with exception of glycine). They have...',
+                        options: [
+                            'An aromatic group',
+                            'A hydroxyl group',
+                            'An asymmetric carbon in the D-configuration',
+                            'An asymmetric carbon in the L-configuration',
+                            'An asymmetric α-carbon'
+                        ],
+                        explanation: '<strong>Correct answer: An asymmetric carbon in the L-configuration</strong>.<br><br>' +
+                            'All amino acids in human proteins (except glycine) have a chiral α-carbon in the L-configuration. Not all have aromatic or hydroxyl groups. While they all have an asymmetric α-carbon, the key distinguishing feature is the L-configuration.'
+                    },
+                    {
+                        id: 'aa2023_8',
+                        category: 'structure',
+                        text: 'Which one of the following statements, concerning asparagine is correct?',
+                        options: [
+                            'Contains an amide group',
+                            'Has Asp as its three-letter abbreviation',
+                            'Classified as an acidic amino acid',
+                            'Has a charged polar side chain',
+                            'Doesn\'t have a chiral carbon'
+                        ],
+                        explanation: '<strong>Correct answer: Contains an amide group</strong>.<br><br>' +
+                            'Asparagine has an amide group in its side chain. Its abbreviation is Asn (Asp is aspartate), it is polar uncharged (not acidic), its side chain is not charged at physiological pH, and it does have a chiral α-carbon.'
+                    },
+                    {
+                        id: 'aa2023_9',
+                        category: 'structure',
+                        text: 'Which amino acid is capable of forming disulfide bonds?',
+                        options: ['Glycine', 'Proline', 'Histidine', 'Cysteine', 'Isoleucine'],
+                        explanation: '<strong>Correct answer: Cysteine</strong>.<br><br>' +
+                            'Cysteine contains a sulfhydryl group that can oxidize to form a disulfide bond with another cysteine.'
+                    },
+                    {
+                        id: 'aa2023_10',
+                        category: 'structure',
+                        text: 'Which of these groups of amino acids are entirely hydrophobic?',
+                        options: [
+                            'Phenylalanine, Valine, Isoleucine',
+                            'Histidine, Glycine, Valine',
+                            'Proline, Aspartic acid, Arginine',
+                            'Tryptophan, Glutamine, Alanine',
+                            'Phenylalanine, Serine, Tryosine'
+                        ],
+                        explanation: '<strong>Correct answer: Phenylalanine, Valine, Isoleucine</strong>.<br><br>' +
+                            'Phenylalanine, valine, and isoleucine are all nonpolar/hydrophobic amino acids. The other groups contain polar or charged amino acids (histidine, aspartate, arginine, glutamine, serine, tyrosine).'
+                    },
+                    {
+                        id: 'aa2023_11',
+                        category: 'clinical',
+                        text: '... is associated with a condition known as phenylketonuria.',
+                        options: ['Proline', 'Methionine', 'Phenylalanine', 'Histidine', 'Valine'],
+                        explanation: '<strong>Correct answer: Phenylalanine</strong>.<br><br>' +
+                            'Phenylketonuria is caused by phenylalanine hydroxylase deficiency, leading to phenylalanine accumulation.'
+                    },
+                    {
+                        id: 'aa2023_12',
+                        category: 'metabolism',
+                        text: 'A... amino acid yields acetoacetyl CoA upon catabolism of its carbon skeleton',
+                        options: ['Glucogenic', 'Ketogenic', 'Hydrophobic', 'Polar', 'Polar and hydrophobic'],
+                        explanation: '<strong>Correct answer: Ketogenic</strong>.<br><br>' +
+                            'Ketogenic amino acids yield acetoacetyl CoA or acetyl CoA during catabolism.'
+                    },
+                    {
+                        id: 'aa2023_13',
+                        category: 'structure',
+                        text: '... is an amino acid that contains an imidazole aromatic ring.',
+                        options: ['Tyrosine', 'Phenylalanine', 'Histidine', 'Proline', 'Tryptophan'],
+                        explanation: '<strong>Correct answer: Histidine</strong>.<br><br>' +
+                            'Histidine contains an imidazole ring in its side chain.'
+                    },
+                    {
+                        id: 'aa2023_15',
+                        category: 'structure',
+                        text: 'A chiral carbon of an amino acid arises from the fact that it..',
+                        options: [
+                            'is symmetric',
+                            'is bonded to both amino and carboxylic groups',
+                            'is bonded to four different chemical groups',
+                            'has net charge of zero',
+                            'assumes an L configuration'
+                        ],
+                        explanation: '<strong>Correct answer: is bonded to four different chemical groups</strong>.<br><br>' +
+                            'A chiral carbon is bonded to four distinct chemical groups.'
+                    },
+                    {
+                        id: 'aa2023_16',
+                        category: 'structure',
+                        text: 'Which ONE of the following amino acid substitutions most likely causes a change in a protein\'s tertiary structure?',
+                        options: [
+                            'Isoleucine to Arginine',
+                            'Arginine to Lysine',
+                            'Valine to Leucine',
+                            'Threonine to Serine',
+                            'Asparagine to Glutamine'
+                        ],
+                        explanation: '<strong>Correct answer: Isoleucine to Arginine</strong>.<br><br>' +
+                            'Isoleucine is hydrophobic (nonpolar), while arginine is positively charged and polar. This drastic change in size, charge, and hydrophobicity is most likely to disrupt tertiary structure. The other substitutions are conservative (similar properties).'
+                    },
+                    {
+                        id: 'aa2023_18',
+                        category: 'structure',
+                        text: 'Most of the amino acids found in humans are.',
+                        options: ['L-isomers', 'D-isomers', 'Optical isomers', 'D and L-isomers', 'Optically inactive'],
+                        explanation: '<strong>Correct answer: L-isomers</strong>.<br><br>' +
+                            'Almost all amino acids in human proteins are in the L-configuration. D-amino acids are rare (found in some bacterial cell walls and antibiotics).'
+                    },
+                    {
+                        id: 'aa2023_20',
+                        category: 'structure',
+                        text: 'Which one of the following amino acids is found in the β-bends as kinks?',
+                        options: ['Glycine', 'Alanine', 'Glutamic acid', 'Proline', 'Valine'],
+                        explanation: '<strong>Correct answer: Proline</strong>.<br><br>' +
+                            'Proline introduces kinks in the peptide backbone due to its cyclic structure (pyrrolidine ring), disrupting secondary structures and often found in β-turns.'
+                    },
+                    {
+                        id: 'aa2023_27',
+                        category: 'metabolism',
+                        text: 'Essential amino acids are.',
+                        options: [
+                            'synthesized by the body',
+                            'obtained from the diet',
+                            'not involved in the formation of peptides',
+                            'optically inactive',
+                            'all acidic'
+                        ],
+                        explanation: '<strong>Correct answer: obtained from the diet</strong>.<br><br>' +
+                            'Essential amino acids cannot be synthesized by the human body and must be obtained from the diet.'
+                    },
+                    {
+                        id: 'aa2023_29',
+                        category: 'structure',
+                        text: 'Amino acids that make up portions of transmembrane proteins are most likely to be......',
+                        options: ['Essential', 'Non-essential', 'Hydrophobic', 'glycosylated', 'acetylated'],
+                        explanation: '<strong>Correct answer: Hydrophobic</strong>.<br><br>' +
+                            'Transmembrane segments span the hydrophobic lipid bilayer and are rich in hydrophobic amino acids.'
+                    },
+                    {
+                        id: 'aa2023_secB_4iv',
+                        category: 'structure',
+                        text: 'Name an amino acid that is optically active and is found in human protein.',
+                        options: null,
+                        explanation: '<strong>Any L-amino acid except glycine</strong> (e.g., alanine, valine, leucine).<br><br>' +
+                            'Glycine is the only achiral amino acid. All other amino acids found in human proteins are optically active L-isomers.'
+                    },
+                    {
+                        id: 'aa2023_secB_4v',
+                        category: 'structure',
+                        text: 'Name two properties of an optically active amino acid.',
+                        options: null,
+                        explanation: '<strong>Two properties:</strong><br>' +
+                            '1. Contains at least one chiral (asymmetric) carbon atom bonded to four different groups.<br>' +
+                            '2. Rotates the plane of polarized light (dextrorotatory or levorotatory).<br><br>' +
+                            'All amino acids except glycine are optically active.'
+                    }
+                ],
+                2022: [
+                    {
+                        id: 'aa2022_1',
+                        category: 'metabolism',
+                        text: 'An amino acid that yields acetoacetyl CoA during catabolism of its carbon skeleton is...........',
+                        options: ['Glucogenic', 'Ketogenic', 'Hydrophobic', 'Polar', 'Polar and hydrophobic'],
+                        explanation: '<strong>Correct answer: Ketogenic</strong>.<br><br>' +
+                            'Ketogenic amino acids yield acetoacetyl CoA or acetyl CoA during catabolism.'
+                    },
+                    {
+                        id: 'aa2022_2',
+                        category: 'structure',
+                        text: '... is an amino acid that contains an imidazole aromatic ring.',
+                        options: ['Tyrosine', 'Phenylalanine', 'Histidine', 'Proline', 'Tryptophan'],
+                        explanation: '<strong>Correct answer: Histidine</strong>.<br><br>' +
+                            'Histidine contains an imidazole ring.'
+                    },
+                    {
+                        id: 'aa2022_5',
+                        category: 'structure',
+                        text: 'A chiral carbon of an amino acid arises from the fact that it.',
+                        options: [
+                            'is symmetric',
+                            'is bonded to both amino and carboxylic groups',
+                            'is bonded to four different chemical groups',
+                            'has net charge of zero',
+                            'assumes an L configuration'
+                        ],
+                        explanation: '<strong>Correct answer: is bonded to four different chemical groups</strong>.<br><br>' +
+                            'A chiral carbon is bonded to four distinct chemical groups.'
+                    },
+                    {
+                        id: 'aa2022_8',
+                        category: 'structure',
+                        text: 'Most of the amino acids found in human body are..',
+                        options: ['L-isomers', 'D-isomers', 'Optical isomers', 'D and L-isomers', 'Optically inactive'],
+                        explanation: '<strong>Correct answer: L-isomers</strong>.<br><br>' +
+                            'Almost all amino acids in human proteins are L-configuration.'
+                    },
+                    {
+                        id: 'aa2022_10',
+                        category: 'structure',
+                        text: 'Which one of the following amino acids would cause kinks in the peptide backbone, thereby hindering the peptide from forming its usual configuration?',
+                        options: ['Glycine', 'Alanine', 'Glutamic acid', 'Proline', 'Valine'],
+                        explanation: '<strong>Correct answer: Proline</strong>.<br><br>' +
+                            'Proline introduces kinks in the peptide backbone due to its cyclic structure, disrupting secondary structures.'
+                    },
+                    {
+                        id: 'aa2022_19',
+                        category: 'clinical',
+                        text: 'Phenylketonuria is a genetic disorder that results from....',
+                        options: [
+                            'low or absent activity of an enzyme phenylalanine hydroxylase',
+                            'low or absent activity of an enzyme tyrosinase',
+                            'low or absent activity of an enzyme tyrosine oxidase',
+                            'low or absent activity of an enzyme phenyl oxidase',
+                            'low or absent activity of an enzyme that converts a non-essential amino acid to an essential amino acid'
+                        ],
+                        explanation: '<strong>Correct answer: low or absent activity of an enzyme phenylalanine hydroxylase</strong>.<br><br>' +
+                            'PKU is caused by deficiency of phenylalanine hydroxylase, which converts phenylalanine to tyrosine.'
+                    },
+                    {
+                        id: 'aa2022_22',
+                        category: 'structure',
+                        text: 'The portion of a transmembrane protein that is located within the plasma membrane is most likely to be composed of amino acids that are......',
+                        options: ['acidic', 'basic', 'hydrophobic', 'glycosylated', 'acetylated'],
+                        explanation: '<strong>Correct answer: hydrophobic</strong>.<br><br>' +
+                            'Transmembrane segments are rich in hydrophobic amino acids.'
+                    },
+                    {
+                        id: 'aa2022_28',
+                        category: 'collagen',
+                        text: 'Which two amino acids in collagen usually undergo post translational modification?',
+                        options: [
+                            'lysine and histidine',
+                            'glycine and alanine',
+                            'valine and isoleucine',
+                            'lysine and proline',
+                            'leucine and glutamic acid'
+                        ],
+                        explanation: '<strong>Correct answer: lysine and proline</strong>.<br><br>' +
+                            'Proline and lysine are hydroxylated in collagen.'
+                    },
+                    {
+                        id: 'aa2022_33',
+                        category: 'metabolism',
+                        text: 'Succinyl CoA and .......... are involved in the formation of all the carbon and nitrogen atoms of the porphyrin ring through a condensation reaction catalyzed by an enzyme ALA synthase?',
+                        options: ['Phenyl alanine', 'Histidine', 'Tyrosine', 'Glycine', 'Alanine'],
+                        explanation: '<strong>Correct answer: Glycine</strong>.<br><br>' +
+                            'ALA synthase condenses glycine and succinyl CoA to form δ-aminolevulinic acid (ALA), the first step in porphyrin/heme synthesis.'
+                    },
+                    {
+                        id: 'aa2022_37',
+                        category: 'structure',
+                        text: 'Which one of the following statements concerning glutamine is correct?',
+                        options: [
+                            'Contains an amide group',
+                            'Has Glu as its three letter abbreviation',
+                            'Classified as an acidic amino acid',
+                            'Has a charged-polar side chain',
+                            'Doesn\'t have a chiral carbon'
+                        ],
+                        explanation: '<strong>Correct answer: Contains an amide group</strong>.<br><br>' +
+                            'Glutamine has an amide group in its side chain.'
+                    },
+                    {
+                        id: 'aa2022_38',
+                        category: 'structure',
+                        text: 'Which amino acid is capable of forming disulfide bonds?',
+                        options: ['Glycine', 'Proline', 'Histidine', 'Cysteine', 'Isoleucine'],
+                        explanation: '<strong>Correct answer: Cysteine</strong>.<br><br>' +
+                            'Cysteine forms disulfide bonds through oxidation of its sulfhydryl group.'
+                    },
+                    {
+                        id: 'aa2022_40',
+                        category: 'clinical',
+                        text: '... is associated with a condition known as phenylketonuria.',
+                        options: ['Proline', 'Methionine', 'Phenylalanine', 'Histidine', 'Valine'],
+                        explanation: '<strong>Correct answer: Phenylalanine</strong>.<br><br>' +
+                            'Phenylketonuria is caused by phenylalanine hydroxylase deficiency.'
+                    },
+                    {
+                        id: 'aa2022_secB_15',
+                        category: 'metabolism',
+                        text: 'One of the specialised products formed from amino acids, known as a Happy chemical, is Serotonin. It is found in several sites in the body. It is involved in normal and abnormal behaviour and sleep regulation. State the precursor amino acid and the type of reaction(s) that are involved in its formation.',
+                        options: null,
+                        explanation: '<strong>Precursor: Tryptophan</strong>.<br><br>' +
+                            '<strong>Reactions:</strong> Tryptophan → 5-hydroxytryptophan (via tryptophan hydroxylase) → serotonin (via aromatic L-amino acid decarboxylase).<br><br>' +
+                            'The reactions are hydroxylation and decarboxylation.'
+                    },
+                    {
+                        id: 'aa2022_secB_16',
+                        category: 'metabolism',
+                        text: 'Histamines are chemical messengers with a wider range of cellular response, among them, allergic, inflammatory. Which amino acid is a precursor for histamines and what type of a reaction takes place to produce histamines?',
+                        options: null,
+                        explanation: '<strong>Precursor: Histidine</strong>.<br><br>' +
+                            '<strong>Reaction: Decarboxylation</strong> (catalyzed by histidine decarboxylase).'
+                    }
+                ],
+                2021: [
+                    {
+                        id: 'aa2021_2',
+                        category: 'metabolism',
+                        text: 'Gout is a metabolic disorder of catabolism of',
+                        options: ['Pyrimidine', 'Purine', 'Alanine', 'Phenylalanine', 'Glycine'],
+                        explanation: '<strong>Correct answer: Purine</strong>.<br><br>' +
+                            'Gout is caused by accumulation of uric acid, the end product of purine catabolism.'
+                    },
+                    {
+                        id: 'aa2021_56',
+                        category: 'clinical',
+                        text: 'Albinism is a group of conditions in which a defect in .......... metabolism results in deficiency in the production of melanin.',
+                        options: ['Tyrosine', 'Threonine', 'Valine', 'Glutamic acid', 'Histidine'],
+                        explanation: '<strong>Correct answer: Tyrosine</strong>.<br><br>' +
+                            'Tyrosinase, an enzyme in tyrosine metabolism, converts tyrosine to melanin. Deficiency leads to albinism (lack of pigmentation).'
+                    },
+                    {
+                        id: 'aa2021_57',
+                        category: 'clinical',
+                        text: 'Which two enzymes, with diagnostic value, normally intracellular and their elevation in plasma indicates damaged cells, are involved in the catabolism of amino acids?',
+                        options: [
+                            'Alanine amino transferase and Aspartate amino transferase',
+                            'Glutamate dehydrogenase and Pyruvate dehydrogenase',
+                            'Glutamate amino transferase and Pyruvate carboxylase',
+                            'Amino acid oxidase and Aspartate amino transferase',
+                            'Alanine amino transferase and Glutamate amino transferase'
+                        ],
+                        explanation: '<strong>Correct answer: Alanine amino transferase and Aspartate amino transferase</strong>.<br><br>' +
+                            'ALT and AST are intracellular transaminases. Their elevation in plasma is a key diagnostic marker of liver (ALT) and heart/muscle (AST) damage.'
+                    },
+                    {
+                        id: 'aa2021_59',
+                        category: 'metabolism',
+                        text: '.......... contribute the 2 nitrogen atoms in urea.',
+                        options: [
+                            'Ammonia and glutamate',
+                            'Glutamine and glutamate',
+                            'Ammonia and aspartate',
+                            'Ammonia and Alanine',
+                            'Fumarate and Ammonia'
+                        ],
+                        explanation: '<strong>Correct answer: Ammonia and aspartate</strong>.<br><br>' +
+                            'In the urea cycle, the two nitrogen atoms come from ammonia (via carbamoyl phosphate) and aspartate. Glutamate and glutamine are donors of ammonia but not the direct atoms in urea.'
+                    },
+                    {
+                        id: 'aa2021_secB_3',
+                        category: 'clinical',
+                        text: 'Autosomal recessive disorder characterized by... due to partial or ... Branched Chain Ketoacid (BCKD) ... Name one of the amino acids that would accumulate in blood due to this disorder.',
+                        options: null,
+                        explanation: '<strong>Maple Syrup Urine Disease (MSUD)</strong>.<br><br>' +
+                            'Deficiency of branched-chain α-ketoacid dehydrogenase (BCKD) causes accumulation of branched-chain amino acids: leucine, isoleucine, and valine.'
+                    },
+                    {
+                        id: 'aa2021_secB_3b',
+                        category: 'clinical',
+                        text: 'Which one of the amino acids is responsible for the maple syrup odor of the urine of patients with this defect?',
+                        options: null,
+                        explanation: '<strong>Isoleucine</strong>.<br><br>' +
+                            'The characteristic maple syrup odor is due to the accumulation of isoleucine catabolites (and related branched-chain ketoacids) in urine.'
+                    }
+                ],
+                2019: [
+                    {
+                        id: 'aa2019_7',
+                        category: 'structure',
+                        text: 'Number of amino acids present in living System are :',
+                        options: ['10', '200', '20', '100', '300'],
+                        explanation: '<strong>Correct answer: 20</strong>.<br><br>' +
+                            'There are 20 standard amino acids that are used to synthesize proteins in living systems.'
+                    },
+                    {
+                        id: 'aa2019_8',
+                        category: 'structure',
+                        text: 'Which amino acid does not occur in proteins of biological System?',
+                        options: ['Ornithine', 'Arginine', 'Cystine', 'Proline', 'Histidine'],
+                        explanation: '<strong>Correct answer: Ornithine</strong>.<br><br>' +
+                            'Ornithine is an intermediate in the urea cycle but is not one of the 20 standard amino acids incorporated into proteins.'
+                    },
+                    {
+                        id: 'aa2019_9',
+                        category: 'structure',
+                        text: 'H2N-CH2-COOH is the Structure for;',
+                        options: ['Glycine', 'Serine', 'Histidine', 'Leucine', 'Threonine'],
+                        explanation: '<strong>Correct answer: Glycine</strong>.<br><br>' +
+                            'Glycine is the simplest amino acid with the formula NH₂–CH₂–COOH.'
+                    },
+                    {
+                        id: 'aa2019_10',
+                        category: 'structure',
+                        text: 'Which amino acid Contains guanidine group?.',
+                        options: ['Glutamine', 'Asparagine', 'Histidine', 'Arginine', 'Glycine'],
+                        explanation: '<strong>Correct answer: Arginine</strong>.<br><br>' +
+                            'Arginine contains a guanidino group in its side chain.'
+                    },
+                    {
+                        id: 'aa2019_20',
+                        category: 'metabolism',
+                        text: 'The site of Intestinal absorption for amino acids is:',
+                        options: ['Jejunum', 'Stomach', 'Ileum', 'Duodenum', 'Colon'],
+                        explanation: '<strong>Correct answer: Jejunum</strong>.<br><br>' +
+                            'The jejunum is the major site of amino acid absorption in the small intestine.'
+                    },
+                    {
+                        id: 'aa2019_28',
+                        category: 'metabolism',
+                        text: 'This Vitamin is required in the process of amino acid degradation (Transamination):',
+                        options: ['Vitamin C', 'Vitamin B1', 'Vitamin B3', 'Vitamin B6', 'Vitamin B12'],
+                        explanation: '<strong>Correct answer: Vitamin B6</strong>.<br><br>' +
+                            'Vitamin B6 (pyridoxal phosphate, PLP) is an essential cofactor for aminotransferases (transaminases) involved in amino acid degradation.'
+                    },
+                    {
+                        id: 'aa2019_53',
+                        category: 'metabolism',
+                        text: 'Which type of enzyme Catalyses the Conversion into two Separate amino acids?',
+                        options: ['Hydrolase', 'Oxido-reductase', 'Lyase', 'Dehydrogenase', 'Decarboxylase'],
+                        explanation: '<strong>Correct answer: Lyase</strong>.<br><br>' +
+                            'Lyases catalyze the cleavage of C–C, C–O, C–N bonds without hydrolysis. For example, serine dehydratase (a lyase) converts serine to pyruvate and ammonia.'
+                    }
+                ]
+            };
+
+            // ------------------------------------------------------------
+            // 2. STATE
+            // ------------------------------------------------------------
+            let activeTopic = 'all';
+
+            // ------------------------------------------------------------
+            // 3. DOM ELEMENTS
+            // ------------------------------------------------------------
+            const topicPills = document.getElementById('topicPills');
+            const questionsPanel = document.getElementById('questionsPanel');
+
+            // ------------------------------------------------------------
+            // 4. RENDER TOPICS
+            // ------------------------------------------------------------
+            function renderTopics() {
+                topicPills.innerHTML = topics.map(topic => `
+                    <button class="topic-btn ${topic.id === activeTopic ? 'active' : ''}" data-topic="${topic.id}">
+                        <i class="fas ${topic.icon}"></i> ${topic.name}
+                    </button>
+                `).join('');
+
+                document.querySelectorAll('.topic-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const topicId = btn.dataset.topic;
+                        if (topicId === activeTopic) return;
+                        activeTopic = topicId;
+                        document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        renderQuestions();
+                    });
+                });
+            }
+
+            // ------------------------------------------------------------
+            // 5. RENDER QUESTIONS
+            // ------------------------------------------------------------
+            function renderQuestions() {
+                const years = Object.keys(questionBank).sort();
+                let html = '';
+                let totalShown = 0;
+
+                years.forEach(year => {
+                    const allYearQuestions = questionBank[year] || [];
+                    const filteredQuestions = activeTopic === 'all'
+                        ? allYearQuestions
+                        : allYearQuestions.filter(q => q.category === activeTopic);
+
+                    if (filteredQuestions.length === 0) return;
+                    totalShown += filteredQuestions.length;
+
+                    html += `
+                        <div class="year-group">
+                            <div class="year-header">
+                                <span class="year-badge"><i class="fas fa-calendar-alt"></i> ${year} Test 1</span>
+                                <span class="line"></span>
+                            </div>
+                            ${filteredQuestions.map((q, idx) => `
+                                <div class="question-card" data-question-id="${q.id}">
+                                    ${q.caseText ? `<div class="case-banner">${q.caseText}</div>` : ''}
+                                    <div class="question-text">
+                                        <span class="question-number">${idx + 1}.</span>
+                                        <span>${q.text}</span>
+                                    </div>
+                                    ${q.options ? `<div class="options-list" style="margin: 0.5rem 0 0.75rem 2rem; color: #2a4a60; font-size: 0.95rem;">
+                                        ${q.options.map((opt, oi) => `<div style="margin-bottom: 0.25rem;"><span style="color: var(--theme-primary); font-weight: 600; margin-right: 6px;">${String.fromCharCode(97 + oi)}.</span> ${opt}</div>`).join('')}
+                                    </div>` : ''}
+                                    ${q.subQuestions ? `<div class="sub-questions">
+                                        ${q.subQuestions.map(sq => `<div><span class="sub-label">${sq.label}</span> ${sq.text}</div>`).join('')}
+                                    </div>` : ''}
+                                    <button class="explanation-btn" data-target="exp-${q.id}">
+                                        <i class="fas fa-chevron-right"></i> See explanation
+                                    </button>
+                                    <div class="explanation-content" id="exp-${q.id}">
+                                        <p>${q.explanation}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                });
+
+                if (totalShown === 0) {
+                    html = `<div class="empty-state"><i class="fas fa-question-circle"></i><h3>No questions found for this topic.</h3></div>`;
+                }
+
+                questionsPanel.style.opacity = '0';
+                questionsPanel.style.transform = 'translateY(10px)';
+                setTimeout(() => {
+                    questionsPanel.innerHTML = html;
+                    questionsPanel.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                    questionsPanel.style.opacity = '1';
+                    questionsPanel.style.transform = 'translateY(0)';
+                    attachExplanationListeners();
+                }, 80);
+            }
+
+            // ------------------------------------------------------------
+            // 6. EXPLANATION TOGGLE
+            // ------------------------------------------------------------
+            function attachExplanationListeners() {
+                document.querySelectorAll('.explanation-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const targetId = this.dataset.target;
+                        const content = document.getElementById(targetId);
+                        if (!content) return;
+
+                        const isOpen = content.classList.contains('show');
+                        document.querySelectorAll('.explanation-content.show').forEach(openContent => {
+                            if (openContent.id !== targetId) {
+                                openContent.classList.remove('show');
+                                const otherBtn = document.querySelector(`.explanation-btn[data-target="${openContent.id}"]`);
+                                if (otherBtn) {
+                                    otherBtn.innerHTML = '<i class="fas fa-chevron-right"></i> See explanation';
+                                }
+                            }
+                        });
+
+                        if (isOpen) {
+                            content.classList.remove('show');
+                            this.innerHTML = '<i class="fas fa-chevron-right"></i> See explanation';
+                        } else {
+                            content.classList.add('show');
+                            this.innerHTML = '<i class="fas fa-chevron-down"></i> Hide explanation';
+                        }
+                    });
+                });
+            }
+
+            // ------------------------------------------------------------
+            // 7. INITIALISE
+            // ------------------------------------------------------------
+            function init() {
+                renderTopics();
+                renderQuestions();
+            }
+
+            init();
+        })();
+    </script>
+</body>
+</html>
