@@ -17,16 +17,16 @@
         // ---- NEW: MULTIPLE QUIZZES PER TOPIC ----
         const quizData = {
             'Amino Acids': [
-                { title: 'Past Paper Collection', url: 'med-quiz/pelvic-bone.html' },
+                { title: 'Past Paper Collection', url: 'med-quiz/amino-acids.html' },
             ],
             'Peptides': [
-                { title: 'Past Paper Collection', url: 'med-quiz/pelvic-bone.html' },
+                { title: 'Past Paper Collection', url: 'med-quiz/proteins-peptides.html' },
             ],
             'Plasma Proteins': [
-                { title: 'Past Paper Collection', url: 'med-quiz/pelvic-bone.html' },
+                { title: 'Past Paper Collection', url: 'med-quiz/plasma-pro.html' },
             ],
             'Introduction to Endocrine System': [
-                { title: 'Past Paper Collection', url: 'med-quiz/pelvic-bone.html' },
+                { title: 'Past Paper Collection', url: 'med-quiz/intro-endocrine.html' },
             ],
             'Pelvic Osteology': [
                 { title: 'ToToZ Quiz', url: 'med-quiz/pelvic-bone.html' },
