@@ -16,6 +16,16 @@
 
         // ---- NEW: MULTIPLE QUIZZES PER TOPIC ----
         const quizData = {
+            'Antiretroviral': [
+                { title: 'Past Paper Collection', url: 'med-quiz/anesthetics.html' },
+            ],
+            'Anti-fungal drugs': [
+                { title: 'Past Paper Collection', url: 'med-quiz/antifungal.html' },
+            ],
+            'anesthetic drugs': [
+                { title: 'Past Paper Collection', url: 'med-quiz/anesthetics.html' },
+            ],
+            
             'Amino Acids': [
                 { title: 'Past Paper Collection', url: 'med-quiz/amino-acids.html' },
             ],
