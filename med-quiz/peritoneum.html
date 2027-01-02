@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peritoneum Flashcards · Animated</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #f0f4fa 0%, #d9e2ef 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .app-container {
+      max-width: 1100px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 2.5rem;
+      padding: 2.2rem 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 20, 40, 0.35),
+                  inset 0 1px 3px rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .app-header h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: #1a2b4c;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .app-header h1 i {
+      color: #3b6ea5;
+      font-size: 1.9rem;
+      filter: drop-shadow(0 2px 4px rgba(59, 110, 165, 0.3));
+      animation: subtleFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .topic-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .topic-btn {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      padding: 0.65rem 1.2rem;
+      border-radius: 40px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #1e3d5e;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1);
+      box-shadow: 0 4px 10px -4px rgba(0, 20, 40, 0.15),
+                  inset 0 1px 2px rgba(255, 255, 255, 0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+    }
+
+    .topic-btn i { font-size: 0.85rem; color: #3b6ea5; }
+
+    .topic-btn:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 16px -8px rgba(30, 60, 100, 0.3);
+    }
+
+    .topic-btn.active {
+      background: #3b6ea5;
+      color: white;
+      border-color: #3b6ea5;
+      box-shadow: 0 10px 20px -8px rgba(59, 110, 165, 0.5);
+    }
+
+    .topic-btn.active i { color: white; }
+
+    .card-scene {
+      perspective: 1800px;
+      width: 100%;
+      min-height: 340px;
+      margin-bottom: 2rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .flashcard {
+      position: relative;
+      width: 100%;
+      min-height: 340px;
+      transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+      border-radius: 2rem;
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.2);
+      will-change: transform;
+    }
+
+    .flashcard.flipped { transform: rotateY(180deg); }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 2rem;
+      padding: 1.8rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+                  0 8px 20px rgba(0, 0, 0, 0.05);
+      overflow-y: auto;
+    }
+
+    .card-face.front {
+      background: linear-gradient(135deg, #ffffff 0%, #f9fcff 100%);
+      transform: rotateY(0deg);
+    }
+
+    .card-face.back {
+      background: linear-gradient(135deg, #eef5fe 0%, #dee9f7 100%);
+      transform: rotateY(180deg);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .card-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #3b6ea5;
+      background: rgba(59, 110, 165, 0.12);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      margin-bottom: 1.2rem;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(59, 110, 165, 0.15);
+      flex-shrink: 0;
+    }
+
+    .card-face.back .card-label {
+      color: #1e4a6b;
+      background: rgba(30, 74, 107, 0.1);
+      border-color: rgba(30, 74, 107, 0.2);
+    }
+
+    .card-content {
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: #0f1e2f;
+      max-width: 92%;
+      word-break: break-word;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+    }
+
+    .card-face.back .card-content {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: #1a3147;
+    }
+
+    .hint-icon {
+      position: absolute;
+      bottom: 1rem;
+      right: 1.5rem;
+      font-size: 1rem;
+      color: #7a94b0;
+      opacity: 0.5;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .card-scene:hover .hint-icon { opacity: 1; transform: scale(1.1); }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .control-btn {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #1e3d5e;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1);
+      box-shadow: 0 6px 12px -6px rgba(0, 20, 40, 0.2),
+                  inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    }
+
+    .control-btn i { font-size: 0.95rem; color: #3b6ea5; }
+
+    .control-btn:hover {
+      background: #ffffff;
+      box-shadow: 0 12px 18px -8px rgba(30, 60, 100, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .control-btn:active { transform: translateY(2px); }
+
+    .control-btn:disabled {
+      opacity: 0.45;
+      pointer-events: none;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .progress {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #2e4a6b;
+      background: rgba(255, 255, 255, 0.6);
+      padding: 0.45rem 1.2rem;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.7);
+    }
+
+    .progress i { color: #3b6ea5; font-size: 0.85rem; }
+
+    .card-pop { animation: cardPop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
+
+    @keyframes cardPop {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.97); opacity: 0.8; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @media (max-width: 700px) {
+      .app-container { padding: 1.5rem 1.1rem; }
+      .app-header h1 { font-size: 1.5rem; }
+      .topic-btn { padding: 0.55rem 1rem; font-size: 0.8rem; }
+      .card-content { font-size: 1.1rem; }
+      .card-face.back .card-content { font-size: 0.95rem; }
+    }
+
+    @media (max-width: 480px) {
+      .controls { gap: 0.6rem; }
+      .control-btn span { display: none; }
+      .control-btn i { font-size: 1.1rem; }
+      .progress { order: -1; width: 100%; justify-content: center; }
+      .topic-bar { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="app-header">
+      <h1>
+        <i class="fas fa-layer-group"></i>
+        Peritoneum Flashcards
+      </h1>
+    </div>
+
+    <div class="topic-bar" id="topicBar"></div>
+
+    <div class="card-scene" id="cardScene">
+      <div class="flashcard" id="flashcard">
+        <div class="card-face front">
+          <span class="card-label"><i class="fas fa-question-circle" style="margin-right:6px;"></i>Question</span>
+          <div class="card-content" id="frontContent">Loading...</div>
+          <div class="hint-icon"><i class="fas fa-hand-pointer"></i></div>
+        </div>
+        <div class="card-face back">
+          <span class="card-label"><i class="fas fa-lightbulb" style="margin-right:6px;"></i>Answer</span>
+          <div class="card-content" id="backContent">Select a topic</div>
+          <div class="hint-icon"><i class="fas fa-sync-alt"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="control-btn" id="prevBtn" aria-label="Previous card" disabled>
+        <i class="fas fa-chevron-left"></i>
+        <span>Previous</span>
+      </button>
+
+      <div class="progress" id="progressDisplay">
+        <i class="fas fa-clone"></i>
+        <span id="cardCounter">0 / 0</span>
+      </div>
+
+      <button class="control-btn" id="nextBtn" aria-label="Next card" disabled>
+        <span>Next</span>
+        <i class="fas fa-chevron-right"></i>
+      </button>
+
+      <button class="control-btn" id="flipBtn" aria-label="Flip card">
+        <i class="fas fa-sync-alt"></i>
+        <span>Flip</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ============================================================
+      //  DATA: Topics based on the Peritoneum question bank
+      // ============================================================
+      const topicsData = [
+        {
+          id: 'peritoneum-structure',
+          name: '1. Structure & Cavity',
+          icon: 'fa-solid fa-layer-group',
+          cards: [
+            {
+              question: 'Define the peritoneum, distinguish its parietal and visceral layers, and state how the peritoneal cavity differs between males and females.',
+              answer: 'Double-layered serous membrane; parietal lines walls, visceral covers organs; potential space = peritoneal cavity (closed in males; communicates with exterior via uterine tubes, uterus, and vagina in females).'
+            },
+            {
+              question: 'Identify the two main subdivisions of the peritoneal cavity and describe the extent of the greater sac.',
+              answer: 'Greater sac and lesser sac; greater sac is the main compartment from diaphragm to pelvis.'
+            },
+            {
+              question: 'Identify the structure that divides the greater sac into supracolic and infracolic compartments, list the contents of each, and name the structure that subdivides the infracolic compartment into right and left spaces.',
+              answer: 'Transverse mesocolon; supracolic = stomach, liver, spleen; infracolic = small intestine, ascending & descending colon (posterior to greater omentum); mesentery of small intestine divides infracolic into right & left spaces.'
+            },
+            {
+              question: 'Identify the pathway for free communication between the supracolic and infracolic compartments, and state which side has the freest flow.',
+              answer: 'Paracolic gutters (between lateral ascending/descending colon and posterolateral abdominal wall); freest on the right.'
+            },
+            {
+              question: 'Identify the location of the lesser sac, the opening through which the greater and lesser sacs communicate, and the function of peritoneal serous fluid.',
+              answer: 'Behind stomach; communicates via epiploic foramen; serous fluid lubricates surfaces and facilitates free visceral movement.'
+            },
+            {
+              question: 'Distinguish intraperitoneal and retroperitoneal viscera, and state how primitive mesenteries are designated and named.',
+              answer: 'Intraperitoneal = suspended in peritoneal structures; retroperitoneal = partially covered (one side) and posterior to parietal peritoneum; primitive mesenteries are omenta or ligaments named for what they span/surround.'
+            },
+            {
+              question: 'List the five functions of the peritoneum presented in the deck.',
+              answer: 'Movement of viscera, protection, absorption, healing power, storage of fat.'
+            }
+          ]
+        },
+        {
+          id: 'embryology',
+          name: '2. Embryology & Derivatives',
+          icon: 'fa-solid fa-dna',
+          cards: [
+            {
+              question: 'Name the three subdivisions of the developing gut and their corresponding ventral branches of the abdominal aorta.',
+              answer: 'Foregut = celiac artery; midgut = superior mesenteric artery; hindgut = inferior mesenteric artery.'
+            },
+            {
+              question: 'Describe the ventral and dorsal mesenteries of the abdominal foregut, how the developing liver divides the ventral mesogastrium, and the derivatives of its ventral and dorsal parts.',
+              answer: 'Ventral & dorsal mesogastrium; liver divides ventral mesogastrium into ventral (falciform, right/left triangular, coronary ligaments) and dorsal (lesser omentum).'
+            },
+            {
+              question: 'Describe the fate of the dorsal mesogastrium (caudal/greater part, cranial part divided by the spleen, and cranial-most part).',
+              answer: 'Caudal/greater → greater omentum; spleen divides cranial part into gastrosplenic (ventral) and lienorenal (dorsal); cranial-most → gastrophrenic ligament.'
+            },
+            {
+              question: 'List the midgut and hindgut derivatives of the dorsal mesentery, and identify which gut segments lose their mesenteries during development.',
+              answer: 'Mesentery of jejunum & ileum, mesoappendix, transverse mesocolon, sigmoid mesocolon; mesenteries of duodenum, ascending/descending colon, and rectum are lost.'
+            },
+            {
+              question: 'Classify the organs listed in the deck’s summary table into intraperitoneal vs. retroperitoneal viscera.',
+              answer: 'Intraperitoneal: stomach, 1st part of duodenum, jejunum, ileum, cecum, appendix, transverse/sigmoid colon, liver, gallbladder, tail of pancreas, spleen. Retroperitoneal: 2nd–4th parts of duodenum, ascending/descending colon, rectum, head/neck/body of pancreas, kidneys, ureters, suprarenal glands, abdominal aorta, IVC.'
+            }
+          ]
+        },
+        {
+          id: 'omentum',
+          name: '3. Omenta & Ligaments',
+          icon: 'fa-solid fa-ribbon',
+          cards: [
+            {
+              question: 'Describe the greater omentum (layers, origin, course, fat/weight-gain association, immune role) and name its three named portions/ligaments.',
+              answer: '4-layered apron from greater curvature & initial duodenum, draping anterior to transverse colon/small intestine and reattaching to transverse colon; expands in obesity ("beer belly"); immune cells (macrophages, plasma cells); gastrocolic, gastrosplenic, gastrophrenic ligaments.'
+            },
+            {
+              question: 'Describe the lesser omentum (attachments, subdivisions, role in closing the lesser sac, foramen boundary, and contents of the hepatoduodenal ligament).',
+              answer: 'Lesser curvature & 1st duodenum to liver; hepatogastric & hepatoduodenal ligaments; closes lesser sac anteriorly; free edge bounds omental foramen; hepatoduodenal holds portal triad (common bile duct, proper hepatic artery, hepatic portal vein).'
+            },
+            {
+              question: 'Identify the attachments and vascular content of the splenorenal ligament.',
+              answer: 'Spleen hilum to left kidney; transmits splenic artery (and gastric branches).'
+            },
+            {
+              question: 'Define mesenteries and identify the attachments/features of the small intestine mesentery, transverse mesocolon, phrenicocolic ligament, sigmoid mesocolon, and mesoappendix.',
+              answer: 'Two-layered folds linking intestines to posterior wall: small intestine mesentery (fan-shaped, jejunum/ileum), transverse mesocolon (transverse colon, across 2nd duodenum & pancreas), phrenicocolic (left colic flexure to left hemidiaphragm, spleen "shelf"), sigmoid mesocolon, mesoappendix.'
+            },
+            {
+              question: 'Define peritoneal ligaments, and identify the attachments and contents of the falciform ligament and coronary/triangular ligaments (including how the bare area is formed).',
+              answer: 'Two-layered folds linking solid viscera to abdominal walls: falciform (anterior liver to anterior wall; inferior border has ligamentum teres = obliterated umbilical vein); coronary ligaments diverge and reverse into right/left triangular ligaments around the bare area.'
+            }
+          ]
+        },
+        {
+          id: 'lesser-sac',
+          name: '4. Lesser Sac & Foramen',
+          icon: 'fa-solid fa-door-closed',
+          cards: [
+            {
+              question: 'State the extent and functional role of the lesser sac (omental bursa), and identify its anterior, posterior, right, and left boundaries as given in the deck.',
+              answer: 'Behind stomach & lesser omentum, diaphragm to between greater omentum layers (allows stomach movement); anterior = liver, stomach, lesser omentum; posterior = diaphragm (per slide); right = liver; left = gastrosplenic & splenorenal ligaments.'
+            },
+            {
+              question: 'Identify the four boundaries of the epiploic foramen (foramen of Winslow): anteriorly, posteriorly, superiorly, and inferiorly.',
+              answer: 'Anterior = free border of lesser omentum (bile duct, hepatic artery, hepatic portal vein); posterior = IVC; superior = caudate process of caudate lobe; inferior = 1st part of duodenum.'
+            },
+            {
+              question: 'Describe the greater sac and explain the functional and pathologic significance of its pouches, recesses, and paracolic gutters.',
+              answer: 'Diaphragm to pelvis; allows normal fluid circulation and pathologic accumulation.'
+            },
+            {
+              question: 'Name the four clinically important intraperitoneal fossae and specify the anatomical location/formation of each.',
+              answer: 'Lesser sac (via foramen of Winslow); paraduodenal (duodenojejunal flexure & inferior mesenteric vessels); retrocaecal (appendix); intersigmoid (inverted V attachment of mesosigmoid).'
+            }
+          ]
+        },
+        {
+          id: 'spaces',
+          name: '5. Subphrenic & Subhepatic',
+          icon: 'fa-solid fa-border-all',
+          cards: [
+            {
+              question: 'Identify the right and left subphrenic spaces, how they are separated, and the clinical consequence of fluid/pus accumulation.',
+              answer: 'Between diaphragm and liver, separated by falciform ligament; can form a subphrenic abscess.'
+            },
+            {
+              question: 'Identify the right and left subhepatic spaces, their eponyms/equivalents, their communications (anteriorly, inferiorly, and with each other), and example sources of tracking infection.',
+              answer: 'Right = Morison’s pouch (posterior wall behind, liver above); left = lesser sac; communicate via foramen of Winslow; right communicates anteriorly with right subphrenic space; both open inferiorly into general peritoneal cavity (e.g., perforated appendix/ulcer).'
+            },
+            {
+              question: 'Identify the right extraperitoneal space, its boundaries, and how it can become infected.',
+              answer: 'Between bare area of liver and diaphragm; retroperitoneal infections or direct liver abscess.'
+            }
+          ]
+        },
+        {
+          id: 'clinical-nerve',
+          name: '6. Clinical & Nerve Supply',
+          icon: 'fa-solid fa-stethoscope',
+          cards: [
+            {
+              question: 'Identify the causes of peritoneal inflammation and name the condition in which several liters of fluid distend the peritoneal cavity.',
+              answer: 'Visceral rupture (e.g., appendix), fluid escape, penetration (e.g., stab wound), contact with enlarged viscera; fluid distension = ascites.'
+            },
+            {
+              question: 'Identify the nerve supply of the parietal peritoneum (abdominal/pelvic walls vs. pelvis) and visceral peritoneum (modalities and pathways).',
+              answer: 'Parietal: lower 6 thoracic & 1st lumbar nerves (pain, temp, touch, pressure); pelvis mainly obturator nerve. Visceral: autonomic nerves in mesenteries/viscera (stretch only).'
+            },
+            {
+              question: 'Contrast somatic pain from the parietal peritoneum with visceral pain from the visceral peritoneum and mesenteries (innervation, character, localization, and mechanical triggers).',
+              answer: 'Parietal (somatic): severe, precisely localized. Visceral (autonomic): dull, poorly localized; triggered by overdistension/stretch or pulling on mesentery.'
+            }
+          ]
+        }
+      ];
+
+      // ============================================================
+      //  DOM elements
+      // ============================================================
+      const topicBar = document.getElementById('topicBar');
+      const cardScene = document.getElementById('cardScene');
+      const flashcard = document.getElementById('flashcard');
+      const frontContent = document.getElementById('frontContent');
+      const backContent = document.getElementById('backContent');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const flipBtn = document.getElementById('flipBtn');
+      const cardCounter = document.getElementById('cardCounter');
+
+      // ============================================================
+      //  State
+      // ============================================================
+      let currentTopicIndex = 0;
+      let currentCardIndex = 0;
+      let isFlipped = false;
+      let currentCards = [];
+
+      // ============================================================
+      //  Helper functions
+      // ============================================================
+      function updateCardText() {
+        if (!currentCards || currentCards.length === 0) {
+          frontContent.textContent = 'No cards';
+          backContent.textContent = 'Select a topic';
+          return;
+        }
+        const card = currentCards[currentCardIndex];
+        frontContent.textContent = card.question;
+        backContent.textContent = card.answer;
+      }
+
+      function updateCounter() {
+        if (!currentCards || currentCards.length === 0) {
+          cardCounter.textContent = '0 / 0';
+          return;
+        }
+        cardCounter.textContent = `${currentCardIndex + 1} / ${currentCards.length}`;
+      }
+
+      function updateButtonStates() {
+        if (!currentCards || currentCards.length === 0) {
+          prevBtn.disabled = true;
+          nextBtn.disabled = true;
+          return;
+        }
+        prevBtn.disabled = (currentCardIndex === 0);
+        nextBtn.disabled = (currentCardIndex === currentCards.length - 1);
+      }
+
+      function resetFlipInstant() {
+        flashcard.style.transition = 'none';
+        flashcard.classList.remove('flipped');
+        void flashcard.offsetHeight;
+        flashcard.style.transition = 'transform 0.55s cubic-bezier(0.23, 1, 0.32, 1)';
+        isFlipped = false;
+      }
+
+      function addPopAnimation() {
+        flashcard.classList.add('card-pop');
+        setTimeout(() => flashcard.classList.remove('card-pop'), 350);
+      }
+
+      function selectTopic(topicIndex) {
+        if (topicIndex < 0 || topicIndex >= topicsData.length) return;
+        if (topicIndex === currentTopicIndex && currentCards.length > 0) return;
+
+        currentTopicIndex = topicIndex;
+        const topic = topicsData[topicIndex];
+        currentCards = topic.cards;
+        currentCardIndex = 0;
+
+        resetFlipInstant();
+        addPopAnimation();
+
+        updateCardText();
+        updateCounter();
+        updateButtonStates();
+
+        document.querySelectorAll('.topic-btn').forEach((btn, idx) => {
+          btn.classList.toggle('active', idx === topicIndex);
+        });
+      }
+
+      function goToCard(newIndex) {
+        if (!currentCards || currentCards.length === 0) return;
+        if (newIndex < 0) newIndex = 0;
+        if (newIndex >= currentCards.length) newIndex = currentCards.length - 1;
+        if (newIndex === currentCardIndex) return;
+
+        resetFlipInstant();
+        addPopAnimation();
+
+        currentCardIndex = newIndex;
+        updateCardText();
+        updateCounter();
+        updateButtonStates();
+      }
+
+      function flipCard() {
+        if (!currentCards || currentCards.length === 0) return;
+        if (flashcard.classList.contains('flipped')) {
+          flashcard.classList.remove('flipped');
+          isFlipped = false;
+        } else {
+          flashcard.classList.add('flipped');
+          isFlipped = true;
+        }
+      }
+
+      function renderTopicButtons() {
+        topicBar.innerHTML = '';
+        topicsData.forEach((topic, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'topic-btn' + (idx === currentTopicIndex && currentCards.length > 0 ? ' active' : '');
+          btn.innerHTML = `<i class="${topic.icon}"></i> ${topic.name}`;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectTopic(idx);
+          });
+          topicBar.appendChild(btn);
+        });
+      }
+
+      // ============================================================
+      //  Event listeners
+      // ============================================================
+      cardScene.addEventListener('click', () => flipCard());
+
+      flipBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        flipCard();
+      });
+
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (currentCards && currentCards.length > 0 && currentCardIndex > 0) {
+          goToCard(currentCardIndex - 1);
+        }
+      });
+
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (currentCards && currentCards.length > 0 && currentCardIndex < currentCards.length - 1) {
+          goToCard(currentCardIndex + 1);
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          if (currentCards && currentCards.length > 0 && currentCardIndex > 0) {
+            goToCard(currentCardIndex - 1);
+          }
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          if (currentCards && currentCards.length > 0 && currentCardIndex < currentCards.length - 1) {
+            goToCard(currentCardIndex + 1);
+          }
+        } else if (e.key === ' ' || e.key === 'Space') {
+          e.preventDefault();
+          flipCard();
+        }
+      });
+
+      // ============================================================
+      //  Initialization
+      // ============================================================
+      function init() {
+        renderTopicButtons();
+        if (topicsData.length > 0) {
+          currentTopicIndex = 0;
+          currentCards = topicsData[0].cards;
+          currentCardIndex = 0;
+          updateCardText();
+          updateCounter();
+          updateButtonStates();
+          const firstBtn = topicBar.querySelector('.topic-btn');
+          if (firstBtn) firstBtn.classList.add('active');
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

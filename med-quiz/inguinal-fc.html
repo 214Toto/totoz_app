@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inguinal Canal Flashcards · Animated</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #f0f4fa 0%, #d9e2ef 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .app-container {
+      max-width: 1100px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 2.5rem;
+      padding: 2.2rem 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 20, 40, 0.35),
+                  inset 0 1px 3px rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .app-header h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: #1a2b4c;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .app-header h1 i {
+      color: #3b6ea5;
+      font-size: 1.9rem;
+      filter: drop-shadow(0 2px 4px rgba(59, 110, 165, 0.3));
+      animation: subtleFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .topic-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .topic-btn {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      padding: 0.65rem 1.2rem;
+      border-radius: 40px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #1e3d5e;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1);
+      box-shadow: 0 4px 10px -4px rgba(0, 20, 40, 0.15),
+                  inset 0 1px 2px rgba(255, 255, 255, 0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+    }
+
+    .topic-btn i { font-size: 0.85rem; color: #3b6ea5; }
+
+    .topic-btn:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 16px -8px rgba(30, 60, 100, 0.3);
+    }
+
+    .topic-btn.active {
+      background: #3b6ea5;
+      color: white;
+      border-color: #3b6ea5;
+      box-shadow: 0 10px 20px -8px rgba(59, 110, 165, 0.5);
+    }
+
+    .topic-btn.active i { color: white; }
+
+    .card-scene {
+      perspective: 1800px;
+      width: 100%;
+      min-height: 340px;
+      margin-bottom: 2rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .flashcard {
+      position: relative;
+      width: 100%;
+      min-height: 340px;
+      transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+      border-radius: 2rem;
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.2);
+      will-change: transform;
+    }
+
+    .flashcard.flipped { transform: rotateY(180deg); }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 2rem;
+      padding: 1.8rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+                  0 8px 20px rgba(0, 0, 0, 0.05);
+      overflow-y: auto;
+    }
+
+    .card-face.front {
+      background: linear-gradient(135deg, #ffffff 0%, #f9fcff 100%);
+      transform: rotateY(0deg);
+    }
+
+    .card-face.back {
+      background: linear-gradient(135deg, #eef5fe 0%, #dee9f7 100%);
+      transform: rotateY(180deg);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .card-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #3b6ea5;
+      background: rgba(59, 110, 165, 0.12);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      margin-bottom: 1.2rem;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(59, 110, 165, 0.15);
+      flex-shrink: 0;
+    }
+
+    .card-face.back .card-label {
+      color: #1e4a6b;
+      background: rgba(30, 74, 107, 0.1);
+      border-color: rgba(30, 74, 107, 0.2);
+    }
+
+    .card-content {
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: #0f1e2f;
+      max-width: 92%;
+      word-break: break-word;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+    }
+
+    .card-face.back .card-content {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: #1a3147;
+    }
+
+    .hint-icon {
+      position: absolute;
+      bottom: 1rem;
+      right: 1.5rem;
+      font-size: 1rem;
+      color: #7a94b0;
+      opacity: 0.5;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .card-scene:hover .hint-icon { opacity: 1; transform: scale(1.1); }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .control-btn {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #1e3d5e;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1);
+      box-shadow: 0 6px 12px -6px rgba(0, 20, 40, 0.2),
+                  inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    }
+
+    .control-btn i { font-size: 0.95rem; color: #3b6ea5; }
+
+    .control-btn:hover {
+      background: #ffffff;
+      box-shadow: 0 12px 18px -8px rgba(30, 60, 100, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .control-btn:active { transform: translateY(2px); }
+
+    .control-btn:disabled {
+      opacity: 0.45;
+      pointer-events: none;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .progress {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #2e4a6b;
+      background: rgba(255, 255, 255, 0.6);
+      padding: 0.45rem 1.2rem;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.7);
+    }
+
+    .progress i { color: #3b6ea5; font-size: 0.85rem; }
+
+    .card-pop { animation: cardPop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
+
+    @keyframes cardPop {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.97); opacity: 0.8; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @media (max-width: 700px) {
+      .app-container { padding: 1.5rem 1.1rem; }
+      .app-header h1 { font-size: 1.5rem; }
+      .topic-btn { padding: 0.55rem 1rem; font-size: 0.8rem; }
+      .card-content { font-size: 1.1rem; }
+      .card-face.back .card-content { font-size: 0.95rem; }
+    }
+
+    @media (max-width: 480px) {
+      .controls { gap: 0.6rem; }
+      .control-btn span { display: none; }
+      .control-btn i { font-size: 1.1rem; }
+      .progress { order: -1; width: 100%; justify-content: center; }
+      .topic-bar { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="app-header">
+      <h1>
+        <i class="fas fa-layer-group"></i>
+        Inguinal Canal Flashcards
+      </h1>
+    </div>
+
+    <div class="topic-bar" id="topicBar"></div>
+
+    <div class="card-scene" id="cardScene">
+      <div class="flashcard" id="flashcard">
+        <div class="card-face front">
+          <span class="card-label"><i class="fas fa-question-circle" style="margin-right:6px;"></i>Question</span>
+          <div class="card-content" id="frontContent">Loading...</div>
+          <div class="hint-icon"><i class="fas fa-hand-pointer"></i></div>
+        </div>
+        <div class="card-face back">
+          <span class="card-label"><i class="fas fa-lightbulb" style="margin-right:6px;"></i>Answer</span>
+          <div class="card-content" id="backContent">Select a topic</div>
+          <div class="hint-icon"><i class="fas fa-sync-alt"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="control-btn" id="prevBtn" aria-label="Previous card" disabled>
+        <i class="fas fa-chevron-left"></i>
+        <span>Previous</span>
+      </button>
+
+      <div class="progress" id="progressDisplay">
+        <i class="fas fa-clone"></i>
+        <span id="cardCounter">0 / 0</span>
+      </div>
+
+      <button class="control-btn" id="nextBtn" aria-label="Next card" disabled>
+        <span>Next</span>
+        <i class="fas fa-chevron-right"></i>
+      </button>
+
+      <button class="control-btn" id="flipBtn" aria-label="Flip card">
+        <i class="fas fa-sync-alt"></i>
+        <span>Flip</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ============================================================
+      //  DATA: Topics based on the Inguinal Canal question bank
+      //  (Questions requiring diagram identification have been excluded)
+      // ============================================================
+      const topicsData = [
+        {
+          id: 'overview',
+          name: '1. Overview, Rings & Walls',
+          icon: 'fa-solid fa-circle-info',
+          cards: [
+            {
+              question: 'Define the inguinal canal, state its length and orientation, and list the structures transmitted in males, females, and both sexes.',
+              answer: 'Oblique passage (~4 cm) in lower anterior abdominal wall, parallel & above inguinal ligament; male = spermatic cord, female = round ligament of uterus (uterus to labium majus), both = ilioinguinal nerve.'
+            },
+            {
+              question: 'Identify the entrance (deep inguinal ring) and exit (superficial inguinal ring) of the canal, including their anatomical locations relative to the inguinal ligament, inferior epigastric artery, and pubic tubercle.',
+              answer: 'Deep ring = opening in transversalis fascia (~1.3 cm above inguinal ligament at midinguinal point, lateral to inferior epigastric artery); superficial ring = opening in external oblique aponeurosis (immediately above & medial to pubic tubercle).'
+            },
+            {
+              question: 'Identify the four walls of the inguinal canal (anterior, posterior, roof/superior, floor/inferior) and their reinforcements/medial–lateral components.',
+              answer: 'Anterior: external oblique aponeurosis (reinforced laterally by internal oblique origin); posterior: conjoint tendon (medial) & transversalis fascia (lateral); roof: arching lowest fibers of internal oblique & transversus abdominis; floor: upturned inguinal ligament & lacunar ligament medially.'
+            },
+            {
+              question: 'Describe the formation and attachments of the conjoint tendon and the inguinal ligament (including the lacunar ligament and fascia lata attachment).',
+              answer: 'Conjoint tendon: lower free fibers of internal oblique + transversus abdominis descending to pubic crest & pectineal line; inguinal ligament: folded lower border of external oblique aponeurosis from ASIS to pubic tubercle (lacunar ligament to pectineal line; attached to fascia lata).'
+            }
+          ]
+        },
+        {
+          id: 'spermatic-cord',
+          name: '2. Spermatic Cord & Reflex',
+          icon: 'fa-solid fa-link',
+          cards: [
+            {
+              question: 'Describe the course, termination, and three fascial coverings of the spermatic cord.',
+              answer: 'Begins at deep ring, exits superficial ring, ends at posterior border of testis; 3 fascial layers: internal spermatic, cremasteric, external spermatic.'
+            },
+            {
+              question: 'List the layers of the abdominal wall from superficial to deep and map them to their corresponding scrotal/spermatic cord coverings (noting which does not continue into the scrotal area).',
+              answer: 'Abdominal wall (1–8): skin → superficial fascia (Camper & Scarpa) → external oblique → internal oblique → transversus abdominis → transversalis fascia → extraperitoneal fat → parietal peritoneum. Cord/scrotum: external spermatic, cremasteric fascia/muscle (does not continue into scrotal area), internal spermatic, extraperitoneal fat, tunica vaginalis (with skin/dartos/Colles fascia in scrotum).'
+            },
+            {
+              question: 'List the contents of the spermatic cord (ducts, arteries, veins, lymphatics, nerves/fibers, and embryonic remnants).',
+              answer: 'Vas/ductus deferens; testicular, cremasteric, and deferential arteries; pampiniform plexus; lymphatics; autonomic fibers & genital branch of genitofemoral nerve (L1–L2); remnants of processus vaginalis.'
+            },
+            {
+              question: 'Explain the cremasteric reflex, its nerve mediation, and the age group in which it is more apparent.',
+              answer: 'Pulls testis superiorly in scrotum; mediated by genitofemoral nerve; more apparent in young males.'
+            }
+          ]
+        },
+        {
+          id: 'clinical',
+          name: '3. Clinical: Hernias & Vasectomy',
+          icon: 'fa-solid fa-stethoscope',
+          cards: [
+            {
+              question: 'State the structure targeted in a vasectomy, define a hernia, and list its three parts and origin of its coverings.',
+              answer: 'Vas deferens; hernia = protrusion of abdominal contents past normal confines; 3 parts = sac, contents, covering (from abdominal wall layers).'
+            },
+            {
+              question: 'Contrast direct (acquired) and indirect (congenital) inguinal hernias across: relationship to the inferior epigastric artery, route through the canal, sac formation, fascial coverings, scrotal entry, and typical age group.',
+              answer: 'Direct: medial to inferior epigastric artery, through Hesselbach triangle/posterior wall, transversalis fascia sac, usually doesn\'t enter scrotum, older males. Indirect: lateral to inferior epigastric artery, through deep ring & full canal, persistent processus vaginalis sac, all 3 cord coverings, commonly enters scrotum (complete if whole stalk persists), younger males.'
+            },
+            {
+              question: 'Identify the three boundaries of the inguinal (Hesselbach) triangle.',
+              answer: 'Inferior epigastric artery (superolateral), rectus abdominis (medial), inguinal ligament (inferior).'
+            },
+            {
+              question: 'Define the five hernia states listed in the deck: reducible, obstructed, irreducible, strangulated, and inflamed.',
+              answer: 'Reducible (returns to abdomen), obstructed (irreducible intestine obstructed, good blood supply), irreducible (cannot return, no other complication), strangulated (blood supply obstructed), inflamed (sac contents inflamed).'
+            },
+            {
+              question: 'List the complications of a hernia and the signs and symptoms of a strangulated hernia.',
+              answer: 'Complications: incarcerated (irreducible), strangulated. Signs/symptoms: nausea/vomiting, fever, tachycardia, sudden rapidly intensifying pain, red/purple/dark bulge, absent bowel sounds.'
+            },
+            {
+              question: 'Name the other abdominal/groin hernia types listed on the summary slide (page 26).',
+              answer: 'Epigastric, umbilical, femoral, inguinal.'
+            }
+          ]
+        },
+        {
+          id: 'essay',
+          name: '4. Essay Synthesis',
+          icon: 'fa-solid fa-pen-fade',
+          cards: [
+            {
+              question: 'Describe the layers of the abdomen from superficial to deep, discuss the inguinal canal (boundaries, content, clinical application), and compare direct and indirect hernias.',
+              answer: 'Layers: skin → superficial fascia (Camper & Scarpa) → external oblique → internal oblique → transversus abdominis → transversalis fascia → extraperitoneal fat → parietal peritoneum. Inguinal canal: oblique passage (~4 cm) above inguinal ligament; deep ring (transversalis fascia, lateral to inferior epigastric artery) to superficial ring (external oblique aponeurosis, above/medial to pubic tubercle); walls: anterior (external oblique aponeurosis + internal oblique), posterior (conjoint tendon + transversalis fascia), roof (internal oblique & transversus abdominis), floor (inguinal & lacunar ligaments); contents: spermatic cord (male) / round ligament (female) + ilioinguinal nerve. Direct vs indirect: direct is medial to inferior epigastric artery, through Hesselbach triangle, transversalis fascia sac, usually no scrotal entry, older males; indirect is lateral to inferior epigastric artery, through deep ring & full canal, persistent processus vaginalis sac, all 3 cord coverings, commonly enters scrotum, younger males.'
+            }
+          ]
+        }
+      ];
+
+      // ============================================================
+      //  DOM elements
+      // ============================================================
+      const topicBar = document.getElementById('topicBar');
+      const cardScene = document.getElementById('cardScene');
+      const flashcard = document.getElementById('flashcard');
+      const frontContent = document.getElementById('frontContent');
+      const backContent = document.getElementById('backContent');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const flipBtn = document.getElementById('flipBtn');
+      const cardCounter = document.getElementById('cardCounter');
+
+      // ============================================================
+      //  State
+      // ============================================================
+      let currentTopicIndex = 0;
+      let currentCardIndex = 0;
+      let isFlipped = false;
+      let currentCards = [];
+
+      // ============================================================
+      //  Helper functions
+      // ============================================================
+      function updateCardText() {
+        if (!currentCards || currentCards.length === 0) {
+          frontContent.textContent = 'No cards';
+          backContent.textContent = 'Select a topic';
+          return;
+        }
+        const card = currentCards[currentCardIndex];
+        frontContent.textContent = card.question;
+        backContent.textContent = card.answer;
+      }
+
+      function updateCounter() {
+        if (!currentCards || currentCards.length === 0) {
+          cardCounter.textContent = '0 / 0';
+          return;
+        }
+        cardCounter.textContent = `${currentCardIndex + 1} / ${currentCards.length}`;
+      }
+
+      function updateButtonStates() {
+        if (!currentCards || currentCards.length === 0) {
+          prevBtn.disabled = true;
+          nextBtn.disabled = true;
+          return;
+        }
+        prevBtn.disabled = (currentCardIndex === 0);
+        nextBtn.disabled = (currentCardIndex === currentCards.length - 1);
+      }
+
+      function resetFlipInstant() {
+        flashcard.style.transition = 'none';
+        flashcard.classList.remove('flipped');
+        void flashcard.offsetHeight;
+        flashcard.style.transition = 'transform 0.55s cubic-bezier(0.23, 1, 0.32, 1)';
+        isFlipped = false;
+      }
+
+      function addPopAnimation() {
+        flashcard.classList.add('card-pop');
+        setTimeout(() => flashcard.classList.remove('card-pop'), 350);
+      }
+
+      function selectTopic(topicIndex) {
+        if (topicIndex < 0 || topicIndex >= topicsData.length) return;
+        if (topicIndex === currentTopicIndex && currentCards.length > 0) return;
+
+        currentTopicIndex = topicIndex;
+        const topic = topicsData[topicIndex];
+        currentCards = topic.cards;
+        currentCardIndex = 0;
+
+        resetFlipInstant();
+        addPopAnimation();
+
+        updateCardText();
+        updateCounter();
+        updateButtonStates();
+
+        document.querySelectorAll('.topic-btn').forEach((btn, idx) => {
+          btn.classList.toggle('active', idx === topicIndex);
+        });
+      }
+
+      function goToCard(newIndex) {
+        if (!currentCards || currentCards.length === 0) return;
+        if (newIndex < 0) newIndex = 0;
+        if (newIndex >= currentCards.length) newIndex = currentCards.length - 1;
+        if (newIndex === currentCardIndex) return;
+
+        resetFlipInstant();
+        addPopAnimation();
+
+        currentCardIndex = newIndex;
+        updateCardText();
+        updateCounter();
+        updateButtonStates();
+      }
+
+      function flipCard() {
+        if (!currentCards || currentCards.length === 0) return;
+        if (flashcard.classList.contains('flipped')) {
+          flashcard.classList.remove('flipped');
+          isFlipped = false;
+        } else {
+          flashcard.classList.add('flipped');
+          isFlipped = true;
+        }
+      }
+
+      function renderTopicButtons() {
+        topicBar.innerHTML = '';
+        topicsData.forEach((topic, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'topic-btn' + (idx === currentTopicIndex && currentCards.length > 0 ? ' active' : '');
+          btn.innerHTML = `<i class="${topic.icon}"></i> ${topic.name}`;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectTopic(idx);
+          });
+          topicBar.appendChild(btn);
+        });
+      }
+
+      // ============================================================
+      //  Event listeners
+      // ============================================================
+      cardScene.addEventListener('click', () => flipCard());
+
+      flipBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        flipCard();
+      });
+
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (currentCards && currentCards.length > 0 && currentCardIndex > 0) {
+          goToCard(currentCardIndex - 1);
+        }
+      });
+
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (currentCards && currentCards.length > 0 && currentCardIndex < currentCards.length - 1) {
+          goToCard(currentCardIndex + 1);
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          if (currentCards && currentCards.length > 0 && currentCardIndex > 0) {
+            goToCard(currentCardIndex - 1);
+          }
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          if (currentCards && currentCards.length > 0 && currentCardIndex < currentCards.length - 1) {
+            goToCard(currentCardIndex + 1);
+          }
+        } else if (e.key === ' ' || e.key === 'Space') {
+          e.preventDefault();
+          flipCard();
+        }
+      });
+
+      // ============================================================
+      //  Initialization
+      // ============================================================
+      function init() {
+        renderTopicButtons();
+        if (topicsData.length > 0) {
+          currentTopicIndex = 0;
+          currentCards = topicsData[0].cards;
+          currentCardIndex = 0;
+          updateCardText();
+          updateCounter();
+          updateButtonStates();
+          const firstBtn = topicBar.querySelector('.topic-btn');
+          if (firstBtn) firstBtn.classList.add('active');
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

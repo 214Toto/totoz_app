@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hepatobiliary Flashcards · Animated</title>
+  <!-- Google Font & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #f0f4fa 0%, #d9e2ef 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .app-container {
+      max-width: 1100px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 2.5rem;
+      padding: 2.2rem 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 20, 40, 0.35),
+                  inset 0 1px 3px rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .app-header h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: #1a2b4c;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .app-header h1 i {
+      color: #3b6ea5;
+      font-size: 1.9rem;
+      filter: drop-shadow(0 2px 4px rgba(59, 110, 165, 0.3));
+      animation: subtleFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .topic-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .topic-btn {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      padding: 0.65rem 1.2rem;
+      border-radius: 40px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #1e3d5e;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1);
+      box-shadow: 0 4px 10px -4px rgba(0, 20, 40, 0.15),
+                  inset 0 1px 2px rgba(255, 255, 255, 0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+    }
+
+    .topic-btn i {
+      font-size: 0.85rem;
+      color: #3b6ea5;
+    }
+
+    .topic-btn:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 16px -8px rgba(30, 60, 100, 0.3);
+    }
+
+    .topic-btn.active {
+      background: #3b6ea5;
+      color: white;
+      border-color: #3b6ea5;
+      box-shadow: 0 10px 20px -8px rgba(59, 110, 165, 0.5);
+    }
+
+    .topic-btn.active i {
+      color: white;
+    }
+
+    .card-scene {
+      perspective: 1800px;
+      width: 100%;
+      min-height: 340px;
+      margin-bottom: 2rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .flashcard {
+      position: relative;
+      width: 100%;
+      min-height: 340px;
+      transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+      border-radius: 2rem;
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.2);
+      will-change: transform;
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 2rem;
+      padding: 1.8rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+                  0 8px 20px rgba(0, 0, 0, 0.05);
+      overflow-y: auto;
+    }
+
+    .card-face.front {
+      background: linear-gradient(135deg, #ffffff 0%, #f9fcff 100%);
+      transform: rotateY(0deg);
+    }
+
+    .card-face.back {
+      background: linear-gradient(135deg, #eef5fe 0%, #dee9f7 100%);
+      transform: rotateY(180deg);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .card-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #3b6ea5;
+      background: rgba(59, 110, 165, 0.12);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      margin-bottom: 1.2rem;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(59, 110, 165, 0.15);
+      flex-shrink: 0;
+    }
+
+    .card-face.back .card-label {
+      color: #1e4a6b;
+      background: rgba(30, 74, 107, 0.1);
+      border-color: rgba(30, 74, 107, 0.2);
+    }
+
+    .card-content {
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: #0f1e2f;
+      max-width: 92%;
+      word-break: break-word;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+    }
+
+    .card-face.back .card-content {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: #1a3147;
+    }
+
+    .hint-icon {
+      position: absolute;
+      bottom: 1rem;
+      right: 1.5rem;
+      font-size: 1rem;
+      color: #7a94b0;
+      opacity: 0.5;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .card-scene:hover .hint-icon {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .control-btn {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #1e3d5e;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1);
+      box-shadow: 0 6px 12px -6px rgba(0, 20, 40, 0.2),
+                  inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    }
+
+    .control-btn i {
+      font-size: 0.95rem;
+      color: #3b6ea5;
+    }
+
+    .control-btn:hover {
+      background: #ffffff;
+      box-shadow: 0 12px 18px -8px rgba(30, 60, 100, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .control-btn:active {
+      transform: translateY(2px);
+    }
+
+    .control-btn:disabled {
+      opacity: 0.45;
+      pointer-events: none;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .progress {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #2e4a6b;
+      background: rgba(255, 255, 255, 0.6);
+      padding: 0.45rem 1.2rem;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.7);
+    }
+
+    .progress i {
+      color: #3b6ea5;
+      font-size: 0.85rem;
+    }
+
+    .card-pop {
+      animation: cardPop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    }
+
+    @keyframes cardPop {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.97); opacity: 0.8; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @media (max-width: 700px) {
+      .app-container { padding: 1.5rem 1.1rem; }
+      .app-header h1 { font-size: 1.5rem; }
+      .topic-btn { padding: 0.55rem 1rem; font-size: 0.8rem; }
+      .card-content { font-size: 1.1rem; }
+      .card-face.back .card-content { font-size: 0.95rem; }
+    }
+
+    @media (max-width: 480px) {
+      .controls { gap: 0.6rem; }
+      .control-btn span { display: none; }
+      .control-btn i { font-size: 1.1rem; }
+      .progress { order: -1; width: 100%; justify-content: center; }
+      .topic-bar { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="app-header">
+      <h1>
+        <i class="fas fa-layer-group"></i>
+        Hepatobiliary Flashcards
+      </h1>
+    </div>
+
+    <div class="topic-bar" id="topicBar"></div>
+
+    <div class="card-scene" id="cardScene">
+      <div class="flashcard" id="flashcard">
+        <div class="card-face front">
+          <span class="card-label"><i class="fas fa-question-circle" style="margin-right:6px;"></i>Question</span>
+          <div class="card-content" id="frontContent">Loading...</div>
+          <div class="hint-icon"><i class="fas fa-hand-pointer"></i></div>
+        </div>
+        <div class="card-face back">
+          <span class="card-label"><i class="fas fa-lightbulb" style="margin-right:6px;"></i>Answer</span>
+          <div class="card-content" id="backContent">Select a topic</div>
+          <div class="hint-icon"><i class="fas fa-sync-alt"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="control-btn" id="prevBtn" aria-label="Previous card" disabled>
+        <i class="fas fa-chevron-left"></i>
+        <span>Previous</span>
+      </button>
+
+      <div class="progress" id="progressDisplay">
+        <i class="fas fa-clone"></i>
+        <span id="cardCounter">0 / 0</span>
+      </div>
+
+      <button class="control-btn" id="nextBtn" aria-label="Next card" disabled>
+        <span>Next</span>
+        <i class="fas fa-chevron-right"></i>
+      </button>
+
+      <button class="control-btn" id="flipBtn" aria-label="Flip card">
+        <i class="fas fa-sync-alt"></i>
+        <span>Flip</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ============================================================
+      //  DATA: Topics based on the comprehensive question bank
+      // ============================================================
+      const topicsData = [
+        {
+          id: 'liver-overview',
+          name: '1. Liver Overview',
+          icon: 'fa-solid fa-organ',
+          cards: [
+            {
+              question: 'Identify the liver’s general classification, dual glandular nature, and vertebral/abdominal quadrant topography (including planes).',
+              answer: 'Largest gland/visceral organ; exocrine + endocrine; mainly right hypochondrium & epigastric region, extending into left hypochondrium. Topography referenced with midclavicular, subcostal, intertubercular planes, midline, T10.'
+            },
+            {
+              question: 'Identify the four lobes and two main surfaces of the liver, and state which border demarcates the inferior from the anterior surface.',
+              answer: '4 lobes: right, left, caudate, quadrate. 2 surfaces: diaphragmatic (anterior, superior, posterior) and visceral/inferior. The inferior border separates the inferior from the anterior surface.'
+            },
+            {
+              question: 'Identify the attachments that anchor the liver to the diaphragm and the surface feature devoid of peritoneum.',
+              answer: 'Coronary, falciform, and right/left triangular ligaments. The bare area on the diaphragmatic surface lacks peritoneum.'
+            },
+            {
+              question: 'State the approximate volume proportions of the right and left lobes (fractions) and the specific surface feature on the left lobe.',
+              answer: 'Right lobe ≈ 5/6 (contributes to all 5 surfaces listed in deck); left lobe ≈ 1/6 with omental tuberosity (tuber omentale).'
+            },
+            {
+              question: 'Identify the structures that divide the right and left lobes anteriorly/superiorly, posteriorly, and inferiorly.',
+              answer: 'Anteriorly/superiorly: falciform ligament. Posteriorly: fissure for ligamentum venosum. Inferiorly: fissure for ligamentum teres.'
+            },
+            {
+              question: 'Identify the boundaries, connection to the right lobe, and special vascular/ductal drainage of the caudate lobe.',
+              answer: 'Found on posterior surface of right lobe; bounded by IVC groove (right), fissure for ligamentum venosum (left), porta hepatis (inferior). Connected via caudate process. Drained by both right/left hepatic ducts and supplied by right/left branches of hepatic artery & portal vein.'
+            },
+            {
+              question: 'Identify the boundaries (anterior, posterior, right, left) of the quadrate lobe.',
+              answer: 'Found on inferior surface; bounded by gallbladder groove (right), fissure for ligamentum teres (left), inferior border (anterior), porta hepatis (posterior).'
+            }
+          ]
+        },
+        {
+          id: 'porta-hepatis',
+          name: '2. Porta Hepatis & Segments',
+          icon: 'fa-solid fa-gate',
+          cards: [
+            {
+              question: 'Identify the dimensions, location, and lobe boundaries of the porta hepatis.',
+              answer: 'Deep fissure ~5 cm long on inferior surface of right lobe; lies between caudate lobe above/behind and quadrate lobe below/in front.'
+            },
+            {
+              question: 'List the structures that enter the porta hepatis, the structures that leave it, and what its lips form.',
+              answer: 'Enter: portal vein, hepatic artery, hepatic plexus. Leave: right & left hepatic ducts, lymphatics. Lips form attachments of lesser omentum.'
+            },
+            {
+              question: 'Identify the subphrenic recess and its division, plus the subhepatic spaces (including the eponym for the right subhepatic space and the alternate name for the left) and their clinical importance.',
+              answer: 'Subphrenic recess separates diaphragmatic surface from diaphragm; divided by falciform ligament into right/left. Subhepatic spaces: right = Morrison’s pouch (hepatorenal recess); left = lesser sac. Sites for abnormal fluid/pus collection.'
+            },
+            {
+              question: 'State the anatomical basis for dividing the liver into segments, whether segments correspond to lobes, and name the segments/areas listed on the liver-segments slide.',
+              answer: 'Ramifications of bile ducts and hepatic vessels; does not fully match lobes. Slides list right lobe (posterior, anterior, medial/median segments) and left lobe (lateral segment; superior/inferior & lateral/medial/anterior/posterior areas).'
+            },
+            {
+              question: 'List the areas where the liver is not covered by visceral peritoneum.',
+              answer: 'Fossa for gallbladder, groove for IVC, porta hepatis, bare area.'
+            },
+            {
+              question: 'Identify the visceral/anatomical relations of the liver: anteriorly, posteriorly, and inferiorly (including specific organ impressions listed in the deck).',
+              answer: 'Anterior: xiphoid process, anterior abdominal wall, diaphragm. Posterior: esophagus, vertebral column, right suprarenal gland, IVC. Inferior: stomach, superior & 2nd part of duodenum, right transverse colon, lesser omentum, gallbladder, right/hepatic colic flexure, right kidney (plus gastric, pyloric, esophageal, renal, duodenal, colonic impressions).'
+            }
+          ]
+        },
+        {
+          id: 'vasculature',
+          name: '3. Vasculature & Innervation',
+          icon: 'fa-solid fa-heart-pulse',
+          cards: [
+            {
+              question: 'State the percentage contributions of the liver’s dual blood supply, how they branch before and inside the liver, and where they mix.',
+              answer: '20% hepatic artery, 80% portal vein; branch into right/left → segmental → interlobar → hepatic sinusoids (where arterial & portal blood mix).'
+            },
+            {
+              question: 'Trace the venous drainage pathway from hepatic sinusoids to the inferior vena cava, and identify the components of the portal triad.',
+              answer: 'Sinusoids → interlobular veins → sublobular veins → hepatic veins → IVC. Portal triad: branch of hepatic artery, branch of portal vein, branch of bile duct.'
+            },
+            {
+              question: 'Identify the source and fiber types of the liver’s nerve supply.',
+              answer: 'Hepatic plexus (sympathetic + parasympathetic vagal fibers).'
+            },
+            {
+              question: 'Identify the pathways and termination nodes of the superficial and deep lymphatics of the liver (including any thoracic duct connection).',
+              answer: 'Superficial: caval, hepatic, paracardinal, celiac nodes (some coronary ligament vessels → thoracic duct). Deep: partly nodes around IVC.'
+            }
+          ]
+        },
+        {
+          id: 'gallbladder',
+          name: '4. Gallbladder & Calot’s Triangle',
+          icon: 'fa-solid fa-lemon',
+          cards: [
+            {
+              question: 'Identify the shape, location, and three main parts of the gallbladder, including mucosal specialization of the neck and relations of the body/fundus.',
+              answer: 'Pear-shaped sac in fossa between right & quadrate lobes: fundus (may project past inferior border), body (transverse colon, 1st & 2nd parts of duodenum), neck (spiral fold / spiral valve of Heister; Hartmann’s pouch shown).'
+            },
+            {
+              question: 'State the three primary functions of the gallbladder.',
+              answer: 'Receive, concentrate, and store bile.'
+            },
+            {
+              question: 'Identify the usual source of the cystic artery supplying the gallbladder and cystic duct.',
+              answer: 'Usually right hepatic artery.'
+            },
+            {
+              question: 'Identify the boundaries (superior, inferior-lateral, medial) and contents (including named nodes/arteries from the slide) of the cystohepatic triangle (of Calot).',
+              answer: 'Superior: visceral surface of liver; inferior-lateral: cystic duct; medial: common hepatic duct. Contents: cystic artery, cystic lymph nodes (e.g., node of Lund), autonomic fibers (slide also lists right hepatic artery under contents).'
+            },
+            {
+              question: 'Identify the two routes of venous drainage of the gallbladder.',
+              answer: '(a) Cystic vein → portal vein; (b) small veins through gallbladder bed → hepatic veins.'
+            },
+            {
+              question: 'Identify the nerve pathways/fiber types supplying the gallbladder and cystic duct, the effect of parasympathetic stimulation on the gallbladder and hepatopancreatic ampulla sphincters, and the primary hormonal trigger (with stimulus).',
+              answer: 'Celiac plexus (sympathetic & visceral afferent/pain), vagus (parasympathetic), right phrenic (somatic afferent). Parasympathetic contracts gallbladder & relaxes hepatopancreatic ampulla sphincters; primarily driven by cholecystokinin (CCK) from duodenal wall after a fatty meal.'
+            }
+          ]
+        },
+        {
+          id: 'biliary-system',
+          name: '5. Biliary System & Pathology',
+          icon: 'fa-solid fa-flask',
+          cards: [
+            {
+              question: 'Define the biliary system and name its two major subdivisions.',
+              answer: 'Duct/vessel system delivering bile from liver parenchyma to 2nd part of duodenum; intrahepatic and extrahepatic biliary trees.'
+            },
+            {
+              question: 'Trace the formation of the intrahepatic ducts and list all components of the extrahepatic biliary tree.',
+              answer: 'Bile canaliculi → segmental ducts → right & left hepatic ducts. Extrahepatic: right & left hepatic ducts, common hepatic duct, cystic duct, gallbladder, common bile duct.'
+            },
+            {
+              question: 'Identify the subdivisions/segments of the bile duct shown on the biliary duct diagram (including supraduodenal, retroduodenal, retropancreatic, and hepatic duct branches).',
+              answer: 'Right medial (anterior) & lateral (posterior) hepatic ducts, right/left main hepatic ducts, common hepatic duct, cystic duct, supraduodenal, retroduodenal, retropancreatic bile ducts.'
+            },
+            {
+              question: 'Identify the papillae, ampulla, and sphincters associated with biliary/pancreatic drainage (including eponyms in the deck).',
+              answer: 'Minor & major duodenal papillae, accessory/main pancreatic ducts, hepatopancreatic ampulla (of Vater), sphincter of Oddi, sphincter choledochus (of Boyden), sphincter pancreaticus.'
+            },
+            {
+              question: 'Summarize the functions of the biliary system (gallbladder, ductal system, bile excretion, cystic/hepatic duct union, sphincter of Oddi).',
+              answer: 'Gallbladder concentrates/stores; ducts transport; liver forms & excretes into hepatic duct; cystic duct drains gallbladder; hepatic + cystic → common bile duct; relaxed sphincter of Oddi lets bile enter duodenum.'
+            },
+            {
+              question: 'Identify the five biliary/pancreatic pathologies labeled on the pathology diagrams.',
+              answer: 'Cholelithiasis, cholecystitis (spelled Cholecyctitis on slide), choledocholithiasis, biliary pancreatitis, pancreatic duct involvement.'
+            }
+          ]
+        },
+        {
+          id: 'portal-system',
+          name: '6. Portal System & Anastomoses',
+          icon: 'fa-solid fa-network-wired',
+          cards: [
+            {
+              question: 'Define a portal venous system, explain why it is classified as venous, and give the two examples listed.',
+              answer: 'Capillary bed → vein/venule → second capillary bed without passing through the heart; hepatic portal system and hypophyseal portal system.'
+            },
+            {
+              question: 'Trace the 4-step sequence of the hepatic portal system from intestinal absorption to general circulation.',
+              answer: '(1) Small intestine absorbs digestion products → (2) travel in hepatic portal vein to liver → (3) liver monitors blood content → (4) enters general circulation via hepatic vein.'
+            },
+            {
+              question: 'Contrast the normal direct route of portal venous blood with portosystemic anastomoses and state when the latter become clinically significant.',
+              answer: 'Direct route: portal blood → liver → hepatic veins → IVC. Anastomoses become critical when the direct route is blocked.'
+            },
+            {
+              question: 'For each of the six portosystemic anastomoses listed in the deck, identify the portal and systemic vessels involved.',
+              answer: '(1) Lower esophagus: esophageal branches of left gastric v. / azygos vv. (2) Upper anal canal: superior rectal v. / middle & inferior rectal vv. (3) Umbilical: veins of ligamentum teres / superior & inferior epigastric vv. (4) Bare area: hepatic/portal vv. / inferior phrenic vv. (5) Patent ductus venosus: left branch of portal v. / IVC. (6) Retroperitoneal: colonic vv. / body wall vv.'
+            }
+          ]
+        },
+        {
+          id: 'clinical',
+          name: '7. Clinical Applications',
+          icon: 'fa-solid fa-stethoscope',
+          cards: [
+            {
+              question: 'List the clinical applications presented for the liver and for the gallbladder, and identify the structures traversed/adjacent in needle biopsy of the liver shown in the figure.',
+              answer: 'Liver: cirrhosis, needle biopsy. Gallbladder: cholecystitis. Biopsy figure highlights costodiaphragmatic recess of pleural cavity, right subphrenic space, peritoneum, diaphragm, lung, liver.'
+            }
+          ]
+        }
+      ];
+
+      // ============================================================
+      //  DOM elements
+      // ============================================================
+      const topicBar = document.getElementById('topicBar');
+      const cardScene = document.getElementById('cardScene');
+      const flashcard = document.getElementById('flashcard');
+      const frontContent = document.getElementById('frontContent');
+      const backContent = document.getElementById('backContent');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const flipBtn = document.getElementById('flipBtn');
+      const cardCounter = document.getElementById('cardCounter');
+
+      // ============================================================
+      //  State
+      // ============================================================
+      let currentTopicIndex = 0;
+      let currentCardIndex = 0;
+      let isFlipped = false;
+      let currentCards = [];
+
+      // ============================================================
+      //  Helper functions
+      // ============================================================
+      function updateCardText() {
+        if (!currentCards || currentCards.length === 0) {
+          frontContent.textContent = 'No cards';
+          backContent.textContent = 'Select a topic';
+          return;
+        }
+        const card = currentCards[currentCardIndex];
+        frontContent.textContent = card.question;
+        backContent.textContent = card.answer;
+      }
+
+      function updateCounter() {
+        if (!currentCards || currentCards.length === 0) {
+          cardCounter.textContent = '0 / 0';
+          return;
+        }
+        cardCounter.textContent = `${currentCardIndex + 1} / ${currentCards.length}`;
+      }
+
+      function updateButtonStates() {
+        if (!currentCards || currentCards.length === 0) {
+          prevBtn.disabled = true;
+          nextBtn.disabled = true;
+          return;
+        }
+        prevBtn.disabled = (currentCardIndex === 0);
+        nextBtn.disabled = (currentCardIndex === currentCards.length - 1);
+      }
+
+      function resetFlipInstant() {
+        flashcard.style.transition = 'none';
+        flashcard.classList.remove('flipped');
+        void flashcard.offsetHeight;
+        flashcard.style.transition = 'transform 0.55s cubic-bezier(0.23, 1, 0.32, 1)';
+        isFlipped = false;
+      }
+
+      function addPopAnimation() {
+        flashcard.classList.add('card-pop');
+        setTimeout(() => flashcard.classList.remove('card-pop'), 350);
+      }
+
+      function selectTopic(topicIndex) {
+        if (topicIndex < 0 || topicIndex >= topicsData.length) return;
+        if (topicIndex === currentTopicIndex && currentCards.length > 0) return;
+
+        currentTopicIndex = topicIndex;
+        const topic = topicsData[topicIndex];
+        currentCards = topic.cards;
+        currentCardIndex = 0;
+
+        resetFlipInstant();
+        addPopAnimation();
+
+        updateCardText();
+        updateCounter();
+        updateButtonStates();
+
+        document.querySelectorAll('.topic-btn').forEach((btn, idx) => {
+          btn.classList.toggle('active', idx === topicIndex);
+        });
+      }
+
+      function goToCard(newIndex) {
+        if (!currentCards || currentCards.length === 0) return;
+        if (newIndex < 0) newIndex = 0;
+        if (newIndex >= currentCards.length) newIndex = currentCards.length - 1;
+        if (newIndex === currentCardIndex) return;
+
+        resetFlipInstant();
+        addPopAnimation();
+
+        currentCardIndex = newIndex;
+        updateCardText();
+        updateCounter();
+        updateButtonStates();
+      }
+
+      function flipCard() {
+        if (!currentCards || currentCards.length === 0) return;
+        if (flashcard.classList.contains('flipped')) {
+          flashcard.classList.remove('flipped');
+          isFlipped = false;
+        } else {
+          flashcard.classList.add('flipped');
+          isFlipped = true;
+        }
+      }
+
+      function renderTopicButtons() {
+        topicBar.innerHTML = '';
+        topicsData.forEach((topic, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'topic-btn' + (idx === currentTopicIndex && currentCards.length > 0 ? ' active' : '');
+          btn.innerHTML = `<i class="${topic.icon}"></i> ${topic.name}`;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectTopic(idx);
+          });
+          topicBar.appendChild(btn);
+        });
+      }
+
+      // ============================================================
+      //  Event listeners
+      // ============================================================
+      cardScene.addEventListener('click', () => flipCard());
+
+      flipBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        flipCard();
+      });
+
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (currentCards && currentCards.length > 0 && currentCardIndex > 0) {
+          goToCard(currentCardIndex - 1);
+        }
+      });
+
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (currentCards && currentCards.length > 0 && currentCardIndex < currentCards.length - 1) {
+          goToCard(currentCardIndex + 1);
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          if (currentCards && currentCards.length > 0 && currentCardIndex > 0) {
+            goToCard(currentCardIndex - 1);
+          }
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          if (currentCards && currentCards.length > 0 && currentCardIndex < currentCards.length - 1) {
+            goToCard(currentCardIndex + 1);
+          }
+        } else if (e.key === ' ' || e.key === 'Space') {
+          e.preventDefault();
+          flipCard();
+        }
+      });
+
+      // ============================================================
+      //  Initialization
+      // ============================================================
+      function init() {
+        renderTopicButtons();
+        if (topicsData.length > 0) {
+          currentTopicIndex = 0;
+          currentCards = topicsData[0].cards;
+          currentCardIndex = 0;
+          updateCardText();
+          updateCounter();
+          updateButtonStates();
+          const firstBtn = topicBar.querySelector('.topic-btn');
+          if (firstBtn) firstBtn.classList.add('active');
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

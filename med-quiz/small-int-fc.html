@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Small Intestine Flashcards · Animated</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #f0f4fa 0%, #d9e2ef 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .app-container {
+      max-width: 1100px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 2.5rem;
+      padding: 2.2rem 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 20, 40, 0.35),
+                  inset 0 1px 3px rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .app-header h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: #1a2b4c;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .app-header h1 i {
+      color: #3b6ea5;
+      font-size: 1.9rem;
+      filter: drop-shadow(0 2px 4px rgba(59, 110, 165, 0.3));
+      animation: subtleFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .topic-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .topic-btn {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      padding: 0.65rem 1.2rem;
+      border-radius: 40px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #1e3d5e;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1);
+      box-shadow: 0 4px 10px -4px rgba(0, 20, 40, 0.15),
+                  inset 0 1px 2px rgba(255, 255, 255, 0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+    }
+
+    .topic-btn i { font-size: 0.85rem; color: #3b6ea5; }
+
+    .topic-btn:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 16px -8px rgba(30, 60, 100, 0.3);
+    }
+
+    .topic-btn.active {
+      background: #3b6ea5;
+      color: white;
+      border-color: #3b6ea5;
+      box-shadow: 0 10px 20px -8px rgba(59, 110, 165, 0.5);
+    }
+
+    .topic-btn.active i { color: white; }
+
+    .card-scene {
+      perspective: 1800px;
+      width: 100%;
+      min-height: 340px;
+      margin-bottom: 2rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .flashcard {
+      position: relative;
+      width: 100%;
+      min-height: 340px;
+      transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+      border-radius: 2rem;
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.2);
+      will-change: transform;
+    }
+
+    .flashcard.flipped { transform: rotateY(180deg); }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 2rem;
+      padding: 1.8rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+                  0 8px 20px rgba(0, 0, 0, 0.05);
+      overflow-y: auto;
+    }
+
+    .card-face.front {
+      background: linear-gradient(135deg, #ffffff 0%, #f9fcff 100%);
+      transform: rotateY(0deg);
+    }
+
+    .card-face.back {
+      background: linear-gradient(135deg, #eef5fe 0%, #dee9f7 100%);
+      transform: rotateY(180deg);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .card-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #3b6ea5;
+      background: rgba(59, 110, 165, 0.12);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      margin-bottom: 1.2rem;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(59, 110, 165, 0.15);
+      flex-shrink: 0;
+    }
+
+    .card-face.back .card-label {
+      color: #1e4a6b;
+      background: rgba(30, 74, 107, 0.1);
+      border-color: rgba(30, 74, 107, 0.2);
+    }
+
+    .card-content {
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: #0f1e2f;
+      max-width: 92%;
+      word-break: break-word;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+    }
+
+    .card-face.back .card-content {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: #1a3147;
+    }
+
+    .hint-icon {
+      position: absolute;
+      bottom: 1rem;
+      right: 1.5rem;
+      font-size: 1rem;
+      color: #7a94b0;
+      opacity: 0.5;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .card-scene:hover .hint-icon { opacity: 1; transform: scale(1.1); }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .control-btn {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #1e3d5e;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1);
+      box-shadow: 0 6px 12px -6px rgba(0, 20, 40, 0.2),
+                  inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    }
+
+    .control-btn i { font-size: 0.95rem; color: #3b6ea5; }
+
+    .control-btn:hover {
+      background: #ffffff;
+      box-shadow: 0 12px 18px -8px rgba(30, 60, 100, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .control-btn:active { transform: translateY(2px); }
+
+    .control-btn:disabled {
+      opacity: 0.45;
+      pointer-events: none;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .progress {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #2e4a6b;
+      background: rgba(255, 255, 255, 0.6);
+      padding: 0.45rem 1.2rem;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.7);
+    }
+
+    .progress i { color: #3b6ea5; font-size: 0.85rem; }
+
+    .card-pop { animation: cardPop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
+
+    @keyframes cardPop {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.97); opacity: 0.8; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @media (max-width: 700px) {
+      .app-container { padding: 1.5rem 1.1rem; }
+      .app-header h1 { font-size: 1.5rem; }
+      .topic-btn { padding: 0.55rem 1rem; font-size: 0.8rem; }
+      .card-content { font-size: 1.1rem; }
+      .card-face.back .card-content { font-size: 0.95rem; }
+    }
+
+    @media (max-width: 480px) {
+      .controls { gap: 0.6rem; }
+      .control-btn span { display: none; }
+      .control-btn i { font-size: 1.1rem; }
+      .progress { order: -1; width: 100%; justify-content: center; }
+      .topic-bar { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="app-header">
+      <h1>
+        <i class="fas fa-layer-group"></i>
+        Small Intestine Flashcards
+      </h1>
+    </div>
+
+    <div class="topic-bar" id="topicBar"></div>
+
+    <div class="card-scene" id="cardScene">
+      <div class="flashcard" id="flashcard">
+        <div class="card-face front">
+          <span class="card-label"><i class="fas fa-question-circle" style="margin-right:6px;"></i>Question</span>
+          <div class="card-content" id="frontContent">Loading...</div>
+          <div class="hint-icon"><i class="fas fa-hand-pointer"></i></div>
+        </div>
+        <div class="card-face back">
+          <span class="card-label"><i class="fas fa-lightbulb" style="margin-right:6px;"></i>Answer</span>
+          <div class="card-content" id="backContent">Select a topic</div>
+          <div class="hint-icon"><i class="fas fa-sync-alt"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="control-btn" id="prevBtn" aria-label="Previous card" disabled>
+        <i class="fas fa-chevron-left"></i>
+        <span>Previous</span>
+      </button>
+
+      <div class="progress" id="progressDisplay">
+        <i class="fas fa-clone"></i>
+        <span id="cardCounter">0 / 0</span>
+      </div>
+
+      <button class="control-btn" id="nextBtn" aria-label="Next card" disabled>
+        <span>Next</span>
+        <i class="fas fa-chevron-right"></i>
+      </button>
+
+      <button class="control-btn" id="flipBtn" aria-label="Flip card">
+        <i class="fas fa-sync-alt"></i>
+        <span>Flip</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ============================================================
+      //  DATA: Topics based on the Small Intestine question bank
+      //  (Diagram identification questions have been excluded)
+      // ============================================================
+      const topicsData = [
+        {
+          id: 'overview-duodenum',
+          name: '1. Overview & Duodenum',
+          icon: 'fa-solid fa-circle-info',
+          cards: [
+            {
+              question: 'State the approximate length of the small intestine, how its absorptive surface area is increased, and its three parts in cranio-caudal sequence.',
+              answer: '~5 m (deck also cites 6–7 m on a histology inset); circular folds, villi, microvilli; duodenum → jejunum → ileum.'
+            },
+            {
+              question: 'Identify the superlatives, extent, length, peritoneal status (including the proximal 2.5 cm), and primary function of the duodenum.',
+              answer: 'First, shortest, widest, most fixed; pylorus to duodenojejunal flexure (~25 cm); retroperitoneal except proximal 2.5 cm (lesser/greater omentum); mixes chyme with bile & pancreatic enzymes.'
+            },
+            {
+              question: 'Describe the shape, vertebral level, depth/accessibility, and enclosed organ of the duodenal loop.',
+              answer: 'C-shaped loop enclosing head of pancreas; above umbilicus at L1–L3; deepest & least accessible to exam.'
+            },
+            {
+              question: 'List the four parts of the duodenum and their lengths (1st–4th), and trace the course and flexures of each part.',
+              answer: '1st (5 cm), 2nd (7.5 cm), 3rd (10 cm), 4th (2.5 cm). 1st: pylorus → superior duodenal flexure; 2nd: superior → inferior duodenal flexure (down to lower border L3); 3rd: horizontally left across L3/IVC; 4th: upward on left of aorta to duodenojejunal flexure at upper border L2.'
+            },
+            {
+              question: 'Identify the seven key relations of the duodenum listed in the deck (pancreas, IVC/aorta, right kidney/ureter/vessels, bile duct, portal vein, superior mesenteric vessels, anterior contacts).',
+              answer: 'Pancreas head; IVC & aorta; right kidney/ureter/renal vessels; bile duct; portal vein; SMA/SMV; liver, gallbladder, transverse colon anteriorly.'
+            },
+            {
+              question: 'Describe the peritoneal relations of the duodenum, including the lesser/greater omentum attachments and the contents of the right free margin.',
+              answer: 'Mostly retroperitoneal (anterior coverage); proximal 1st part has anterior/posterior peritoneum forming lesser/greater omentum margins (bile duct, hepatic artery, portal vein).'
+            },
+            {
+              question: 'Identify the interior features of the duodenum: circular folds (valves of Kerckring), major duodenal papilla (location, distance from pylorus, opening), and minor duodenal papilla (position relative to major, opening).',
+              answer: 'Valves of Kerckring; major papilla (posteromedial 2nd part, 8–10 cm distal to pylorus, hepatopancreatic ampulla); minor papilla (2 cm proximal/ventral, accessory pancreatic duct).'
+            },
+            {
+              question: 'Identify the attachments, functions, radiological landmark role, potential obstructive effect, and duodenal-shape variations of the suspensory muscle of duodenum (ligament of Treitz).',
+              answer: 'Right crus of diaphragm to posterior duodenojejunal flexure; supports/prevents drag, malrotation landmark, can kink/obstruct; short = O-shaped, long = reverse J-shaped.'
+            }
+          ]
+        },
+        {
+          id: 'duodenum-vasculature',
+          name: '2. Duodenum Vasculature & Clinical',
+          icon: 'fa-solid fa-heart-pulse',
+          cards: [
+            {
+              question: 'Map the foregut/midgut/hindgut origins and arterial supplies of the GI tract segments noted in the deck, and list the seven arterial sources supplying the duodenum (including arcades, vasa recta, and supraduodenal artery of Wilkie).',
+              answer: 'Foregut = celiac trunk (upper duodenum), midgut = SMA (lower duodenum, jejunum, ileum, cecum, ascending, right 2/3 transverse colon), hindgut = IMA (left 1/3 transverse, descending, sigmoid, upper rectum). Duodenum: superior & inferior pancreaticoduodenal (anterior/posterior arcades + vasa recta), Wilkie’s supraduodenal, retroduodenal, hepatic artery leash, right gastroepiploic, 1st jejunal branch.'
+            },
+            {
+              question: 'Trace the venous and lymphatic drainage of the duodenum (nodes, trunks, cisterna chyli).',
+              answer: 'Veins → splenic, SMV, portal veins. Lymph → pancreaticoduodenal nodes → celiac & SMA nodes → intestinal trunk → cisterna chyli.'
+            },
+            {
+              question: 'Identify the sympathetic (spinal segments, splanchnic nerves, plexuses) and parasympathetic innervation of the duodenum.',
+              answer: 'Sympathetic: T6–T9 → greater splanchnic → celiac & SMA plexuses. Parasympathetic: left & right vagi.'
+            },
+            {
+              question: 'Explain duodenal ulcers (most common site, cause, barium-meal duodenal cap/bulb appearance), duodenal injuries (most protected vs. most vulnerable parts), duodenal diverticula (site, proposed mechanism), and referred pain localization.',
+              answer: 'Ulcers: 1st part (end arteries + acid; barium crater/deformed cap). Injuries: 2nd most protected, 3rd most vulnerable. Diverticula: medial 2nd part. Pain: central epigastrium.'
+            }
+          ]
+        },
+        {
+          id: 'jejunum-ileum',
+          name: '3. Jejunum & Ileum',
+          icon: 'fa-solid fa-utensils',
+          cards: [
+            {
+              question: 'Contrast the jejunum and ileum in length, proportion, suspension, mobility, and primary functions.',
+              answer: 'Jejunum (~2 m, upper 2/5) vs. ileum (~3 m, lower 3/5); suspended by mesentery with high mobility.'
+            },
+            {
+              question: 'Contrast the arterial supply of the jejunum and ileum (number of SMA branches, arterial arcades, length of vasa recta).',
+              answer: '12–15 SMA branches: jejunum = 1–2 arcades, long vasa recta; ileum = 3–5 arcades, short vasa recta.'
+            },
+            {
+              question: 'Trace the venous and lymphatic drainage of the jejunum and ileum.',
+              answer: 'Veins → SMV → portal vein. Lymph → mesenteric nodes → SMA nodes.'
+            },
+            {
+              question: 'Identify the sympathetic and parasympathetic nerve supply of the jejunum and ileum, their opposing actions on peristalsis and sphincters, and the referred pain region.',
+              answer: 'Sympathetic: T10–T11 (greater/lesser splanchnic, motor to sphincters); parasympathetic: vagus (stimulates peristalsis, inhibits sphincters); referred pain: umbilical region.'
+            },
+            {
+              question: 'Define omphalocele, distinguish small vs. large contents, and list associated syndromes/markers (trisomy 13, trisomy 18, Beckwith-Wiedemann syndrome, α-fetoprotein).',
+              answer: 'Umbilical-ring herniation in shiny peritoneal sac; large = stomach, liver, intestines; small = intestines; linked to trisomy 13/18, Beckwith-Wiedemann, elevated α-fetoprotein.'
+            }
+          ]
+        },
+        {
+          id: 'histology',
+          name: '4. Histology & Surface Specializations',
+          icon: 'fa-solid fa-microscope',
+          cards: [
+            {
+              question: 'List the four layers of the small intestinal wall and the four epithelial cell types of the mucosa.',
+              answer: 'Mucosa, submucosa, muscularis, serosa; absorptive (enterocytes), goblet, enteroendocrine, Paneth.'
+            },
+            {
+              question: 'Identify the functions and key histological features of absorptive cells (enterocytes), goblet cells, enteroendocrine cells (S, CCK, and K cells + hormones), and Paneth cells (granules, enzymes, phagocytosis).',
+              answer: 'Enterocytes (enzymes/absorption, glycocalyx microvilli), goblet (mucus, increases distally), enteroendocrine (S = secretin, CCK = cholecystokinin, K = GIP), Paneth (lysozyme, TNF-α, defensins, phagocytosis).'
+            },
+            {
+              question: 'Describe the lymphoid tissue of the lamina propria (MALT, solitary nodules, Peyer’s patches) and note ileum-specific absorption details (e.g., vitamin B12 vs. vitamin K).',
+              answer: 'MALT, solitary nodules, Peyer’s patches in ileum; B12 absorbed in ileum (terminal), vitamin K in jejunum & ileum.'
+            },
+            {
+              question: 'Describe the muscularis mucosae, submucosa (including Brunner’s glands), muscularis externa (inner circular, outer longitudinal, peristalsis), and serosa.',
+              answer: 'Muscularis mucosae (smooth muscle), submucosa (Brunner’s glands in duodenum = alkaline mucus), muscularis (circular + longitudinal = peristalsis), serosa (visceral peritoneum).'
+            },
+            {
+              question: 'Contrast the enteric nervous system plexuses: myenteric (Auerbach) vs. submucosal (Meissner) (location, neuron types, targets).',
+              answer: 'Myenteric/Auerbach (between muscle layers; peristalsis/motility) vs. submucosal/Meissner (submucosa; muscularis mucosae & glands).'
+            },
+            {
+              question: 'Contrast the three surface specializations—circular folds (plicae circulares), villi (including lacteals), and microvilli (brush border)—in structure, size, and absorptive effect.',
+              answer: 'Circular folds (permanent mucosa/submucosa ridges, ~10 mm, spiral chyme), villi (0.5–1 mm mucosa projections with capillaries & lacteal), microvilli (~1 µm apical brush border).'
+            },
+            {
+              question: 'Compare the histological differences among the duodenum, jejunum, and ileum (villi shape/length, Brunner’s glands, plicae circulares, Peyer’s patches, M cells).',
+              answer: 'Duodenum: leaf-like villi, Brunner’s glands. Jejunum: finger-like villi, prominent plicae, no Brunner’s glands/Peyer’s patches. Ileum: shorter villi, M cells, Peyer’s patches.'
+            }
+          ]
+        },
+        {
+          id: 'pathology',
+          name: '5. Pathology & Essay Prompts',
+          icon: 'fa-solid fa-stethoscope',
+          cards: [
+            {
+              question: 'Describe Meckel diverticulum (ileal diverticulum): embryologic origin, border/distance from ileocecal valve, size range, potential connections/heterotopic mucosa, and clinical mimics.',
+              answer: 'Persistent vitelline duct; antimesenteric ileum (~30 cm proximal to ileocecal valve in infants, 2–15 cm); umbilical cord/fistula, heterotopic gastric mucosa (bleeding/ulcer), mimics appendicitis.'
+            },
+            {
+              question: 'Summarize Crohn disease: typical onset/sites, proposed etiology/immunology, and pathologic findings (transmural lymphoid aggregates, noncaseating granulomas, ulcers, skip demarcation, cobblestone appearance).',
+              answer: 'Teenagers/young adults; ileum & ascending colon; genetic/cytotoxic T-cell factors; transmural lymphoid aggregates, noncaseating granulomas, linear/serpentine ulcers, sharp demarcation, cobblestone pattern.'
+            },
+            {
+              question: 'Answer the six end-of-deck essay/short-note prompts (page 62): (1) parts & relations of duodenum, (2) short notes on Meckel diverticulum, caput medusae, omphalocele, Hirschsprung disease, gastroschisis, (3) blood supply to duodenum, (4) mesentery of jejunum/ileum, (5) histological features distinguishing small vs. large intestine, (6) attachments & functions of ligament of Treitz.',
+              answer: 'Synthesize Questions 3–8, 17, 24–25. (Note: caput medusae, Hirschsprung disease, and gastroschisis are essay prompts on page 62 that are not defined in the slide text itself.)'
+            }
+          ]
+        }
+      ];
+
+      // ============================================================
+      //  DOM elements
+      // ============================================================
+      const topicBar = document.getElementById('topicBar');
+      const cardScene = document.getElementById('cardScene');
+      const flashcard = document.getElementById('flashcard');
+      const frontContent = document.getElementById('frontContent');
+      const backContent = document.getElementById('backContent');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const flipBtn = document.getElementById('flipBtn');
+      const cardCounter = document.getElementById('cardCounter');
+
+      // ============================================================
+      //  State
+      // ============================================================
+      let currentTopicIndex = 0;
+      let currentCardIndex = 0;
+      let isFlipped = false;
+      let currentCards = [];
+
+      // ============================================================
+      //  Helper functions
+      // ============================================================
+      function updateCardText() {
+        if (!currentCards || currentCards.length === 0) {
+          frontContent.textContent = 'No cards';
+          backContent.textContent = 'Select a topic';
+          return;
+        }
+        const card = currentCards[currentCardIndex];
+        frontContent.textContent = card.question;
+        backContent.textContent = card.answer;
+      }
+
+      function updateCounter() {
+        if (!currentCards || currentCards.length === 0) {
+          cardCounter.textContent = '0 / 0';
+          return;
+        }
+        cardCounter.textContent = `${currentCardIndex + 1} / ${currentCards.length}`;
+      }
+
+      function updateButtonStates() {
+        if (!currentCards || currentCards.length === 0) {
+          prevBtn.disabled = true;
+          nextBtn.disabled = true;
+          return;
+        }
+        prevBtn.disabled = (currentCardIndex === 0);
+        nextBtn.disabled = (currentCardIndex === currentCards.length - 1);
+      }
+
+      function resetFlipInstant() {
+        flashcard.style.transition = 'none';
+        flashcard.classList.remove('flipped');
+        void flashcard.offsetHeight;
+        flashcard.style.transition = 'transform 0.55s cubic-bezier(0.23, 1, 0.32, 1)';
+        isFlipped = false;
+      }
+
+      function addPopAnimation() {
+        flashcard.classList.add('card-pop');
+        setTimeout(() => flashcard.classList.remove('card-pop'), 350);
+      }
+
+      function selectTopic(topicIndex) {
+        if (topicIndex < 0 || topicIndex >= topicsData.length) return;
+        if (topicIndex === currentTopicIndex && currentCards.length > 0) return;
+
+        currentTopicIndex = topicIndex;
+        const topic = topicsData[topicIndex];
+        currentCards = topic.cards;
+        currentCardIndex = 0;
+
+        resetFlipInstant();
+        addPopAnimation();
+
+        updateCardText();
+        updateCounter();
+        updateButtonStates();
+
+        document.querySelectorAll('.topic-btn').forEach((btn, idx) => {
+          btn.classList.toggle('active', idx === topicIndex);
+        });
+      }
+
+      function goToCard(newIndex) {
+        if (!currentCards || currentCards.length === 0) return;
+        if (newIndex < 0) newIndex = 0;
+        if (newIndex >= currentCards.length) newIndex = currentCards.length - 1;
+        if (newIndex === currentCardIndex) return;
+
+        resetFlipInstant();
+        addPopAnimation();
+
+        currentCardIndex = newIndex;
+        updateCardText();
+        updateCounter();
+        updateButtonStates();
+      }
+
+      function flipCard() {
+        if (!currentCards || currentCards.length === 0) return;
+        if (flashcard.classList.contains('flipped')) {
+          flashcard.classList.remove('flipped');
+          isFlipped = false;
+        } else {
+          flashcard.classList.add('flipped');
+          isFlipped = true;
+        }
+      }
+
+      function renderTopicButtons() {
+        topicBar.innerHTML = '';
+        topicsData.forEach((topic, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'topic-btn' + (idx === currentTopicIndex && currentCards.length > 0 ? ' active' : '');
+          btn.innerHTML = `<i class="${topic.icon}"></i> ${topic.name}`;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectTopic(idx);
+          });
+          topicBar.appendChild(btn);
+        });
+      }
+
+      // ============================================================
+      //  Event listeners
+      // ============================================================
+      cardScene.addEventListener('click', () => flipCard());
+
+      flipBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        flipCard();
+      });
+
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (currentCards && currentCards.length > 0 && currentCardIndex > 0) {
+          goToCard(currentCardIndex - 1);
+        }
+      });
+
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (currentCards && currentCards.length > 0 && currentCardIndex < currentCards.length - 1) {
+          goToCard(currentCardIndex + 1);
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          if (currentCards && currentCards.length > 0 && currentCardIndex > 0) {
+            goToCard(currentCardIndex - 1);
+          }
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          if (currentCards && currentCards.length > 0 && currentCardIndex < currentCards.length - 1) {
+            goToCard(currentCardIndex + 1);
+          }
+        } else if (e.key === ' ' || e.key === 'Space') {
+          e.preventDefault();
+          flipCard();
+        }
+      });
+
+      // ============================================================
+      //  Initialization
+      // ============================================================
+      function init() {
+        renderTopicButtons();
+        if (topicsData.length > 0) {
+          currentTopicIndex = 0;
+          currentCards = topicsData[0].cards;
+          currentCardIndex = 0;
+          updateCardText();
+          updateCounter();
+          updateButtonStates();
+          const firstBtn = topicBar.querySelector('.topic-btn');
+          if (firstBtn) firstBtn.classList.add('active');
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
