@@ -90,6 +90,18 @@
   .file .nm{overflow:hidden;text-overflow:ellipsis;}
   .none{color:var(--text-muted);font-size:13px;padding:20px;text-align:center;font-weight:600;}
 
+  /* Show all button */
+  .show-all-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    margin: 0 16px 12px; padding: 10px 14px;
+    background: var(--accent-light); color: var(--primary);
+    border: 1px solid var(--accent); border-radius: var(--radius-pill);
+    font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+    transition: 0.2s;
+  }
+  .show-all-btn:hover { background: var(--accent); color: #fff; }
+  .show-all-btn.hidden { display: none; }
+
   /* ---------- VIEWER ---------- */
   .viewer{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--bg-body);}
 
@@ -148,7 +160,7 @@
   .stage{
     position:absolute; inset:0; overflow:auto;
     scrollbar-gutter:stable; background:var(--bg-body);
-    scroll-snap-type: y mandatory; 
+    scroll-snap-type: y mandatory;
     scroll-behavior: smooth;
   }
   .zoomBox{width:max-content;height:max-content;}
@@ -176,45 +188,26 @@
     scroll-snap-stop: always;
   }
 
-  /* ============================================================
-     FULLSCREEN OVERRIDES (One image per screen)
-     ============================================================ */
+  /* FULLSCREEN OVERRIDES */
   #viewer:fullscreen { background: #000; }
   #viewer:fullscreen .toolbar { background: #111; border-bottom: 1px solid #333; }
   #viewer:fullscreen .title, #viewer:fullscreen .zoomVal { color: #fff; }
-  
-  #viewer:fullscreen .stage {
-    scroll-snap-type: y mandatory;
-    background: #000;
-  }
-
+  #viewer:fullscreen .stage { scroll-snap-type: y mandatory; background: #000; }
   #viewer:fullscreen .zoomBox,
   #viewer:fullscreen .scaler,
   #viewer:fullscreen #imageContainer {
-    width: 100vw !important;
-    max-width: 100vw !important;
-    height: auto !important;
-    min-height: 100vh !important;
-    min-height: 100dvh !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    gap: 0 !important;
-    transform: none !important;
-    zoom: 1 !important;
+    width: 100vw !important; max-width: 100vw !important;
+    height: auto !important; min-height: 100vh !important; min-height: 100dvh !important;
+    padding: 0 !important; margin: 0 !important; gap: 0 !important;
+    transform: none !important; zoom: 1 !important;
   }
-
   #viewer:fullscreen #imageContainer img {
-    width: 100vw !important;
-    max-width: 100vw !important; 
-    height: 100vh !important; 
-    height: 100dvh !important; 
-    object-fit: contain; 
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    background: #000; 
-    scroll-snap-align: center;
-    scroll-snap-stop: always;
+    width: 100vw !important; max-width: 100vw !important;
+    height: 100vh !important; height: 100dvh !important;
+    object-fit: contain;
+    border: none !important; border-radius: 0 !important;
+    box-shadow: none !important; background: #000;
+    scroll-snap-align: center; scroll-snap-stop: always;
   }
 
   .empty{
@@ -226,38 +219,20 @@
   .empty.hidden{display:none;}
 
   .empty .big-icon {
-    background: var(--accent-light);
-    color: var(--primary);
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 40px;
-    margin-bottom: 10px;
+    background: var(--accent-light); color: var(--primary);
+    width: 80px; height: 80px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px; margin-bottom: 10px;
   }
-
   .empty h2 {
-    font-size: 28px;
-    font-weight: 800;
-    color: var(--primary);
-    margin: 0;
-    line-height: 1.2;
-    max-width: 600px;
+    font-size: 28px; font-weight: 800; color: var(--primary);
+    margin: 0; line-height: 1.2; max-width: 600px;
   }
   .empty p {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--text-muted);
-    margin: 0;
-    max-width: 500px;
+    font-size: 16px; font-weight: 600; color: var(--text-muted);
+    margin: 0; max-width: 500px;
   }
-  .empty-actions {
-    display: flex;
-    gap: 16px;
-    margin-top: 16px;
-  }
+  .empty-actions { display: flex; gap: 16px; margin-top: 16px; }
 
   @media (max-width: 820px){
     .sidebar{
@@ -290,6 +265,11 @@
     <div class="search">
       <input type="search" id="searchInput" placeholder="Search documents…" autocomplete="off">
     </div>
+
+    <!-- Show all documents toggle (shown only when filtered by topic) -->
+    <button class="show-all-btn hidden" id="showAllBtn">
+      <span>☰</span> Show all documents
+    </button>
 
     <ul id="fileList"></ul>
   </aside>
@@ -329,8 +309,8 @@
 
       <div class="empty" id="empty">
         <div class="big-icon">👋</div>
-        <h2>Welcome, Doc Toto!<br>Select a document to begin.</h2>
-        <p>You have access to your 3rd Year course materials. Choose a topic from the sidebar to start reading.</p>
+        <h2 id="emptyTitle">Welcome, Doc Toto!<br>Select a document to begin.</h2>
+        <p id="emptyDesc">Choose a topic from the sidebar to start reading.</p>
         <div class="empty-actions">
           <a class="btn btn-primary" href="index.html">📚 Back to Courses</a>
           <button class="btn" id="btnSidebarToggle">☰ Show Files</button>
@@ -345,7 +325,7 @@
    1) DOCUMENT REGISTRY
    ============================================================ */
 const DOCUMENTS = [
-  {
+    {
     id: 'upperlimb',
     name: "Upper Limb Bones",
     driveUrl: "https://drive.google.com/file/d/1n1cGli0tZUIx824_4bIlcXn6pZek5YCK/view?usp=drive_link",
@@ -2943,168 +2923,10 @@ const DOCUMENTS = [
     driveUrl: "",
     pages: Array.from({length: 0}, (_, i) => `notes/imed/hhs_${i+1}.jpg`)
 },
-
-  
-  /* ---------- PLACEHOLDER DOCS ---------- */
-  // { id: 'thigh',           name: "Thigh",                      driveUrl: "", pages: [] },
-  // { id: 'leg',             name: "Leg",                        driveUrl: "", pages: [] },
-  // { id: 'foot',            name: "Foot",                       driveUrl: "", pages: [] },
-  // { id: 'lowerlimb-nv',    name: "Lower Limb Neurovasculature", driveUrl: "", pages: [] },
-  // { id: 'arm-shoulder',    name: "Arm and Shoulder",           driveUrl: "", pages: [] },
-  // { id: 'forearm',         name: "Forearm",                    driveUrl: "", pages: [] },
-  // { id: 'hand',            name: "Hand",                       driveUrl: "", pages: [] },
-  // { id: 'upperlimb-nv',    name: "Upper Limb Neurovasculature", driveUrl: "", pages: [] },
-  // { id: 'head-musculature',name: "Head Musculature",           driveUrl: "", pages: [] },
-  // { id: 'head-neuro',      name: "Head Neurovasculature",      driveUrl: "", pages: [] },
-  // { id: 'eye',             name: "The Eye",                    driveUrl: "", pages: [] },
-  // { id: 'ear',             name: "The Ear",                    driveUrl: "", pages: [] },
-  // { id: 'neck-muscle',     name: "Neck Musculature",           driveUrl: "", pages: [] },
-  // { id: 'cns',             name: "Central Nervous System",     driveUrl: "", pages: [] },
-  // { id: 'pns',             name: "Peripheral Nervous System",  driveUrl: "", pages: [] },
-  // { id: 'brain',           name: "Brain",                      driveUrl: "", pages: [] },
-  // { id: 'brainstem',       name: "Brainstem",                  driveUrl: "", pages: [] },
-  // { id: 'path3-male-repro',   name: "Male Reproductive Pathology",      driveUrl: "", pages: [] },
-  // { id: 'path3-female-repro', name: "Female Reproductive Pathology",    driveUrl: "", pages: [] },
-  // { id: 'path3-liver',        name: "Liver Pathology",                  driveUrl: "", pages: [] },
-  // { id: 'path3-skin',         name: "Skin Pathology",                   driveUrl: "", pages: [] },
-  // { id: 'renal-path',         name: "Renal Pathology",                  driveUrl: "", pages: [] },
-  // { id: 'cns-path',           name: "CNS Pathology",                    driveUrl: "", pages: [] },
-  // { id: 'path3-bones-joints', name: "Bones, Joints, Muscles & Tumours", driveUrl: "", pages: [] },
-  // { id: 'ther3-fertility',    name: "Fertility & Reproduction Drugs",   driveUrl: "", pages: [] },
-  // { id: 'ther3-infertility',  name: "Infertility & Reproductive Cancer",driveUrl: "", pages: [] },
-  // { id: 'ther3-tocolytics',   name: "Tocolytics & Oxytocics",           driveUrl: "", pages: [] },
-  // { id: 'ther3-adrenal',      name: "Adrenal Steroids",                 driveUrl: "", pages: [] },
-  // { id: 'ther3-diabetic',     name: "Anti-diabetic Drugs",              driveUrl: "", pages: [] },
-  // { id: 'ther3-thyroid',      name: "Thyroid Drugs",                    driveUrl: "", pages: [] },
-  // { id: 'ther3-ra',           name: "Rheumatoid Arthritis Drugs",       driveUrl: "", pages: [] },
-  // { id: 'ther3-gout',         name: "Anti-Gout Drugs",                  driveUrl: "", pages: [] },
-  // { id: 'ther3-chemo',        name: "Principles of Chemotherapy",       driveUrl: "", pages: [] },
-  // { id: 'ther3-antibac1',     name: "Antibacterials I",                 driveUrl: "", pages: [] },
-  // { id: 'ther3-antibac2',     name: "Antibacterials II (Antifolates)",  driveUrl: "", pages: [] },
-  // { id: 'ther3-antibac3',     name: "Antibacterials III (Quinolones)",  driveUrl: "", pages: [] },
-  // { id: 'ther3-mycobact',     name: "Antimycobacterials",               driveUrl: "", pages: [] },
-  // { id: 'ther3-antifungal',   name: "Antifungals",                      driveUrl: "", pages: [] },
-  // { id: 'ther3-art',          name: "Antiretrovirals",                  driveUrl: "", pages: [] },
-  // { id: 'ther3-antiviral',    name: "Antivirals",                       driveUrl: "", pages: [] },
-  // { id: 'ther3-parkinsons',   name: "Parkinson's Drugs",                driveUrl: "", pages: [] },
-  // { id: 'ther3-antidep',      name: "Antidepressants",                  driveUrl: "", pages: [] },
-  // { id: 'ther3-epilepsy',     name: "Epilepsy Drugs",                   driveUrl: "", pages: [] },
-  // { id: 'ther3-anesthesia',   name: "Anaesthetic Drugs",                driveUrl: "", pages: [] },
-  // { id: 'ther3-antipsych',    name: "Antipsychotics",                   driveUrl: "", pages: [] },
-  // { id: 'bio3-metab-overview', name: "Metabolism Overview",             driveUrl: "", pages: [] },
-  // { id: 'bio3-etc',            name: "ETC & Oxidative Phosphorylation", driveUrl: "", pages: [] },
-  // { id: 'bio3-glycolysis',     name: "Glycolysis",                      driveUrl: "", pages: [] },
-  // { id: 'bio3-ppp',            name: "Pentose Phosphate Pathway",       driveUrl: "", pages: [] },
-  // { id: 'bio3-tca',            name: "TCA (Krebs) Cycle",               driveUrl: "", pages: [] },
-  // { id: 'bio3-gal-fru',        name: "Galactose & Fructose Metabolism", driveUrl: "", pages: [] },
-  // { id: 'bio3-gluconeo',       name: "Gluconeogenesis",                 driveUrl: "", pages: [] },
-  // { id: 'bio3-glucose',        name: "Blood Glucose Homeostasis",       driveUrl: "", pages: [] },
-  // { id: 'bio3-alcohol',        name: "Alcohol Metabolism",              driveUrl: "", pages: [] },
-  // { id: 'bio3-uronic',         name: "Uronic Acid Pathway",             driveUrl: "", pages: [] },
-  // { id: 'bio3-glycogen',       name: "Glycogen Metabolism",             driveUrl: "", pages: [] },
-  // { id: 'bio3-lipid',          name: "Lipid Metabolism",                driveUrl: "", pages: [] },
-  // { id: 'bio3-fa-synth',       name: "Fatty Acid Synthesis",            driveUrl: "", pages: [] },
-  // { id: 'bio3-lipoprot',       name: "Lipoproteins",                    driveUrl: "", pages: [] },
-  // { id: 'bio3-tg-synth',       name: "Triglyceride Synthesis",          driveUrl: "", pages: [] },
-  // { id: 'bio3-beta-ox',        name: "Beta Oxidation",                  driveUrl: "", pages: [] },
-  // { id: 'bio3-keto',           name: "Ketogenesis & Ketolysis",         driveUrl: "", pages: [] },
-  // { id: 'bio3-chol-synth',     name: "Cholesterol Synthesis",           driveUrl: "", pages: [] },
-  // { id: 'bio3-chol-reg',       name: "Regulation of Cholesterol",       driveUrl: "", pages: [] },
-  // { id: 'bio3-bile',           name: "Bile Acids & Salts",              driveUrl: "", pages: [] },
-  // { id: 'bio3-protein',        name: "Protein Metabolism",              driveUrl: "", pages: [] },
-  // { id: 'bio3-prot-digest',    name: "Protein Digestion",               driveUrl: "", pages: [] },
-  // { id: 'bio3-aa-metab',       name: "Amino Acid Metabolism",           driveUrl: "", pages: [] },
-  // { id: 'bio3-trans-deam',     name: "Transamination & Deamination",    driveUrl: "", pages: [] },
-  // { id: 'bio3-urea',           name: "Urea Cycle",                      driveUrl: "", pages: [] },
-  // { id: 'bio3-iem',            name: "Inborn Errors of Metabolism",     driveUrl: "", pages: [] },
-  // { id: 'bio3-ammonia',        name: "Ammonia in the Body",             driveUrl: "", pages: [] },
-  // { id: 'bio3-pku',            name: "Phenylketonuria (PKU)",           driveUrl: "", pages: [] },
-  // { id: 'bio3-alkapt',         name: "Alkaptonuria",                    driveUrl: "", pages: [] },
-  // { id: 'bio3-dka',            name: "Diabetic Ketoacidosis",           driveUrl: "", pages: [] },
-  // { id: 'bio3-gallstones',     name: "Cholelithiasis",                  driveUrl: "", pages: [] },
-  // { id: 'bio3-glutamine',      name: "Excess Glutamine",                driveUrl: "", pages: [] },
-  // { id: 'nucleotide',          name: "Nucleotide Metabolism",           driveUrl: "", pages: [] },
-  // { id: 'bio3-replication',    name: "DNA Replication",                 driveUrl: "", pages: [] },
-  // { id: 'bio3-dna-repair',     name: "DNA Damage & Repair",             driveUrl: "", pages: [] },
-  // { id: 'bio3-transcription',  name: "Transcription & RNA Processing",  driveUrl: "", pages: [] },
-  // { id: 'bio3-translation',    name: "Translation",                     driveUrl: "", pages: [] },
-  // { id: 'bio3-gene-expr',      name: "Gene Expression Control",         driveUrl: "", pages: [] },
-  // { id: 'bio3-recombination',  name: "Genetic Recombination",           driveUrl: "", pages: [] },
-  // { id: 'bio3-genetic-tech',   name: "Genetic Techniques",              driveUrl: "", pages: [] },
-  // { id: 'physio3-intro-end',    name: "Introduction to Endocrine System",            driveUrl: "", pages: [] },
-  // { id: 'physio3-thyroid',      name: "Thyroid Gland",              driveUrl: "", pages: [] },
-  // { id: 'physio3-parathyroid',  name: "Parathyroid Gland",          driveUrl: "", pages: [] },
-  // { id: 'physio3-adrenal',      name: "Adrenal Glands",             driveUrl: "", pages: [] },
-  // { id: 'physio3-gh',           name: "Growth Hormone",             driveUrl: "", pages: [] },
-  // { id: 'physio3-adh',          name: "ADH",                        driveUrl: "", pages: [] },
-  // { id: 'physio3-ns-intro',     name: "Nervous System Intro",       driveUrl: "", pages: [] },
-  // { id: 'physio3-receptors',    name: "Sensory Receptors",          driveUrl: "", pages: [] },
-  // { id: 'physio3-somatic',      name: "Somatic Sensations",         driveUrl: "", pages: [] },
-  // { id: 'physio3-sensory-dist', name: "Sensory Disturbances",       driveUrl: "", pages: [] },
-  // { id: 'physio3-pain',         name: "Physiology of Pain",         driveUrl: "", pages: [] },
-  // { id: 'physio3-asc',          name: "Ascending Tracts",           driveUrl: "", pages: [] },
-  // { id: 'physio3-desc',         name: "Descending Tracts",          driveUrl: "", pages: [] },
-  // { id: 'physio3-cns-lesions',  name: "CNS Lesions",                driveUrl: "", pages: [] },
-  // { id: 'physio3-reflexes',     name: "Reflexes",                   driveUrl: "", pages: [] },
-  // { id: 'renal-physio',         name: "Renal Function & Blood Flow",driveUrl: "", pages: [] },
-  // { id: 'physio3-urine',        name: "Urine Formation",            driveUrl: "", pages: [] },
-  // { id: 'physio3-conc',         name: "Concentration & Acidification",driveUrl:"", pages: [] },
-  // { id: 'physio3-acidbase',     name: "Acid-Base Balance",          driveUrl: "", pages: [] },
-  // { id: 'physio3-micturition',  name: "Micturition",                driveUrl: "", pages: [] },
-  // { id: 'ph3-epi-intro',       name: "Intro to Epidemiology",       driveUrl: "", pages: [] },
-  // { id: 'ph3-frequency',       name: "Frequency Measures",          driveUrl: "", pages: [] },
-  // { id: 'ph3-designs1',        name: "Study Designs I",             driveUrl: "", pages: [] },
-  // { id: 'ph3-association',     name: "Measures of Association",     driveUrl: "", pages: [] },
-  // { id: 'ph3-designs2',        name: "Study Designs II",            driveUrl: "", pages: [] },
-  // { id: 'ph3-causality',       name: "Concept of Cause",            driveUrl: "", pages: [] },
-  // { id: 'ph3-infectious',      name: "Infectious Disease Epi",      driveUrl: "", pages: [] },
-  // { id: 'ph3-natural-history', name: "Natural History of Disease",  driveUrl: "", pages: [] },
-  // { id: 'ph3-immunization',    name: "Immunisation & Vaccination",  driveUrl: "", pages: [] },
-  // { id: 'ph3-research-intro',  name: "Intro to Research",           driveUrl: "", pages: [] },
-  // { id: 'ph3-research-obj',    name: "Research Objectives",         driveUrl: "", pages: [] },
-  // { id: 'ph3-lit-review',      name: "Literature Review",           driveUrl: "", pages: [] },
-  // { id: 'ph3-referencing',     name: "Referencing & Citations",     driveUrl: "", pages: [] },
-  // { id: 'ph3-sampling',        name: "Sampling Techniques",         driveUrl: "", pages: [] },
-  // { id: 'ph3-study-designs',   name: "Study Designs",               driveUrl: "", pages: [] },
-  // { id: 'ph3-sample-size',     name: "Sample Size Determination",   driveUrl: "", pages: [] },
-  // { id: 'ph3-data-ethics',     name: "Data Analysis & Ethics",      driveUrl: "", pages: [] },
-  // { id: 'ph3-mendeley',        name: "Mendeley Referencing",        driveUrl: "", pages: [] },
-  // { id: 'ph3-variables',       name: "Types of Variables",          driveUrl: "", pages: [] },
-  // { id: 'ph3-tables',          name: "Tables & Graphs",             driveUrl: "", pages: [] },
-  // { id: 'ph3-central',         name: "Central Tendency",            driveUrl: "", pages: [] },
-  // { id: 'ph3-spread',          name: "Measures of Spread",          driveUrl: "", pages: [] },
-  // { id: 'ph3-prob',            name: "Probabilities",               driveUrl: "", pages: [] },
-  // { id: 'ph3-normal',          name: "Normal Distribution",         driveUrl: "", pages: [] },
-  // { id: 'ph3-signif',          name: "Significance Testing",        driveUrl: "", pages: [] },
-  // { id: 'ph3-z1',              name: "Z-Test (One Population)",     driveUrl: "", pages: [] },
-  // { id: 'ph3-z2',              name: "Z-Test (Two Populations)",    driveUrl: "", pages: [] },
-  // { id: 'ph3-t1',              name: "T-Test (One Sample)",         driveUrl: "", pages: [] },
-  // { id: 'ph3-t2',              name: "T-Test (Two Samples)",        driveUrl: "", pages: [] },
-  // { id: 'ph3-pearson',         name: "Pearson Correlation",         driveUrl: "", pages: [] },
-  // { id: 'ph3-regression',      name: "Simple Linear Regression",    driveUrl: "", pages: [] },
-  // { id: 'lab3-testes',        name: "Testes Disorders",              driveUrl: "", pages: [] },
-  // { id: 'lab3-male-noninf',   name: "Male Non-Infectious Disorders", driveUrl: "", pages: [] },
-  // { id: 'lab3-male-inf2',     name: "Male Infections Part 2",        driveUrl: "", pages: [] },
-  // { id: 'lab3-male-inf',      name: "Male Infections Part 1",        driveUrl: "", pages: [] },
-  // { id: 'lab3-pituitary',     name: "Pituitary Gland Labs",          driveUrl: "", pages: [] },
-  // { id: 'lab3-female-noninf', name: "Female Non-Infectious Labs",    driveUrl: "", pages: [] },
-  // { id: 'lab3-Assay',      name: "Hormonal Assays",               driveUrl: "", pages: [] },
-  // { id: 'lab3-synovial',      name: "Synovial Fluid Exam",           driveUrl: "", pages: [] },
-  // { id: 'lab3-skin-noninf',   name: "Skin Non-Infectious Labs",      driveUrl: "", pages: [] },
-  // { id: 'lab3-msk-noninf',    name: "MSK Non-Infectious Labs",       driveUrl: "", pages: [] },
-  // { id: 'lab3-cns-parasites', name: "CNS Parasites",                 driveUrl: "", pages: [] },
-  // { id: 'lab3-csf',           name: "CSF Examination",               driveUrl: "", pages: [] },
-  // { id: 'lab3-skin-inf',      name: "Skin Infections Labs",          driveUrl: "", pages: [] },
-  // { id: 'lab3-bact-fungal',   name: "Bacterial & Fungal Infections", driveUrl: "", pages: [] },
-  // { id: 'lab3-bact-fungal2',  name: "Bacterial & Fungal Part 2",     driveUrl: "", pages: [] },
-  // { id: 'lab3-msk-inf',       name: "MSK Infections Labs",           driveUrl: "", pages: [] },
-  // { id: 'lab3-cns-malig',     name: "Malignant CNS Conditions",      driveUrl: "", pages: [] },
-  // { id: 'lab3-cns-degen',     name: "Degenerative CNS Conditions",   driveUrl: "", pages: [] },
-  // { id: 'lab3-res',           name: "Reticuloendothelial System",    driveUrl: "", pages: [] },
 ];
 
 /* ============================================================
-   1b) TOPIC GROUPS
+   1b) TOPIC GROUPS — maps topic slug → document ids
    ============================================================ */
 const TOPIC_GROUPS = {
   'introduction-to-physiology1':   ['introduction-to-physiology1', 'introduction-to-physiology2'],
@@ -3521,6 +3343,7 @@ const TOPIC_GROUPS = {
 'hhs':                              ['hhs'],
 };
 
+
 /* ============================================================
    2) ELEMENTS
    ============================================================ */
@@ -3530,12 +3353,15 @@ const stageWrap      = document.getElementById('stageWrap');
 const zoomBox        = document.getElementById('zoomBox');
 const scaler         = document.getElementById('scaler');
 const emptyState     = document.getElementById('empty');
+const emptyTitle     = document.getElementById('emptyTitle');
+const emptyDesc      = document.getElementById('emptyDesc');
 const fileList       = document.getElementById('fileList');
 const searchInput    = document.getElementById('searchInput');
 const docTitle       = document.getElementById('docTitle');
 const zoomVal        = document.getElementById('zoomVal');
 const sidebar        = document.getElementById('sidebar');
 const folderLabel    = document.getElementById('folderLabel');
+const showAllBtn     = document.getElementById('showAllBtn');
 
 const btnZoomIn      = document.getElementById('btnZoomIn');
 const btnZoomOut     = document.getElementById('btnZoomOut');
@@ -3551,13 +3377,11 @@ const btnSidebarTog  = document.getElementById('btnSidebarToggle');
    ============================================================ */
 let currentDocIndex = -1;
 let zoom = 1;
-let VISIBLE_DOCS = DOCUMENTS.slice();   
+let VISIBLE_DOCS = DOCUMENTS.slice();
+let isFiltered = false;
 
 const ZOOM_OK = (typeof CSS !== 'undefined' && CSS.supports && CSS.supports('zoom', '2'));
 
-/* ============================================================
-   4) GOOGLE DRIVE DIRECT-DOWNLOAD CONVERTER
-   ============================================================ */
 function toDirectDownload(url) {
   if (!url) return null;
   if (url.includes('/drive/folders/')) return null;
@@ -3568,91 +3392,12 @@ function toDirectDownload(url) {
   return `https://drive.google.com/uc?export=download&id=${match[1]}`;
 }
 
-/* ============================================================
-   5) TOPIC LABEL
-   ============================================================ */
 const TOPIC_PRETTY_NAMES = {
-  'pelvis-bones': 'Pelvic Osteology', 'pelvis-muscles': 'Pelvic Musculature',
-  'pelvis-supply': 'Pelvic Neurovasculature', 'male-gross': 'Male Gross Anatomy',
-  'female-gross': 'Female Gross Anatomy', 'male-histology': 'Male Histology',
-  'female-histology': 'Female Histology', 'upperlimb': 'Upper Limb Osteology',
-  'lowerlimb': 'Lower Limb Osteology', 'thigh': 'Thigh', 'leg': 'Leg', 'foot': 'Foot',
-  'lowerlimb-nv': 'Lower Limb Neurovasculature', 'arm-shoulder': 'Arm & Shoulder',
-  'forearm': 'Forearm', 'hand': 'Hand', 'upperlimb-nv': 'Upper Limb Neurovasculature',
-  'skull': 'Head Osteology', 'head-musculature': 'Head Musculature',
-  'head-neuro': 'Head Neurovasculature', 'eye': 'The Eye', 'ear': 'The Ear',
-  'neck-muscle': 'Neck Musculature', 'cns': 'Central Nervous System',
-  'pns': 'Peripheral Nervous System', 'brain': 'Brain', 'brainstem': 'Brainstem',
-  'path3-male-repro': 'Male Reproductive Pathology', 'path3-female-repro': 'Female Reproductive Pathology',
-  'path3-liver': 'Liver Pathology', 'path3-skin': 'Skin Pathology',
-  'renal-path': 'Renal Pathology', 'cns-path': 'CNS Pathology',
-  'path3-bones-joints': 'Bones, Joints, Muscles & Tumours',
-  'ther3-fertility': 'Fertility & Reproduction Drugs', 'ther3-infertility': 'Infertility Drugs',
-  'ther3-tocolytics': 'Tocolytics & Oxytocics', 'ther3-adrenal': 'Adrenal Steroids',
-  'ther3-diabetic': 'Anti-diabetic Drugs', 'ther3-thyroid': 'Thyroid Drugs',
-  'ther3-ra': 'Rheumatoid Arthritis Drugs', 'ther3-gout': 'Anti-Gout Drugs',
-  'ther3-chemo': 'Principles of Chemotherapy', 'ther3-antibac1': 'Antibacterials I',
-  'ther3-antibac2': 'Antibacterials II', 'ther3-antibac3': 'Antibacterials III',
-  'ther3-mycobact': 'Antimycobacterials', 'ther3-antifungal': 'Antifungals',
-  'ther3-art': 'Antiretrovirals', 'ther3-antiviral': 'Antivirals',
-  'ther3-parkinsons': "Parkinson's Drugs", 'ther3-antidep': 'Antidepressants',
-  'ther3-epilepsy': 'Epilepsy Drugs', 'ther3-anesthesia': 'Anaesthetic Drugs',
-  'ther3-antipsych': 'Antipsychotics', 'bio3-metab-overview': 'Metabolism Overview',
-  'bio3-etc': 'ETC & Oxidative Phosphorylation', 'bio3-glycolysis': 'Glycolysis',
-  'bio3-ppp': 'Pentose Phosphate Pathway', 'bio3-tca': 'TCA (Krebs) Cycle',
-  'bio3-gal-fru': 'Galactose & Fructose Metabolism', 'bio3-gluconeo': 'Gluconeogenesis',
-  'bio3-glucose': 'Blood Glucose Homeostasis', 'bio3-alcohol': 'Alcohol Metabolism',
-  'bio3-uronic': 'Uronic Acid Pathway', 'bio3-glycogen': 'Glycogen Metabolism',
-  'bio3-lipid': 'Lipid Metabolism', 'bio3-fa-synth': 'Fatty Acid Synthesis',
-  'bio3-lipoprot': 'Lipoproteins', 'bio3-tg-synth': 'Triglyceride Synthesis',
-  'bio3-beta-ox': 'Beta Oxidation', 'bio3-keto': 'Ketogenesis & Ketolysis',
-  'bio3-chol-synth': 'Cholesterol Synthesis', 'bio3-chol-reg': 'Cholesterol Regulation',
-  'bio3-bile': 'Bile Acids & Salts', 'bio3-protein': 'Protein Metabolism',
-  'bio3-prot-digest': 'Protein Digestion', 'bio3-aa-metab': 'Amino Acid Metabolism',
-  'bio3-trans-deam': 'Transamination & Deamination', 'bio3-urea': 'Urea Cycle',
-  'bio3-iem': 'Inborn Errors of Metabolism', 'bio3-ammonia': 'Ammonia in the Body',
-  'bio3-pku': 'Phenylketonuria', 'bio3-alkapt': 'Alkaptonuria',
-  'bio3-dka': 'Diabetic Ketoacidosis', 'bio3-gallstones': 'Cholelithiasis',
-  'bio3-glutamine': 'Excess Glutamine', 'nucleotide': 'Nucleotide Metabolism',
-  'bio3-replication': 'DNA Replication', 'bio3-dna-repair': 'DNA Damage & Repair',
-  'bio3-transcription': 'Transcription & RNA Processing', 'bio3-translation': 'Translation',
-  'bio3-gene-expr': 'Gene Expression Control', 'bio3-recombination': 'Genetic Recombination',
-  'bio3-genetic-tech': 'Genetic Techniques', 'physio3-pituitary': 'Pituitary Gland',
-  'physio3-thyroid': 'Thyroid Gland', 'physio3-parathyroid': 'Parathyroid Gland',
-  'physio3-adrenal': 'Adrenal Glands', 'physio3-gh': 'Growth Hormone',
-  'physio3-adh': 'ADH', 'physio3-ns-intro': 'Nervous System Intro',
-  'physio3-receptors': 'Sensory Receptors', 'physio3-somatic': 'Somatic Sensations',
-  'physio3-sensory-dist': 'Sensory Disturbances', 'physio3-pain': 'Physiology of Pain',
-  'physio3-asc': 'Ascending Tracts', 'physio3-desc': 'Descending Tracts',
-  'physio3-cns-lesions': 'CNS Lesions', 'physio3-reflexes': 'Reflexes',
-  'renal-physio': 'Renal Function & Blood Flow', 'physio3-urine': 'Urine Formation',
-  'physio3-conc': 'Concentration & Acidification', 'physio3-acidbase': 'Acid-Base Balance',
-  'physio3-micturition': 'Micturition', 'ph3-epi-intro': 'Intro to Epidemiology',
-  'ph3-frequency': 'Frequency Measures', 'ph3-designs1': 'Study Designs I',
-  'ph3-association': 'Measures of Association', 'ph3-designs2': 'Study Designs II',
-  'ph3-causality': 'Concept of Cause', 'ph3-infectious': 'Infectious Disease Epi',
-  'ph3-natural-history': 'Natural History of Disease', 'ph3-immunization': 'Immunisation & Vaccination',
-  'ph3-research-intro': 'Intro to Research', 'ph3-research-obj': 'Research Objectives',
-  'ph3-lit-review': 'Literature Review', 'ph3-referencing': 'Referencing & Citations',
-  'ph3-sampling': 'Sampling Techniques', 'ph3-study-designs': 'Study Designs',
-  'ph3-sample-size': 'Sample Size Determination', 'ph3-data-ethics': 'Data Analysis & Ethics',
-  'ph3-mendeley': 'Mendeley Referencing', 'ph3-variables': 'Types of Variables',
-  'ph3-tables': 'Tables & Graphs', 'ph3-central': 'Central Tendency',
-  'ph3-spread': 'Measures of Spread', 'ph3-prob': 'Probabilities',
-  'ph3-normal': 'Normal Distribution', 'ph3-signif': 'Significance Testing',
-  'ph3-z1': 'Z-Test (One Population)', 'ph3-z2': 'Z-Test (Two Populations)',
-  'ph3-t1': 'T-Test (One Sample)', 'ph3-t2': 'T-Test (Two Samples)',
-  'ph3-pearson': 'Pearson Correlation', 'ph3-regression': 'Simple Linear Regression',
-  'lab3-testes': 'Testes Disorders', 'lab3-male-noninf': 'Male Non-Infectious Labs',
-  'lab3-male-inf2': 'Male Infections Part 2', 'lab3-male-inf': 'Male Infections Part 1',
-  'lab3-pituitary': 'Pituitary Gland Labs', 'lab3-female-noninf': 'Female Non-Infectious Labs',
-  'lab3-Assay': 'Hormonal Assays', 'lab3-synovial': 'Synovial Fluid Exam',
-  'lab3-skin-noninf': 'Skin Non-Infectious Labs', 'lab3-msk-noninf': 'MSK Non-Infectious Labs',
-  'lab3-cns-parasites': 'CNS Parasites', 'lab3-csf': 'CSF Examination',
-  'lab3-skin-inf': 'Skin Infections Labs', 'lab3-bact-fungal': 'Bacterial & Fungal Infections',
-  'lab3-bact-fungal2': 'Bacterial & Fungal Part 2', 'lab3-msk-inf': 'MSK Infections Labs',
-  'lab3-cns-malig': 'Malignant CNS Conditions', 'lab3-cns-degen': 'Degenerative CNS Conditions',
-  'lab3-res': 'Reticuloendothelial System',
+  'peptides': 'Peptides', 'Plasma-Proteins': 'Plasma Proteins',
+  'Amino-Acids': 'Amino Acids', 'enzymes': 'Enzymes',
+  'Hb': 'Haemoglobin', 'lipids': 'Lipids',
+  'carbohydrates1': 'Carbohydrates', 'nucleic-acids1': 'Nucleic Acids',
+  // … keep your other pretty names …
 };
 
 function prettyTopicName(slug) {
@@ -3662,7 +3407,7 @@ function prettyTopicName(slug) {
 }
 
 /* ============================================================
-   6) SIDEBAR RENDERING
+   4) SIDEBAR RENDERING
    ============================================================ */
 function renderList(filter = ''){
   const f = filter.trim().toLowerCase();
@@ -3688,7 +3433,7 @@ function renderList(filter = ''){
 }
 
 /* ============================================================
-   7) OPEN DOCUMENT
+   5) OPEN DOCUMENT
    ============================================================ */
 function openDoc(index){
   currentDocIndex = index;
@@ -3749,15 +3494,10 @@ function openDoc(index){
 }
 
 /* ============================================================
-   8) ZOOM CONTROLS
+   6) ZOOM CONTROLS
    ============================================================ */
 function applyZoom() {
-  // If we are in fullscreen, completely ignore the zoom logic 
-  // and let the CSS handle 100% screen fitting.
-  if (isFullscreen()) {
-    zoomVal.textContent = 'Fit';
-    return; 
-  }
+  if (isFullscreen()) { zoomVal.textContent = 'Fit'; return; }
 
   const w = stage.clientWidth;
   const h = stage.clientHeight;
@@ -3800,7 +3540,7 @@ window.addEventListener('resize', scheduleZoom);
 window.addEventListener('orientationchange', scheduleZoom);
 
 /* ============================================================
-   9) FULLSCREEN
+   7) FULLSCREEN
    ============================================================ */
 function isFullscreen(){
   return !!(document.fullscreenElement || document.webkitFullscreenElement);
@@ -3820,15 +3560,13 @@ function toggleFullscreen(){
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev => {
   document.addEventListener(ev, () => {
     btnFullscreen.innerHTML = isFullscreen() ? '⛶ Exit Fullscreen' : '⛶ Fullscreen';
-    
-    // Reset zoom to 1 when entering/exiting fullscreen so images fit perfectly
-    zoom = 1; 
+    zoom = 1;
     applyZoom();
   });
 });
 
 /* ============================================================
-   10) EVENT LISTENERS
+   8) EVENT LISTENERS
    ============================================================ */
 btnZoomIn.addEventListener('click',  () => setZoom(zoom + 0.15));
 btnZoomOut.addEventListener('click', () => setZoom(zoom - 0.15));
@@ -3844,12 +3582,21 @@ function closeSidebarMobile(){
   if (window.matchMedia('(max-width: 820px)').matches) sidebar.classList.remove('open');
 }
 
+/* Show all button */
+showAllBtn.addEventListener('click', () => {
+  isFiltered = false;
+  VISIBLE_DOCS = DOCUMENTS.slice();
+  showAllBtn.classList.add('hidden');
+  if (folderLabel) folderLabel.textContent = "Doc Toto's Library";
+  document.title = 'Doc Toto Viewer';
+  renderList(searchInput.value);
+});
+
 /* ============================================================
-   11) KEYBOARD SHORTCUTS
+   9) KEYBOARD SHORTCUTS
    ============================================================ */
 document.addEventListener('keydown', e => {
   if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
-
   switch (e.key){
     case 'f': case 'F':  toggleFullscreen(); break;
     case '+': case '=':  setZoom(zoom + 0.15); break;
@@ -3863,64 +3610,134 @@ document.addEventListener('keydown', e => {
 });
 
 /* ============================================================
-   12) INIT — filter sidebar by ?topic= / ?doc=
+   10) TOPIC FILTERING (from index.html ?topic=...)
    ============================================================ */
-(function filterByTopic() {
-  const params = new URLSearchParams(window.location.search);
-  let slug = params.get('topic') || params.get('doc');
-  if (!slug) return;
+function norm(str) {
+  return (str || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
 
-  let matchedGroup = null;
-  if (TOPIC_GROUPS[slug]) {
-    matchedGroup = TOPIC_GROUPS[slug];
+function getTopicMatchers(topic) {
+  const t = norm(topic);
+  if (!t) return null;
+
+  const aliases = {
+    'peptides': ['peptide', 'peptides', 'proteins'],
+    'plasma proteins': ['plasma', 'proteins'],
+    'amino acids': ['amino', 'acids'],
+    'heamoglobin': ['heamoglobin', 'hemoglobin', 'hb'],
+    'hemoglobin': ['heamoglobin', 'hemoglobin', 'hb'],
+    'carbohydrates': ['carbohydrate', 'carbohydrates'],
+    'lipids': ['lipid', 'lipids'],
+    'nucleic acids': ['nucleic', 'nucleosides', 'nucleotides', 'rna', 'dna'],
+    'enzymes': ['enzyme', 'enzymes'],
+    'introduction to conception': ['intro conception', 'intro-conception', 'conception'],
+    'ovulation and menstruation': ['ovulation', 'menstruation'],
+    'gametogenesis': ['gametogenesis'],
+    'fertilization in humans': ['fertilization'],
+    'cell division': ['cell division', 'cell-division'],
+    '2nd week of dev': ['week 2', 'week-2'],
+    '3rd week of development': ['week 3', 'week-3'],
+    '4th week of dev': ['week 4', 'week-4'],
+    'teratology': ['teratology'],
+    'placenta and twinning': ['placenta', 'twinning'],
+    'heart development': ['heart dev', 'heart-dev'],
+    'blood vessels development': ['blood vessels', 'blood-vessels'],
+    'pharyngeal apparatus': ['pharyngeal'],
+    'embryology of the digestive system part 1': ['digestive embryo 1', 'digestive-embryo-1'],
+    'embryology of the digestive system part 2': ['digestive embryo 2', 'digestive-embryo-2'],
+    'male gross': ['male gross', 'male-gross'],
+    'male histology': ['male histology', 'male-histology'],
+    'female gross': ['female gross', 'female-gross'],
+    'female histology': ['female histology', 'female-histology'],
+    'pelvic osteology': ['pelvic osteology', 'pelvic-bone', 'pelvis-bones'],
+    'pelvic musculature': ['pelvic diaphragm', 'perineum', 'pelvic floor', 'pelvis-muscles'],
+    'pelvic neurovasculature': ['pelvic neuro', 'pelvis-nerves', 'pelvic-supply'],
+    'cell injury and cell death': ['cell injury', 'cell-injury'],
+    'hemodynamic disorders': ['hemodynamic'],
+    'endocrine pathology': ['endocrine'],
+    'inflammation': ['inflammation', 'inflam'],
+    'introduction to pathology': ['intro pathology', 'intro-pathology'],
+  };
+
+  if (aliases[t]) return aliases[t];
+
+  // Fallback: try to match via TOPIC_GROUPS or the topic words
+  if (TOPIC_GROUPS[t]) return TOPIC_GROUPS[t];
+
+  return t.split(' ').filter(w => w.length > 2);
+}
+
+function docMatchesTopic(doc, matchers) {
+  if (!matchers) return true;
+  const haystack = norm((doc.id || '') + ' ' + (doc.name || ''));
+  return matchers.some(m => haystack.includes(m));
+}
+
+/* ============================================================
+   11) INIT — read ?topic=... and filter
+   ============================================================ */
+(function initFromURL() {
+  const params = new URLSearchParams(window.location.search);
+  const rawTopic = params.get('topic') || params.get('doc');
+  if (!rawTopic) {
+    // No filter requested → show all
+    renderList();
+    return;
+  }
+
+  const topic = decodeURIComponent(rawTopic);
+  const topicSlug = norm(topic);
+
+  // 1) Try TOPIC_GROUPS first (exact slug or pretty match)
+  let matchedIds = null;
+  if (TOPIC_GROUPS[rawTopic]) {
+    matchedIds = TOPIC_GROUPS[rawTopic];
+  } else if (TOPIC_GROUPS[topicSlug]) {
+    matchedIds = TOPIC_GROUPS[topicSlug];
   } else {
+    // Check if any group contains this topic slug in its name
     for (const key in TOPIC_GROUPS) {
-      if (TOPIC_GROUPS[key].includes(slug)) {
-        matchedGroup = TOPIC_GROUPS[key];
+      if (norm(key) === topicSlug) {
+        matchedIds = TOPIC_GROUPS[key];
         break;
       }
     }
   }
 
-  if (!matchedGroup) {
-    console.warn(`[ToToZ] No topic group for "${slug}" — showing all docs.`);
-    return;
+  if (matchedIds) {
+    const wantedSet = new Set(matchedIds);
+    VISIBLE_DOCS = DOCUMENTS.filter(d => wantedSet.has(d.id));
+    isFiltered = true;
+  } else {
+    // 2) Fallback: fuzzy matching via aliases/keywords
+    const matchers = getTopicMatchers(topic);
+    VISIBLE_DOCS = DOCUMENTS.filter(d => docMatchesTopic(d, matchers));
+    isFiltered = VISIBLE_DOCS.length > 0 && VISIBLE_DOCS.length < DOCUMENTS.length;
   }
 
-  VISIBLE_DOCS = DOCUMENTS.filter(d => matchedGroup.includes(d.id));
-
-  const prettyName = prettyTopicName(slug);
+  // Update UI
+  const prettyName = prettyTopicName(rawTopic) || topic;
   if (folderLabel) {
     folderLabel.innerHTML =
       `📂 ${prettyName} &nbsp;·&nbsp; <a href="index.html">Back to courses</a>`;
   }
   document.title = `ToToZ — ${prettyName}`;
-})();
 
-renderList();
-
-/* ---- Auto-open requested doc ---- */
-(function autoOpenFromURL() {
-  const params = new URLSearchParams(window.location.search);
-  const wantedId = params.get('doc');
-
-  if (!wantedId) {
-    if (VISIBLE_DOCS.length > 0 && VISIBLE_DOCS.length !== DOCUMENTS.length) {
-      const idx = DOCUMENTS.indexOf(VISIBLE_DOCS[0]);
-      if (idx > -1) openDoc(idx);
-    }
+  if (VISIBLE_DOCS.length === 0) {
+    // Show friendly empty state
+    emptyTitle.innerHTML = `No notes found for "${prettyName}"`;
+    emptyDesc.textContent = 'Try the "Show all documents" button, or check back later.';
+    if (showAllBtn) showAllBtn.classList.remove('hidden');
+    fileList.innerHTML = '<li class="none">No documents for this topic yet</li>';
     return;
   }
 
-  const idx = DOCUMENTS.findIndex(d => d.id === wantedId);
-  if (idx > -1) {
-    if (!VISIBLE_DOCS.includes(DOCUMENTS[idx])) {
-      VISIBLE_DOCS.push(DOCUMENTS[idx]);
-    }
-    openDoc(idx);
-  } else {
-    console.warn(`[ToToZ] No document with id "${wantedId}" was found.`);
-  }
+  if (isFiltered && showAllBtn) showAllBtn.classList.remove('hidden');
+  renderList();
+
+  // Auto-open the first matching document
+  const firstIdx = DOCUMENTS.indexOf(VISIBLE_DOCS[0]);
+  if (firstIdx > -1) openDoc(firstIdx);
 })();
 
 requestAnimationFrame(applyZoom);

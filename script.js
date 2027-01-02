@@ -1,3 +1,17 @@
+/* ============================================================
+   TOTOTZ DATA — exposed on window for index.html
+   ============================================================ */
+
+   const htmlAnsweredLinks = {
+    'Surgery Sessional Paper 1': 'surgery-sessional/surgery-sessional.html',
+    'Surgery Scenarios JC': 'surgery-sessional/jc-sessional.html',
+    '2025 Surgery Sessional Paper 2': 'surgery-sessional/surg-2025-p2.html',
+    '2024 Surgery Sessional Paper 1': 'surgery-sessional/surg-2024-p1.html',
+    '2024 Surgery Sessional Paper 2': 'surgery-sessional/surg-2024-p2.html',
+    'Another 2024 Surgery Sessional Paper 1': 'surgery-sessional/surg-2024-pp1.html',
+    '2024 Pathology3 Test 1 ✅': '2024-patho3-T1.html',
+};
+
   const quizLinks = {
             'Anti-asthmatic Drugs': 'therap-2/quiz/asthma_quiz.html',
             'Anti-asthmatic Drugs': 'therap-2/quiz/asthma_quiz.html',
@@ -16,9 +30,23 @@
 
         // ---- NEW: MULTIPLE QUIZZES PER TOPIC ----
         const quizData = {
+            'Spleen': [
+                { title: 'Past Paper Collection', url: 'med-quiz/spleen-fc.html' },
+            ],
+            'Inguinal Canal': [
+                { title: 'Past Paper Collection', url: 'med-quiz/inguinal-fc.html' },
+            ],
+            'Small Bowel Anatomy': [
+                { title: 'Past Paper Collection', url: 'med-quiz/small-int-fc.html' },
+            ],
+            'Peritoneum': [
+                { title: 'Past Paper Collection', url: 'med-quiz/peritoneum.html' },
+            ],
             'Antiretroviral': [
                 { title: 'Past Paper Collection', url: 'med-quiz/anesthetics.html' },
             ],
+
+
             'Anti-fungal drugs': [
                 { title: 'Past Paper Collection', url: 'med-quiz/antifungal.html' },
             ],
@@ -70,6 +98,7 @@
             ],
             'Liver & Gall Bladder': [
                 { title: 'ToToZ Quiz', url: 'med-quiz/liver.html' },
+                { title: 'Flashcards', url: 'med-quiz/liver-fc.html' },
             ],
             'Rectum And Anal Canal': [
                 { title: 'ToToZ Quiz', url: 'med-quiz/rectum.html' },
@@ -1884,1653 +1913,10 @@
             ],
         };
 
-        // ---- DOCUME,NT DATA: maps topic names to an array of document objects ----
-const docData = { 
-
-
-    'Histological Techniques': [
-        { title: 'diFiores Atlas of Histology', url: 'https://drive.google.com/file/d/1lRAQW66GRXgLE4qRjdV_rhXRWI1p-N89/view?usp=drive_link' },
-        { title: 'Junqueiras Basic Histology', url: 'https://drive.google.com/file/d/14yzC6K6KiwaKwXIf0F8SuizVBGJ5wMaj/view?usp=drive_link' },
-        { title: 'Photographic Atlas of Histology', url: 'https://drive.google.com/file/d/1Afwv75rj8dVsj6xSrJIlWUwIEeic46ho/view?usp=drive_link' },
-    ],
-
-
-    'Introduction to Conception': [
-        { title: 'Langmans Medical Embryology', url: 'https://drive.google.com/file/d/1SYMJW3LsgiL8yPCSYVqsNLW4K2mATc0y/view?usp=drive_link' },
-        { title: 'Visharm Singh Clinical Embryology', url: 'https://drive.google.com/file/d/1k4HsowT7kcqhZ5qspQ6EFbfexNbaXRqg/view?usp=drive_link' },
-    ],
-
-    'GIT Part 2': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1mZ_xgeoAeL4i_kAceM3KgoTkPwsjJ1LH/view?usp=drive_link' },
-    ],
-
-    'GIT Histology': [
-        { title: 'GIT Histology', url: 'https://drive.google.com/file/d/1E-c62AqK6Qfo0QeQFxS1IluCZa3MQgf0/view?usp=drive_link' },
-        { title: 'Acesory Organs Histology', url: 'https://drive.google.com/file/d/1LRA54aHxhCsNVe2BkTPhEdFfZcAAd0J3/view?usp=drive_link' },
-        { title: 'Liver Histology', url: 'https://drive.google.com/file/d/11ftEnusMryqw1Mco0pg3YcFNGWzmdUr8/view?usp=drive_link' },
-        { title: 'Large Intestines Histology', url: 'https://drive.google.com/file/d/1FKzSDn_fw_s5nbKahzwFSx7LTaZ_e9zU/view?usp=drive_link' },
-        { title: 'Small Intestines Histology', url: 'https://drive.google.com/file/d/1y2BLhb3gkYF7GB4uhbNbabBY5cXKpcLa/view?usp=drive_link' },
-        { title: 'Stomach Histology', url: 'https://drive.google.com/file/d/1nJL6tq1qxskBJekciAFGaQl9Qy2JlqP5/view?usp=drive_link' },
-        { title: 'Billiary Passages Histology', url: 'https://drive.google.com/file/d/1hB-sMYnDr44i3Lff69JZX6BV4rfxTOBq/view?usp=drive_link' },
-    ],
-
-
-    'Spleen': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1hC0f9d25BjQEnHXOnWHZkkc0f2PEEldr/view?usp=drivesdk' },
-    ],
-    'Stomach': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1XxBKrH6aHczSyID1zmRr2XjuABVP2hPf/view?usp=drivesdk' },
-        { title: 'Extra Class Notes', url: 'https://drive.google.com/file/d/1Mv9R8rNTVGL0BkiCGbNyoha1bFmCfDP9/view?usp=drivesdk' },
-    ],
-    'Oral Cavity': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1LRfCM9CyZUUl6mPC7UV-rPTjSf88FWqG/view?usp=drivesdk' },
-    ],
-    'Anterior Abdominal Wall': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/19oyCukgRXeW4IY_LYVvOL7jIyIo6r4o2/view?usp=drivesdk' },
-        { title: 'Extra Class Notes', url: 'https://drive.google.com/file/d/1uxC-lzJhBdFQgD3iN0DA3dJ_HVZyTNxw/view?usp=drivesdk' },
-    ], 
-    'Inguinal Canal': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/10so2tcw9wuEMnhTUpptNfP_XKM4K9QLF/view?usp=drivesdk' },
-    ],
-    'Pancreas': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1PzJ6pH82yVK2XAasdxC6VLX9dKU2WE0Y/view?usp=drivesdk' },
-        { title: 'Extra Class Notes', url: 'https://drive.google.com/file/d/1c1Al4bzuwAE93RfkFUFy4AmS2VET1FYo/view?usp=drivesdk' },
-        { title: 'Extra Class Notes', url: 'https://drive.google.com/file/d/1hjVAiTibMWoHcmaRqB9EgFHA-hx5vfam/view?usp=drivesdk' },
-    ],
-
-    'Small Intestines': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/18u9S9_GOMz44Joxhtlysze1NvEy2Q6DH/view?usp=drivesdk' },
-        { title: 'Extra Class Notes', url: 'https://drive.google.com/file/d/1mczuGcRZUJ-2OSAp58QzyTJbOqtt7I5m/view?usp=drivesdk' },
-    ],
-
-    'Large Intestines': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1t7ubj0t2f6-1GjkuYi6t_Y5JNtO-YpVQ/view?usp=drivesdk' },
-        { title: 'Extra Class Notes', url: 'https://drive.google.com/file/d/1Sds_X69xB9acfGqhM-OPhsQR16hI1X6P/view?usp=drivesdk' },
-    ],
-    'Rectum and Anal Canal': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1rA2EI_7jGDX6R5LDdfGCTTx8IUMZm5r1/view?usp=drivesdk' },
-    ], 
-    'Liver and Gall Bladder': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1ewV8a-ztAF9DjrMLjopCcHHyjtN16I3a/view?usp=drivesdk' },
-        { title: 'Extra Class Notes', url: 'https://drive.google.com/file/d/1qfwWGbk1iuYOaueV18q_IME3p1QCPPOq/view?usp=drivesdk' },
-    ],
-    'Abdominal Esophagus': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1D9FOL0vkVMzpLGxGpOSN2Fyu5256BAfP/view?usp=drivesdk' },
-    ],
-    'Peritoneum': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1aQNJfPjspQfBpq5NsCzf-u9ZRAlD8H1z/view?usp=drivesdk' },
-    ],
-
-    'Introduction to PH': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1KlMpHlWjvng5J7-jD5YqAGMJCdwJIDWs/view?usp=drivesdk' },
-    ],
-    'Demography': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1yA8tJLNvKnTzmEgviJuK5rRiP0yYplfD/view?usp=drivesdk' },
-    ],
-    'Primary Health Care': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1wWZTXbhg7C04e7izrrhqlGucgJDPcTxP/view?usp=drivesdk' },
-    ],
-    'Health Promotion': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1gfrTaDzNPDy7HXJOLqho6GD8IklIARjI/view?usp=drivesdk' },
-    ],
-    'History of Public Health - Chapter 1': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1GquqZRiq1bgz7simGyfbVqi00qIJ0R2C/view?usp=drivesdk' },
-    ],
-    'MCS210 Term 1': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1KPSslGoOPIhZ1N5BE7P22MEwoMYbiGAJ/view?usp=drivesdk' },
-    ],
-    'Introduction to Food and Nutrition': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1Klq2rxqR8sRUMiJIcZEerBG0M5_XOKNZ/view?usp=drivesdk' },
-    ],
-    'Introduction to Environmental Health': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1IN-Q5vbK8bWVQ6XK4JVtyDyVXs2Fuk-m/view?usp=drivesdk' },
-    ],
-    'Water Sources': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1yBhE5CbdbyFK5Xq3HZom4UrkJ7hYPFcJ/view?usp=drivesdk' },
-    ],
-    'Water Purification': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1OlWI1cB_uZYb-23FP16Xu0wBh352lbtg/view?usp=drivesdk' },
-    ],
-    'Onsite Sanitation': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1ATnEcN21KPH7fJ4Cm80OWU1WyHz0G195/view?usp=drivesdk' },
-    ],
-    'Conventional Sewage Treatment': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1tQur3J1F2aUy-BtZe1oGupC0V8zpGiCp/view?usp=drivesdk' },
-    ],
-    '2nd Year Public Health': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1_hSvEW1NOV3F88py3C29uGdM2d2R51EM/view?usp=drivesdk' },
-    ],
-    'Human Resources for Health (hbr-zmb-2011)': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1t6cR1sBQzd92Msi4034iHS1AHnJ3Upl4/view?usp=drivesdk' },
-    ],
-    'HIV/AIDS Programming': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1UVOnApBUoNBHKn_1rRuC5i7NWDu3xt4c/view?usp=drivesdk' },
-    ],
-    'Malaria': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1oOnB4ZbRJ7OZ-Ti_pelKozCwxN89-VUb/view?usp=drivesdk' },
-    ],
-    'TB Programming': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1sSDZLbNQIiTSkDyaZmf1ioxFvPibomiL/view?usp=drivesdk' },
-    ],
-    'Zambia Comprehensive Multi-Year Plan': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1nEPr77u--hH-mt1nXZGDqt5wFeE5l3Lb/view?usp=drivesdk' },
-    ],
-    'Zambia NMESP 2022 to 2026': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1M92tbSv7S_yFiXHNXg5LBa5xOuzWBYDC/view?usp=drivesdk' },
-    ],
-    'Zambia Demographic and Health Survey (ZDHS) 2024': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/11KKWcBlPNGLFiVXHx5IzpChTDLCmTp1i/view?usp=drivesdk' },
-    ],
-            
-                'COPD': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1TRXeylsfQOwdsdTE4nGODYg0_IwStxIq/view?usp=drivesdk' },
-    ],
-    'Pulmonary Embolism': [
-        { title: 'Class Notes', url: ' ' },
-    ],
-    'Pleura Effusions': [
-        { title: 'Class Notes Unilus', url: 'https://drive.google.com/file/d/18LsT7O21_IgiWXtLAS4oXpwy79crvg9l/view?usp=drivesdk' },
-     { title: 'Class Notes Dr. Nkole', url: 'https://drive.google.com/file/d/1VliUZrTYK4DRw_hE7fI2S8m_U6_eRLsO/view?usp=drivesdk' }
-    ],
-    'Pleura Effusions & Empyema': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1aMjiRqFhnuPlcoJhQ8_SX28-i8kbB5n6/view?usp=drivesdk' },
-    ],
-    'Pneumonia': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1bo2TjXwWaguRg5Daw6ukoDwE4Mh7lMZg/view?usp=drivesdk' },
-    ],
-    'TB': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1ht_3a-ph2FBDO7WG-lG5frhWi9WhdsDs/view?usp=drivesdk' },
-    ],
-    'ECG Interpretation': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1NKpMK4YUYOmoaFjjjAOIRgiEJlm0xdbj/view?usp=drivesdk' },
-    ],
-    'Heart Failure': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1nc6tp6Pwb-S7lvu7QwWMnQ6n1OasV6sO/view?usp=drivesdk' },
-    ],
-    'ABG Interpretaiton': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1MMNKLtM4lkq0Ts2lpreDgm-7TSKq9_9x/view?usp=drivesdk' },
-    ],
-    'Rheuatic Fever': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1QeACw-QgnhCSH-absv9sLHGf73ryTADh/view?usp=drivesdk' },
-    ],
-    'Shock': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/13ZuEsVQ1Kt0yJJ1JSk8aca-vCnn7m8gj/view?usp=drivesdk' },
-    ],
-    'AKI & CKD': [
-        { title: 'Class Notes Dr. Justo Banda', url: 'https://drive.google.com/file/d/10l1V6rU0LHVewUGbJSOZTb02hx6Pgf4n/view?usp=drivesdk' },
-         { title: 'Class Notes Dr. Kapambwe', url: 'https://drive.google.com/file/d/1bMg4VlNWgNyfyk15M27lMAIQUuegSnJs/view?usp=drivesdk' }
-    ],
-    'Diagnostic Renal Disease': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1IzlM5Wy5wBBXDJNYjdtK7KQJ13RCXn-U/view?usp=drivesdk' },
-    ],
-    'Acute Liver Disease': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1VsPpwT7d7XQ_R80V3f-l3PrBQKNgCEpD/view?usp=drivesdk' },
-    ],
-    'Chronic Liver Disease': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/16zyscBEHdNrfXxW3Yd8qWkM-XWYPNT9J/view?usp=drivesdk' },
-    ],
-    'Viral Hepatitis B Infection': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1PDT7UOhxGv0POB-1nJ-hOH-sA_i0MQ3W/view?usp=drivesdk' },
-    ],
-    'Approach To Unconcious Patient': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/18F2884FbMOJsGrh2X6mchVLx8AY9OYR4/view?usp=drivesdk' },
-    ],
-    'CVA': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1P-QiP7TGRcKQGMum9yDhPBThxhda58kr/view?usp=drivesdk' },
-    ],
-    'Rheumatoid Arthritis': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1VaZZZDKbtnLmA3Zz5MdF2gm24pdDmbge/view?usp=drivesdk' },
-    ],
-    'Karposis Sarcoma': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1f9L-8ChMQneYJQXfuqaeWcIvcWNGwfSp/view?usp=drivesdk' },
-    ],
-    'Organophosphate Poisoning': [
-        { title: 'Class Notes', url: 'https://drive.google.com/file/d/1oLX9ioKeVxX6BPAAO4vOki2XUNlVATT1/view?usp=drivesdk' },
-    ],
-
-
-            'Introduction to Pharmacokinetics and Pharmacodynamics': [
-                { title: 'Class notes', url: 'https://drive.google.com/file/d/1j81eN7oRZ9UpYehPnbvWDp1k7xuMVIY7/view?usp=drive_link' }
-            ],
-            'Introduction to Physiology': [
-                { title: 'Principles of Anatomy and Physilogy', url: 'https://drive.google.com/file/d/1w3TGp4Z6rKdVYyoJu55yvI8JfGz6in0R/view?usp=drive_link' }
-            ],
-            'Cells and its Components': [
-                { title: 'Class notes', url: 'https://drive.google.com/file/d/1HlsiEXcuw8nN6seljDKczk5iRpdQOQLt/view?usp=drivesdk' }
-            ],
-            'Cells and Tissues': [
-                { title: 'Class notes', url: 'https://drive.google.com/file/d/1qpiq9hZnlP8ZxZ1Llez-1XvkzTI1gTdj/view?usp=drivesdk' }
-            ],
-            'Membrane Transport': [
-                { title: 'Class notes', url: 'https://drive.google.com/file/d/15qyh4bdUgEdZnH1u4r8QApznNoJ9lVNJ/view?usp=drivesdk' }
-            ],
-            'Smooth Muscle': [
-                { title: 'Class notes', url: 'https://drive.google.com/file/d/1MAeYK8tdLk3X83zWXakBDF48HyDcDsFX/view?usp=drivesdk' }
-            ],
-            'Skeletal Muscle Tissue': [
-                { title: 'Class notes', url: 'https://drive.google.com/file/d/1m8Ygo1D62MeEj6h1sxqBqUt0hQ8niaG5/view?usp=drivesdk' }
-            ],
-            'Cardiac Muscle': [
-                { title: 'Class notes', url: 'https://drive.google.com/file/d/1HpU1Lp0e_p8myLWkZDV_9p-ZO3wZeQeF/view?usp=drivesdk' }
-            ],
-            'Nerve Tissue': [
-                { title: 'Class notes', url: 'https://drive.google.com/file/d/1Jd-fKGkh3UbXNFUCmmiAlfS2iS0LbFpR/view?usp=drivesdk' }
-            ],
-            'Synapse': [
-                { title: 'Class notes', url: 'https://drive.google.com/file/d/1HxWJf3SkBJ_m0VsIMOW0pbcyIg5XTsA1/view?usp=drivesdk' }
-            ],
-            'Action Potential': [
-                { title: 'Class notes', url: 'https://drive.google.com/file/d/1l4FiN8Azqh6UeLy1o1KDr7vq-q-RfX59/view?usp=drivesdk' }
-            ],
-            'Muscle Tissue Disorders': [
-                { title: 'Class notes', url: 'https://drive.google.com/file/d/1pvDbGxGOU6sIX0iInOJ0E1kac5TAZOco/view?usp=drivesdk' }
-            ],
-            'Body Fluids': [
-                { title: 'Class notes', url: 'https://drive.google.com/file/d/14quakscolkypc7yy5gd4TnbUZ0GPtr6v/view?usp=drivesdk' }
-            ],
-            'Pathophysiology of Diarrhoea': [
-                { title: 'Class notes', url: 'https://drive.google.com/file/d/1QHdkGDjvQCSpKV7ypDE9BwnURVvySoTy/view?usp=drivesdk' }
-            ],
-            'Blood Physiology': [
-                { title: 'THE BLOOD', url: 'https://drive.google.com/file/d/1PpVPV-8EuPjk6wdjPXT-ArQ-nnisIrlD/view?usp=drivesdk' },
-                { title: 'RBC INDICES', url: 'https://drive.google.com/file/d/1THgrcOVbUUxAf02UoNoAit7AhS8pNpbV/view?usp=drivesdk' },
-                { title: 'Lymphatic System', url: ''},
-            ],
-            'The Cardiovascular System': [
-                { title: 'Cardiovascular System', url: 'https://drive.google.com/file/d/1-J8es9a91P7VOs8jx91zaumR4IcRFSS4/view?usp=drivesdk' },
-                { title: 'cardiac muscle AP + ecg', url: 'https://drive.google.com/file/d/10duPH_9yQ4p22CJsOhhCY3tMN24sbckn/view?usp=drivesdk' },
-                { title: 'CARDIAC CYCLE', url: 'https://drive.google.com/file/d/1RMfVKQ5RVR73e54ELPVbEENXtttOViR6/view?usp=drivesdk' },
-                { title: 'blood flow + BP', url: 'https://drive.google.com/file/d/1lb-LdLoEVj4hesXNtypujsXPs0y6ZelL/view?usp=drivesdk' },
-                { title: 'blood pressure regulation', url: 'https://drive.google.com/file/d/1Ef6Kxp7lPS6TMXhmGsG84xAsn8D5vnm5/view?usp=drivesdk' },
-                { title: 'CARDIAC OUTPUT', url: 'https://drive.google.com/file/d/1BAh3zXtGKj8PBq-8JTc4m75sOb8OwaBC/view?usp=drivesdk' },
-                { title: 'circulation', url: 'https://drive.google.com/file/d/1HqgWdDvGlAS9ugVNRBtzfx3gLLSTM20i/view?usp=drivesdk' }
-            ],
-            'Respiratory System': [
-                { title: 'gas exchange covid', url: 'https://drive.google.com/file/d/18Okz-9yn-wlIzPZ0iHhBCQg0ctd218NV/view?usp=drivesdk' },
-                { title: 'Mechanics of Respiration', url: 'https://drive.google.com/file/d/1uVh81qTLQ2kzOyPeEcqW1a32WLPvCTd5/view?usp=drivesdk' },
-                { title: 'hypoxia', url: 'https://drive.google.com/file/d/16PdcSH2qSVkhJifx5TSkrBKFJmqB-eQa/view?usp=drivesdk' },
-                { title: 'Intro respiratory', url: 'https://drive.google.com/file/d/1PBWbl9STxiS8BB60TknzIyw3cdM9Op5x/view?usp=drivesdk' },
-                { title: 'mount sickness', url: 'https://drive.google.com/file/d/1GXqUZve5QND8G0mSyD5IaqJAKtjbjM16/view?usp=drivesdk' },
-                { title: 'mecha vent and CPR', url: 'https://drive.google.com/file/d/1t2berZb9KzIm_btD48icib6-mivFHP3Z/view?usp=drivesdk' }
-            ],
-            'GIT': [
-                { title: 'Digestive system', url: 'https://drive.google.com/file/d/1QhGnacKWRwncZ-T3ss5DdvHxbexH3LSp/view?usp=drivesdk' },
-                { title: 'liver, bile, pancreas', url: 'https://drive.google.com/file/d/18s6IU7fIzZBeAvbibEgyLZmcTiFX5XGL/view?usp=drivesdk' },
-                { title: 'Liver and Bile', url: 'https://drive.google.com/file/d/1Oa6VJBC5svJzm7MhUcvIhgBgekKjNqeN/view?usp=drivesdk'},
-                { title: 'Digestion of Carb, PROT, FAT', url: 'https://drive.google.com/file/d/15w5auMlkJBSRAjj3KGgMoi1wJvRDznZT/view?usp=drivesdk' },
-                { title: 'GI motility, MASTICATION, DEGLUTITION', url: 'https://drive.google.com/file/d/1oyL8ZHkvb8-yL3BRXTjzZuLCym25NqXL/view?usp=drivesdk' },
-                { title: 'Pancreatic secretion', url: 'https://drive.google.com/file/d/1Br53q-ZkBAvh70wxfcytAQsyF_4opG8H/view?usp=drivesdk' },
-            ],
-            'GIT Pathology': [
-                { title: 'Gastrointestinal Tract', url: 'https://drive.google.com/file/d/1xscvSnBn6GSx-blsdufmXaE31PNIrTo8/view?usp=drivesdk' },
-                { title: 'The small intestines', url: 'https://drive.google.com/file/d/1OeepHnSgjkZ84kRveSnMhi585N-qSHga/view?usp=drivesdk' },
-                { title: 'The large intestines', url: 'https://drive.google.com/file/d/1br444lzMhqiPdsF77ximGHznBI2xzmV-/view?usp=drivesdk' },
-                { title: 'Appendix', url: 'https://drive.google.com/file/d/1fM4bGMR8vsR_S62Ld2DH6by8cpc4MYTZ/view?usp=drivesdk' },
-                { title: 'GIT Pathoma - ToToZ Collection', url: 'https://drive.google.com/file/d/11rNGOuqBvC6d5BgKHDwo1RbGHLeBAC6H/view?usp=drivesdk' },
-            ],
-            'Accessory Organos of the GIT': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/15ZMB3b00UasjE2uJTFvZJUNAXojWGirk/view?usp=drivesdk' },
-            ],
-            'Disorders of the Male Reproductive System': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1AkjMrMD1Am36MJrV1nfa79b40E_aIQ7Z/view?usp=drive_link' },
-            ],
-            // 'Female Reproductive System Pathology': [
-            //     { title: 'FEMALE REPRODUCTIVE SYSTEM', url: 'https://drive.google.com/file/d/116TwuhLlKkOkLfFgNYEOcfJdyv1mHJIk/view?usp=drive_link' },
-            //     { title: 'OVARY', url: 'https://drive.google.com/file/d/1p5HHa39z_L_ehyXNHI5cqOvhW_kxAKKS/view?usp=drive_link' },
-            //     { title: 'OVARIAN TUMORS', url: 'https://drive.google.com/file/d/16ihYiXxqMlbKjgKBVndo4L7fsA9eb7_K/view?usp=drive_link' },
-            //     { title: 'ENDOMETRIUM AND MYOMETRIUM', url: 'https://drive.google.com/file/d/1iJbXvcIP0DRG9IAfUWX6U9j3zMAYIxfG/view?usp=drive_link' },
-            //     { title: 'GESTATIONAL PATHOLOGY', url: 'https://drive.google.com/file/d/1AZE3qVG85rahbZzSFz0LqtCIt5a_4LQs/view?usp=drive_link' },
-            //     { title: 'BREAST PATHOLOGY', url: 'https://drive.google.com/file/d/1-eDfXPs9R8YKxmumnGqN5yp1bDoR1MWY/view?usp=drive_link' },
-            //     { title: 'Benign breast lesions', url: 'https://drive.google.com/file/d/1Gt-27A4-fn0sgUqKL8eXTFxKH2Sm0Dq9/view?usp=drive_link' },
-            // ],
-            'Liver Pathology': [
-                { title: 'Class Notes Part 1', url: 'https://drive.google.com/file/d/1u3Sgl-NI_cNTrzg30yB1BE9SF-CZxbY7/view?usp=drive_link' },
-                { title: 'Class Notes Part 2', url: 'https://drive.google.com/file/d/163omy6E9o6UmroW4E1YnDR6ovp7RAgw6/view?usp=drive_link' },
-                { title: 'ToToZ Notes', url: 'https://drive.google.com/file/d/18v6BgSkiTbuYgauPKtkbx-6a7PWmCQOd/view?usp=drive_link' },
-            ],
-            'Skin Pathology': [
-                { title: 'Class Notes Part 1', url: 'https://drive.google.com/file/d/1kzNr4Ny0tZDcr2A98R3YXI30uYXYJJ6o/view?usp=drive_link' },
-                { title: 'Class Notes Part 2', url: 'https://drive.google.com/file/d/1kzNr4Ny0tZDcr2A98R3YXI30uYXYJJ6o/view?usp=drive_link' },
-                { title: 'ToToZ Notes', url: 'https://drive.google.com/file/d/17w_ib7lLaE-mP8iON6jqR8aFIz2B36pi/view?usp=drive_link' },
-            ],
-            'Renal Pathology': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1jWxEP7MJJiuqpgZbTL6yrLxz-vpEgDP-/view?usp=drive_link' },
-            ],
-            'CNS Pathology': [
-                { title: 'Class Notes Part 1', url: 'https://drive.google.com/file/d/1JqV-tfq-lB22t0jyyTDsAg0OLrVKGvSO/view?usp=drive_link' },
-                { title: 'Class Notes Part 2', url: 'https://drive.google.com/file/d/1Jkr_nI118TiQrq0FPOtmdUm96d8SBAvT/view?usp=drive_link' },
-                { title: 'ToToZ Notes', url: 'https://drive.google.com/file/d/18JqpyuKg4Z8fCrFLnwK-k8Cl3nPW-3R6/view?usp=drive_link' },
-            ],
-            'PATHOLOGY OF BONES, JOINTS, MUCLES AND TUMOURS': [
-                { title: 'Class Notes Part 1', url: 'https://drive.google.com/file/d/1ChBRToFyev1wUotBnhsnX09vSSRTcyJr/view?usp=drive_link' },
-                { title: 'Class Notes Part 2', url: 'https://drive.google.com/file/d/1oh3o6ticbMiTYwQuaG9u2G4vmH3kKT47/view?usp=drive_link' },
-            ],
-            'Laboratory Diagnosis of Disorders of the Testes': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1IFRnbBDp3BttaLd8m9kIYjzx9v4OnURL/view?usp=drive_link' },
-            ],
-            'Laboratory Diagnosis of Non-Infectious Disorders Male': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1S6w8Py8leXy24D_nG3Pa13eoxia5a4Ux/view?usp=drive_link' },
-            ],
-            'Laboratory Investigations for Infectious Diseases of the Male Reproductive System Part 2': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1L-PKUcII0Zg0MpwG1puZZkoZnIm3aVSe/view?usp=drive_link' },
-            ],
-            'Laboratory Investigations for Infectious Diseases of the Male Reproductive System': [
-                { title: 'Class Notes', url: '' },
-            ],
-            'Laboratory Diagnosis of Disorders of the Pituitary Gland': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1s55BP2NDdvG1e1TZHwuJHqGTjE5CRWE4/view?usp=drive_link' },
-            ],
-            'Laboratory Diagnosis of Non-Infectious Diseases of Female Reproductive System': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1Elm2CLN8rKJaMtKXR6b-UbtmixM6ZlKi/view?usp=drive_link' },
-            ],
-            'Principles of Hormonal Assays': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/14Nwgm206iclZQS5ZFIKTsBLSnNoqznAp/view?usp=drive_link' },
-            ],
-            'Examination of the Synovial Fluid': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1wKAHl4KcuCUeb73nvDzZ3tYNzPrzrUX9/view?usp=drive_link' },
-            ],
-            'Laboratory Investigations for Non-Infectious Diseases of the Skin': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1hWmVfrjSca_obw1BnRahFRNTQijMmn03/view?usp=drive_link' },
-            ],
-            'Laboratory Investigations in Non-Infectious Diseases of the Musculoskeletal System': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1tg_VV0RCgW2SJWd7ZM-ZBl9ffEl50Ycg/view?usp=drive_link' },
-            ],
-            'Parasitic Infections of the CNS': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/10Ge2d2MXtC8nN0cmNn1nReM6CX417ifh/view?usp=drive_link' },
-            ],
-            'The Cerebral Spinal Fluid Examination': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1_SFpeQXWm9Z5b7l-2HZ_GqmuIII1E-et/view?usp=drive_link' },
-            ],
-            'Laboratory Investigation of Infectious Diseases of the Skin': [
-                { title: 'Class Notes', url: 'https://docs.google.com/presentation/d/1v3qrfJLZzPNv1_bwTpQNkg1Dy4lFFivr/edit?usp=drive_link&ouid=110700472908024825820&rtpof=true&sd=true' },
-            ],
-            'Laboratory Investigations for Bacterial and Fungal Infections': [
-                { title: 'Class Notes', url: 'https://docs.google.com/presentation/d/1J1-9NlSMCMkoIOwYVlwZ4TxYYiaUbfC5/edit?usp=drive_link&ouid=110700472908024825820&rtpof=true&sd=true' },
-            ],
-            'Laboratory Investigations for Bacterial and Fungal Infections Part 2': [
-                { title: 'Class Notes', url: '' },
-            ],
-            'Laboratory Investigations for Infections of the Musculoskeletal System': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/12QNmO0d_v7soJVHSsgQ49IylxMjmhReQ/view?usp=drive_link' },
-            ],
-            'Malignant and Hemorrhagic Conditions of the CNS': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1FZJVHFdHJO3JQ3CnUxiSqjEG610vnInl/view?usp=drive_link' },
-            ],
-            'Non-Infectious and Degenerative CNS Conditions': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/13SjKPmqkNF7TQQeAjCFOc8lQGWXnrp_y/view?usp=drive_link' },
-            ],
-            'Reticuloendothelial System and Parasitic Infections Laboratory': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1fg9WBojhFBGx6WV6H4xWIWJnVpSVZ_8Z/view?usp=drive_link' },
-            ],
-            //    'Pelvic Osteology': [
-            //     { title: 'Class Notes Part 1', url: 'https://drive.google.com/file/d/1qVeEa3yJUI--Kku8JJ7Sw-KPlznMV5Mk/view?usp=drivesdk' },
-            //      { title: 'Class Notes Part 2', url: 'https://drive.google.com/file/d/1AJmsqXWNbYYoGpGwO75MgBCcBYakk_Hd/view?usp=drivesdk' }
-            // ],
-            // 'Pelvic Musculature': [
-            //     { title: 'Class Notes 1', url: 'https://drive.google.com/file/d/11cjU0rJGOVH2j4zlxqfruN9kHhcBJO_D/view?usp=drivesdk' },
-            //      { title: 'Class Notes 2', url: 'https://drive.google.com/file/d/1dqAh8vYacOBh1HezUz2KSmxm-4AuHEcD/view?usp=drivesdk' },
-            //       { title: 'Class Notes 3', url: 'https://drive.google.com/file/d/1F4DfNZgw5FX61Tqw9DGu9B7J3aTjgNCq/view?usp=drivesdk' },
-            //       { title: 'Gluteal Muscles', url: 'https://drive.google.com/file/d/1dSWVeu5K0klbT8ZyjmmBjGHlYTdN1ZUJ/view?usp=drivesdk' }
-            // ],
-            // 'Pelvic Neurovasculature': [
-            //     { title: 'Class Notes 1', url: 'https://drive.google.com/file/d/16nBbxpUgXSDqACEkJvYYc-OU09gGbU_U/view?usp=drivesdk' },
-            //      { title: 'Class Notes 2', url: 'https://drive.google.com/file/d/1RzdgsbVv7WEV9ZOQay49IlpeYzrznQyp/view?usp=drivesdk' },
-            //       { title: 'Class Notes 3', url: 'https://drive.google.com/file/d/1naacsCMgneX4YvC5Txb8yNjRzd8w5xWS/view?usp=drivesdk' }
-            // ],
-            // 'Male Gross': [
-            //     { title: 'Class Notes', url: 'https://drive.google.com/file/d/1zrz24a6Kq96VzBJYTIpL4ZxPI3xeGG-J/view?usp=drivesdk' }
-            // ],
-            // 'Male Histology': [
-            //     { title: 'Class Notes 1', url: 'https://drive.google.com/file/d/1SGEVprdXx_fMHMMI6sH-FvS2xI3eyBi2/view?usp=drivesdk' },
-            //      { title: 'Class Notes 2', url: 'https://drive.google.com/file/d/1VWFOO9NgwWXnD6YLyObFphXDDQ_sTrzb/view?usp=drivesdk' }
-            // ],
-            // 'Female Gross': [
-            //     { title: 'Class Notes', url: 'https://drive.google.com/file/d/10VELxiGVVHHgWb8ZXrD4E0Sij9xWZrDk/view?usp=drivesdk' }
-            // ],
-            // 'Female Histology': [
-            //     { title: 'Class Notes', url: 'https://drive.google.com/file/d/1M9LhXef30pbjSas4neCHPCv8cX09f4k-/view?usp=drivesdk' }
-            // ],
-            // 'Lower Limb Osteology': [
-            //     { title: 'Joints of the lower limb', url: 'https://drive.google.com/file/d/1emrYEwZuwtg4zcp3AG2A1cO4z8XXcIVp/view?usp=drivesdk' },
-            //      { title: 'Radiological View', url: 'https://drive.google.com/file/d/19FDpzkgSRxESnQJhfvC9KEycncf_1U-E/view?usp=drivesdk' }
-            // ],
-            // 'Thigh': [
-            //     { title: 'Anterior and Medial Thigh', url: 'https://drive.google.com/file/d/1rRWauYgS4bOnKiIjc3tNV1ArYeP8CdHa/view?usp=drivesdk' },
-            //      { title: 'Post Thigh', url: 'https://drive.google.com/file/d/1MPcoXqaNv1ncbTaxdIzXMBUui7k61Jg-/view?usp=drivesdk' }
-            // ],
-            // 'Leg': [
-            //     { title: 'Anterior and lateral Leg',  url: 'https://drive.google.com/file/d/1pZ4_sK04R2_GK7ZWC3fiyekUWntcMgM5/view?usp=drivesdk' },
-            //      { title: 'Posterior Leg', url: 'https://drive.google.com/file/d/13Eda9BQl0YQG6SZNvVGJrMXWZlznfqdC/view?usp=drivesdk' }
-            // ],
-            // 'Lower Limb Neurovasculature': [
-            //     { title: 'Arteries and Veins of the lower limb', url: 'https://drive.google.com/file/d/1nOHQGvqlv9tzliNCnTIOO7yoZKVdi7rQ/view?usp=drivesdk' },
-            //      { title: 'Sciatic Nerve', url: 'https://drive.google.com/file/d/1jg9BNlmcobSQ5zbuI6csy8u4DQX4woMq/view?usp=drivesdk' },
-            //      { title: 'Nerves of the Lower Limb', url: 'https://drive.google.com/file/d/1xiJ0terIWAcyGJelwWVxxKMs_QpElDsY/view?usp=drive_link' }
-            // ],
-            // 'Upper limb Osteology': [
-            //     { title: 'Upper LImb Bones', url: 'https://drive.google.com/file/d/1DMWVBcQRsz5IjWIcrOCQSLMLUmT0RP9m/view?usp=drive_link' },
-            //     { title: 'Upper Limb Radiology', url: 'https://drive.google.com/file/d/1VU1zeW6rgzoKabuqJ84zS9fn0bspuVbi/view?usp=drive_link' },
-            //     { title: 'Surface Anatomy', url: 'https://drive.google.com/file/d/1ZcrMtAZSSvZeitUkzqFlGU0HpLUN3wES/view?usp=drive_link' },
-            // ],
-            // 'Arm and Shoulder': [
-            //     { title: 'Class Notes 1', url: 'https://drive.google.com/file/d/1papPfHlSIYsw_024a1834dXsPOaqUM8l/view?usp=drivesdk' },
-            //      { title: 'Axila', url: 'https://drive.google.com/file/d/1yhh6oW_DfxmeAXvHof-Kke16ix836JoM/view?usp=drivesdk' },
-            //      { title: 'Shoulder', url: 'https://drive.google.com/file/d/1jjwuByop_dq6xvtTs5upYrbRlWiR1RmP/view?usp=drive_link' },
-            // ],
-            // 'Forearm': [
-            //     { title: 'Class Notes', url: 'https://drive.google.com/file/d/1fMuE-ZAshLeflnvPIQV_Gs28VLSMa-lE/view?usp=drivesdk' }
-            // ],
-            // 'Hand': [
-            //     { title: 'Class Notes', url: 'https://drive.google.com/file/d/1RBkaWvm-7WTOP1P_8t4XJ2yscXCHElR2/view?usp=drivesdk' }
-            // ],
-            // 'Upper limb Neurovasculature': [
-            //     { title: 'Axillary And Median Nerves', url: 'https://drive.google.com/file/d/1MzvOQBshmiqI6W9cxV-thcXmxF8rN9qL/view?usp=drivesdk' },
-            //      { title: 'Radio and Ulna Nerve', url: 'https://drive.google.com/file/d/1WNsuPxJnmuoSPI7Oz--D6oliT2OIQJU0/view?usp=drivesdk' },
-            //       { title: 'Brachial Plexus', url: 'https://drive.google.com/file/d/1qmODWtubbNk6-SijdUDvbPIRrqkdar9Q/view?usp=drivesdk' }
-            // ],
-            // 'Head Osteology': [
-            //     { title: 'Class Notes', url: 'https://drive.google.com/file/d/1vrzTMTngSYh5YrsuJkSm-IVqACduHESw/view?usp=drive_link' },
-            //     { title: 'ToToZ Notes Part 1',
-            //         url: 'https://drive.google.com/file/d/1YZPSuDXzlYTCCcrEWgk1gdTT_EwgHPFy/view?usp=drive_link' },
-            //     { title: 'ToToZ Notes Part 2',
-            //         url: 'https://drive.google.com/file/d/1oLKtaBj7ewQpaNjrqvAPBwBJyuUXzxHm/view?usp=drive_link' }
-            // ],
-            // 'Head Musculature': [
-            //     { title: 'ToToZ Notes',
-            //         url: 'https://drive.google.com/file/d/18AzrcR9qnCfy04a08GSYM_gNxjC5rszq/view?usp=drive_link' }
-            // ],
-            // 'Head Neurovasculature': [
-            //     { title: 'ToToZ Notes', url: 'https://drive.google.com/file/d/17WHLMvyKcIzN6c0t1EneFc6lUiQ6I1Ha/view?usp=drive_link' }
-            // ],
-            // 'Brain': [
-            //     { title: 'Class Notes', url: 'https://drive.google.com/file/d/1n1kxlbLLvCLgabFKg9mTh4YnF_E-nxk4/view?usp=drive_link' },
-            //     { title: 'Cerebral Cortex-ToToZ Collection', url: 'https://drive.google.com/file/d/1427KbGcaPJ1cHbK7nH3FizQFG9ZJVbAJ/view?usp=drive_link' },
-            //     { title: 'Diencephalon-ToToZ Collection', url: 'https://drive.google.com/file/d/18FWLvxwEWr2MsamL9Nm9bf5JiUWYjh4N/view?usp=drive_link' },
-            // ],
-            // 'Central Nervous System': [
-            //     { title: 'Class Notes', url: 'https://drive.google.com/file/d/1qKiK3D_McRBlyV1kaEIKxj4z45PeSApj/view?usp=drive_link' },
-            //     { title: 'Embryology of the Nervous System', url: 'https://drive.google.com/file/d/1rHREdW7NTxCvVIuuZAmAEv73GSzV7SCJ/view?usp=drive_link' },
-            //     { title: 'Cerebral Spinal Fluid Flow', url: 'https://drive.google.com/file/d/1mBrepOBoTz5RkYFouY-eYSUcTiNJkulS/view?usp=drive_link' },
-            // ],
-            // 'Peripheral Nervous System': [
-            //     { title: 'Class Notes', url: 'https://drive.google.com/file/d/1wqq77Ql7B3RsX4_JhoXhINJON2ZrxEBT/view?usp=drive_link' },
-            //     { title: 'Cranial Nerves - ToToZ Collection', url: 'https://drive.google.com/file/d/17G2zQ1GG7w8Q8ENnU7WXWXWh4GLr5Wjn/view?usp=drive_link' },
-            // ],
-            // 'The Ear': [
-            //     { title: 'Class Notes', url: '' }
-            // ],
-            // 'Ventricles & CSF Flow': [
-            //     { title: 'Class Notes', url: '' }
-            // ],
-            // 'Neck Osteology': [
-            //     { title: 'Class Notes', url: '' }
-            // ],
-            // 'Neck Musculature': [
-            //     { title: 'Anterior Triangle 1', url: 'https://drive.google.com/file/d/1yqm5SH_2tGaoxK-es3O9MRdODDIKOkwE/view?usp=drivesdk' },
-            //     { title: 'Anterior Triangle 2', url: 'https://drive.google.com/file/d/1DqdiWHpFjcQoAPt6usNaMWmmNyYEtbrQ/view?usp=drivesdk' },
-            //      { title: 'Posterior Triangle', url: 'https://drive.google.com/file/d/1cSzE2vV3na_F65XrgQCnCnZr_YGxbl62/view?usp=drivesdk' }, 
-                
-            // ],
-            // 'Neck Blood Supply': [
-            //     { title: 'Class Notes', url: '' }
-            // ],
-            // 'Neck Nerve Supply': [
-            //     { title: 'Class Notes', url: '' }
-            // ],
-            // 'Blood Supply': [
-            //     { title: 'Class Notes', url: '' }
-            // ],
-            // 'Nerve Supply': [
-            //     { title: 'Class Notes', url: '' }
-            // ],
-            'Drugs affecting fertility and reproduction': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1bBv75VlNogLTszs-qP0E2PIs_ZAxE3v_/view?usp=drive_link' }
-            ],
-            'Drugs used in Infertility and Management of cancer related to the reproductive system': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1LbW4j24lyl64YMIn9tecRX4xilKHG-MU/view?usp=drive_link' }
-            ],
-            'Tocolytics and oxytocic drugs': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/107mAod2ZULfTPw6vSPbcORBnh0arpXYR/view?usp=drive_link' }
-            ],
-            'Adrenal steroids and related drugs': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1l3ndeFvgJxD0x5xyGPSv3XCPZ_Y4h0-u/view?usp=drive_link' }
-            ],
-            'Anti - diabetic drugs': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1mlG2vIKS0t4T8NJjGC03eKEexLKIJsKF/view?usp=drive_link' }
-            ],
-            'Thyroid drugs': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1l_bcE-zApe68ht6XDGBK0g-Lb1NcVrNU/view?usp=drive_link' }
-            ],
-            'Rheumatoid arthritic drugs': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1vdrmj3yI33BWPRN6ULxkuk13T9wcE6zx/view?usp=drive_link' }
-            ],
-            'Anti-Gout drugs': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1WcpFCqvMLl3lYDhgNDGl6Gi2k7GW8or_/view?usp=drive_link' }
-            ],
-            'Principles of chemotherapy': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1s1ZUSkhNPWt_iZVmYvQyBAD7y5w17p3e/view?usp=drive_link' }
-            ],
-            'Anti-bacterial drugs (cell wall & protein synthesis inhibitors)': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/10CLb_04nYUNhq8xQEdOV4Taj8DuDXTuq/view?usp=drive_link' }
-            ],
-            'Anti-bacterial drugs (anti-folate)': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1yLw0iECGcu_viyIiQSE-Vdka77R6Lxja/view?usp=drive_link' }
-            ],
-            'Anti-bacterial drugs (Quinolone)': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1WGLJsaHE3cQ32-9IsDP4KJzy1eJMv5NM/view?usp=drive_link' }
-            ],
-            'Anti-mycobacterial drugs': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1DiLFrydv2zyAjQNRWMPlo258PkfF_BY0/view?usp=drive_link' }
-            ],
-            'Anti-fungal drugs': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1WEtMF2S8UDUqtTM3mEk4eQDV_bpGCA06/view?usp=drive_link' }
-            ],
-            'Antiretroviral': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1UoUSIG7IVrfj-d5tIkOYz4aEI0UNDgBJ/view?usp=drive_link' }
-            ],
-            'antiviral': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1U_7Kcpv-6uFVkiwbHgWeobg7L33XjWXU/view?usp=drive_link' }
-            ],
-            'drugs used in parkinsons': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1BTqYD2CEhf2Doz8FMrdL0zq2_3CD2KSs/view?usp=drive_link' }
-            ],
-            'Antidepressants': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1DS1oUtMLp3qvXYLJHU7wFMcS-TTVnwNK/view?usp=drive_link' }
-            ],
-            'drugs used in epilepsy': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1KR-LRY_sbf5YKIVXaZAeVMVK55nZEubF/view?usp=drive_link' }
-            ],
-            'anesthetic drugs': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1ExNN544Hd7P7BkXxGbNp1mWMrmdFuwlL/view?usp=drive_link' }
-            ],
-            'antipsychotics': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1q-O2M9JS0Q5oJrv0XSe4T2Ol3VKED1vP/view?usp=drive_link' }
-            ],
-            'Bacterial Classification': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1TcoLu2ddbkziBvLcdk1hatE39djRzSol/view?usp=drive_link' },
-            ],
-            'Bacterial Cell Wall': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1F5Qif19tOq6GJBViMLTNJ8bdg3kznED4/view?usp=drive_link' },
-            ],
-            'Bacterial Survivial Mechanisms': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1nufN84couSpBuhZmtz1hngocqBpPakrB/view?usp=drive_link' },
-            ],
-            'Antibiotic Sensitivity Tests': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/16l6PVjBVjsIXRgwkuvJ8hJPD2KZuLdVN/view?usp=drive_link' },
-            ],
-            'Notes by Prof Mwanakasale': [
-                { title: 'Assignment for Entomology Rotation (2025-2026)',
-                    url: 'https://drive.google.com/file/d/1SROvOWnA3s_rb464gukAiZ0Q44AtINdg/view?usp=drive_link' },
-                { title: 'Babesia spp Life Cycle',
-                    url: 'https://drive.google.com/file/d/1DNHuK1OSHYzyYLiLyATg5DkrzFII08BV/view?usp=drive_link' },
-                { title: 'Compare the Different Species of LF Parasites',
-                    url: 'https://drive.google.com/file/d/1p1974k6_RKme0E1OVMBZ9q3AnHO9nNCP/view?usp=drive_link' },
-                { title: 'Folic Acid Metabolic Pathway',
-                    url: 'https://drive.google.com/file/d/1sXM7t7YoijnG8_itifcTzOjUGi4c5uVd/view?usp=drive_link' },
-                { title: 'Lecture Schedule for MBS 400 Applied Basic Sciences',
-                    url: 'https://drive.google.com/file/d/1Q8F1gi5v2_q7hp2YKs7efxT3Z5ScmYDS/view?usp=drive_link' },
-                { title: 'Life Cycle Chagas Disease',
-                    url: 'https://drive.google.com/file/d/1vi5dBidNDzGOEjcL3gB4P4RHrIy1FoW9/view?usp=drive_link' },
-                { title: 'Life Cycle HAT',
-                    url: 'https://drive.google.com/file/d/1VFJWFsv6B55dwwyjsMvqvzOJ_nyshNDK/view?usp=drive_link' },
-                { title: 'Life Cycle Malaria 2',
-                    url: 'https://drive.google.com/file/d/1wx3lQ1YEafSU2TaaVW67xdpEUAm8SRV8/view?usp=drive_link' },
-                { title: 'Life Cycle of Filarial Worm',
-                    url: 'https://drive.google.com/file/d/1UD9b99DVFq6wtoNG-3RczxdF5HG0kav9/view?usp=drive_link' },
-                { title: 'Life Cycle of Malaria',
-                    url: 'https://drive.google.com/file/d/1HnSO6gbnQ5msSKAivomUD8XbS0krPOyO/view?usp=drive_link' },
-                { title: 'Posology for Fexinidazole',
-                    url: 'https://drive.google.com/file/d/1ZjPJ9bOr0lrcfQ5ijVT8uJnS4Jdp_uh4/view?usp=drive_link' },
-                { title: 'Taxonomy for Human Parasites',
-                    url: 'https://drive.google.com/file/d/1x6CDJ926Xy9NhJf-sC1_c6kwiuVKKYKb/view?usp=drive_link' },
-                { title: 'Variations in the Life Cycle of the 4 Species of Plasmodium',
-                    url: 'https://drive.google.com/file/d/1AnWBQe9c0JbwlWgnUVaXeWKfWvIKYDWq/view?usp=drive_link' },
-            ],
-            'Ultimate Compiled notes': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1KrSrPFXEWEGinR2RjZDfNXjfCxlm36y9/view?usp=drive_link' },
-            ],
-            'Mr. Njunju': [
-                { title: 'Applied Basic Sciences (Clinical Biochemistry)',
-                    url: 'https://drive.google.com/file/d/1k4y6Fb9qZDq-F5gtV9dXMrVQTX2PdeiW/view?usp=drive_link' },
-                { title: 'Clinical Enzymology',
-                    url: 'https://drive.google.com/file/d/1pAJ-6IDdKKNhfctizY--k0gIzv-8TlBj/view?usp=drive_link' },
-                { title: 'Water and Electrolyte Balance and Imbalance',
-                    url: 'https://drive.google.com/file/d/16z7dFmJbZr4HZ5fiZg8X4Hzkc5ET_e-h/view?usp=drive_link' },
-                { title: 'Liver',
-                    url: 'https://drive.google.com/file/d/1iBzifdu3GaoHcUkzWXU6DG0vjzDdDci2/view?usp=drive_link' },
-                { title: 'Renal Function Tests',
-                    url: 'https://drive.google.com/file/d/1HW5U0n4iCgyyJjHkhFfIYgrt0TY47ap_/view?usp=drive_link' },
-                { title: 'Renal',
-                    url: 'https://drive.google.com/file/d/1Ba2z7YZHZiurwwpcfKu2-nJnZasQoo9F/view?usp=drive_link' },
-                { title: 'Thyroid Function Tests',
-                    url: 'https://drive.google.com/file/d/1h2XwVNbxTklSmFvl4BZLIRa8dLy_GNYq/view?usp=drive_link' },
-                { title: 'Thyroid',
-                    url: 'https://drive.google.com/file/d/1861MBDhBLyOLMqiH8t6-yJUy5JSg8Qx_/view?usp=drive_link' },
-            ],
-            'Dr. Kwangu': [
-                { title: 'Recomended Book (Focus on areas such as Obesity, Acid/Base Balance and Metabolism)',
-                    url: 'https://drive.google.com/file/d/1sTktQqyjnai7GzGNm0EvQWVbczNwGOeT/view?usp=drive_link' },
-            ],
-            'Dr. Balakrishnan': [
-                { title: 'Biochemistry of Cancer',
-                    url: 'https://drive.google.com/file/d/1UnlDDy2Oqhysa06rCgz5a7rf_B0ETsjD/view?usp=drive_link' },
-                { title: 'Cancer Genetics',
-                    url: 'https://drive.google.com/file/d/1mgU0QDrQQ9MJd8xV2OhaZIHLR57V0-60/view?usp=drive_link' },
-                { title: 'Chromosomes and Cell Cycle (IV Year)',
-                    url: 'https://drive.google.com/file/d/1fkPL7x26haGa-xahYu0fo27HE8gHktSC/view?usp=drive_link' },
-                { title: 'Course Content MBS400 Clinbiochem 2024',
-                    url: 'https://drive.google.com/file/d/1HJ0N9_zB_Gbs5R-M0s3WlxWG-95dEI4V/view?usp=drive_link' },
-                { title: 'Gene Therapy (IV Year)',
-                    url: 'https://drive.google.com/file/d/1mdS9Xay6Rfv78E5-ziLOjn22oOi9g-1K/view?usp=drive_link' },
-                { title: 'Genetic Disorders: Disorders of Chromosome Abnormality',
-                    url: 'https://drive.google.com/file/d/1zQDrmx2JAyakEezaM0V76yUleFqv_ZDQ/view?usp=drive_link' },
-                { title: 'Genetic Disorders: Hereditary Disorders (IV Year)',
-                    url: 'https://drive.google.com/file/d/1Aij_ALQZlECIkdasIsouiFTfgoqb2Wxw/view?usp=drive_link' },
-                { title: 'Mutations (IV Year)',
-                    url: 'https://drive.google.com/file/d/1Sikb_ekZhASvvfHlq5t-bJaziBv6OWFf/view?usp=drive_link' },
-            ],
-            'Introduction to the Course': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1xDllbzV7m5IrbFSDg6-4iEpRIbfRnTYZ/view?usp=drive_link' },
-            ],
-            'Introduction & History of Diagnostic Imaging': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1wkAVnrMR0KUz4g3NSIzG4vnigeGuxNR3/view?usp=drive_link' },
-            ],
-            'Pattern Recognition in Chest Imaging': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1kxdi0JR9_8NSKtIpBzy1bkTy14mhXrJa/view?usp=drive_link' },
-            ],
-            'Extremity Imaging Pattern Recognition': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/13kYX4NegfvLcwZu70uxteDIkcYUSQmjt/view?usp=drive_link' },
-            ],
-            'Contrast Studies in Medical Imaging': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1f5TGw4sqxy3fbmqhUCgy9e-p-nYBpeWq/view?usp=drive_link' },
-            ],
-            'Pattern Recognition of the Abdomen': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1my9dk9l5DUnN-CDL2HWBwZsJtZcBD10D/view?usp=drive_link' },
-            ],
-            'Pattern Reognition in the Head': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1zBsFlWFBZkVLyQdKsTjiAMRgM6UATLIg/view?usp=drive_link' },
-            ],
-            'Emergency Radiology Presentation': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1Pz245HD38h-OyqoRRNXp6vgMzRsNgLsv/view?usp=drive_link' },
-            ],
-            'Dr. Banda': [
-                { title: 'Logic Models Transcript (Dr. Chikafuna Banda)',
-                    url: 'https://drive.google.com/file/d/10fQlnoPTg14x1VmZnUnl155dFBCAbW00/view?usp=drive_link' },
-                { title: 'MBP 320 Monitoring and Evaluation Indicators 2023',
-                    url: 'https://drive.google.com/file/d/1Ziy7-TegOGTFyWDdl0WmBuULbLSdJLEq/view?usp=drive_link' },
-                { title: 'MBP 320 Problem Tree vs Objective Tree',
-                    url: 'https://drive.google.com/file/d/1WyHpPP0yHVyAf0kdIgULgBO-0lCcxnoM/view?usp=drive_link' },
-            ],
-            'Prof. Siyapila': [
-                { title: '01. Epidemiology of Infectious Diseases',
-                    url: 'https://drive.google.com/file/d/1PItKLBeDIjPSU9hcveINbtoNkELBVy40/view?usp=drive_link' },
-                { title: '2026 Ebola in Central Africa',
-                    url: 'https://drive.google.com/file/d/1alFoMS7igfEu56NSO3XaYl1F1234w-wd/view?usp=drive_link' },
-            ],
-            'Biomedical Ethics': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1_A43_2hKCCpINAMqdYExSapaEIgfEgbv/view?usp=drive_link' },
-            ],
-            'Prof Code of Ethics': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1icErFug7gqb-ejZl-7MUqjL_H4n__2p3/view?usp=drive_link' },
-            ],
-            'Communication in Clinincal Practice': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1izfFDjtepD5UmXHqJgvJ8oDVGVxW0WwK/view?usp=drive_link' },
-            ],
-            'Communication Models in Clinical Practice': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1gqB9c7ZL9rixaAwT7F9QrxlwqEOXDcma/view?usp=drive_link' },
-            ],
-            'Breast Cancer': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1KFcceEzCw73YXhdyQ1GbBPVPzwH95Vhj/view?usp=drive_link' },
-            ],
-            'PUD, GRED & Gastritis': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1l74YuLylEr5HxAQ0tTZ7zZVnqsfyB_w0/view?usp=drive_link' },
-            ],
-            'Acute Pancreatitis': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1WiWjv6tDzVJYef3_V4sRipct1azukRSy/view?usp=drive_link' },
-            ],
-            'GIT Bleeding': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1gaKW64HNAW0VS8lBIsiZs4ep_T5_tPKH/view?usp=drive_link' },
-            ],
-            'Abdominal Trauma': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1oudIiw_vVwYHOSzL2GKPwj5xtALqIMiP/view?usp=drive_link' },
-            ],
-            'Gall Bladder and Billiary duct Diseases': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1utDjoIGnfypWonByQcqXSxslpHxb0Pg8/view?usp=drive_link' },
-            ],
-            'Venous Diseases': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/11pNATMSqC3B954jEC1ej2Bq_q7qUxpGQ/view?usp=drive_link' },
-            ],
-            'Peripheral Vascular Diseases': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1SBFvFG-xISSMJ70Kfnz9d2S_Ap0qGwMB/view?usp=drive_link' },
-            ],
-            'Surviving Sepsis': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1YrLeAfCWHlXKjDm6OX2G-tCLBkZNYIql/view?usp=drive_link' },
-            ],
-            'Neurological Examination': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/12rqlM7QZ6NS5SC0Xrw6MxftBOc0sg39I/view?usp=drive_link' },
-            ],
-            'Thyroid Tumors': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/174dOxmSK48KujbMD_4-RuB-W7N7HQjhf/view?usp=drive_link' },
-            ],
-            'Testicular Swelling': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1LuXX_qa5N702j9V46Vb3lcB6o0e9l0Sh/view?usp=drive_link' },
-            ],
-            'Septic Arthritis': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1AkttYBWPZS-SmvJgrQPghqZDlDq_r-eV/view?usp=drive_link' },
-            ],
-            'Prostate Cancer': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1Amo0YgN80AUnfsLPMhOZ4F4mY9tK2k8I/view?usp=drive_link' },
-            ],
-            'Acute Appendicitis': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1H9CcSYaWGOF_zy0x9HYA44AwDZkI6o2O/view?usp=drive_link' },
-            ],
-            'Benign Breast Changes': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1uNkpRgQolEcU2o-Ec2oZA9OqNW63jw0S/view?usp=drive_link' },
-            ],
-            'Benign Prostate Hyperplasia (BPH)': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1QkT8VsrPOE3p-XpQ0IkLl8AIQU27LRmD/view?usp=drive_link' },
-            ],
-            'UTI & Urethritis': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1oSJdw8geRMIcDQRAWjabJdYOUu33KbKX/view?usp=drive_link' },
-            ],
-            'Intestinal Obstruction': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1r4Ar9P8FkMpteqy8LB8_KZN3UJK0iuUE/view?usp=drive_link' },
-            ],
-            // 'Burns': [
-            //     { title: 'Class Notes',
-            //         url: 'https://drive.google.com/file/d/1E10oxKMRE1TAtsicKl3Gzz6idWuQFY4R/view?usp=drive_link' },
-            // ],
-            'Diabetic Foot': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1WdkhnhW9dkXmi8XhFSvis8y9Pn_9Vois/view?usp=drive_link' },
-            ],
-            'Fluid & Electrolytes': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/10vFWUwrJzdC8xZOnVuyn1tNT-cDvborB/view?usp=drive_link' },
-            ],
-            'Gastric Cancer': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1d-PjIXJsIKh_ig_IHSHf1TYMM78hbgyr/view?usp=drive_link' },
-            ],
-            'Fractures': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1TNaIDQje-fjkwr4RKMyw033lX-IbT_ZN/view?usp=drive_link' },
-            ],
-            'Esophageal Cancer': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1oH8dACvDbsMKCG2RzUM_KljXyEG7-4Kh/view?usp=drive_link' },
-            ],
-            'Anal Pain': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1B4ptHU5dAoKZhnbVxRkoSCXWASlnM-x8/view?usp=drive_link' },
-            ],
-            'Pancreatitis': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1UtJBdL3okDu4vt1l9Rfrgc44RAQx-awk/view?usp=drive_link' },
-            ],
-            'Surgical Soft Tissue Infection (SSTI)': [
-                { title: 'Part 1',
-                    url: 'https://drive.google.com/file/d/1tUFZ1deCrhG4rLcZkYY1c4nkxEy86U19/view?usp=drive_link' },
-                { title: 'Part 2',
-                    url: 'https://drive.google.com/file/d/17DaXLoGzAGD9tnTia61M7pfuOuSJXavt/view?usp=drive_link' },
-            ],
-            'Joint Dislocations (Knee/Shoulder/Hip)': [
-                { title: 'Part 1',
-                    url: 'https://drive.google.com/file/d/18V95Know9f7CwdInUQyRzzgCJoLCOxav/view?usp=drive_link' },
-                { title: 'Part 2',
-                    url: 'https://drive.google.com/file/d/1dKP3BYA5FmEY8u9bFRRVfUBo90ylQoRt/view?usp=drive_link' },
-                { title: 'Part 3',
-                    url: 'https://drive.google.com/file/d/1UP9_n2uBv-TJ77g-mqw1kR6MbF0xWejZ/view?usp=drive_link' },
-            ],
-            'Approach to Thoracic Chest Trauma': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1TyHjyKBMnOHu7edL-M-0mj60wsZmA2AM/view?usp=drive_link' },
-            ],
-            'Osteomyelytis': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1T74dS746Mc08IrkVuYY4BAFujwHf_B2_/view?usp=drive_link' },
-            ],
-            'Groin Hernia': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/19mpex61HqDEdHbpUX-Is2PT3z7yXMMOR/view?usp=drive_link' },
-            ],
-            'Ventral Hernia': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/18fLCHdngPyUwHxOQqwLEDnd9uzVE07Df/view?usp=drive_link' },
-            ],
-            'Diagnosis of Labour and Normal Labour': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1iuhlqpdJuXOw1U_G7_l9lsqARYEatbZb/view?usp=drive_link' },
-                { title: 'ToToZ Notes',
-                    url: 'https://drive.google.com/file/d/1iuhlqpdJuXOw1U_G7_l9lsqARYEatbZb/view?usp=drive_link' },
-            ],
-            'Abnormal Labour: Poor Progress': [
-                { title: 'Class Notes 2023',
-                    url: 'https://drive.google.com/file/d/1VcXfCVpciRETgjAonSb5PP19ZKFpK6J1/view?usp=drive_link' },
-                { title: 'Class Notes 2024',
-                    url: 'https://drive.google.com/file/d/15qH0TTbeQ7hucgKSDt6-uhjgf7ZvSvfT/view?usp=drive_link' },
-            ],
-            'Induction and Augmentation of Labour': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1Kqf3l2V0swLya-BwnuiCqn_n1HNEjg8-/view?usp=drive_link' },
-            ],
-            'Malpositions and Malpresentations': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1JBz3T_U4L7C9YptF0cADClyzGMKIwLVB/view?usp=drive_link' },
-            ],
-            'Breech Delivery': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1Sxc-trXpqLyMcUbJAnVfBG3gAqWz8vUY/view?usp=drive_link' },
-            ],
-            'Assisted Vaginal Birth': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1NhjCJFgbSXKvDmVzwfSa3HzpdB7llQq3/view?usp=drive_link' },
-            ],
-            'Caesarean Section/VBAC': [
-                { title: 'Class Notes 2023',
-                    url: 'https://drive.google.com/file/d/10zcdGTqy3kqGqYEpglu-L5XhxEVzMzz2/view?usp=drive_link' },
-                { title: 'Class Notes 2025',
-                    url: 'https://drive.google.com/file/d/17SRKUVhzqUvsMDTrtHn6tOhxbk7osLDJ/view?usp=drive_link' },
-                { title: '2026 Class Notes',
-                    url: 'https://drive.google.com/file/d/1PKo0TsAbLMIeHcq_HIMqX4llPZo2YrR4/view?usp=drive_link' },
-            ],
-            'Physiological Changes in Pregnancy': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1UsO0XBEFyH6uUUBqpclOcaP-QamWM1UX/view?usp=drive_link' },
-                { title: '2026 Class Notes',
-                    url: 'https://drive.google.com/file/d/15f_vZpiWwTVJthRixD2p7g7UUvVmgGjX/view?usp=drive_link' },
-            ],
-            'Disorders of the Menstrual Cycle': [
-                { title: 'Old Notes',
-                    url: 'https://drive.google.com/file/d/1QpTbFY60R5QuUJjIQ68Fzgkswk7nc2l8/view?usp=drive_link' },
-                { title: 'Class Notes 2026',
-                    url: 'https://drive.google.com/file/d/1Jx7hydJFI4QrhyLPp98LWLapSmLYq-vY/view?usp=drivesdk' },
-            ],
-            'PROM': [
-                { title: '2026 Class Notes',
-                    url: 'https://drive.google.com/file/d/1-a4c13Ev9IeL2PuDbe8t9GJLWfuhCPmp/view?usp=drive_link' },
-            ],
-            'Abnormal Uterine Bleeding': [
-                { title: '1st Class Notes',
-                    url: 'https://drive.google.com/file/d/1oAe47QUKPpIr7eIZzsqOarxvPNV-hmZf/view?usp=drive_link' },
-                { title: '2nd Class Notes',
-                    url: 'https://drive.google.com/file/d/1jygXVYUxsATdtrb1EU5g6eTrl8xz5sLd/view?usp=drivesdk' },
-            ],
-            'Abortions (Miscarriages)': [
-                { title: '2026 Class Notes',
-                    url: 'https://drive.google.com/file/d/14SsGtF7EWWghRUhJVql2G6BJD-XdKtYY/view?usp=drive_link' },
-            ],
-            'Obstetric Haemorrhage': [
-                { title: 'Class Notes 2023', url: 'https://drive.google.com/file/d/1Jkz_7WCdp_2_oFDx-MMENmkg_vOU2BDY/view?usp=drive_link' },
-                { title: 'Class Notes 2026',
-                    url: 'https://drive.google.com/file/d/1wF5esbyxdx5aoW0WHPz9ginNGSjhGvOy/view?usp=drive_link' },
-                { title: 'ToToZ Notes', 
-                    url: 'https://drive.google.com/file/d/1ljr-PLxdtN97yL-Gjy4LomYmAwJAnxSo/view?usp=drive_link'
-                }
-            ],
-            'Hypertensive Disorders in Pregnancy': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1AYt2R-iVOKlYTMPmdqlJwD4RtSrEymp3/view?usp=drive_link' },
-                    { title: 'Class Notes 2026',
-                    url: 'https://drive.google.com/file/d/1UIgkM-7PFhGfaFytsCrK_zAho7YY_Pk_/view?usp=drivesdk' },
-            ],
-            'Ectopic Pregnancy': [
-                { title: 'Class Notes old',
-                    url: 'https://drive.google.com/file/d/1kcxu734HcNZIuCqT-C0227X7D1hKySBI/view?usp=drive_link' },
-                { title: 'Class Notes 2026',
-                    url: 'https://drive.google.com/file/d/1UDL2sh5P-sOYxf_OnHp-nSdVPfqsvhXk/view?usp=drivesdk' },
-            ],
-            'PMOS and Secondary Amenorrhoea': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1hcB0ZP-_4RgEzdDfnsFZn6qXo796uzXN/view?usp=drive_link' },
-                { title: 'Class Notes 2026',
-                    url: 'https://drive.google.com/file/d/12lVx5XVNWG3DtoMrnnxFWsKNGQTVgg1C/view?usp=drive_link' },
-            ],
-            'Puerperium and Lactation': [
-                { title: 'Class Notes 2026',
-                    url: 'https://drive.google.com/file/d/13O5xDCld77WEihRxXdbchX2MvSgbLX8f/view?usp=drive_link' },
-            ],
-            'Cervical Cancer and Screening Methods': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1e8S3xLhZZlCu4eXaTL6oJpyNI8qd2OJO/view?usp=drive_link' },
-            ],
-            'Postpartum Haemorrhage': [
-                { title: 'Class Notes 2023',
-                    url: 'https://drive.google.com/file/d/1n3IOR-kwvonYGWjJDvXIv5fXRlrmvXcb/view?usp=drive_link' },
-                { title: 'Class Notes 2025',
-                    url: 'https://drive.google.com/file/d/1JUMoWLnBJ-XyBsaCe8nKE54ExpCwVOoe/view?usp=drive_link' },
-            ],
-            'Obstetric Injuries': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1LALzZWqY6i9DRoVCFhSRCnzqB1TJG8Mo/view?usp=drive_link' },
-                { title: '2026 Class Notes',
-                    url: 'https://drive.google.com/file/d/1wF5esbyxdx5aoW0WHPz9ginNGSjhGvOy/view?usp=drivesdk' },
-                { title: 'ToToZ Notes',
-                    url: 'https://drive.google.com/file/d/1ljr-PLxdtN97yL-Gjy4LomYmAwJAnxSo/view?usp=drivesdk' },
-            ],
-            'Lower Genital Tract Infections, Vaginal Discharge and PID': [
-                { title: 'Class Notes 2026', url: 'https://drive.google.com/file/d/16e9IBrA8dgiMGqsf0uuHA-0wYHdJDra4/view?usp=drive_link' },
-            ],
-            'HIV in Pregnancy': [
-                { title: 'Class Notes 2026',
-                    url: 'https://drive.google.com/file/d/1AuwmZ4yPWJ36PxhRwZ4dKxxk7HGpcz_1/view?usp=drive_link' },
-            ],
-            'Endometrial Cancer': [
-                { title: '2026 Class Notes',
-                    url: 'https://drive.google.com/file/d/1v0o_Io3MQC6FtSXcGB6YDIs1v3itZO_E/view?usp=drivesdk' },
-            ],
-            'Multiple Pregnancy': [
-                { title: 'Class Notes Old Notes',
-                    url: 'https://drive.google.com/file/d/1mSzaqUQr9IXSltso3tL62TYZ29ih06Km/view?usp=drive_link' },
-                { title: 'Class Notes 2026',
-                    url: 'https://drive.google.com/file/d/1FUApGmfpPBak5Pu58XDRHHi2PySEFn2g/view?usp=drive_link' },
-            ],
-            'Infertility and Subfertility': [
-                { title: 'Class Notes Old Notes',
-                    url: 'https://drive.google.com/file/d/1rj28MYnySpg41LyexxvReEFsjc1NcvcQ/view?usp=drive_link' },
-                { title: 'Class Notes 2026',
-                    url: 'https://drive.google.com/file/d/12t5oXt9_Zx2qgYFRSw5R61ozzwLjkc0P/view?usp=drive_link' },
-            ],
-            'Gestational Trophoblastic Disease': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1ziQMTFlakl-BuuZ3vkUJOTEwVnMfyCzU/view?usp=drive_link' },
-            ],
-            'Pre-conception Counselling and Prenatal Diagnosis': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1mzeqhBs_dKruqq6W7JRw2uobjyMCPnrx/view?usp=drive_link' },
-            ],
-            'Tumours of the Ovary': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1HhuNtMAv2eGHaTbqjax726EWNYwvi80u/view?usp=drive_link' },
-            ],
-            'Sexually Transmitted Infections: Syphilis': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1o6J43Iq-h3I1YRvz5FsHaYm__EE4vzwj/view?usp=drive_link' },
-            ],
-            'Diabetes in Pregnancy': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1LvHSPnt80xtAZUO4hflwSV8pJ0P5-bRD/view?usp=drive_link' },
-            ],
-            'Pelvic Organ Prolapse': [
-                { title: '2026 Class Notes',
-                    url: 'https://drive.google.com/file/d/18YY7c3zVxKEoiZpU-dbGsnWd8Jtf1kZ8/view?usp=drive_link' },
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1ennSA_eXqMgB3MVrZ9TixmZT0HqQRNKh/view?usp=drive_link' },
-            ],
-            'Urinary Incontinence (Including Urogenital Fistula)': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1ennSA_eXqMgB3MVrZ9TixmZT0HqQRNKh/view?usp=drive_link' },
-                { title: '2026 Class Notes',
-                    url: 'https://drive.google.com/file/d/10nRNruWXwv_DmewbsdJGA53pNN9EGvE1/view?usp=drivesdk' },
-            ],
-            'Differences of Sex Development Parts 1 & 2': [
-                { title: 'Class Notes 2026 Part 1',
-                    url: 'https://drive.google.com/file/d/1wT2wGI0NlpqZxe-Zvn6LwvwZH0T27LDS/view?usp=drivesdk' },
-                { title: 'Class Notes Part 2',
-                    url: 'https://drive.google.com/file/d/1kT2g6d2NE1YG2UlnqZkJQGI1ZryqcjZD/view?usp=drive_link' },
-                { title: 'Class Notes Part 1 & 2',
-                    url: 'https://drive.google.com/file/d/1JZtrZ9reDctOWX3DkBKUdvH1TXnnvqNm/view?usp=drivesdk' },
-            ],
-             'Contraception': [
-                { title: '2026 Class Notes',
-                    url: 'https://drive.google.com/file/d/11eeotqYUFfSuA9XAUBT8n54TtP9lIzLN/view?usp=drivesdk' },
-            ],
-            'Rh Alloimmunization': [
-                { title: '2026 Class Notes',
-                    url: 'https://drive.google.com/file/d/18ucGkp715a-ksEU-gTaCuMOnEOsbajk9/view?usp=drivesdk' },
-                { title: 'old Class Notes',
-                    url: 'https://drive.google.com/file/d/1XSBYd0IvHgFpqIkzr8PqJVrd6eup9rQm/view?usp=drivesdk' },
-            ],
-            'Fetal Growth Restriction and Fetal Surveillance': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1WuI_U7PqJR_v6_t-nBXHhe6pw1Z5ybiT/view?usp=drive_link' },
-                { title: '2026 Class Notes',
-                    url: 'https://drive.google.com/file/d/1fVJ_jxuKXSefe-b9PlcJ8l2Us122xkJe/view?usp=drivesdk' },
-            ],
-            // Term 1
-            'Common Terminologies Used in Pharmacology': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1coAV92I6Srg24uctUbTtoA8IF68yuIrV/view?usp=drive_link' },
-            ],
-            'Membrane Transport and Absorption': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1T2c6mwIO3YaAJ0t7_2-LQnc-qb51uzrr/view?usp=drive_link' },
-            ],
-            'Introduction to Pharmacokinetics and Pharmacodynamics': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1j81eN7oRZ9UpYehPnbvWDp1k7xuMVIY7/view?usp=drive_link' },
-            ],
-            'Bioavailability First-Pass Elimination': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1LJtvHJEmaRPnXSzfxIX4OpLSeKIkSI_6/view?usp=drive_link' },
-            ],
-            'Drug Distribution': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1R6HR_RMh7UAHja6KsrWXvlzGQx1t9DRv/view?usp=drive_link' },
-            ],
-            'Drug Excretion': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1RXgaCRanwaGzAZ1NJ8bR6UHkS8y7oxKd/view?usp=drive_link' },
-            ],
-            'Drug Metabolism': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1-BgWTgmOJL5HCM8z5fWVT8f9_K_sc2Dx/view?usp=drive_link' },
-            ],
-            'Routes of Administration': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1KTA96tE61gPk-eJXxio2Yw3azp88fekE/view?usp=drive_link' },
-            ],
-            'Therapeutic Drug Monitoring': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1wyEUjy9gm68FAywTy_50K3R3olXoJy3p/view?usp=drive_link' },
-            ],
-            'Mechanism of Drug Action': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1qoR9OyIiw2zxjWRcIkQczkxH1wqqKMuP/view?usp=drive_link' },
-            ],
-            'Autonomic Pharmacology': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1PrIoGWDu8l_dMhKhsCt6rdM3mzQEkHxO/view?usp=drive_link' },
-            ],
-            'Neuro-Hormonal Transmission in the ANS': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/131P94kXaUA_QpJwOmCk6JA0jjN1uh9rS/view?usp=drive_link' },
-            ],
-            'ANS Regulation': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1iXowQRK3QSv7c7SeA40Wf6e4peeHJ-ME/view?usp=drive_link' },
-            ],
-            'Muscarinic Agonists': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1ewl6UW1dNvTD3inrwgGaK4P0umcdiuf5/view?usp=drive_link' },
-            ],
-            'Muscarinic Antagonists': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1nKgvELH5zzl7APQWb7SVu2THchl1HFDs/view?usp=drive_link' },
-            ],
-            'Sympathomimetic Drugs (Adrenergic Agonists)': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1dIDimZpbB956viIIi1R3ImdQOn9gaPKg/view?usp=drive_link' },
-            ],
-            'Sympatholytic Drugs (Adrenergic Blockers)': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/17rJQ-4xDNHBaS9M1mPzZ1NFfJeKdx4pH/view?usp=drive_link' },
-            ],
-
-            // Term 2
-            'Management of Heart Failure': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1D0nAvId8twAg99ktNUfpls_jCV2RqpnX/view?usp=drive_link' },
-            ],
-            'Anti-arrhythmic Drugs': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1xnbYzfiwWb-aZyJzLZbAAx1OVM2d0RUr/view?usp=drive_link' },
-            ],
-            'Drugs used in Angina Treatment': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1dS4I66SBv_Weq-aStvjBdnoc7iSdybXs/view?usp=drive_link' },
-            ],
-            'Antihypertensive Drugs': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1pEI26LaeXDCICcfvuMZ5NctiuutXqwhH/view?usp=drive_link' },
-            ],
-            'Drugs used in the treatment of Hyperlipidemia': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1P_-rWcJ84JSMgSK3br0TGgvheHUzHo9W/view?usp=drive_link' },
-            ],
-
-            // Term 3
-            'Anti-Emetic Drugs': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/11k6gcZuA9rxzDtTgDhK-KfDBna8E4-Ad/view?usp=drive_link' },
-            ],
-            'Anti-asthmatic Drugs': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1RYCu-jf44i5cBzaV0ub7yYxBxeDXM3dw/view?usp=drive_link' },
-            ],
-            'Drugs used in the Treatment of TB': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1tpXCu-35e17UkwJAdlX-zckvZEcvbAAB/view?usp=drive_link' },
-            ],
-            'Drugs used to Treat IBD': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1GtlZ-Q6QTW2l1kQJomFS1sAPGedaPG9i/view?usp=drive_link' },
-            ],
-            'Drugs used to Treat Common Cold': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1Mhs0UJQhg6h6Vn4X3M0RxnW8zgWZfDe9/view?usp=drive_link' },
-            ],
-            'Drugs used in Management of PUD': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1tJP3DEHLUF3Pj15mHywQ7ygjMhpzCYTW/view?usp=drive_link' },
-            ],
-            'Drugs used in Management of GERD': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1h8O8g87aB_uXa7KCdKvcHzcrEbKhg4OC/view?usp=drive_link' },
-            ],
-            'Drugs acting on Cough': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1OZExkLiV6hJwnkH8H4Pa58KM6Knn6Ml3/view?usp=drive_link' },
-            ],
-            'Use of Steroids in Respiratory Disorders': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1mlS5xwk82P11CBgvLoAn5RcYBWm4SPIj/view?usp=drive_link' },
-            ],
-            'Anti-fungal': [
-                { title: 'Class Notes', url: 'https://drive.google.com/file/d/1JonGiZTBKIbSF0BiozJ-1tkuHY3UVDHG/view?usp=drive_link' },
-            ],
-            // 2nd Year Biochemistry
-            'Amino Acids': [
-                { title: 'Medical Biochemistry',
-                    url: 'https://drive.google.com/file/d/1v9Tq9BdnkBJwwaOdu_LNLuWlNtoPJ_0J/view?usp=drive_link' },
-                { title: 'Textbook of Medical Biochemistry 3rd Edition',
-                    url: 'https://drive.google.com/file/d/1sn_uJm9bUHAGJMMN1kBa00s3xDGvQmj-/view?usp=drive_link' },
-            ],
-            'Peptides': [
-                { title: 'Peptides – Class Notes',
-                    url: 'https://drive.google.com/file/d/1Ksh3vQOLpDKmUDMl1XGbh9Fduc4k4Ly5/view?usp=drivesdk' },
-            ],
-            'Plasma Proteins': [
-                { title: 'Plasma Proteins – Class Notes',
-                    url: 'https://drive.google.com/file/d/1Frzabu_FWToriofedoAbdfc69drzdrlT/view?usp=drivesdk' },
-            ],
-             'Heamoglobin': [
-                { title: 'Heamoglobin – Class Notes',
-                    url: 'https://drive.google.com/file/d/1e1rEwQ5ML4X1sv0z15UbHh-_1sHYjspF/view?usp=drivesdk' },
-            ],
-             'Enzymes': [
-                { title: 'Enzymes – Class Notes',
-                    url: 'https://drive.google.com/file/d/1B3x7TvLHcNI4mSMPJ_38rFwbATSBbBm4/view?usp=drivesdk' },
-            ],
-             'Carbohydrates': [
-                { title: 'Carbohydrates – Class Notes',
-                    url: 'https://drive.google.com/file/d/1-yTJyaEihzqAVHp3Yg-dNlVavEajd4iy/view?usp=drivesdk' },
-            ],
-            'Lipids': [
-                { title: 'Lipids – Class Notes',
-                    url: 'https://drive.google.com/file/d/1h2XiP1SmMZP0j4GjB2gFgvAyClnJZJpC/view?usp=drivesdk' },
-            ],
-            'Minerals and Vitamins': [
-                { title: 'Minerals and Vitamins – Essential Nutrients',
-                    url: 'https://drive.google.com/file/d/1d72_Minerals_Vitamins.pdf/view?usp=drive_link' },
-                { title: 'Vitamin Deficiencies – Clinical Manifestations',
-                    url: 'https://drive.google.com/file/d/1d73_Vitamin_Deficiencies.pdf/view?usp=drive_link' },
-            ],
-            'Energy Metabolism and Nutrition': [
-                { title: 'Class Notes ',
-                    url: 'https://drive.google.com/file/d/15pML46Ci_7KUBmDW3LdXjyHR0j9fWenU/view?usp=drive_link' },
-                { title: 'ToToZ Notes',
-                    url: 'https://drive.google.com/file/d/1d74_Vitamin_A.pdf/view?usp=drive_link' },
-            ],
-            'Micronutrients and Vitamins': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1CORi0lmfajlgnfn7bwkJ3Lk_wg5267Fv/view?usp=drive_link' },
-                { title: 'Vitamin B1 - ToToZ Notes',
-                    url: 'https://drive.google.com/file/d/1-syE2dxWbSt-MoOoz6pMuv8Pb-C-Ekfm/view?usp=drive_link' },
-                { title: 'Vitamin B2 - ToToZ Notes',
-                    url: 'https://drive.google.com/file/d/1YqeyS8GUdPaD7NlvwMXBABv7iiE-XR_b/view?usp=drive_link' },
-                { title: 'Vitamin B3 - ToToZ Notes',
-                    url: 'https://drive.google.com/file/d/17QdEYEHEUDOVPNqp71NEEVVLHRY9ZtOC/view?usp=drive_link' },
-                { title: 'Vitamin B5 - ToToZ Notes',
-                    url: 'https://drive.google.com/file/d/1d74_Vitamin_A.pdf/view?usp=drive_link' },
-                { title: 'Vitamin B6 - ToToZ Notes',
-                    url: 'https://drive.google.com/file/d/1d74_Vitamin_A.pdf/view?usp=drive_link' },
-                { title: 'Vitamin B7 - ToToZ Notes',
-                    url: 'https://drive.google.com/file/d/1d74_Vitamin_A.pdf/view?usp=drive_link' },
-                { title: 'Vitamin B9 - ToToZ Notes',
-                    url: 'https://drive.google.com/file/d/1d74_Vitamin_A.pdf/view?usp=drive_link' },
-                { title: 'Vitamin B12 - ToToZ Notes',
-                    url: 'https://drive.google.com/file/d/1d74_Vitamin_A.pdf/view?usp=drive_link' },
-                { title: 'Vitamin C - ToToZ Notes',
-                    url: 'https://drive.google.com/file/d/1uI2WSHn6rwtphXNWCgaM5Yi6tDyI3Qmh/view?usp=drive_link' },
-            ],
-            'Fat Soluble Vitamins': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1vq4_5ecSti8MrAVxxwy5S7ZXFiD8XlRv/view?usp=drive_link' },
-                { title: 'Vitamin A - ToToZ Notes',
-                    url: 'https://drive.google.com/file/d/1Pcp0a2XVFOHsIZso7b2G3ie4uxErkM31/view?usp=drive_link' },
-                { title: 'Vitamin D - ToToZ Notes',
-                    url: 'https://drive.google.com/file/d/1WAO_UkQRjUjTN_53i61_JIXYxg0Xl3fE/view?usp=drive_link' },
-                { title: 'Vitamin E - ToToZ Notes',
-                    url: 'https://drive.google.com/file/d/1d75_Vitamin_C.pdf/view?usp=drive_link' },
-                { title: 'Vitamin K - ToToZ Notes',
-                    url: 'https://drive.google.com/file/d/1d75_Vitamin_C.pdf/view?usp=drive_link' },
-            ],
-            'Mineral Metabolism': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1wlmi2Zahi1kLjPt0R3r8ryZ507PFIeDA/view?usp=sharing' },
-            ],
-            'Renal Function, Anatomy and Blood Flow': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1sxjV0lEwXijzJyRy9HLYW72nimNjsf6X/view?usp=sharing' },
-            ],
-            'Mechanism of Urine Formation': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/18KuyoFxsRt0KX9QKele6nCJ18njj8cNK/view?usp=drive_link' },
-            ],
-            'Concentration, Dilution and Acidification': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1pUtNVOTUzyb8HuSMoNWBRC1YAXDGajMu/view?usp=drive_link' },
-            ],
-            'Acid-Base Balance': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1nO_y4owbkuI-Gs19LSi98yGosS_b6XZ_/view?usp=drive_link' },
-            ],
-            'Physiology of Micturation': [
-                { title: 'Class Notes',
-                    url: 'https://drive.google.com/file/d/1Usw4T_sYulovjFUObY4Uiw38sGAyCe0O/view?usp=drive_link' },
-            ],
-            // 'Overview of metabolism (metabolic pathways)': [
-            //     { title: 'Metabolic Pathways – An Overview',
-            //         url: 'https://drive.google.com/file/d/1d77_Metabolism_Overview.pdf/view?usp=drive_link' },
-            //     { title: 'Integration of Metabolic Pathways',
-            //         url: 'https://drive.google.com/file/d/1d78_Metabolism_Integration.pdf/view?usp=drive_link' },
-            // ],
-            // 'Biological Oxidation: ETC & oxidative phosphorylation': [
-            //     { title: 'Electron Transport Chain – Detailed',
-            //         url: 'https://drive.google.com/file/d/1d79_ETC.pdf/view?usp=drive_link' },
-            //     { title: 'Oxidative Phosphorylation and ATP Synthesis',
-            //         url: 'https://drive.google.com/file/d/1d80_Oxidative_Phosphorylation.pdf/view?usp=drive_link' },
-            // ],
-            // 'Carbohydrate metabolism: Glycolysis': [
-            //     { title: 'Glycolysis – Steps and Regulation',
-            //         url: 'https://drive.google.com/file/d/1d81_Glycolysis_Steps.pdf/view?usp=drive_link' },
-            //     { title: 'Clinical Correlates of Glycolysis',
-            //         url: 'https://drive.google.com/file/d/1d82_Glycolysis_Clinical.pdf/view?usp=drive_link' },
-            // ],
-            // 'Pentose phosphate pathway': [
-            //     { title: 'Pentose Phosphate Pathway – NADPH and Ribose',
-            //         url: 'https://drive.google.com/file/d/1d83_Pentose_Phosphate.pdf/view?usp=drive_link' },
-            //     { title: 'Clinical Significance of the Pentose Phosphate Pathway',
-            //         url: 'https://drive.google.com/file/d/1d84_Pentose_Clinical.pdf/view?usp=drive_link' },
-            // ],
-            // 'TCA cycle (krebs cycle)': [
-            //     { title: 'Class Notes',
-            //         url: 'https://drive.google.com/file/d/1d85_TCA_Cycle.pdf/view?usp=drive_link' },
-            //     { title: 'ToToZ Notes',
-            //         url: 'https://drive.google.com/file/d/1d86_TCA_Anaplerosis.pdf/view?usp=drive_link' },
-            // ],
-            // 'Carbohydrate metabolism: Galactose and Fructose': [
-            //     { title: 'Galactose and Fructose Metabolism',
-            //         url: 'https://drive.google.com/file/d/1d87_Galactose_Fructose.pdf/view?usp=drive_link' },
-            //     { title: 'Inborn Errors of Galactose and Fructose Metabolism',
-            //         url: 'https://drive.google.com/file/d/1d88_Inborn_Errors.pdf/view?usp=drive_link' },
-            // ],
-            // 'Gluconeogenesis': [
-            //     { title: 'Gluconeogenesis – Pathway and Regulation',
-            //         url: 'https://drive.google.com/file/d/1d89_Gluconeogenesis.pdf/view?usp=drive_link' },
-            //     { title: 'Substrates and Hormonal Control of Gluconeogenesis',
-            //         url: 'https://drive.google.com/file/d/1d90_Gluconeogenesis_Control.pdf/view?usp=drive_link' },
-            // ],
-            // 'Blood glucose homeostasis': [
-            //     { title: 'Blood Glucose Homeostasis – Insulin and Glucagon',
-            //         url: 'https://drive.google.com/file/d/1d91_Glucose_Homeostasis.pdf/view?usp=drive_link' },
-            //     { title: 'Diabetes Mellitus – Pathophysiology and Management',
-            //         url: 'https://drive.google.com/file/d/1d92_Diabetes_Mellitus.pdf/view?usp=drive_link' },
-            // ],
-            // 'Alcohol metabolism': [
-            //     { title: 'Alcohol Metabolism – Ethanol to Acetate',
-            //         url: 'https://drive.google.com/file/d/1d93_Alcohol_Metabolism.pdf/view?usp=drive_link' },
-            //     { title: 'Clinical Consequences of Alcohol Metabolism',
-            //         url: 'https://drive.google.com/file/d/1d94_Alcohol_Clinical.pdf/view?usp=drive_link' },
-            // ],
-            // 'Uronic acid pathway': [
-            //     { title: 'Uronic Acid Pathway – Glucuronic Acid Synthesis',
-            //         url: 'https://drive.google.com/file/d/1d95_Uronic_Acid.pdf/view?usp=drive_link' },
-            //     { title: 'Role of Glucuronic Acid in Detoxification',
-            //         url: 'https://drive.google.com/file/d/1d96_Glucuronic_Detox.pdf/view?usp=drive_link' },
-            // ],
-            // 'Glycogen metabolism': [
-            //     { title: 'Class Notes',
-            //         url: 'https://drive.google.com/file/d/1d97_Glycogen_Metabolism.pdf/view?usp=drive_link' },
-            // ],
-            'Introduction and types of variables': [
-                { title: 'Variables in Public Health Research',
-                    url: 'https://drive.google.com/file/d/1d99_Variables.pdf/view?usp=drive_link' },
-                { title: 'Categorical vs Continuous Variables',
-                    url: 'https://drive.google.com/file/d/1d100_Variables_Types.pdf/view?usp=drive_link' },
-            ],
-            'Tables and graphs': [
-                { title: 'Data Presentation – Tables and Graphs',
-                    url: 'https://drive.google.com/file/d/1d101_Tables_Graphs.pdf/view?usp=drive_link' },
-                { title: 'Effective Data Visualization in Public Health',
-                    url: 'https://drive.google.com/file/d/1d102_Data_Visualization.pdf/view?usp=drive_link' },
-            ],
-            'Measures of central tendecy': [
-                { title: 'Mean, Median, and Mode – Explanation',
-                    url: 'https://drive.google.com/file/d/1d103_Central_Tendency.pdf/view?usp=drive_link' },
-                { title: 'Choosing the Right Measure of Central Tendency',
-                    url: 'https://drive.google.com/file/d/1d104_Central_Tendency_Choice.pdf/view?usp=drive_link' },
-            ],
-            'Measures of spread': [
-                { title: 'Measures of Dispersion – Range, Variance, SD',
-                    url: 'https://drive.google.com/file/d/1d105_Spread.pdf/view?usp=drive_link' },
-                { title: 'Interpreting Measures of Spread',
-                    url: 'https://drive.google.com/file/d/1d106_Spread_Interp.pdf/view?usp=drive_link' },
-            ],
-            'probabilities': [
-                { title: 'Probability Theory – Basic Concepts',
-                    url: 'https://drive.google.com/file/d/1d107_Probability.pdf/view?usp=drive_link' },
-                { title: 'Conditional Probability and Bayes Theorem',
-                    url: 'https://drive.google.com/file/d/1d108_Bayes_Theorem.pdf/view?usp=drive_link' },
-            ],
-            'normal distribution': [
-                { title: 'Normal Distribution – Properties and Applications',
-                    url: 'https://drive.google.com/file/d/1d109_Normal_Distribution.pdf/view?usp=drive_link' },
-                { title: 'Z-Scores and the Standard Normal Distribution',
-                    url: 'https://drive.google.com/file/d/1d110_Z_Scores.pdf/view?usp=drive_link' },
-            ],
-            'significance testing': [
-                { title: 'Hypothesis Testing and Significance',
-                    url: 'https://drive.google.com/file/d/1d111_Significance_Testing.pdf/view?usp=drive_link' },
-                { title: 'P-Values and Confidence Intervals',
-                    url: 'https://drive.google.com/file/d/1d112_P_Values_CI.pdf/view?usp=drive_link' },
-            ],
-            'z test for one population': [
-                { title: 'One-Sample Z-Test – Procedure',
-                    url: 'https://drive.google.com/file/d/1d113_Z_Test_One_Sample.pdf/view?usp=drive_link' },
-            ],
-            'z test for two independent populations': [
-                { title: 'Two-Sample Z-Test – Comparing Means',
-                    url: 'https://drive.google.com/file/d/1d114_Z_Test_Two_Sample.pdf/view?usp=drive_link' },
-            ],
-            't test for one sample': [
-                { title: 'One-Sample T-Test – When and How',
-                    url: 'https://drive.google.com/file/d/1d115_T_Test_One_Sample.pdf/view?usp=drive_link' },
-            ],
-            't test for two samples': [
-                { title: 'Two-Sample T-Test – Independent and Paired',
-                    url: 'https://drive.google.com/file/d/1d116_T_Test_Two_Sample.pdf/view?usp=drive_link' },
-            ],
-            'Pearson product moment corraltion coefficinet': [
-                { title: 'Pearson Correlation – Theory and Application',
-                    url: 'https://drive.google.com/file/d/1d117_Pearson_Correlation.pdf/view?usp=drive_link' },
-            ],
-            'simple linear regression': [
-                { title: 'Simple Linear Regression – Explanation',
-                    url: 'https://drive.google.com/file/d/1d118_Linear_Regression.pdf/view?usp=drive_link' },
-                { title: 'Interpreting Regression Coefficients',
-                    url: 'https://drive.google.com/file/d/1d119_Regression_Interp.pdf/view?usp=drive_link' },
-            ],
-            'Intorduction to research': [
-                { title: 'Introduction to Research Methodology',
-                    url: 'https://drive.google.com/file/d/1d120_Research_Intro.pdf/view?usp=drive_link' },
-                { title: 'Research Process – Steps',
-                    url: 'https://drive.google.com/file/d/1d121_Research_Process.pdf/view?usp=drive_link' },
-            ],
-            'Research Objectives': [
-                { title: 'Formulating Research Objectives',
-                    url: 'https://drive.google.com/file/d/1d122_Research_Objectives.pdf/view?usp=drive_link' },
-                { title: 'SMART Objectives – Guide',
-                    url: 'https://drive.google.com/file/d/1d123_SMART_Objectives.pdf/view?usp=drive_link' },
-            ],
-            'Literature Review': [
-                { title: 'Conducting a Literature Review',
-                    url: 'https://drive.google.com/file/d/1d124_Literature_Review.pdf/view?usp=drive_link' },
-                { title: 'Systematic Review vs Narrative Review',
-                    url: 'https://drive.google.com/file/d/1d125_Systematic_Review.pdf/view?usp=drive_link' },
-            ],
-            'Referencing and citations': [
-                { title: 'Referencing Styles – APA, Vancouver, Harvard',
-                    url: 'https://drive.google.com/file/d/1d126_Referencing.pdf/view?usp=drive_link' },
-                { title: 'Avoiding Plagiarism',
-                    url: 'https://drive.google.com/file/d/1d127_Plagiarism.pdf/view?usp=drive_link' },
-            ],
-            'Sampling techniques': [
-                { title: 'Sampling Methods in Public Health',
-                    url: 'https://drive.google.com/file/d/1d128_Sampling.pdf/view?usp=drive_link' },
-                { title: 'Sample Size Determination and Sampling Error',
-                    url: 'https://drive.google.com/file/d/1d129_Sample_Size.pdf/view?usp=drive_link' },
-            ],
-            'Study designs': [
-                { title: 'Study Designs – Cross-Sectional, Cohort, Case-Control',
-                    url: 'https://drive.google.com/file/d/1d130_Study_Designs.pdf/view?usp=drive_link' },
-                { title: 'Choosing the Right Study Design',
-                    url: 'https://drive.google.com/file/d/1d131_Study_Design_Choice.pdf/view?usp=drive_link' },
-            ],
-            'Sample Size Determination': [
-                { title: 'Determining Sample Size for Studies',
-                    url: 'https://drive.google.com/file/d/1d132_Sample_Size_Determination.pdf/view?usp=drive_link' },
-                { title: 'Power Analysis and Sample Size Calculation',
-                    url: 'https://drive.google.com/file/d/1d133_Power_Analysis.pdf/view?usp=drive_link' },
-            ],
-            'Data analysis and ethics': [
-                { title: 'Data Analysis in Public Health – Overview',
-                    url: 'https://drive.google.com/file/d/1d134_Data_Analysis.pdf/view?usp=drive_link' },
-                { title: 'Ethical Considerations in Research',
-                    url: 'https://drive.google.com/file/d/1d135_Research_Ethics.pdf/view?usp=drive_link' },
-            ],
-            'Using Mendeley Referencing': [
-                { title: 'Mendeley – Reference Management Guide',
-                    url: 'https://drive.google.com/file/d/1d136_Mendeley.pdf/view?usp=drive_link' },
-                { title: 'Mendeley for Citation and Bibliography',
-                    url: 'https://drive.google.com/file/d/1d137_Mendeley_Citation.pdf/view?usp=drive_link' },
-            ],
-            'Introduction to Epidemiology': [
-                { title: 'Introduction to Epidemiology – Core Concepts',
-                    url: 'https://drive.google.com/file/d/1d138_Epi_Intro.pdf/view?usp=drive_link' },
-                { title: 'Epidemiological Triad and Disease Transmission',
-                    url: 'https://drive.google.com/file/d/1d139_Epi_Triad.pdf/view?usp=drive_link' },
-            ],
-            'Frequency Measures used in Epidemiology 2023': [
-                { title: 'Frequency Measures – Incidence, Prevalence, Rates',
-                    url: 'https://drive.google.com/file/d/1d140_Frequency_Measures.pdf/view?usp=drive_link' },
-                { title: 'Calculating and Interpreting Epidemiology Rates',
-                    url: 'https://drive.google.com/file/d/1d141_Rates_Calculation.pdf/view?usp=drive_link' },
-            ],
-            'Overview of study designs I': [
-                { title: 'Study Designs in Epidemiology – Descriptive and Analytic',
-                    url: 'https://drive.google.com/file/d/1d142_Study_Designs_I.pdf/view?usp=drive_link' },
-            ],
-            'Measures of association': [
-                { title: 'Measures of Association – Relative Risk and Odds Ratio',
-                    url: 'https://drive.google.com/file/d/1d143_Measures_Association.pdf/view?usp=drive_link' },
-                { title: 'Interpreting Measures of Association',
-                    url: 'https://drive.google.com/file/d/1d144_Association_Interp.pdf/view?usp=drive_link' },
-            ],
-            'Overview of study designs II': [
-                { title: 'Advanced Study Designs in Epidemiology',
-                    url: 'https://drive.google.com/file/d/1d145_Study_Designs_II.pdf/view?usp=drive_link' },
-            ],
-            'Concept of cause': [
-                { title: 'Causality in Epidemiology – Bradford Hill Criteria',
-                    url: 'https://drive.google.com/file/d/1d146_Causality.pdf/view?usp=drive_link' },
-                { title: 'Establishing Causation in Public Health',
-                    url: 'https://drive.google.com/file/d/1d147_Causation_Establish.pdf/view?usp=drive_link' },
-            ],
-            'Site A: HF Management': [
-                { title: 'Heart Failure Management at NTH – Protocols',
-                    url: 'https://drive.google.com/file/d/1d214_NTH_HF_Management.pdf/view?usp=drive_link' },
-                { title: 'Pharmacological and Non-Pharmacological Management of HF',
-                    url: 'https://drive.google.com/file/d/1d215_NTH_HF_Approach.pdf/view?usp=drive_link' },
-            ],
-            'Site A: ECG Interpretation': [
-                { title: 'ECG Interpretation – A Practical Approach at NTH',
-                    url: 'https://drive.google.com/file/d/1d216_NTH_ECG.pdf/view?usp=drive_link' },
-                { title: 'Common ECG Patterns in Clinical Practice',
-                    url: 'https://drive.google.com/file/d/1d217_NTH_ECG_Patterns.pdf/view?usp=drive_link' },
-            ],
-            'Site A: Cardiac Rehab': [
-                { title: 'Cardiac Rehabilitation Programs at NTH',
-                    url: 'https://drive.google.com/file/d/1d218_NTH_Cardiac_Rehab.pdf/view?usp=drive_link' },
-            ],
-            'Site A: COPD Care': [
-                { title: 'COPD Care and Management at NTH',
-                    url: 'https://drive.google.com/file/d/1d219_NTH_COPD.pdf/view?usp=drive_link' },
-            ],
-            'Site A: Asthma Protocol': [
-                { title: 'Asthma Management Protocol at NTH',
-                    url: 'https://drive.google.com/file/d/1d220_NTH_Asthma.pdf/view?usp=drive_link' },
-            ],
-            'Site A: Pneumonia Treatment': [
-                { title: 'Pneumonia Treatment Guidelines at NTH',
-                    url: 'https://drive.google.com/file/d/1d221_NTH_Pneumonia.pdf/view?usp=drive_link' },
-            ],
-            'Site A: AKI Protocol': [
-                { title: 'AKI Management Protocol at NTH',
-                    url: 'https://drive.google.com/file/d/1d222_NTH_AKI.pdf/view?usp=drive_link' },
-            ],
-            'Site A: CKD Management': [
-                { title: 'CKD Management at NTH – A Comprehensive Approach',
-                    url: 'https://drive.google.com/file/d/1d223_NTH_CKD.pdf/view?usp=drive_link' },
-            ],
-            'Site A: Dialysis Access': [
-                { title: 'Dialysis Access – AV Fistula and Catheters at NTH',
-                    url: 'https://drive.google.com/file/d/1d224_NTH_Dialysis_Access.pdf/view?usp=drive_link' },
-            ],
-            'Site B: HF Guidelines': [
-                { title: 'Heart Failure Guidelines at Kitwe Teaching Hospital',
-                    url: 'https://drive.google.com/file/d/1d225_SiteB_HF.pdf/view?usp=drive_link' },
-            ],
-            'Site B: EP Studies': [
-                { title: 'Electrophysiology Studies at Site B',
-                    url: 'https://drive.google.com/file/d/1d226_SiteB_EP.pdf/view?usp=drive_link' },
-            ],
-            'Site B: Device Therapy': [
-                { title: 'Device Therapy for Heart Failure at Site B',
-                    url: 'https://drive.google.com/file/d/1d227_SiteB_Device_Therapy.pdf/view?usp=drive_link' },
-            ],
-            'Site B: Open Appendectomy': [
-                { title: 'Open Appendectomy Technique at Site B',
-                    url: 'https://drive.google.com/file/d/1d228_SiteB_Appendectomy.pdf/view?usp=drive_link' },
-            ],
-            'Site B: Complicated Cholecystitis': [
-                { title: 'Management of Complicated Cholecystitis at Site B',
-                    url: 'https://drive.google.com/file/d/1d229_SiteB_Cholecystitis.pdf/view?usp=drive_link' },
-            ],
-            'Site B: Bowel Obstruction': [
-                { title: 'Bowel Obstruction Management at Site B',
-                    url: 'https://drive.google.com/file/d/1d230_SiteB_Bowel_Obstruction.pdf/view?usp=drive_link' },
-            ],
-            'Site C: Community HF': [
-                { title: 'Community Heart Failure Care at Site C',
-                    url: 'https://drive.google.com/file/d/1d231_SiteC_HF.pdf/view?usp=drive_link' },
-            ],
-            'Site C: Telemedicine': [
-                { title: 'Telemedicine in Cardiology at Site C',
-                    url: 'https://drive.google.com/file/d/1d232_SiteC_Telemedicine.pdf/view?usp=drive_link' },
-            ],
-            'Site C: Home Care': [
-                { title: 'Home Care for Heart Failure Patients at Site C',
-                    url: 'https://drive.google.com/file/d/1d233_SiteC_Home_Care.pdf/view?usp=drive_link' },
-            ],
-            'Site C: Day Surgery': [
-                { title: 'Day Surgery Procedures at Site C',
-                    url: 'https://drive.google.com/file/d/1d234_SiteC_Day_Surgery.pdf/view?usp=drive_link' },
-            ],
-            'Site A: Sepsis Protocol': [
-                { title: 'Sepsis Management Protocol at NTH – Advanced',
-                    url: 'https://drive.google.com/file/d/1d235_NTH6_Sepsis.pdf/view?usp=drive_link' },
-            ],
-            'Site A: ARDS Management': [
-                { title: 'ARDS Management at NTH – Advanced Critical Care',
-                    url: 'https://drive.google.com/file/d/1d236_NTH6_ARDS.pdf/view?usp=drive_link' },
-            ],
-            'Site B: Sepsis Management': [
-                { title: 'Sepsis Management at Kitwe – Advanced',
-                    url: 'https://drive.google.com/file/d/1d237_SiteB6_Sepsis.pdf/view?usp=drive_link' },
-            ],
-            'Site B: ARDS Protocol': [
-                { title: 'ARDS Protocol at Site B – Advanced',
-                    url: 'https://drive.google.com/file/d/1d238_SiteB6_ARDS.pdf/view?usp=drive_link' },
-            ],
-            'Site C: Community Critical Care': [
-                { title: 'Community Critical Care at Site C – Advanced',
-                    url: 'https://drive.google.com/file/d/1d239_SiteC6_Critical_Care.pdf/view?usp=drive_link' },
-            ],
-            'Site C: Sepsis Care': [
-                { title: 'Sepsis Care in Community Settings at Site C',
-                    url: 'https://drive.google.com/file/d/1d240_SiteC6_Sepsis_Care.pdf/view?usp=drive_link' },
-            ],
-            'Heart Failure': [
-                { title: 'Heart Failure – Pathophysiology and Treatment',
-                    url: 'https://drive.google.com/file/d/1d241_Heart_Failure.pdf/view?usp=drive_link' },
-                { title: 'Heart Failure – Clinical Case Discussions',
-                    url: 'https://drive.google.com/file/d/1d242_Heart_Failure_Cases.pdf/view?usp=drive_link' },
-            ],
-            'Arrhythmias': [
-                { title: 'Arrhythmias – Mechanisms and Management',
-                    url: 'https://drive.google.com/file/d/1d243_Arrhythmias.pdf/view?usp=drive_link' },
-                { title: 'Atrial Fibrillation – Diagnosis and Treatment',
-                    url: 'https://drive.google.com/file/d/1d244_Atrial_Fibrillation.pdf/view?usp=drive_link' },
-            ],
-            'Ischemic Heart Disease': [
-                { title: 'Ischemic Heart Disease – Pathophysiology',
-                    url: 'https://drive.google.com/file/d/1d245_IHD.pdf/view?usp=drive_link' },
-                { title: 'Acute Coronary Syndrome – Management',
-                    url: 'https://drive.google.com/file/d/1d246_ACS.pdf/view?usp=drive_link' },
-            ],
-            'COPD': [
-                { title: 'COPD – Diagnosis and Management',
-                    url: 'https://drive.google.com/file/d/1d247_COPD.pdf/view?usp=drive_link' },
-                { title: 'COPD Exacerbations – Management Protocol',
-                    url: 'https://drive.google.com/file/d/1d248_COPD_Exacerbations.pdf/view?usp=drive_link' },
-            ],
-            'Asthma': [
-                { title: 'Asthma – Pathophysiology and Treatment',
-                    url: 'https://drive.google.com/file/d/1d249_Asthma.pdf/view?usp=drive_link' },
-                { title: 'Acute Asthma Management – Clinical Approach',
-                    url: 'https://drive.google.com/file/d/1d250_Asthma_Acute.pdf/view?usp=drive_link' },
-            ],
-            'Pneumonia': [
-                { title: 'Pneumonia – Community-Acquired and Hospital-Acquired',
-                    url: 'https://drive.google.com/file/d/1d251_Pneumonia.pdf/view?usp=drive_link' },
-                { title: 'Pneumonia Treatment – Antibiotic Guidelines',
-                    url: 'https://drive.google.com/file/d/1d252_Pneumonia_Antibiotics.pdf/view?usp=drive_link' },
-            ],
-            'AKI': [
-                { title: 'Acute Kidney Injury – Diagnosis and Management',
-                    url: 'https://drive.google.com/file/d/1d253_AKI.pdf/view?usp=drive_link' },
-                { title: 'AKI – Clinical Case Presentations',
-                    url: 'https://drive.google.com/file/d/1d254_AKI_Cases.pdf/view?usp=drive_link' },
-            ],
-            'CKD': [
-                { title: 'Chronic Kidney Disease – Staging and Management',
-                    url: 'https://drive.google.com/file/d/1d255_CKD.pdf/view?usp=drive_link' },
-                { title: 'CKD Complications – Anemia, Bone Disease, and Electrolytes',
-                    url: 'https://drive.google.com/file/d/1d256_CKD_Complications.pdf/view?usp=drive_link' },
-            ],
-            'Glomerular Diseases': [
-                { title: 'Glomerular Diseases – Pathophysiology and Diagnosis',
-                    url: 'https://drive.google.com/file/d/1d257_Glomerular.pdf/view?usp=drive_link' },
-                { title: 'Nephrotic vs Nephritic Syndromes',
-                    url: 'https://drive.google.com/file/d/1d258_Nephrotic_Nephritic.pdf/view?usp=drive_link' },
-            ],
-        };
-
-        /* ============================================================
-           IN-APP DOCUMENT VIEWER MAP
-           Maps a topic name (must match EXACTLY the topic string in
-           courseData / siteCourses) to a document id in doc.html
-           ============================================================ */
-        const docViewerMap = {
-    // ============ ANATOMY 3 (already present) ============
+/* ============================================================
+   DOC VIEWER MAP
+   ============================================================ */
+const docViewerMap = {
     'Pelvic Osteology': 'pelvis-bones',
     'Pelvic Musculature': 'pelvis-muscles',
     'Pelvic Neurovasculature': 'pelvis-supply',
@@ -3558,8 +1944,6 @@ const docData = {
     'Peripheral Nervous System': 'pns',
     'Brain': 'brain',
     'BrainStem': 'brainstem',
-
-    // ============ PATHOLOGY 3 ============
     'Disorders of the Male Reproductive System': 'path3-male-repro',
     'Female Reproductive System Pathology': 'path3-female-repro',
     'Liver Pathology': 'path3-liver',
@@ -3567,8 +1951,6 @@ const docData = {
     'Renal Pathology': 'renal-path',
     'CNS Pathology': 'cns-path',
     'PATHOLOGY OF BONES, JOINTS, MUCLES AND TUMOURS': 'path3-bones-joints',
-
-    // ============ THERAPEUTICS 3 ============
     'Drugs affecting fertility and reproduction': 'ther3-fertility',
     'Drugs used in Infertility and Management of cancer related to the reproductive system': 'ther3-infertility',
     'Tocolytics and oxytocic drugs': 'ther3-tocolytics',
@@ -3590,8 +1972,6 @@ const docData = {
     'drugs used in epilepsy': 'ther3-epilepsy',
     'anesthetic drugs': 'ther3-anesthesia',
     'antipsychotics': 'ther3-antipsych',
-
-    // ============ BIOCHEMISTRY 3 ============
     'Overview of metabolism (metabolic pathways)': 'bio3-metab-overview',
     'Biological Oxidation: ETC & oxidative phosphorylation': 'bio3-etc',
     'Carbohydrate metabolism: Glycolysis': 'bio3-glycolysis',
@@ -3632,8 +2012,6 @@ const docData = {
     'Control of Gene Expression in Prokaryotes & Eukaryotes': 'bio3-gene-expr',
     'Genetic Recombination & Medicine': 'bio3-recombination',
     'Genetic Techniques & Its Uses in Medicine': 'bio3-genetic-tech',
-
-    // 2nd year biochemistry 
     'Amino Acids': 'Amino-Acids',
     'Peptides': 'peptides',
     'Plasma Proteins': 'Plasma-Proteins',
@@ -3642,96 +2020,70 @@ const docData = {
     'Lipids': 'lipids',
     'Carbohydrates': 'carbohydrates1',
     'Nucleic Acids': 'nucleic-acids1',
-
-    // Term 1
-'Common Terminologies Used in Pharmacology': 'terminologies',
-'Membrane Transport and Absorption': 'membrane-transport',
-'Introduction to Pharmacokinetics and Pharmacodynamics': 'pk-pd-intro',
-'Bioavailability & First-Pass Elimination': 'bioavailability-fpe',
-'Drug Distribution': 'drug-distribution',
-'Drug Excretion': 'drug-excretion',
-'Drug Metabolism': 'drug-metabolism',
-'Routes of Administration': 'routes-admin',
-'Therapeutic Drug Monitoring': 'tdm',
-'Mechanism of Drug Action': 'mechanism-action',
-'Autonomic Pharmacology': 'autonomic-pharm',
-'Neuro-Hormonal Transmission in the ANS': 'ans-neurohormonal',
-'ANS Regulation': 'ans-regulation',
-'Muscarinic Agonists': 'muscarinic-agonists',
-'Muscarinic Antagonists': 'muscarinic-antagonists',
-'Sympathomimetic Drugs (Adrenergic Agonists)': 'sympathomimetics',
-'Sympatholytic Drugs (Adrenergic Blockers)': 'sympatholytics',
-
-// Term 2
-'Management of Heart Failure': 'heart-failure',
-'Anti-arrhythmic Drugs': 'antiarrhythmics',
-'Drugs used in Angina Treatment': 'angina',
-'Antihypertensive Drugs': 'antihypertensives',
-'Drugs used in the treatment of Hyperlipidemia': 'hyperlipidemia',
-
-// Term 3
-'Anti-Emetic Drugs': 'antiemetics',
-'Anti-asthmatic Drugs': 'antiasthmatics',
-'Drugs used in the Treatment of TB': 'tb-drugs',
-'Drugs used to Treat IBD': 'ibd-drugs',
-'Drugs used to Treat Common Cold': 'common-cold',
-'Drugs used to Management of PUD': 'pud',
-'Drugs used to Management of GERD': 'gerd',
-'Drugs acting on Cough': 'cough-drugs',
-'Use of Steroids in Respiratory Disorders': 'resp-steroids',
-'Anti-fungal': 'antifungals',
-    
-
-
-'Introduction to Bacteriology': 'bact-intro',
+    'Common Terminologies Used in Pharmacology': 'terminologies',
+    'Membrane Transport and Absorption': 'membrane-transport',
+    'Introduction to Pharmacokinetics and Pharmacodynamics': 'pk-pd-intro',
+    'Bioavailability & First-Pass Elimination': 'bioavailability-fpe',
+    'Drug Distribution': 'drug-distribution',
+    'Drug Excretion': 'drug-excretion',
+    'Drug Metabolism': 'drug-metabolism',
+    'Routes of Administration': 'routes-admin',
+    'Therapeutic Drug Monitoring': 'tdm',
+    'Mechanism of Drug Action': 'mechanism-action',
+    'Autonomic Pharmacology': 'autonomic-pharm',
+    'Neuro-Hormonal Transmission in the ANS': 'ans-neurohormonal',
+    'ANS Regulation': 'ans-regulation',
+    'Muscarinic Agonists': 'muscarinic-agonists',
+    'Muscarinic Antagonists': 'muscarinic-antagonists',
+    'Sympathomimetic Drugs (Adrenergic Agonists)': 'sympathomimetics',
+    'Sympatholytic Drugs (Adrenergic Blockers)': 'sympatholytics',
+    'Management of Heart Failure': 'heart-failure',
+    'Anti-arrhythmic Drugs': 'antiarrhythmics',
+    'Drugs used in Angina Treatment': 'angina',
+    'Antihypertensive Drugs': 'antihypertensives',
+    'Drugs used in the treatment of Hyperlipidemia': 'hyperlipidemia',
+    'Anti-Emetic Drugs': 'antiemetics',
+    'Anti-asthmatic Drugs': 'antiasthmatics',
+    'Drugs used in the Treatment of TB': 'tb-drugs',
+    'Drugs used to Treat IBD': 'ibd-drugs',
+    'Drugs used to Treat Common Cold': 'common-cold',
+    'Drugs used to Management of PUD': 'pud',
+    'Drugs used to Management of GERD': 'gerd',
+    'Drugs acting on Cough': 'cough-drugs',
+    'Use of Steroids in Respiratory Disorders': 'resp-steroids',
+    'Anti-fungal': 'antifungals',
+    'Introduction to Bacteriology': 'bact-intro',
     'Microscopy and Cell': 'micro-cell',
     'Principles and Practice of Lab science': 'lab-sci',
     'Introduction to medical Parasitology': 'para-intro',
     'Introduction to Virology': 'viro-intro',
     'Introduction to Heamatology': 'haem-intro',
     'Clinical Chemistry Introduction': 'clin-chem',
-
-'Pulmonary Function Asessments': 'pft',
+    'Pulmonary Function Asessments': 'pft',
     'Laboratory Diagnosis of Pulmonary Microbial Infection': 'pulm-inf-dx',
     'Cardiac Function Assessment': 'cft',
     'Lab Diagnosis of Pulmonary TB': 'pulm-tb-dx',
     'Heamotological Examination and their intepretation': 'haem-exam',
     'PCR and Immunodiagnostics': 'pcr-immuno',
-
-
-        'Heamotological Infection': 'haem-inf',
+    'Heamotological Infection': 'haem-inf',
     'Stool Examination fr Fungal Infections': 'stool-fungal',
     'Stool examination for Parasitic Infections': 'stool-parasitic',
     'Saliva examination': 'saliva-exam',
     'Urine Examination': 'urine-exam',
     'Liver functions tests': 'lft',
-
-
-    // 2nd year therapeutics
-    '': '',
-    '': '',
-    '': '',
-    '': '',
-    '': '',
-    '': '',
-
-    // 2nd year physiology
-    // Term 1 Topics with IDs
-'Introduction to Physiology': 'introduction-to-physiology1',
-'Cells and its Components': 'cells-and-its-components1',
-'Cells and Tissues': 'cells-and-tissues1',
-'Membrane Transport': 'membrane-transport1',
-'Smooth Muscle': 'smooth-muscle1',
-'Skeletal Muscle Tissue': 'skeletal-muscle-tissue1',
-'Cardiac Muscle': 'cardiac-muscle1',
-'Nerve Tissue': 'nerve-tissue1',
-'Synapse': 'synapse1',
-'Action Potential': 'action-potential1',
-'Muscle Tissue Disorders': 'muscle-tissue-disorders1',
-'Body Fluids': 'body-fluids1', // Note: typo preserved as 'flus' — should probably be 'body-fluids'
-'Pathophysiology of Diarrhoea': 'pathophysiology-of-diarrhoea1',
-    
-            // Pathology 2nd year 
+    'Introduction to Physiology': 'introduction-to-physiology1',
+    'Cells and its Components': 'cells-and-its-components1',
+    'Cells and Tissues': 'cells-and-tissues1',
+    'Membrane Transport': 'membrane-transport1',
+    'Smooth Muscle': 'smooth-muscle1',
+    'Skeletal Muscle Tissue': 'skeletal-muscle-tissue1',
+    'Cardiac Muscle': 'cardiac-muscle1',
+    'Nerve Tissue': 'nerve-tissue1',
+    'Synapse': 'synapse1',
+    'Action Potential': 'action-potential1',
+    'Muscle Tissue Disorders': 'muscle-tissue-disorders1',
+    'Body Fluids': 'body-fluids1',
+    'Pathophysiology of Diarrhoea': 'pathophysiology-of-diarrhoea1',
     'Introduction to Pathology': 'intro-pathology',
     'Cell Injury and Cell Death': 'cell-injury',
     'Inflammation': 'inflammation',
@@ -3739,10 +2091,6 @@ const docData = {
     'Neoplasms': 'neoplasms',
     'GIT Pathology': 'git-pathology',
     'Encdocrine Pathology': 'endocrine-pathology',
-
-    // anatomy 2nd Year 
-    // Embryology (embryology2)
-
     'Introduction to Conception': 'intro-conception',
     'Ovulation and Menstruation': 'ovulation-menstruation',
     'Gametogenesis': 'gametogenesis',
@@ -3758,16 +2106,12 @@ const docData = {
     'Pharyngeal Apparatus': 'pharyngeal-apparatus',
     'Embryology of the Digestive System Part 1': 'digestive-embryo-1',
     'Embryology of the Digestive System Part 2': 'digestive-embryo-2',
-
-// Histology (histology2)
-
     'Histological Techniques': 'histo-techniques',
     'Epithelial Tissue': 'epithelial-tissue',
     'Bone Tissue': 'bone-tissue',
     'Adipose Tissue': 'adipose-tissue',
     'Cartilage Tissue': 'cartilage-tissue',
     'Muscle Tissue': 'muscle-tissue',
-    'Nerve Tissue': 'nerve-tissue',
     'Skin': 'skin',
     'Blood Vessel Histology': 'blood-vessel-histo',
     'Heart Histology': 'heart-histo',
@@ -3778,9 +2122,6 @@ const docData = {
     'Small & Large Bowels': 'sm-lg-bowels',
     'Rectum & Anal Canal': 'rectum-anal-canal',
     'Accessory Organos of the GIT': 'accessory-git-organs',
-
-// Gross Anatomy (gross2)
-
     'Anatomical Terminologies': 'anatomical-terminologies',
     'Vertebra Column': 'vertebra-column',
     'Muscles of the Back': 'back-muscles',
@@ -3796,23 +2137,16 @@ const docData = {
     'Mediastinum': 'mediastinum',
     'Nasal Cavity': 'nasal-cavity',
     'Spleen': 'spleen',
-    'Stomach': 'stomach',
     'Oral Cavity': 'oral-cavity',
     'Anterior Abdominal Wall': 'anterior-abdominal-wall',
     'Inguinal Canal': 'inguinal-canal',
     'Pancreas': 'pancreas',
-    'Small Intestines': 'small-intestines',
-    'Large Intestines': 'large-intestines',
+    'Small Bowel Anatomy': 'small-intestines',
+    'Large Bowel Anatomy': 'large-intestines',
     'Rectum And Anal Canal': 'rectum-anal-canal',
     'Liver & Gall Bladder': 'liver-gall-bladder',
     'Abdominal Esophagus': 'abdominal-esophagus',
     'Peritoneum': 'peritoneum',
-    '': '',
-    '': '',
-    '': '',
-    '': '',
-
-    // ============ PHYSIOLOGY 3 ============
     'Introduction to Endocrine System': 'physio3-intro-end',
     'Thyroid Gland': 'physio3-thyroid',
     'Parathyroid Gland': 'physio3-parathyroid',
@@ -3833,8 +2167,6 @@ const docData = {
     'Concentration, Dilution and Acidification': 'physio3-conc',
     'Acid-Base Balance': 'physio3-acidbase',
     'Physiology of Micturation': 'physio3-micturition',
-
-    // ============ PUBLIC HEALTH 3 ============
     'Introduction to Epidemiology': 'ph3-epi-intro',
     'Frequency Measures used in Epidemiology 2023': 'ph3-frequency',
     'Overview of study designs I': 'ph3-designs1',
@@ -3864,228 +2196,23 @@ const docData = {
     'z test for two independent populations': 'ph3-z2',
     't test for one sample': 'ph3-t1',
     't test for two samples': 'ph3-t2',
-    'Pearson product moment corraltion coefficinet': 'ph3-pearson',
-    'simple linear regression': 'ph3-regression',
-
-    // ============ LAB SCIENCE 3 ============
-    'Laboratory Diagnosis of Disorders of the Adrenal Glands': 'lab3-testes',
-    'Laboratory Diagnosis of Non-Infectious Disorders Male': 'lab3-male-noninf',
-    'Laboratory Diagnosis of Endocrine Disorders of the Thyroid Gland and Pancreas': 'lab3-thyroid',
-    'Laboratory Investigations for Infectious Diseases of the Male Reproductive System': 'lab3-male-inf',
-    'Laboratory Diagnosis of Disorders of the Pituitary Gland': 'lab3-pituitary',
-    'Laboratory Diagnosis of Disorders of the Testes & Adrenal Glands': 'lab3-testes',
-    'Laboratory Diagnosis of Non-Infectious Diseases of Female Reproductive System': 'lab3-female-noninf',
-    'Principles of Hormonal Assays': 'lab3-Assay',
-
-    'Examination of the Synovial Fluid': 'lab3-synovial',
-    'Laboratory Investigations for Non-Infectious Diseases of the Skin': 'lab3-skin-noninf',
-    'Laboratory Investigations in Non-Infectious Diseases of the Musculoskeletal System': 'lab3-msk-noninf',
-    'Parasitic Infections of the CNS': 'lab3-cns-parasites',
-    'The Cerebral Spinal Fluid Examination': 'lab3-csf',
-    'Laboratory Investigation of Infectious Diseases of the Skin': 'lab3-skin-inf',
-    'Laboratory Investigations for Bacterial and Fungal Infections': 'lab3-bact-fungal',
-    // 'Laboratory Investigations for Bacterial and Fungal Infections Part 2': 'lab3-bact-fungal2',
-
-    'Laboratory Investigations for Infections of the Musculoskeletal System': 'lab3-msk-inf',
-    'Malignant and Hemorrhagic Conditions of the CNS': 'lab3-cns-malig',
-    'Non-Infectious and Degenerative CNS Conditions': 'lab3-cns-degen',
-    'Reticuloendothelial System and Parasitic Infections Laboratory': 'lab3-res',
-    'Viral Infections of the CNS': 'lab3-viral-cns',
-
-    // 4TH yEAR sURGERY 
-            'PUD, GERD & Gastritis': 'PUD',                          // → pud (Peptic Ulcer Disease)
-'Acute Appendicitis': 'appendicitis',                     // → appendicitis
-'GIT Bleeding': 'GIT-BLEEDING',                           // → git-bleeding
-'Abdominal Trauma': 'abdominal-trauma',                   // → abdominal-trauma
-'Gall Bladder & Billiary Tree': '',                       // ⚠️ No image section — not in image doc
-'Intestinal Obstruction by Dr. Mwila': 'intestinal-obstruction',   // → intestinal-obstruction
-'Intestinal Obstruction by Dr. Mulenga': 'intestinal-obstruction', // → same topic, same id
-'Gastric Cancers': '',                                    // ⚠️ No image section
-'Esophageal Cancers': '',                                 // ⚠️ No image section
-'Anal Pain': 'anal-pain',                                 // → anal-pain
-'Pancreatitis': 'pancreatitis',                           // → pancreatitis
-'Groin Hernia': 'groin-hernias',                          // → groin-hernias
-'Ventral Hernia': 'ventral-hernias',                      // → ventral-hernias
-
-'Venous Diseases': 'venous-disease',                      // → venous-disease
-'Peripheral Vascular Diseases': 'pvd',                    // → pvd
-'Surviving Sepsis': '',                                   // ⚠️ No image section
-'Fluid & Electrolytes': 'fluids-electrolytes',            // → fluids-electrolytes
-
-'Septic Arthritis': 'septic-arthritis',                   // → septic-arthritis
-'Fractures': 'fractures',                                 // → fractures
-'Surgical Soft Tissue Infection': 'ssti',                 // → ssti
-'Joint Dislocations': '',                                 // ⚠️ No image section (only in Drive links)
-'Osteomyelytis': '',                                      // ⚠️ No image section (only in Drive links)
-
-'Neurological  Examination': '',                          // ⚠️ No image section (only in Drive links)
-
-'Approach to Thoracic Chest Trauma': 'chest-trauma',      // → chest-trauma
-
-'Burns': 'burns',                                         // → burns
-'Diabetic Foot': 'diabetic-foot',                         // → diabetic-foot
-
-'Breast Cancer': 'breast-cancer',                         // → breast-cancer
-'Thyroid Cancers': 'thyroid-tumours',                     // → thyroid-tumours
-'Testicular Swelling': 'testicular-swelling',             // → testicular-swelling
-'Prostate Cancer': 'prostate-cancer',                     // → prostate-cancer
-'Benign Breast Changes': '',                              // ⚠️ No image section (only in Drive links)
-'BPH': 'bph',                                             // → bph
-'UTI & Urethritis': '', 
-
-'COPD': 'copd',
-'Pulmonary Embolism': 'pulmonary_embolism',
-'Pleura Effusions': 'pleura_effusions',
-'Pleura Effusions & Empyema': 'pleura_effusions_empyema',
-'Pneumonia': 'pneumonia',
-'TB': 'tb',
-
-'ECG Interpretation': 'ecg_interpretation',
-'Heart Failure': 'heart_failure',
-'Rheuatic Fever': 'rheumatic_fever',
-'Shock': 'shock',
-'ABG Interpretaiton': 'abg_interpretation',
-
-'AKI & CKD': 'aki_ckd',
-'Diagnostic Renal Disease': 'diagnostic_renal_disease',
-
-'Acute Liver Disease': 'acute_liver_disease',
-'Chronic Liver Disease': 'chronic_liver_disease',
-'Viral Hepatitis B Infection': 'viral_hepatitis_b',
-
-'Approach To Unconcious Patient': 'approach_unconscious_patient',
-'CVA': 'cva',
-
-'Rheumatoid Arthritis': 'rheumatoid_arthritis',
-
-'Karposis Sarcoma': 'kaposis_sarcoma',
-'Organophosphate Poisoning': 'organophosphate_poisoning',
-'HIV': 'hiv',
-'Drug-Resistant TB': 'drug_resistant_tb',
-'MDR-TB': 'mdr_tb',
-'Jaundice and Paracetamol Poisoning': 'jaundice_paracetamol_poisoning',
-'Jaundice': 'jaundice',
-'HHS': 'hhs',
-'Asthma': 'asthma',
-'Sickle Cell Disease': 'sickle_cell_disease',
-'DKA': 'dka',
-'Hypertension': 'hypertension',
-'CKD': 'ckd',
-'Guillain Barre Syndrome': 'guillain_barre_syndrome',
-// ⚠️ No image section (only in Drive links)
 };
 
-        const TOPIC_MAP = {
-            'Olfactory Nerve':                '1',
-            'Optic Nerve':                    '2',
-            'Oculomotor, Trochlear & Abducens Nerves': '3',
-            'Ophthalmic Nerve':               '5a',
-            'Maxillary Nerve':                '5b',
-            'Mandibular Nerve':               '5c',
-            'Facial Nerve':                   '7',
-            'Vestibulocochlear Nerve':        '8',
-            'Glossopharyngeal Nerve':         '9',
-            'Vagus Nerve':                    '10',
-            'Accessory Nerve':                '11',
-            'Hypoglossal Nerve':              '12',
-            'Cranial Nerves Overview':        'overview',
-            'BrainStem':                      'brainstem',
-            'Medial View of the Brains':      'medial-view-brain',
-            'Lateral View of the Brains':     'lateral-view-brain',
-            'Horizontal View of the Brains':  'horizontal-view-brain',
-            'Basal View of the Brains':       'basal-view-brain',
-            'Superior View of the Skull':     'sup-view-skull',
-            'Midsagittal View of the Skull':  'midsag-view-skull',
-            'Anterior Lateral View of the Skull': 'ant-view-skull',
-            'Posterior LateraL View of the Skull': 'post-view-skull',
-            'Calvaria':                       'calvaria',
-            'Ethmoid Bone':                   'ethmoid',
-            'Sphenoid Bone':                  'sphenoid',
-            'Temporal Bone':                  'temporal',
-            'Mandible':                       'mandible',
-            'Arteres of the Brain':           'brain-arteries',
-            'CSF FLOW':                       'csf-flow',
-            'Masseter Muscle':                'masseter',
-            'Temporal Muscle':                'temporal-muscle',
-            'Lateral Pterygoid Muscle':       'later-pter',
-            'Medial Pterygoid Muscle':        'medial-techproper',
-            'Muscles of Mastication':         'mastication',
-            'Muscles of the Tongue':          'toungue-muscles',
-            'Cerebellum': 'cerebellum',
-            'Thalamus': 'thalamus',
-            'Medial View of the Brains': 'medial-view-brain',
-            'Lateral View of the Brain': 'lateral-view-brain',
-            'Horizontal View of the Brains': 'horizontal-view-brain',
-            'Basal View of the Brains': 'basal-view-brain',
-            'Cerebral Cortex': 'cortex',
-            'Overview of Bones of the Upper Limb':          'overview_upper_bones',
-            'Carpal Bones':          'carpal_bones',
-            'Metacarpal Bones':          'metacarpal_bones',
-            'Bones of the Hand':          'hand_bones',
-            'Phalanges':          'phalanges',
-            'Radius & Ulna':          'radius_ulna',
-            'Scapula & Humerus':          'scapula_humerus',
-            'Arteries of the Upper Limb': 'arteries_upper_limb',
-            'Axillary Artery': 'axillary_artery',
-            'Brachial Plexus': 'brachial_plexus',
-            'Elbow & Forearm': 'elbow_forearm',
-            'Hand Neurovasculature': 'hand_neurovasculature',
-            'Main Nerves': 'main_nerves',
-            'Median Nerve': 'median_nerve',
-            'Musculocutaneous Nerve': 'musculocutaneous_nerve',
-            'Radial Nerve': 'radial_nerve',
-            'Upper Arm Neurovasculature': 'upper_arm_neurovasculature',
-            'Veins': 'veins_lowerlimb',
-            'Anatomic Snuffbox': 'anatomic_snuffbox',
-            'Hand Muscles': 'hand_muscles',
-            'Metacarpal Muscles': 'metacarpal_muscles',
-            'Arm Muscles': 'arm_muscles',
-            'Rotator Cuff': 'rotator_cuff',
-            'Shoulder Muscles': 'shoulder_muscles',
-            'Anterior Forearm': 'anterior_forearm',
-            'Cubital Fossa': 'cubital_fossa',
-            'Posterior Forearm': 'posterior_forearm',
-            'Central Plantar': 'central_planter',
-            'Central Sole': 'central_sole',
-            'Dorsum Muscles': 'dorsum_muscles',
-            'Lateral Plantar': 'lateral_planter',
-            'Lateral Sole': 'lateral_sole',
-            'Lumbrical Muscles': 'lumbrical_muscles',
-            'Medial Plantar': 'medial_planter',
-            'Medial Sole': 'medial_sole',
-            'Overall Foot Muscles': 'overall_foot_muscles',
-            'Anterior-Lateral Leg': 'anterior_lateral_leg',
-            'Posterior Leg': 'posterior_leg',
-            'Arteries': 'lower_extremity_arteries',
-            'Foot Supply': 'foot_supply',
-            'Iliohypogastric Nerve': 'iliohypogastric',
-            'Ilioinguinal Nerve': 'ilioinguinal',
-            'Lower Leg Supply': 'lower_leg_supply',
-            'Nerves': 'nerves_lowerlimb',
-            'Veins': 'veins_lowerlimb',
-            'Bones of the Foot': 'bones_foot',
-            'Bones of the Leg': 'bones_leg',
-            'Femur & Hip': 'femur',
-            'Osteology Overview': 'osteology_overview_lowerlimb',
-            'Adductor Canal': 'adductor_canal',
-            'Anterior Thigh': 'anterior_thigh',
-            'Medial Thigh': 'medial_thigh',
-            'Overall Thigh Muscles': 'overall_thigh_muscles',
-            'Posterior Thigh': 'posterior_thigh',
-            'Femoral Artery': 'femoral_arteries',
-            
-            
-            
-            'Intro to Pathology Videos': 'intro-patho',
-            'Pathoma Videos': 'inflammation',
-            'GIT Pathology': 'git-pathology',
-            'Pathoma Videos GIT Pathology': 'accessory_organs_git',
-            'Pathoma Female Reproductive System': 'female-reprod',
+/* ============================================================
+   EXPOSE EVERYTHING TO window
+   ============================================================ */
+const documentData = {};
+Object.keys(pdfLinks).forEach(topic => {
+    if (pdfLinks[topic]) {
+        documentData[topic] = [{ title: topic, url: pdfLinks[topic] }];
+    }
+});
 
-            
-            
-            
-
-
-
-        };
+window.quizLinks        = quizLinks;
+window.htmlAnsweredLinks = htmlAnsweredLinks;
+window.quizData         = quizData;
+window.pdfLinks         = pdfLinks;
+window.videoData        = videoData;
+window.audioData        = audioData;
+window.docViewerMap     = docViewerMap;
+window.documentData     = documentData;
